@@ -1,14 +1,13 @@
 {
   "schema": "evolve_config/1",
   "note": "自进化循环配置（WORKFLOW v1.8）。改这个文件 = 改循环规则，须用户确认。",
-
-  "dev_cities": ["coldstart/gardanne", "coldstart/hodogaya"],
-  "holdout": {"id": "H1", "painting": "coldstart/candidates/B-canal-canaletto-grandcanal.jpg"},
-
+  "dev_cities": [
+    "coldstart/gardanne",
+    "coldstart/hodogaya"
+  ],
   "inner_rounds": 2,
   "reviews_per_city": 1,
   "run_bench": false,
-
   "model": "claude-opus-5-5",
   "budget_usd": {
     "generator_round": 4.0,
@@ -18,8 +17,13 @@
     "per_outer_round": 45.0,
     "total": 150.0
   },
-  "time_limit_min": {"generator_round": 30, "holdout_coldstart": 75, "reviewer": 15, "meta": 40, "godot": 6},
-
+  "time_limit_min": {
+    "generator_round": 30,
+    "holdout_coldstart": 75,
+    "reviewer": 15,
+    "meta": 40,
+    "godot": 6
+  },
   "retain": {
     "dev_gain_min": 0.2,
     "holdout_drop_max": 0.0,
@@ -27,9 +31,11 @@
     "cost_ratio_max": 1.5,
     "time_ratio_max": 1.5
   },
-  "stop": {"max_outer_rounds": 5, "no_gain_streak": 3},
+  "stop": {
+    "max_outer_rounds": 5,
+    "no_gain_streak": 3
+  },
   "patch_max_changed_lines": 300,
-
   "locked_files": [
     "verification/tools/",
     "verification/harness/",
@@ -44,11 +50,35 @@
     "coldstart/tools/city.tscn"
   ],
   "locked_functions_city_gd": [
-    "_capture", "_walk_test", "_walk_to", "_median_luma", "_bench", "_ready", "painting_view", "top_view",
-    "_pick_street_cam", "_pick_clear_walk_cam", "_pick_lookback_cam", "_ray_fan_blocked", "_min_wall_dist",
-    "_has_solid_floor", "_primary_landmark_target", "_landmark_visible", "_in_frame_well", "_path_point_ahead",
-    "_segment_clear", "_forward_clear_m", "_dist_to_street_centreline", "_near_wall_fill", "_trunk_in_near_view",
-    "_count_downhill_vista", "_center_cone_min_dist", "_shot", "_frames", "<top-level>"
+    "_capture",
+    "_walk_test",
+    "_walk_to",
+    "_median_luma",
+    "_bench",
+    "_ready",
+    "painting_view",
+    "top_view",
+    "_pick_street_cam",
+    "_pick_clear_walk_cam",
+    "_pick_lookback_cam",
+    "_ray_fan_blocked",
+    "_min_wall_dist",
+    "_has_solid_floor",
+    "_primary_landmark_target",
+    "_landmark_visible",
+    "_in_frame_well",
+    "_path_point_ahead",
+    "_segment_clear",
+    "_forward_clear_m",
+    "_dist_to_street_centreline",
+    "_near_wall_fill",
+    "_trunk_in_near_view",
+    "_count_downhill_vista",
+    "_center_cone_min_dist",
+    "_shot",
+    "_frames",
+    "<top-level>",
+    "_view_depth_stats"
   ],
   "meta_editable": [
     "coldstart/tools/compile_city.py",
@@ -59,5 +89,12 @@
     ".claude/skills/coldstart/SKILL.md",
     "evolve/prompts/generator.md",
     "evolve/prompts/coldstart.md"
-  ]
+  ],
+  "holdouts": [
+    {
+      "id": "H1",
+      "painting": "coldstart/candidates/B-canal-canaletto-grandcanal.jpg"
+    }
+  ],
+  "holdouts_note": "盲测池目标 ≥3 幅异构画（不同视点、光线、题材）。只返回分数给 Meta-Agent；画、日志、评语都在 .evolve/holdout_vault/，Meta 无读权限。补画须用户提供或批准。"
 }

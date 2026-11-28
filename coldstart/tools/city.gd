@@ -1979,6 +1979,32 @@ func _pick_lookback_cam(wps: Array) -> Dictionary:
 		best_lb.blocked = _ray_fan_blocked(best_lb.eye, best_lb.tgt)
 	return best_lb
 
+func _view_depth_stats() -> Dictionary:
+	# Generic walk-view measure for the visual gate: cast a 32x18 ray grid through the CURRENT camera.
+	# depth_p10_m = 10th-percentile hit distance (how close the nearest tenth of the frame is);
+	# sky_share = rays that hit nothing within 600 m. Tree crowns have no collider, so they count as open view.
+	var space := get_world_3d().direct_space_state
+	var vp := get_viewport().get_visible_rect().size
+	var ds: Array = []
+	var sky := 0
+	var n := 0
+	for gy in 18:
+		for gx in 32:
+			var sp := Vector2((gx + 0.5) / 32.0 * vp.x, (gy + 0.5) / 18.0 * vp.y)
+			var o := cam.project_ray_origin(sp)
+			var q := PhysicsRayQueryParameters3D.create(o, o + cam.project_ray_normal(sp) * 600.0)
+			var hit := space.intersect_ray(q)
+			n += 1
+			if hit.is_empty():
+				sky += 1
+			else:
+				ds.append(o.distance_to(hit.position))
+	ds.sort()
+	var p10 := 600.0
+	if ds.size() > 0:
+		p10 = float(ds[int(floor(0.10 * float(n)))]) if int(floor(0.10 * float(n))) < ds.size() else 600.0
+	return {"depth_p10_m": snappedf(p10, 0.1), "sky_share": snappedf(float(sky) / float(n), 0.001)}
+
 func _capture() -> void:
 	var dir := str(options.capture)
 	DirAccess.make_dir_recursive_absolute(dir)
@@ -2035,6 +2061,7 @@ func _capture() -> void:
 		cam.make_current()
 		var sname := "walk_%d.png" % k
 		await _shot(dir + "/" + sname)
+		var dstat := _view_depth_stats()
 		var blk := _ray_fan_blocked(pick.eye, pick.tgt)
 		shot_reports.append({
 			"shot": sname,
@@ -2045,6 +2072,8 @@ func _capture() -> void:
 			"blocked_ratio": snappedf(blk, 0.01),
 			"near_wall_fill": snappedf(float(pick.get("near_fill", 0.0)), 0.01),
 			"landmark_visible": bool(pick.lm_vis),
+			"depth_p10_m": dstat.depth_p10_m,
+			"sky_share": dstat.sky_share,
 			"clear": bool(pick.ok),
 		})
 	if wps.size() > 4:
@@ -2053,8 +2082,11 @@ func _capture() -> void:
 		cam.look_at(best_lb.tgt, Vector3.UP)
 		cam.make_current()
 		await _shot(dir + "/lookback.png")
+		var lstat := _view_depth_stats()
 		shot_reports.append({
 			"shot": "lookback.png",
+			"depth_p10_m": lstat.depth_p10_m,
+			"sky_share": lstat.sky_share,
 			"blocked_ratio": snappedf(best_lb.blocked, 0.01),
 			"downhill_roofs": int(best_lb.get("roofs", 0)),
 			"clear": best_lb.blocked <= 0.15,

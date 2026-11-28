@@ -33,6 +33,29 @@ def owner_of(kind, name):
     return None
 
 
+COLOUR_KEY = re.compile(ROUTING.get("field_rules", {}).get("rendering_key_regex", r"(colou?r|_col$|^col$|hex|tint)"), re.I)
+HEX = re.compile(r"^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$")
+
+
+def is_colour_field(key, a, b):
+    vals = [v for v in (a, b) if v is not None]
+    def hexy(v):
+        return isinstance(v, str) and bool(HEX.match(v)) or (isinstance(v, list) and v and all(isinstance(x, str) and HEX.match(x) for x in v))
+    return bool(COLOUR_KEY.search(str(key))) or (vals and all(hexy(v) for v in vals))
+
+
+def diff_leaves(a, b, path="", top=None, key=None):
+    """Yield (path, top_level_key, leaf_key, old, new) for every changed leaf."""
+    if isinstance(a, dict) and isinstance(b, dict):
+        for k in sorted(set(a) | set(b)):
+            yield from diff_leaves(a.get(k), b.get(k), f"{path}.{k}" if path else k, top or k, k)
+    elif isinstance(a, list) and isinstance(b, list) and len(a) == len(b) and not all(isinstance(x, str) for x in a + b):
+        for i, (x, y) in enumerate(zip(a, b)):
+            yield from diff_leaves(x, y, f"{path}[{i}]", top, key)
+    elif a != b:
+        yield path, top, key, a, b
+
+
 def gd_changed_funcs(path, base):
     """Map changed line numbers of a GDScript file (new side) to their enclosing func names."""
     diff = git("diff", "-U0", base, "--", path)
@@ -72,10 +95,15 @@ def main():
     old = git("show", f"{base}:{rel}/spec.json")
     if old:
         o = json.loads(old); n = json.loads((city / "spec.json").read_text(encoding="utf-8"))
-        for k in sorted(set(o) | set(n)):
-            if o.get(k) != n.get(k):
-                L = owner_of("spec_keys", k)
-                (notes if L in unlocked else problems).append(f"spec.{k} changed (owner: {L or 'unregistered'})")
+        # field-level ownership: any colour-valued field belongs to the rendering layer, wherever it sits
+        seen = set()
+        for path, top, leafkey, a_, b_ in diff_leaves(o, n):
+            L = "rendering" if is_colour_field(leafkey, a_, b_) else owner_of("spec_keys", top)
+            key = (top if L != "rendering" or owner_of("spec_keys", top) == "rendering" else path.split("[")[0] + "…colour", L)
+            if key in seen:
+                continue
+            seen.add(key)
+            (notes if L in unlocked else problems).append(f"spec.{key[0]} changed (owner: {L or 'unregistered'})")
 
     # 2 shared files
     changed = set(git("diff", "--name-only", base).split()) | set(git("ls-files", "--others", "--exclude-standard").split())

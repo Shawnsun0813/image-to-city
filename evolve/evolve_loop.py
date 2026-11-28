@@ -52,13 +52,13 @@ def restore_dev_snapshot(snap):
                 git("checkout", snap, "--", f"{c}/{extra}")
 
 
-def eval_holdout(tag, rundir):
+def eval_holdout(tag, rundir, ho_cfg):
     """Cold start the unseen painting. Everything it produces goes to the vault; only numbers come back."""
-    name = f"_holdout_{tag}"
+    name = f"_holdout_{tag}_{ho_cfg['id']}"
     city = ROOT / "coldstart" / name
     city.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(ROOT / CFG["holdout"]["painting"], city / "painting.jpg")
-    vlog = lib.VAULT / tag
+    shutil.copy2(ROOT / ho_cfg["painting"], city / "painting.jpg")
+    vlog = lib.VAULT / tag / ho_cfg["id"]
     vlog.mkdir(parents=True, exist_ok=True)
     rel = city.relative_to(ROOT).as_posix()
     prompt = (ROOT / "evolve/prompts/coldstart.md").read_text(encoding="utf-8").replace("{{CITY}}", rel)
@@ -89,8 +89,13 @@ def evaluate(tag, snap):
     for c in CFG["dev_cities"]:
         log(f"-- dev {c}")
         dev.append(run_inner((ROOT / c).resolve(), CFG["inner_rounds"], rundir, tag))
-    log("-- holdout")
-    ho = eval_holdout(tag, rundir)
+    hos = []
+    for hc in CFG["holdouts"]:
+        log(f"-- holdout {hc['id']} (results go to the vault; only numbers come back)")
+        hos.append(eval_holdout(tag, rundir, hc))
+    hs = [h["score"] for h in hos if h["score"] is not None]
+    ho = {"score": round(sum(hs) / len(hs), 2) if len(hs) == len(hos) and hs else None,
+          "gate_fails": sum((h["gate_fails"] or 0) for h in hos)}
     scores = [d["score"] for d in dev if d["score"] is not None]
     r = {"tag": tag, "dev": dev, "dev_mean": round(sum(scores) / len(scores), 2) if scores else None,
          "holdout": ho["score"], "holdout_gate_fails": ho["gate_fails"],

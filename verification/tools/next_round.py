@@ -129,11 +129,12 @@ def main():
             g = groups.setdefault((c["layer"], fam), {"layer": c["layer"], "family": fam, "checks": [], "sev": 0.0})
             g["checks"].append(c); g["sev"] = max(g["sev"], severity(c))
         ranked = sorted(groups.values(), key=lambda g: (ORDER.index(g["layer"]), -g["sev"]))
-        for g in ranked[:2]:
+        top_layer = ranked[0]["layer"] if ranked else None
+        for g in [g for g in ranked if g["layer"] == top_layer][:2]:
             tasks.append({"what": f"{g['family']}: " + "; ".join(c["hint"] for c in g["checks"][:4]),
                           "layer": g["layer"], "severity": round(g["sev"], 2), "source": "visual-gate",
                           "checks": [c["id"] for c in g["checks"]]})
-        deferred = [f"{g['layer']}:{g['family']}" for g in ranked[2:]]
+        deferred = [f"{g['layer']}:{g['family']}" for g in ranked if not (g["layer"] == top_layer and g in [x for x in ranked if x["layer"] == top_layer][:2])]
     else:
         frozen += [c["id"] for c in vg["checks"] if c["status"] == "PASS"]
         rp, issues = latest_review(city)
@@ -143,10 +144,14 @@ def main():
             tasks = [{"what": "visual gate PASS -> spawn the blind review (city-reviewer) now", "layer": None, "source": "harness"}]
         else:
             mode = "review"
-            issues.sort(key=lambda i: i["rank"])
+            # hard fallback: if the review reports ANY upstream (structure) issue, only that layer opens this round;
+            # downstream layers may not paper over it with camera or shader tweaks
+            issues.sort(key=lambda i: (ORDER.index(i["layer"]) if i["layer"] in ORDER else 9, i["rank"]))
+            top_layer = issues[0]["layer"] if issues else None
+            pick = [i for i in issues if i["layer"] == top_layer][:2]
             tasks = [{"what": i["summary"], "prescription": i["prescription"], "layer": i["layer"],
-                      "source": f"{rp.name} ({i['source']})"} for i in issues[:2]]
-            deferred = [f"{i['layer']}: {i['summary'][:60]}" for i in issues[2:]]
+                      "source": f"{rp.name} ({i['source']})"} for i in pick]
+            deferred = [f"{i['layer']}: {i['summary'][:60]}" for i in issues if i not in pick]
 
     unlocked = sorted({t["layer"] for t in tasks if t.get("layer")}, key=ORDER.index)
     allow = {"spec_keys": [], "files": [], "code_functions": []}
@@ -168,6 +173,8 @@ def main():
         "base_commit": git_head(), "mode": mode,
         "tasks": tasks, "unlocked_layers": unlocked, "allow": allow,
         "frozen": frozen, "deferred": locals().get("deferred", []),
+        "gate_before": {c["id"]: {"status": c["status"], "delta": c["delta"]} for c in (vg or {}).get("checks", [])},
+        "monotonic_lock": "round is rolled back if any frozen check goes PASS->FAIL, or the unlocked checks do not improve by >=15 %",
         "blind_review_allowed": review_allowed,
         "harness_change": a.harness,
         "holdout_required": a.harness,

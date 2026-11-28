@@ -148,7 +148,10 @@ def claude(role, prompt, budget, timeout_min, allowed, deny=(), logdir=None, add
         return {"ok": False, "text": "BUDGET", "usd": 0.0, "sec": 0}
     settings = {"permissions": {"deny": [f"Read({VAULT.as_posix()}/**)", "Read(//**/.evolve/holdout_vault/**)",
                                          "Bash(git push*)", "Bash(git reset*)", "Bash(git checkout*)", "Bash(git branch*)",
-                                         "Bash(git merge*)", "Bash(git commit*)", "Bash(rm *)", "Bash(del *)", *deny]}}
+                                         "Bash(git merge*)", "Bash(git commit*)", "Bash(rm *)", "Bash(del *)",
+                                         "Read(coldstart/candidates/**)", *deny]}}
+    if "holdout" not in role:   # only sessions working ON the holdout city may see it
+        settings["permissions"]["deny"].append("Read(coldstart/_holdout*/**)")
     cmd = ["claude", "-p", "--output-format", "json", "--no-session-persistence", "--permission-mode", "dontAsk",
            "--max-budget-usd", str(budget), "--model", CFG["model"], "--settings", json.dumps(settings),
            "--allowedTools", *allowed]

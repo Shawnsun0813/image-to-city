@@ -9,51 +9,61 @@
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 4.5,
       "forward_clear_m": 14.0,
       "landmark_visible": true,
       "near_wall_fill": 0.0,
       "pitch_deg": 2.0,
       "shot": "walk_0.png",
+      "sky_share": 0.394,
       "street": "S1_bridge_neck"
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 4.0,
       "forward_clear_m": 14.0,
       "landmark_visible": true,
       "near_wall_fill": 0.14,
       "pitch_deg": 2.0,
       "shot": "walk_1.png",
+      "sky_share": 0.359,
       "street": "S1_tokaido_mid"
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 4.5,
       "forward_clear_m": 14.0,
       "landmark_visible": true,
       "near_wall_fill": 0.14,
       "pitch_deg": 2.0,
       "shot": "walk_2.png",
+      "sky_share": 0.398,
       "street": "S1_tokaido_mid"
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 4.5,
       "forward_clear_m": 11.0,
       "landmark_visible": true,
       "near_wall_fill": 0.0,
       "pitch_deg": 2.0,
       "shot": "walk_3.png",
+      "sky_share": 0.464,
       "street": "S5_ramp_parvis"
     },
     {
       "blocked_ratio": 0.0,
       "clear": true,
+      "depth_p10_m": 3.7,
       "downhill_roofs": 3,
-      "shot": "lookback.png"
+      "shot": "lookback.png",
+      "sky_share": 0.389
     }
   ]
 }

@@ -9,51 +9,61 @@
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 5.8,
       "forward_clear_m": 14.0,
       "landmark_visible": true,
       "near_wall_fill": 0.0,
       "pitch_deg": 7.6,
       "shot": "walk_0.png",
+      "sky_share": 0.215,
       "street": "S2"
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 2.6,
       "forward_clear_m": 14.0,
       "landmark_visible": true,
       "near_wall_fill": 0.0,
       "pitch_deg": 10.0,
       "shot": "walk_1.png",
+      "sky_share": 0.234,
       "street": "S4"
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 4.6,
       "forward_clear_m": 14.0,
       "landmark_visible": false,
       "near_wall_fill": 0.0,
       "pitch_deg": 2.0,
       "shot": "walk_2.png",
+      "sky_share": 0.153,
       "street": "S6"
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
+      "depth_p10_m": 4.5,
       "forward_clear_m": 14.0,
       "landmark_visible": false,
       "near_wall_fill": 0.0,
       "pitch_deg": 2.0,
       "shot": "walk_3.png",
+      "sky_share": 0.109,
       "street": "S7"
     },
     {
       "blocked_ratio": 0.0,
       "clear": true,
+      "depth_p10_m": 16.6,
       "downhill_roofs": 5,
-      "shot": "lookback.png"
+      "shot": "lookback.png",
+      "sky_share": 0.34
     }
   ]
 }

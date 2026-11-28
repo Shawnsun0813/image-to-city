@@ -13,6 +13,36 @@ import lib  # noqa: E402
 from lib import ROOT, CFG, log, run, jload, git  # noqa: E402
 
 
+sys.path.insert(0, str(ROOT / "verification/tools"))
+from next_round import severity  # noqa: E402
+
+SPEC_FILES = ("spec.json", "reading.md", "LOG.md")
+
+
+def monotonic_check(city: Path, t: dict, m: dict):
+    """Return list of reasons to roll the round back (empty = keep)."""
+    why = []
+    if not m.get("compile_ok"):
+        why.append("compile broke")
+    if "walk" in " ".join(t.get("frozen", [])) and not m.get("walk_ok"):
+        why.append("frozen walk test went PASS -> FAIL")
+    g = jload(city / "build/visual_gate.json", {})
+    now = {c["id"]: c for c in g.get("checks", [])}
+    before = t.get("gate_before", {})
+    for cid in t.get("frozen", []):
+        if cid in now and before.get(cid, {}).get("status") == "PASS" and now[cid]["status"] == "FAIL":
+            why.append(f"frozen check {cid} went PASS -> FAIL")
+    task_ids = [c for task in t.get("tasks", []) for c in task.get("checks", [])]
+    if task_ids:
+        def total(src):
+            return sum(max(0.0, severity({"id": i, "limit": src[i]["limit"], "delta": src[i]["delta"]})) for i in task_ids if i in src)
+        b = total({i: {**before[i], "limit": now.get(i, {}).get("limit", "")} for i in task_ids if i in before and i in now})
+        a = total(now)
+        if b > 0 and a > 0.85 * b:
+            why.append(f"unlocked checks improved only {(1 - a / b):.0%} (< 15 %)")
+    return why
+
+
 def latest_ticket(city: Path):
     d = ROOT / "verification/harness/rounds" / city.name
     return max(d.glob("round-*.json"), default=None)
@@ -57,6 +87,7 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
     for r in range(1, rounds + 1):
         if lib.budget_left() < CFG["budget_usd"]["generator_round"]:
             log("  [fuse] budget exhausted inside inner loop"); break
+        snap = {f: (city / f).read_text(encoding="utf-8") for f in SPEC_FILES if (city / f).exists()}
         t = generator_round(city, logdir, holdout)
         if not t.get("unlocked_layers"):
             break
@@ -64,6 +95,20 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
                          out=logdir / f"{city.name}_guard_r{r}.log")
         m = lib.build_city(city, logdir)
         m["layer_guard"] = "PASS" if rc == 0 else "FAIL"
+        why = monotonic_check(city, t, m) + ([] if rc == 0 else ["layer guard FAIL (edited outside the ticket)"])
+        if why:
+            # monotonic lock: keep the failed attempt for the record, restore the pre-round files, rebuild
+            keep = logdir / f"rejected_{city.name}_r{r}"
+            keep.mkdir(parents=True, exist_ok=True)
+            for f, txt in snap.items():
+                if (city / f).exists():
+                    (keep / f).write_text((city / f).read_text(encoding="utf-8"), encoding="utf-8")
+                (city / f).write_text(txt, encoding="utf-8")
+            with open(city / "LOG.md", "a", encoding="utf-8") as fh:
+                fh.write(f"\n- round {r} rolled back by monotonic lock: {'; '.join(why)} (attempt kept in {keep.relative_to(ROOT).as_posix()})\n")
+            log(f"  [monotonic lock] {city.name} round {r} rolled back: {'; '.join(why)}")
+            m = lib.build_city(city, logdir)
+            m["rolled_back"] = why
         hist.append(m)
         log(f"  {city.name} build {r}: compile={m['compile_ok']} walk={m.get('walk_ok')} gate={m.get('gate')} "
             f"({m.get('gate_fails')} fails) guard={m['layer_guard']}")

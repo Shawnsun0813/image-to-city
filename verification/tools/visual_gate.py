@@ -35,7 +35,7 @@ TH = {
     "dark_ratio_min": 0.5, "bright_ratio_max": 2.0,
     "median_fail": 0.12, "contrast_ratio_min": 0.70,
     "chroma_ratio": (0.60, 1.60), "layout_corr_min": 0.50,
-    "walk_empty_fail": 0.35, "walk_flat_std": 1.6,
+    "walk_empty_fail": 0.35, "walk_flat_std": 1.6, "walk_depth_p10_m": 3.5,
 }
 
 
@@ -69,6 +69,22 @@ def flat_share(bgr):
     return float(stats[i, cv2.CC_STAT_AREA] / flat.size), (lab == i)
 
 
+def match_channels(src_lab, ref_lab):
+    """Per-channel quantile mapping (L, a, b): removes global exposure / colour cast, keeps spatial structure."""
+    out = np.empty_like(src_lab)
+    qs = np.linspace(1, 99, 50)
+    for c in range(3):
+        out[..., c] = np.interp(src_lab[..., c], np.percentile(src_lab[..., c], qs), np.percentile(ref_lab[..., c], qs))
+    return out
+
+
+def _painting_small(city, inv):
+    pbgr0 = cv2.imdecode(np.fromfile(str(vi.find_painting(city)), np.uint8), cv2.IMREAD_COLOR)
+    p = vi.crop_frac(pbgr0, inv.get("content_box_frac", [0, 0, 1, 1]))
+    W, H = inv["analysis_px"]
+    return cv2.resize(p, (W, H), interpolation=cv2.INTER_AREA)
+
+
 def status(fail, warn=False):
     return "FAIL" if fail else ("WARN" if warn else "PASS")
 
@@ -81,6 +97,7 @@ def run(city: Path):
     shots = city / "build" / "shots"
     W, H = inv["analysis_px"]
     rbgr = cv2.imdecode(np.fromfile(str(shots / "painting.png"), np.uint8), cv2.IMREAD_COLOR)
+    rbgr = vi.crop_frac(rbgr, inv.get("content_box_frac", [0, 0, 1, 1]))
     rbgr = cv2.resize(rbgr, (W, H), interpolation=cv2.INTER_AREA)
     rlab = vi.to_lab(rbgr)
     checks = []
@@ -96,16 +113,49 @@ def run(city: Path):
             checks.append({"id": f"block_share:{bl['id']}", "layer": "structure", "block": bl["id"], "hex": bl["hex"],
                            "painting": round(bl["share"], 3), "render": round(g["share"], 3), "delta": round(d, 3),
                            "limit": f"±{TH['block_share_fail']}",
-                           "status": status(abs(d) > TH["block_share_fail"], abs(d) > TH["block_share_warn"]),
-                           "hint": ("too little" if d < 0 else "too much") + f" of colour block {bl['hex']} on screen"})
-        if bl["share"] >= TH["block_pos_min_share"] and g["centroid"][0] is not None:
-            dx = g["centroid"][0] - bl["centroid"][0]; dy = g["centroid"][1] - bl["centroid"][1]
-            m = max(abs(dx), abs(dy))
-            checks.append({"id": f"block_position:{bl['id']}", "layer": "composition", "block": bl["id"], "hex": bl["hex"],
-                           "painting": [round(v, 3) for v in bl["centroid"]], "render": [round(v, 3) for v in g["centroid"]],
-                           "delta": round(m, 3), "limit": f"≤{TH['block_pos_fail']}",
-                           "status": status(m > TH["block_pos_fail"], m > TH["block_pos_fail"] * 0.6),
-                           "hint": f"block {bl['hex']} centre shifted dx={dx:+.2f} dy={dy:+.2f} (frame units)"})
+                           "status": status(False, abs(d) > TH["block_share_warn"]),
+                           "hint": ("too little" if d < 0 else "too much") + f" of colour {bl['hex']} overall (info only: totals can cancel out; regions decide)"})
+    # 1b spatial regions (v2): connected areas, so same-coloured but separate areas (sky vs ground) never cancel out
+    psmall = _painting_small(city, inv)
+    # structure checks must not depend on global colour/exposure (that is the rendering layer's job, measured below):
+    # map each Lab channel of the render onto the painting's distribution before labelling
+    rl = vi.nearest_labels(match_channels(vi.to_lab(cv2.pyrMeanShiftFiltering(rbgr, 6, 14)), vi.to_lab(psmall)), centres)
+    rregs = vi.regions(rl, rlab, centres, top=0)
+    pl = vi.nearest_labels(vi.to_lab(cv2.pyrMeanShiftFiltering(psmall, 6, 14)), centres)
+    pregs = vi.regions(pl, vi.to_lab(psmall), centres)
+    # windowed comparison: inside each painting region's box (+25 %), compare how much of that colour the
+    # render has and where it sits. Separate windows never cancel each other out, and no render area is reused.
+    Hh, Ww = pl.shape
+    for pr in pregs:
+        bx, by, bw, bh = pr["bbox"]
+        x0 = max(0, int((bx - 0.25 * bw) * Ww)); x1 = min(Ww, int((bx + 1.25 * bw) * Ww) + 1)
+        y0 = max(0, int((by - 0.25 * bh) * Hh)); y1 = min(Hh, int((by + 1.25 * bh) * Hh) + 1)
+        pm = pl[y0:y1, x0:x1] == pr["cls"]; rm = rl[y0:y1, x0:x1] == pr["cls"]
+        ps_, rs = pm.sum() / (Hh * Ww), rm.sum() / (Hh * Ww)
+        ratio = rs / max(ps_, 1e-4)
+        hexc = inv["blocks"][pr["cls"]]["hex"] if pr["cls"] < len(inv["blocks"]) else "#?"
+        tag = f"{pr['cls']}@{pr['centroid'][0]:.2f},{pr['centroid'][1]:.2f}"
+        bad = (abs(rs - ps_) > TH["block_share_fail"]) or (ps_ >= 0.03 and abs(rs - ps_) >= 0.03 and not 0.5 <= ratio <= 2.0)
+        checks.append({"id": f"region_share:{tag}", "layer": "structure", "hex": hexc,
+                       "painting": round(float(ps_), 3), "render": round(float(rs), 3), "delta": round(float(ratio), 2), "limit": "ratio 0.5–2.0 and ±0.15",
+                       "status": status(bad, not 0.67 <= ratio <= 1.5),
+                       "hint": f"area of {hexc} around ({pr['centroid'][0]:.2f},{pr['centroid'][1]:.2f}) is {ratio:.0%} of the painting's"})
+        if pr["share"] >= TH["block_pos_min_share"] and rm.sum() > 0:
+            ys, xs = np.nonzero(pm); ry, rx = np.nonzero(rm)
+            dx = (rx.mean() - xs.mean()) / Ww; dy = (ry.mean() - ys.mean()) / Hh; m = max(abs(dx), abs(dy))
+            checks.append({"id": f"region_position:{tag}", "layer": "composition", "hex": hexc,
+                           "painting": [round(float((xs.mean() + x0) / Ww), 3), round(float((ys.mean() + y0) / Hh), 3)],
+                           "render": [round(float((rx.mean() + x0) / Ww), 3), round(float((ry.mean() + y0) / Hh), 3)],
+                           "delta": round(float(m), 3), "limit": "≤0.10 (inside window)", "status": status(m > 0.10, m > 0.06),
+                           "hint": f"area of {hexc} sits dx={dx:+.2f} dy={dy:+.2f} (frame units) from where the painting has it"})
+
+    # 1c skyline (v2): top silhouette curve
+    if inv.get("skyline"):
+        ps = np.array(inv["skyline"]); rs_ = np.array(vi.skyline(rbgr))
+        dev = float(np.mean(np.abs(ps - rs_)))
+        checks.append({"id": "skyline", "layer": "composition", "painting": None, "render": round(dev, 3), "delta": round(dev, 3),
+                       "limit": "mean |dy| ≤0.05", "status": status(dev > 0.05, dev > 0.035),
+                       "hint": f"top silhouette (sky line / roof-ridge line) is off by {dev:.0%} of the frame height on average"})
 
     # 3-7 value & colour (rendering)
     pv = inv["value"]
@@ -151,6 +201,21 @@ def run(city: Path):
                        "limit": f"≤{TH['walk_empty_fail']}", "status": status(s > TH["walk_empty_fail"], s > 0.25),
                        "hint": f"{p.stem}: {s:.0%} of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"})
 
+    # 10 walk depth (v2): how close the nearest tenth of each street view is (ray grid measured in Godot)
+    rep = json.loads((shots / "capture_report.json").read_text(encoding="utf-8")) if (shots / "capture_report.json").exists() else {}
+    for sh in rep.get("shots", []):
+        if "depth_p10_m" not in sh:
+            continue
+        nm = sh["shot"].replace(".png", "")
+        d10 = float(sh["depth_p10_m"])
+        checks.append({"id": f"walk_depth:{nm}", "layer": "composition", "painting": None, "render": d10, "delta": d10,
+                       "limit": f"p10 ≥{TH['walk_depth_p10_m']} m", "status": status(d10 < TH["walk_depth_p10_m"], d10 < TH["walk_depth_p10_m"] + 1.0),
+                       "hint": f"{nm}: the nearest 10 % of the view is only {d10:.1f} m away (wall or object in the face)"})
+        sk = float(sh.get("sky_share", 0))
+        checks.append({"id": f"walk_open:{nm}", "layer": "composition", "painting": None, "render": sk, "delta": sk,
+                       "limit": "info 0.05–0.60", "status": status(False, not 0.05 <= sk <= 0.60),
+                       "hint": f"{nm}: {sk:.0%} of rays hit nothing (sky or tree crowns); info only, depends on the painting's genre"})
+
     fails = [c for c in checks if c["status"] == "FAIL"]
     res = {"schema": "visual_gate/1", "city": city.name, "verdict": "FAIL" if fails else "PASS",
            "fail_count": len(fails), "warn_count": sum(c["status"] == "WARN" for c in checks),
@@ -162,8 +227,7 @@ def run(city: Path):
 
 
 def _overlay(city, inv, rbgr, ridx):
-    pbgr, _ = vi.load(vi.find_painting(city))
-    pbgr = cv2.resize(pbgr, (rbgr.shape[1], rbgr.shape[0]))
+    pbgr = _painting_small(city, inv)
     centres = np.array(inv["all_block_centres_lab"], np.float32)
     pidx = np.linalg.norm(vi.to_lab(cv2.pyrMeanShiftFiltering(pbgr, 6, 14))[..., None, :] - centres[None, None], axis=-1).argmin(-1)
     lut = np.array([cv2.cvtColor(np.array([[c]], np.float32), cv2.COLOR_Lab2BGR)[0, 0] for c in centres])

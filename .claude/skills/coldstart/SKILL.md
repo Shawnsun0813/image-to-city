@@ -22,7 +22,7 @@ Generic for ANY painting: no rule, threshold or tool names a specific object, st
 Round loop: `next_round.py` → fix inside the ticket → compile → walk → capture → `visual_gate.py` → `layer_guard.py` → (both PASS) blind review → `next_round.py`.
 
 ## 1. Pass 1 — Visual Element Inventory (`看画识形`) & Metric Grounding
-1. Inspect `<city>/painting.jpg` (or `.png`) first and follow `architect-layer` **§0 (`看画识形`)**: measure image dimensions `[W_px, H_px]`, `H_roof : H_wall` ratio, roof pitch (`48°–54°` steep thatch vs `22°–28°` shallow tile), gable/ridge perspective orientation (`雁行` echelon vs parallel `平入`), foreground water/ground ratio, tree trunk-to-crown ratio, and hill slope aspect ratio. Write these measured visual facts into `reading.md` before touching any book template.
+1. Inspect `<city>/painting.jpg` (or `.png`) first and follow `architect-layer` **§0 (`看画识形`)**: measure image dimensions `[W_px, H_px]`, `H_roof : H_wall` ratio, roof pitch (degrees), roof shell thickness, hip ratio, main ridge angle to the picture plane, step-back offset between neighbouring houses, foreground water/ground ratio, tree crown flatness / trunk share / droop, and hill slope aspect ratio — as numbers, never as region or style names. Write these measured visual facts into `reading.md` before touching any book template.
 2. Draft initial `site.extent_m`, rough `terraces` / `water` levels, and at least 5 landmark/terrace `px` anchors in `<city>/spec.json`.
 3. Run `python coldstart/tools/compile_city.py coldstart/<city> --uv-grid` to fit the painting camera and generate `<city>/build/uv_guide.png`.
 4. Use `--raycast x,y[,terrace_id]` (or `uv_guide.png`) to convert key painting pixel coordinates into exact planar `[u, v]` coordinates. Do not guess perspective depth by eye.
@@ -32,7 +32,7 @@ Design the unseen 70% of the city as an architect before generating 3D meshes (`
 1. **Sectional Datum (`sections.png`)**: Establish water/foot datum `±0.00`, relative terrace `rise_m` tree, retaining walls/embankments, and slope-governed circulation (`street ≤ 10%`, `ramp ≤ 15%`, `stair ≤ 35°`, `bridge` parabolic deck clearance).
 2. **Nolli Public Voids & Continuous Parcels (`plan.png`)**: Carve public voids first (main streets, landmark forecourt `parvis`, bridgehead `plaza`, canals), then subdivide continuous street-front parcels (`gap_m: [0.0, 0.25]`) so houses form enclosing street walls rather than scattered boxes.
 3. **View Corridors & Serial Vision (`camera_overlay.png`)**: Protect the painting camera's foreground sightline with `no_build_zones` and align street turns/stairs toward primary landmarks.
-4. **Regional Tectonic Typology**: Define 4-part regional grammar — sloped stone plinth (`foot` down to `min_corner_y - 2.5 m`) + ground interface (wall / `arcade` / projecting shopfront eave) + upper bays + roof form & ridge orientation relative to contours/water; assemble landmarks from `parts[]` (`box`, `open_belfry`, `arcade`, `chimney`).
+4. **Measured Tectonic Grammar** (numbers from step 1, not a regional template): define a 4-part grammar — sloped stone plinth (`foot` down to `min_corner_y - 2.5 m`) + ground interface (wall / `arcade` / projecting shopfront eave) + upper bays + roof form & ridge orientation relative to contours/water; assemble landmarks from `parts[]` (`box`, `open_belfry`, `arcade`, `chimney`).
 5. **Three-Color Provenance (`provenance_map.png`)**: Tag every element with `原画可见`, `根据原画推断`, or `新增设计`, and record key assumptions in `reading.md` / `unknowns`.
 
 ## 3. 1-Second Deterministic Pre-Review Guards

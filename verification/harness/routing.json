@@ -114,7 +114,8 @@
         "_near_wall_fill",
         "_trunk_in_near_view",
         "_count_downhill_vista",
-        "_center_cone_min_dist"
+        "_center_cone_min_dist",
+        "_view_depth_stats"
       ],
       "review_keywords": [
         "机位",
@@ -230,5 +231,9 @@
       "_export_glb",
       "_roundtrip_glb"
     ]
+  },
+  "field_rules": {
+    "rendering_key_regex": "(colou?r|_col$|^col$|hex|tint)",
+    "note": "字段级归属：任何颜色字段（键名含 color/colour/tint/hex，或值是 #hex 色号）都归 ③ 画法层，不管它写在建筑、地标还是植被里。结构层只管形状和数量。"
   }
 }
