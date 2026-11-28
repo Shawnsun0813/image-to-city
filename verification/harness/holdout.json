@@ -1,0 +1,20 @@
+{
+  "schema": "holdout/1",
+  "rule": "WORKFLOW v1.7 规则 5：外框（工具、原语、门禁、规程、评审规范）每次改动后，用一幅从未参与调试的新画从零冷启动跑完整流程。调试中的画作（dev set）的分数不能用来证明外框变好了。一幅新画跑过一次就转入 dev set，之后不再算新画。",
+  "metrics": {
+    "first_draft_score": "零人工介入跑完第一稿后的盲审平均分（/5）。人工介入 = 用户或主控手工改 spec / 代码 / 截图中的任何一项",
+    "rounds_to_gate": "从第一稿到盲审 ≥ 3.5/5 所用的修改轮次（next_round.py 的 round 数）；超过 6 轮记为“未达标”",
+    "also_log": ["visual_gate 首稿 fail 数", "人工介入次数与内容", "总耗时（分钟）", "调用的原语是否全部来自 PRIMITIVES.md"]
+  },
+  "dev_set": [
+    {"painting": "coldstart/gardanne/painting.jpg", "why": "调试中（11-27 起）"},
+    {"painting": "coldstart/hodogaya/painting.jpg", "why": "调试中（11-27 起）"},
+    {"painting": "harbor-five-views/01-harbor.png", "why": "港城主画，从项目开始就在调"}
+  ],
+  "pool": [
+    {"id": "H1", "painting": "coldstart/candidates/B-canal-canaletto-grandcanal.jpg", "status": "unused",
+     "note": "HARNESS.md 计划过 coldstart/canaletto/，但从未建过，任何 agent 都没针对它调过参数"}
+  ],
+  "pool_policy": "池里至少保留 2 幅未用新画；风格、题材尽量与 dev set 拉开（例如夜景、雪景、现代街区、俯视鸟瞰）。补充新画需要用户提供或批准（下载属于机器外操作）。",
+  "runs": []
+}

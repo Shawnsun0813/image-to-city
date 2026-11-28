@@ -1,0 +1,188 @@
+"""Iteration lock (迭代锁) — decide what the next round may touch. WORKFLOW v1.7 规则 4.
+
+Reads every gate result for one city, ranks the deficits, and writes a round ticket that unlocks only the
+layer(s) of the top 1-2 deficits. Everything that already passes is frozen (must stay PASS, no more work).
+
+Ranking (generic, painting-independent):
+  1. hard gates (compile / walk / fps) failing  -> only that, nothing else
+  2. visual gate FAILs                           -> top 2, upstream layer first (structure > composition > rendering),
+                                                    then by how far past the limit; blind review is FORBIDDEN
+  3. visual gate passes                          -> latest blind review's issues (its own rank order), top 2;
+                                                    if no review since the last render -> "run blind review"
+
+Output: verification/harness/rounds/<city>/round-NN.json  (+ printed summary)
+Then: fix -> rebuild -> visual_gate.py -> layer_guard.py -> (only if both PASS) blind review -> next_round.py again.
+
+Usage: python verification/tools/next_round.py coldstart/<city> [--harness]
+"""
+import json, re, subprocess, sys, argparse, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+ROUTING = json.loads((ROOT / "verification/harness/routing.json").read_text(encoding="utf-8"))
+ORDER = ROUTING["order"]
+
+
+def jload(p):
+    try:
+        return json.loads(Path(p).read_text(encoding="utf-8"))
+    except Exception:
+        return None
+
+
+def hard_gates(city):
+    b = city / "build"
+    out = []
+    ck = jload(b / "checks.json")
+    out.append(("compile", "structure", ck is not None and not ck.get("errors"), f"{len(ck.get('errors', [])) if ck else '?'} errors"))
+    wk = jload(b / "walk.json")
+    out.append(("walk", "structure", bool(wk and wk.get("ok")), f"{len(wk.get('problems', [])) if wk else '?'} problems"))
+    bn = jload(b / "bench.json")
+    out.append(("fps", "rendering", bool(bn and bn.get("avg_fps", 0) >= 30), f"{bn.get('avg_fps') if bn else '?'} fps"))
+    return out
+
+
+def severity(c):
+    """How far past the limit, normalised so different checks are comparable (0 = at limit)."""
+    lim = re.findall(r"[-+]?\d*\.?\d+", str(c["limit"]))
+    v = c["delta"]
+    try:
+        if c["id"] == "chroma":
+            lo, hi = float(lim[0]), float(lim[1]); return max(lo - v, v - hi) / lo
+        L = float(lim[-1])
+        if "≥" in c["limit"]:
+            return (L - v) / max(L, 1e-3)
+        return (abs(v) - L) / max(L, 1e-3)
+    except Exception:
+        return 0.0
+
+
+def route_text(txt):
+    """Keyword routing for reviews written before the structured JSON block existed. Upstream wins ties."""
+    best, score = ORDER[0], -1
+    for L in ORDER:
+        s = sum(txt.count(k) for k in ROUTING["layers"][L]["review_keywords"])
+        if s > score:
+            best, score = L, s
+    return best
+
+
+def latest_review(city):
+    revs = sorted((ROOT / "verification/reviews").glob(f"*{city.name}*.md"))
+    if not revs:
+        return None, []
+    p = revs[-1]
+    txt = p.read_text(encoding="utf-8")
+    m = re.search(r"```json\s*(\{.*?\})\s*```", txt, re.S)
+    if m:
+        try:
+            issues = json.loads(m.group(1)).get("issues", [])
+            return p, [{"rank": i.get("rank", n + 1), "layer": i["layer"], "summary": i.get("summary", ""),
+                        "prescription": i.get("prescription", ""), "source": "review-json"} for n, i in enumerate(issues)]
+        except Exception:
+            pass
+    # fallback: split the Top-3 section on the 定位与现状 markers
+    parts = re.split(r"\*\*定位与现状\*\*", txt)[1:]
+    issues = []
+    for n, part in enumerate(parts[:3]):
+        body = part.split("**责任归属**")[0]
+        issues.append({"rank": n + 1, "layer": route_text(body), "summary": " ".join(body.split())[:220],
+                       "prescription": "", "source": "review-keywords (no JSON block; re-route by hand if wrong)"})
+    return p, issues
+
+
+def git_head():
+    try:
+        return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+    except Exception:
+        return None
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("city")
+    ap.add_argument("--harness", action="store_true", help="harness round: shared infrastructure may change; holdout run becomes mandatory")
+    a = ap.parse_args()
+    city = Path(a.city).resolve()
+    rel = city.relative_to(ROOT).as_posix()
+
+    hg = hard_gates(city)
+    vg = jload(city / "build/visual_gate.json")
+    frozen = [f"{g[0]} ({g[3]})" for g in hg if g[2]]
+    tasks, mode, review_allowed = [], "", False
+
+    hard_fail = [g for g in hg if not g[2]]
+    if hard_fail:
+        mode = "hard-gate"
+        tasks = [{"what": f"{g[0]} gate failing: {g[3]}", "layer": g[1], "source": "hard-gate"} for g in hard_fail][:2]
+    elif vg is None:
+        mode = "no-visual-gate"
+        tasks = [{"what": "run verification/tools/visual_gate.py first", "layer": None, "source": "harness"}]
+    elif vg["verdict"] == "FAIL":
+        mode = "visual-gate"
+        fails = [c for c in vg["checks"] if c["status"] == "FAIL"]
+        frozen += [c["id"] for c in vg["checks"] if c["status"] == "PASS"]
+        # group by (layer, check family) so 4 failing blocks of one family count as one task
+        groups = {}
+        for c in fails:
+            fam = c["id"].split(":")[0]
+            g = groups.setdefault((c["layer"], fam), {"layer": c["layer"], "family": fam, "checks": [], "sev": 0.0})
+            g["checks"].append(c); g["sev"] = max(g["sev"], severity(c))
+        ranked = sorted(groups.values(), key=lambda g: (ORDER.index(g["layer"]), -g["sev"]))
+        for g in ranked[:2]:
+            tasks.append({"what": f"{g['family']}: " + "; ".join(c["hint"] for c in g["checks"][:4]),
+                          "layer": g["layer"], "severity": round(g["sev"], 2), "source": "visual-gate",
+                          "checks": [c["id"] for c in g["checks"]]})
+        deferred = [f"{g['layer']}:{g['family']}" for g in ranked[2:]]
+    else:
+        frozen += [c["id"] for c in vg["checks"] if c["status"] == "PASS"]
+        rp, issues = latest_review(city)
+        gate_t = (city / "build/visual_gate.json").stat().st_mtime
+        if rp is None or rp.stat().st_mtime < gate_t:
+            mode = "review-due"; review_allowed = True
+            tasks = [{"what": "visual gate PASS -> spawn the blind review (city-reviewer) now", "layer": None, "source": "harness"}]
+        else:
+            mode = "review"
+            issues.sort(key=lambda i: i["rank"])
+            tasks = [{"what": i["summary"], "prescription": i["prescription"], "layer": i["layer"],
+                      "source": f"{rp.name} ({i['source']})"} for i in issues[:2]]
+            deferred = [f"{i['layer']}: {i['summary'][:60]}" for i in issues[2:]]
+
+    unlocked = sorted({t["layer"] for t in tasks if t.get("layer")}, key=ORDER.index)
+    allow = {"spec_keys": [], "files": [], "code_functions": []}
+    for L in unlocked:
+        for k in allow:
+            allow[k] += ROUTING["layers"][L][k]
+    for t in tasks:
+        if t.get("layer"):
+            t["capability_check"] = ("Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? "
+                                     "YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), "
+                                     "register it in PRIMITIVES.md, then rebuild this city.")
+
+    rdir = ROOT / "verification/harness/rounds" / city.name
+    rdir.mkdir(parents=True, exist_ok=True)
+    n = len(list(rdir.glob("round-*.json"))) + 1
+    ticket = {
+        "schema": "round_ticket/1", "city": rel, "round": n,
+        "created": datetime.datetime.now().isoformat(timespec="minutes"),
+        "base_commit": git_head(), "mode": mode,
+        "tasks": tasks, "unlocked_layers": unlocked, "allow": allow,
+        "frozen": frozen, "deferred": locals().get("deferred", []),
+        "blind_review_allowed": review_allowed,
+        "harness_change": a.harness,
+        "holdout_required": a.harness,
+        "exit": ["rebuild (compile -> walk -> capture)", "visual_gate.py PASS (or the unlocked checks improved and no frozen check regressed)",
+                 "layer_guard.py PASS", "only then: blind review", "next_round.py again"],
+    }
+    out = rdir / f"round-{n:02d}.json"
+    out.write_text(json.dumps(ticket, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"[next_round] {city.name} round {n} · mode={mode} · unlocked={unlocked or '-'} · review allowed={review_allowed}")
+    for t in tasks:
+        print(f"  -> [{t.get('layer') or '-'}] {t['what'][:160]}")
+    if ticket["deferred"]:
+        print(f"  deferred (not this round): {ticket['deferred']}")
+    print(f"  frozen: {len(frozen)} passing checks · ticket {out.relative_to(ROOT).as_posix()}")
+
+
+if __name__ == "__main__":
+    main()

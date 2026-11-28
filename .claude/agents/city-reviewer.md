@@ -29,5 +29,18 @@ Write the verbatim review to `verification/reviews/YYYYMMDD-HHMM-<task>.md` and 
 3. **New Top 3 issues**, ranked by visual impact. Format each strictly as:
    - **定位与现状**：`[对象或区域] -> [当前画面表现（引用截图名与方位/像素区）]`
    - **定量处方**：`-> [目标修改（给出具体米数、角度、密度或 #hex 色值方向）]`
-   - **责任归属**：`空间（主控 / spec 或 masterplan）` or `画面（美术 / 着色器与材质）`
+   - **责任归属**（三层之一，按 `verification/harness/routing.json`，不得写“两层都有”）：
+     - `① 结构层`：几何形态、体量与屏幕占比、地形、水陆形状、建筑排布、植被覆盖、可通行性
+     - `② 构图层`：机位与视角、主体在画面中的位置与大小、远景背景与天空、步行/回望取景
+     - `③ 画法层`：光照、雾、色板、明暗对比、暗部、材质、轮廓线、笔触与纸纹
+     形状或体量错了，就算看起来像“画得不好”，也归 ① 结构层。
 4. **Unusable captures**: Explicitly list any shot where the camera is inside geometry, staring blankly into a wall/tree within 2 m, or severely over/under-exposed (`0 张` if all pass).
+5. **Machine-readable block (mandatory, last thing in the file)** — the iteration lock (`verification/tools/next_round.py`) reads it. Same Top 3, same order:
+   ```json
+   {"scores": {"terrain": 0, "depth": 0, "landmark": 0, "cluster": 0, "palette": 0, "walk": 0},
+    "issues": [
+      {"rank": 1, "layer": "structure|composition|rendering", "summary": "<一句话定位与现状>", "prescription": "<定量处方>"}
+    ]}
+   ```
+
+Judge every painting the same way: do not assume any particular style, region or subject. The reference is only the painting in front of you.

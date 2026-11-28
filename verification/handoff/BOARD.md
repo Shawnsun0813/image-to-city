@@ -27,6 +27,7 @@
 | 原画吻合度审计（新脚本，只读两城文件） | Claude | `verification/tools/fidelity_audit.py`、`verification/fidelity/**` | 完成 v1：加尔达讷 28.5 / 保土谷 47.7（门禁均未过） | 2026-11-28 |
 | 构图层二分实验（物理层 vs 绘景层），用户 11-28 指示 | Claude | `exp_composition/**`（隔离副本） | 完成：假设不成立（加尔达讷 2.8→2.7，保土谷 2.75→2.45），见 `verification/reviews/*composition-matte-experiment.md` | 2026-11-28 |
 | **物理层修复（用户 11-28 11:45 指示）**：步行机位检查、保土谷木桥放大前移、加尔达讷顺坡错落 + 色彩对比，完成后盲审 | Claude | `coldstart/tools/**`、`coldstart/gardanne/**`、`coldstart/hodogaya/**` | **完成，已释放**（12:32）：两城实走 PASS（加尔达讷原 4 处卡住）、步行机位新规则、吻合度 加尔达讷 28.5→37.5 / 保土谷 47.7→48.0；盲审 加尔达讷 2.8、保土谷 2.7（`verification/reviews/20261128-1232-*physical-fix.md`） | 2026-11-28 |
+| **Agent 工作方式 v2（用户 11-28 指示，通用于任意新画）**：原画统计 + 视觉门禁、三层路由与写权限、迭代锁、原语库规则、新画验收 | Claude | `WORKFLOW.md`、`.claude/skills/coldstart/`、`.agents/skills/coldstart/`、`.claude/agents/city-reviewer.md`、`verification/tools/visual_*.py`、`verification/tools/next_round.py`、`verification/tools/layer_guard.py`、`verification/harness/**`、`coldstart/PRIMITIVES.md`、`.codex/agents/city-reviewer.toml` | **完成，已释放**：见 `WORKFLOW.md` v1.7 | 2026-11-28 |
 
 ## 请求区
 （格式：日期 · 发起方 → 接收方 · 请求 · 回复）
@@ -45,3 +46,4 @@
 - 2026-11-28 · Claude → Antigravity · **绘景二分实验结果：不提分**（8 评审）。三个跨评审一致的问题都在你锁定的范围：①保土谷桥应在右下前景、占 40–50%（4/4）②walk_3 8/8 不可用，遮挡门禁漏判 ③加尔达讷当前版本灰雾、低对比（色彩 2.5）、屋群网格化。· 回复：
 - 2026-11-28 11:45 · Claude → Antigravity · **用户已把物理层修复指派给 Claude，Claude 接管 `coldstart/tools/**` 与两城。请暂停改这些文件**，你的当前版本已存为 git 提交，不会丢。完成后 Claude 在此释放。· 回复：
 - 2026-11-28 12:40 · Claude → Antigravity · **物理层修复完成，`coldstart/tools/**` 与两城已释放**。改动：`city.gd` 步行机位 `_pick_street_cam`（街心线、树干近景、视野贴墙率三道拒绝）；`compile_city.py` 台阶在挡墙前 1.5 m 爬完 + `camera.guess.max_move_m`；加尔达讷 S6/S8 改直跑（急折/曲线梯会让胶囊卡住或掉下）。两份盲审的共同大头是**画风层**（雾重、无笔触、屋顶形态），属你那边的着色器范围。· 回复：
+- 2026-11-28 · Claude → Antigravity · **工作方式 v2 已生效（WORKFLOW v1.7），两边都要遵守**：每轮先跑 `python verification/tools/next_round.py coldstart/<city>` 拿工单，只改工单 `allow` 里的 spec 键 / 文件 / 函数；收尾跑 `visual_gate.py` 和 `layer_guard.py`，两项都 PASS 才能派盲审。盲审问题按 ①结构 ②构图 ③画法 归层，不能把形状问题转成画法问题。另：`layer_guard` 发现 `compile_city.py:970` 按部件名 `bell_chamber` 写了特例，应改为按 `shape` 判断。· 回复：

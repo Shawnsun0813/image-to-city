@@ -1,0 +1,301 @@
+{
+ "schema": "visual_gate/1",
+ "city": "gardanne",
+ "verdict": "FAIL",
+ "fail_count": 6,
+ "warn_count": 5,
+ "fails_by_layer": {
+  "structure": [
+   "block_share:B5"
+  ],
+  "composition": [
+   "block_position:B2",
+   "block_position:B4",
+   "block_position:B5"
+  ],
+  "rendering": [
+   "dark_share",
+   "contrast"
+  ]
+ },
+ "thresholds": {
+  "block_share_fail": 0.15,
+  "block_share_warn": 0.08,
+  "block_min_share": 0.05,
+  "block_pos_fail": 0.15,
+  "block_pos_min_share": 0.08,
+  "dark_ratio_min": 0.5,
+  "bright_ratio_max": 2.0,
+  "median_fail": 0.12,
+  "contrast_ratio_min": 0.7,
+  "chroma_ratio": [
+   0.6,
+   1.6
+  ],
+  "layout_corr_min": 0.5,
+  "walk_empty_fail": 0.35,
+  "walk_flat_std": 1.6
+ },
+ "checks": [
+  {
+   "id": "block_share:B1",
+   "layer": "structure",
+   "block": "B1",
+   "hex": "#d7c89d",
+   "painting": 0.348,
+   "render": 0.346,
+   "delta": -0.003,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too little of colour block #d7c89d on screen"
+  },
+  {
+   "id": "block_position:B1",
+   "layer": "composition",
+   "block": "B1",
+   "hex": "#d7c89d",
+   "painting": [
+    0.62,
+    0.484
+   ],
+   "render": [
+    0.565,
+    0.337
+   ],
+   "delta": 0.147,
+   "limit": "≤0.15",
+   "status": "WARN",
+   "hint": "block #d7c89d centre shifted dx=-0.05 dy=-0.15 (frame units)"
+  },
+  {
+   "id": "block_share:B2",
+   "layer": "structure",
+   "block": "B2",
+   "hex": "#5e5e45",
+   "painting": 0.183,
+   "render": 0.113,
+   "delta": -0.069,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too little of colour block #5e5e45 on screen"
+  },
+  {
+   "id": "block_position:B2",
+   "layer": "composition",
+   "block": "B2",
+   "hex": "#5e5e45",
+   "painting": [
+    0.459,
+    0.483
+   ],
+   "render": [
+    0.325,
+    0.636
+   ],
+   "delta": 0.153,
+   "limit": "≤0.15",
+   "status": "FAIL",
+   "hint": "block #5e5e45 centre shifted dx=-0.13 dy=+0.15 (frame units)"
+  },
+  {
+   "id": "block_share:B3",
+   "layer": "structure",
+   "block": "B3",
+   "hex": "#a58652",
+   "painting": 0.124,
+   "render": 0.126,
+   "delta": 0.003,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too much of colour block #a58652 on screen"
+  },
+  {
+   "id": "block_position:B3",
+   "layer": "composition",
+   "block": "B3",
+   "hex": "#a58652",
+   "painting": [
+    0.383,
+    0.405
+   ],
+   "render": [
+    0.366,
+    0.541
+   ],
+   "delta": 0.136,
+   "limit": "≤0.15",
+   "status": "WARN",
+   "hint": "block #a58652 centre shifted dx=-0.02 dy=+0.14 (frame units)"
+  },
+  {
+   "id": "block_share:B4",
+   "layer": "structure",
+   "block": "B4",
+   "hex": "#7f8b5c",
+   "painting": 0.119,
+   "render": 0.048,
+   "delta": -0.072,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too little of colour block #7f8b5c on screen"
+  },
+  {
+   "id": "block_position:B4",
+   "layer": "composition",
+   "block": "B4",
+   "hex": "#7f8b5c",
+   "painting": [
+    0.443,
+    0.634
+   ],
+   "render": [
+    0.154,
+    0.22
+   ],
+   "delta": 0.414,
+   "limit": "≤0.15",
+   "status": "FAIL",
+   "hint": "block #7f8b5c centre shifted dx=-0.29 dy=-0.41 (frame units)"
+  },
+  {
+   "id": "block_share:B5",
+   "layer": "structure",
+   "block": "B5",
+   "hex": "#999175",
+   "painting": 0.115,
+   "render": 0.293,
+   "delta": 0.178,
+   "limit": "±0.15",
+   "status": "FAIL",
+   "hint": "too much of colour block #999175 on screen"
+  },
+  {
+   "id": "block_position:B5",
+   "layer": "composition",
+   "block": "B5",
+   "hex": "#999175",
+   "painting": [
+    0.545,
+    0.472
+   ],
+   "render": [
+    0.608,
+    0.654
+   ],
+   "delta": 0.182,
+   "limit": "≤0.15",
+   "status": "FAIL",
+   "hint": "block #999175 centre shifted dx=+0.06 dy=+0.18 (frame units)"
+  },
+  {
+   "id": "dark_share",
+   "layer": "rendering",
+   "painting": 0.15,
+   "render": 0.019,
+   "delta": 0.13,
+   "limit": "ratio ≥0.5",
+   "status": "FAIL",
+   "hint": "pixels darker than L35: render has 13% of the painting's dark share"
+  },
+  {
+   "id": "bright_share",
+   "layer": "rendering",
+   "painting": 0.15,
+   "render": 0.177,
+   "delta": 1.18,
+   "limit": "ratio ≤2.0",
+   "status": "PASS",
+   "hint": "pixels brighter than L82: 118% of the painting's bright share"
+  },
+  {
+   "id": "median_value",
+   "layer": "rendering",
+   "painting": 0.595,
+   "render": 0.689,
+   "delta": 0.094,
+   "limit": "±0.12",
+   "status": "WARN",
+   "hint": "overall image too bright"
+  },
+  {
+   "id": "contrast",
+   "layer": "rendering",
+   "painting": 55.7,
+   "render": 35.4,
+   "delta": 0.64,
+   "limit": "ratio ≥0.7",
+   "status": "FAIL",
+   "hint": "value range is 64% of the painting's (grey / hazy if low)"
+  },
+  {
+   "id": "chroma",
+   "layer": "rendering",
+   "painting": 21.6,
+   "render": 20.0,
+   "delta": 0.92,
+   "limit": "ratio 0.6–1.6",
+   "status": "PASS",
+   "hint": "saturation is 92% of the painting's"
+  },
+  {
+   "id": "value_layout",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.558,
+   "delta": 0.558,
+   "limit": "corr ≥0.5",
+   "status": "WARN",
+   "hint": "light/dark masses are not where the painting has them"
+  },
+  {
+   "id": "walk_empty:walk_0",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.232,
+   "delta": 0.232,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_0: 23% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:walk_1",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.12,
+   "delta": 0.12,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_1: 12% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:walk_2",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.212,
+   "delta": 0.212,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_2: 21% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:walk_3",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.229,
+   "delta": 0.229,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_3: 23% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:lookback",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.315,
+   "delta": 0.315,
+   "limit": "≤0.35",
+   "status": "WARN",
+   "hint": "lookback: 31% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  }
+ ]
+}

@@ -1,0 +1,234 @@
+{
+  "schema": "harness_routing/1",
+  "note": "WORKFLOW v1.7 规则 3：三层写权限与问题路由。通用于任意画作；不含任何具体城市、物体或风格。上游层优先：structure → composition → rendering。下游层只读上游层；发现上游问题必须开工单打回，不能自己接单、也不能标成下游问题后释放任务。",
+  "order": [
+    "structure",
+    "composition",
+    "rendering"
+  ],
+  "layers": {
+    "structure": {
+      "name": "① 结构层",
+      "owns": "几何形态、体量与屏幕占比、地形起伏、水陆形状、建筑排布、植被覆盖、可通行性",
+      "spec_keys": [
+        "site",
+        "diagram",
+        "terraces",
+        "water",
+        "no_build_zones",
+        "streets",
+        "building_rules",
+        "landmarks",
+        "vegetation",
+        "sections",
+        "walk",
+        "unknowns"
+      ],
+      "files": [
+        "coldstart/tools/compile_city.py",
+        "coldstart/PRIMITIVES.md",
+        "coldstart/SCHEMA.md"
+      ],
+      "code_functions": [
+        "_build_terraces",
+        "_build_water",
+        "_emit_boat",
+        "_build_hill",
+        "_build_streets",
+        "_build_buildings",
+        "_build_landmarks",
+        "_build_part",
+        "_emit_prism",
+        "_add_box_collider",
+        "_house",
+        "_add_sph_clump",
+        "_emit_limb",
+        "_build_trees",
+        "_outer_skirt_y",
+        "_dist_to_poly_2d",
+        "_in_any_poly",
+        "_on_block_edge",
+        "_walk_test",
+        "_walk_to"
+      ],
+      "review_keywords": [
+        "形状",
+        "形态",
+        "体量",
+        "占比",
+        "坡度",
+        "拱",
+        "屋顶",
+        "屋脊",
+        "门窗",
+        "岸线",
+        "水面形状",
+        "植被",
+        "树",
+        "覆盖",
+        "山体轮廓",
+        "肌理",
+        "排布",
+        "密度",
+        "高差",
+        "台地",
+        "卡住",
+        "空地",
+        "geometry",
+        "shape",
+        "massing",
+        "coverage",
+        "roof",
+        "arch",
+        "density"
+      ]
+    },
+    "composition": {
+      "name": "② 构图层",
+      "owns": "相机机位与视角、移轴、主体在画面中的位置与大小、远景背景与天空背板、步行/回望取景",
+      "spec_keys": [
+        "camera",
+        "ridges",
+        "painting"
+      ],
+      "files": [],
+      "code_functions": [
+        "_build_ridges",
+        "_build_sky",
+        "painting_view",
+        "top_view",
+        "_pick_street_cam",
+        "_pick_clear_walk_cam",
+        "_pick_lookback_cam",
+        "_capture",
+        "_ray_fan_blocked",
+        "_min_wall_dist",
+        "_has_solid_floor",
+        "_primary_landmark_target",
+        "_landmark_visible",
+        "_in_frame_well",
+        "_path_point_ahead",
+        "_segment_clear",
+        "_forward_clear_m",
+        "_dist_to_street_centreline",
+        "_near_wall_fill",
+        "_trunk_in_near_view",
+        "_count_downhill_vista",
+        "_center_cone_min_dist"
+      ],
+      "review_keywords": [
+        "机位",
+        "视角",
+        "取景",
+        "构图",
+        "画面位置",
+        "远山",
+        "远景",
+        "天空",
+        "背板",
+        "地平线",
+        "回望",
+        "镜头",
+        "camera",
+        "framing",
+        "horizon",
+        "backdrop",
+        "sky"
+      ]
+    },
+    "rendering": {
+      "name": "③ 画法层",
+      "owns": "光照、雾气、色域与色板、明暗对比、暗部、材质、轮廓线、笔触与纸纹、后处理",
+      "spec_keys": [
+        "palette"
+      ],
+      "files": [
+        "coldstart/tools/painterly.gdshader",
+        "config/art_direction.json"
+      ],
+      "code_functions": [
+        "_environment",
+        "_init_material",
+        "col",
+        "vcol",
+        "jitter",
+        "_median_luma"
+      ],
+      "review_keywords": [
+        "雾",
+        "灰",
+        "色",
+        "饱和",
+        "对比",
+        "暗部",
+        "明暗",
+        "曝光",
+        "材质",
+        "墨线",
+        "轮廓线",
+        "笔触",
+        "纸纹",
+        "纹理",
+        "haze",
+        "colour",
+        "color",
+        "contrast",
+        "saturation",
+        "stroke",
+        "outline",
+        "texture"
+      ]
+    }
+  },
+  "visual_gate_checks": {
+    "block_share": "structure",
+    "block_position": "composition",
+    "value_layout": "composition",
+    "dark_share": "rendering",
+    "bright_share": "rendering",
+    "median_value": "rendering",
+    "contrast": "rendering",
+    "chroma": "rendering",
+    "walk_empty": "structure"
+  },
+  "deterministic_gates": {
+    "compile": {
+      "layer": "structure",
+      "source": "build/checks.json"
+    },
+    "walk": {
+      "layer": "structure",
+      "source": "build/walk.json"
+    },
+    "fps": {
+      "layer": "rendering",
+      "source": "build/bench.json"
+    }
+  },
+  "infrastructure": {
+    "name": "外框基础设施（不属于任何一层）",
+    "rule": "只能在 harness 轮次修改（round ticket 里 harness_change=true）。改完必须跑一次新画验收（规则 5，verification/harness/holdout.json）。",
+    "files": [
+      "verification/tools/",
+      "verification/harness/routing.json",
+      ".claude/skills/coldstart/",
+      ".agents/skills/coldstart/",
+      ".claude/agents/city-reviewer.md",
+      "coldstart/tools/city.tscn"
+    ],
+    "code_functions": [
+      "<top-level>",
+      "_ready",
+      "inb",
+      "commit",
+      "tri",
+      "quad",
+      "_unhandled_input",
+      "_bench",
+      "_frames",
+      "_shot",
+      "_export_glb",
+      "_roundtrip_glb"
+    ]
+  }
+}

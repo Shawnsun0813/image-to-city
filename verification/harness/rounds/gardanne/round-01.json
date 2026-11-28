@@ -1,0 +1,131 @@
+{
+ "schema": "round_ticket/1",
+ "city": "coldstart/gardanne",
+ "round": 1,
+ "created": "2026-11-28T13:50",
+ "base_commit": "40f9f43e3c13d13e955312b3916b69988e4423bd",
+ "mode": "visual-gate",
+ "tasks": [
+  {
+   "what": "block_share: too much of colour block #999175 on screen",
+   "layer": "structure",
+   "severity": 0.19,
+   "source": "visual-gate",
+   "checks": [
+    "block_share:B5"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  },
+  {
+   "what": "block_position: block #5e5e45 centre shifted dx=-0.13 dy=+0.15 (frame units); block #7f8b5c centre shifted dx=-0.29 dy=-0.41 (frame units); block #999175 centre shifted dx=+0.06 dy=+0.18 (frame units)",
+   "layer": "composition",
+   "severity": 1.76,
+   "source": "visual-gate",
+   "checks": [
+    "block_position:B2",
+    "block_position:B4",
+    "block_position:B5"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  }
+ ],
+ "unlocked_layers": [
+  "structure",
+  "composition"
+ ],
+ "allow": {
+  "spec_keys": [
+   "site",
+   "diagram",
+   "terraces",
+   "water",
+   "no_build_zones",
+   "streets",
+   "building_rules",
+   "landmarks",
+   "vegetation",
+   "sections",
+   "walk",
+   "unknowns",
+   "camera",
+   "ridges",
+   "painting"
+  ],
+  "files": [
+   "coldstart/tools/compile_city.py",
+   "coldstart/PRIMITIVES.md",
+   "coldstart/SCHEMA.md"
+  ],
+  "code_functions": [
+   "_build_terraces",
+   "_build_water",
+   "_emit_boat",
+   "_build_hill",
+   "_build_streets",
+   "_build_buildings",
+   "_build_landmarks",
+   "_build_part",
+   "_emit_prism",
+   "_add_box_collider",
+   "_house",
+   "_add_sph_clump",
+   "_emit_limb",
+   "_build_trees",
+   "_outer_skirt_y",
+   "_dist_to_poly_2d",
+   "_in_any_poly",
+   "_on_block_edge",
+   "_walk_test",
+   "_walk_to",
+   "_build_ridges",
+   "_build_sky",
+   "painting_view",
+   "top_view",
+   "_pick_street_cam",
+   "_pick_clear_walk_cam",
+   "_pick_lookback_cam",
+   "_capture",
+   "_ray_fan_blocked",
+   "_min_wall_dist",
+   "_has_solid_floor",
+   "_primary_landmark_target",
+   "_landmark_visible",
+   "_in_frame_well",
+   "_path_point_ahead",
+   "_segment_clear",
+   "_forward_clear_m",
+   "_dist_to_street_centreline",
+   "_near_wall_fill",
+   "_trunk_in_near_view",
+   "_count_downhill_vista",
+   "_center_cone_min_dist"
+  ]
+ },
+ "frozen": [
+  "compile (0 errors)",
+  "walk (0 problems)",
+  "fps (60.0 fps)",
+  "block_share:B1",
+  "block_share:B2",
+  "block_share:B3",
+  "block_share:B4",
+  "bright_share",
+  "chroma",
+  "walk_empty:walk_0",
+  "walk_empty:walk_1",
+  "walk_empty:walk_2",
+  "walk_empty:walk_3"
+ ],
+ "deferred": [
+  "rendering:dark_share",
+  "rendering:contrast"
+ ],
+ "blind_review_allowed": false,
+ "exit": [
+  "rebuild (compile -> walk -> capture)",
+  "visual_gate.py PASS (or the unlocked checks improved and no frozen check regressed)",
+  "layer_guard.py PASS",
+  "only then: blind review",
+  "next_round.py again"
+ ]
+}
