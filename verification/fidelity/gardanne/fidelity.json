@@ -1,0 +1,181 @@
+{
+  "schema": "fidelity-audit-1",
+  "city": "gardanne",
+  "camera_rms_px": 26.1,
+  "fidelity_score": 28.5,
+  "gate_pass": false,
+  "errors": [
+    "zone FZ_LEFT_SLOPE (buildings): only 16% matches; render shows mostly 'foliage' (59%)",
+    "zone FZ_EAST_GROUP (buildings): only 23% matches; render shows mostly 'foliage' (54%)",
+    "zone FZ_ORCHARD (foliage): only 34% matches; render shows mostly 'foliage' (34%)",
+    "zone FZ_RIGHT_VOID (void): only 14% matches; render shows mostly 'foliage' (74%)",
+    "landmark east_house: apparent height x0.47 (target 0.8–1.25), top -2.2% H, base -7.6% H",
+    "landmark front_house: apparent height x3.02 (target 0.8–1.25), top -1.2% H, base +12.0% H"
+  ],
+  "warnings": [
+    "diagram has no main-subject zone (kind 'bridge' / 'subject' / 'landmark'): the painting's dominant foreground object is not measured. Add one."
+  ],
+  "zones": [
+    {
+      "id": "FZ_LEFT_SLOPE",
+      "kind": "buildings",
+      "area_pct_of_frame": 19.7,
+      "match": 0.165,
+      "expected": [
+        "building",
+        "landmark"
+      ],
+      "render_mix": {
+        "ground": 0.231,
+        "building": 0.165,
+        "foliage": 0.589
+      },
+      "pass": false
+    },
+    {
+      "id": "FZ_UPPER_WEST",
+      "kind": "buildings",
+      "area_pct_of_frame": 1.8,
+      "match": 0.566,
+      "expected": [
+        "building",
+        "landmark"
+      ],
+      "render_mix": {
+        "ridge": 0.288,
+        "building": 0.566,
+        "foliage": 0.143
+      },
+      "pass": true
+    },
+    {
+      "id": "FZ_EAST_GROUP",
+      "kind": "buildings",
+      "area_pct_of_frame": 8.3,
+      "match": 0.234,
+      "expected": [
+        "building",
+        "landmark"
+      ],
+      "render_mix": {
+        "ridge": 0.225,
+        "building": 0.215,
+        "foliage": 0.538
+      },
+      "pass": false
+    },
+    {
+      "id": "FZ_ORCHARD",
+      "kind": "foliage",
+      "area_pct_of_frame": 30.8,
+      "match": 0.341,
+      "expected": [
+        "foliage"
+      ],
+      "render_mix": {
+        "ground": 0.329,
+        "building": 0.094,
+        "landmark": 0.235,
+        "foliage": 0.341
+      },
+      "pass": false
+    },
+    {
+      "id": "FZ_RIGHT_VOID",
+      "kind": "void",
+      "area_pct_of_frame": 14.7,
+      "match": 0.139,
+      "expected": [
+        "ground",
+        "ridge",
+        "sky",
+        "water"
+      ],
+      "render_mix": {
+        "ground": 0.139,
+        "building": 0.124,
+        "foliage": 0.737
+      },
+      "pass": false
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "church",
+      "visible": true,
+      "painting_top_base_px": [
+        62,
+        262
+      ],
+      "render_top_base_px": [
+        42,
+        286
+      ],
+      "top_err_pct_H": -2.6,
+      "base_err_pct_H": 3.1,
+      "x_err_pct_W": -4.4,
+      "height_ratio_render_over_painting": 1.22,
+      "visible_area_pct_of_frame": 4.76,
+      "pass": true
+    },
+    {
+      "id": "east_house",
+      "visible": true,
+      "painting_top_base_px": [
+        226,
+        304
+      ],
+      "render_top_base_px": [
+        209,
+        246
+      ],
+      "top_err_pct_H": -2.2,
+      "base_err_pct_H": -7.6,
+      "x_err_pct_W": 2.4,
+      "height_ratio_render_over_painting": 0.47,
+      "visible_area_pct_of_frame": 0.14,
+      "pass": false
+    },
+    {
+      "id": "front_house",
+      "visible": true,
+      "painting_top_base_px": [
+        625,
+        675
+      ],
+      "render_top_base_px": [
+        616,
+        767
+      ],
+      "top_err_pct_H": -1.2,
+      "base_err_pct_H": 12.0,
+      "x_err_pct_W": 4.7,
+      "height_ratio_render_over_painting": 3.02,
+      "visible_area_pct_of_frame": 8.59,
+      "pass": false
+    }
+  ],
+  "subject_screen_share_pct": {
+    "landmark:church": 4.76,
+    "landmark:east_house": 0.14,
+    "landmark:front_house": 8.59
+  },
+  "render_frame_mix_pct": {
+    "sky": 17.9,
+    "ground": 12.9,
+    "ridge": 8.9,
+    "water": 0.0,
+    "bridge": 0.0,
+    "building": 10.8,
+    "landmark": 13.5,
+    "foliage": 36.0
+  },
+  "thresholds": {
+    "zone_min_match": 0.55,
+    "landmark_max_err_H": 0.04,
+    "landmark_height_ratio": [
+      0.8,
+      1.25
+    ]
+  }
+}

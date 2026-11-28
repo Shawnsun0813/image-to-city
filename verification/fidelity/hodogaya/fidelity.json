@@ -1,0 +1,183 @@
+{
+  "schema": "fidelity-audit-1",
+  "city": "hodogaya",
+  "camera_rms_px": 70.7,
+  "fidelity_score": 47.7,
+  "gate_pass": false,
+  "errors": [
+    "zone FZ_CEDAR_FRAME (foliage): only 37% matches; render shows mostly 'sky' (44%)",
+    "zone FZ_EAST_PINES (foliage): only 18% matches; render shows mostly 'ridge' (39%)",
+    "landmark hodogaya_honjin: apparent height x0.24 (target 0.8–1.25), top +5.0% H, base -7.9% H",
+    "landmark west_farmhouse: apparent height x0.95 (target 0.8–1.25), top +7.5% H, base +6.8% H"
+  ],
+  "warnings": [
+    "diagram has no main-subject zone (kind 'bridge' / 'subject' / 'landmark'): the painting's dominant foreground object is not measured. Add one."
+  ],
+  "zones": [
+    {
+      "id": "FZ_RIVER",
+      "kind": "water",
+      "area_pct_of_frame": 15.2,
+      "match": 0.976,
+      "expected": [
+        "bridge",
+        "water"
+      ],
+      "render_mix": {
+        "water": 0.976
+      },
+      "pass": true
+    },
+    {
+      "id": "FZ_SHUKUBA",
+      "kind": "buildings",
+      "area_pct_of_frame": 18.2,
+      "match": 0.559,
+      "expected": [
+        "building",
+        "landmark"
+      ],
+      "render_mix": {
+        "ground": 0.031,
+        "ridge": 0.183,
+        "bridge": 0.083,
+        "building": 0.35,
+        "landmark": 0.209,
+        "foliage": 0.144
+      },
+      "pass": true
+    },
+    {
+      "id": "FZ_CEDAR_FRAME",
+      "kind": "foliage",
+      "area_pct_of_frame": 10.2,
+      "match": 0.37,
+      "expected": [
+        "foliage"
+      ],
+      "render_mix": {
+        "sky": 0.436,
+        "ridge": 0.092,
+        "landmark": 0.094,
+        "foliage": 0.37
+      },
+      "pass": false
+    },
+    {
+      "id": "FZ_EAST_PINES",
+      "kind": "foliage",
+      "area_pct_of_frame": 15.4,
+      "match": 0.179,
+      "expected": [
+        "foliage"
+      ],
+      "render_mix": {
+        "sky": 0.179,
+        "ridge": 0.394,
+        "building": 0.238,
+        "foliage": 0.179
+      },
+      "pass": false
+    },
+    {
+      "id": "FZ_WEST_PADDY",
+      "kind": "void",
+      "area_pct_of_frame": 4.3,
+      "match": 0.731,
+      "expected": [
+        "ground",
+        "ridge",
+        "sky",
+        "water"
+      ],
+      "render_mix": {
+        "sky": 0.442,
+        "ground": 0.244,
+        "ridge": 0.045,
+        "landmark": 0.212,
+        "foliage": 0.056
+      },
+      "pass": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "hodogaya_honjin",
+      "visible": true,
+      "painting_top_base_px": [
+        468,
+        680
+      ],
+      "render_top_base_px": [
+        530,
+        581
+      ],
+      "top_err_pct_H": 5.0,
+      "base_err_pct_H": -7.9,
+      "x_err_pct_W": -1.1,
+      "height_ratio_render_over_painting": 0.24,
+      "visible_area_pct_of_frame": 0.14,
+      "pass": false
+    },
+    {
+      "id": "bridgehead_inn",
+      "visible": true,
+      "painting_top_base_px": [
+        492,
+        835
+      ],
+      "render_top_base_px": [
+        531,
+        876
+      ],
+      "top_err_pct_H": 3.1,
+      "base_err_pct_H": 3.3,
+      "x_err_pct_W": 0.6,
+      "height_ratio_render_over_painting": 1.01,
+      "visible_area_pct_of_frame": 3.94,
+      "pass": true
+    },
+    {
+      "id": "west_farmhouse",
+      "visible": true,
+      "painting_top_base_px": [
+        525,
+        725
+      ],
+      "render_top_base_px": [
+        619,
+        810
+      ],
+      "top_err_pct_H": 7.5,
+      "base_err_pct_H": 6.8,
+      "x_err_pct_W": 0.7,
+      "height_ratio_render_over_painting": 0.95,
+      "visible_area_pct_of_frame": 1.47,
+      "pass": false
+    }
+  ],
+  "subject_screen_share_pct": {
+    "bridge:B1": 2.28,
+    "landmark:hodogaya_honjin": 0.14,
+    "landmark:west_farmhouse": 1.47,
+    "landmark:bridgehead_inn": 3.94
+  },
+  "render_frame_mix_pct": {
+    "sky": 30.2,
+    "ground": 4.4,
+    "ridge": 10.4,
+    "water": 31.8,
+    "bridge": 2.3,
+    "building": 7.9,
+    "landmark": 5.5,
+    "foliage": 7.4
+  },
+  "thresholds": {
+    "zone_min_match": 0.55,
+    "landmark_max_err_H": 0.04,
+    "landmark_height_ratio": [
+      0.8,
+      1.25
+    ]
+  }
+}
