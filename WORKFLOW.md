@@ -128,7 +128,7 @@
 | 3 V1 全城色稿 | 进行中（按 `SCOPE.md` 收敛）：保持六区白盒连通，待在 M2 同步哈希链并落地 `A.quay` 宽 4.5 m 与天空绘景层 | `.\city.ps1 whitebox` · `.\city.ps1 review` · `verification/reviews/` · `verification/handoff/` |
 | 4 V2 城区规则 | 待在 M2 聚焦 `A.quay` 单街闭环 | `SCOPE.md` |
 | 5 V3 街面水彩 | 投影诊断：**通过**。自由漫游街面水彩（投影关闭）：单层临水屋**部分达标**（立面库 `A_single` 铺 23 面墙，累计 API $0.40）。待 M2 补齐 `A.quay` 树冠、水面、石阶篷船，并将水彩着色器迁入 `coldstart/` | `verification/concept/facades/` · `config/facades.json` · `verification/reviews/` |
-| 6 游戏/改城/换图 | **M1 进行中（外框 v1 已落地，塞尚复测未达 ≥3.5 门槛）**。基线 #0（2026-11-27）：`1.7/5`。本次落地 `architect-layer`、`architect-reviewer` 建筑层审计（`2.7/5`）、`coldstart-spec-1`、移轴拟合（`RMS 4.98%`）、5 部件地标、73/73 实走（`299 m`）、720p `59.9 FPS` 与 61 节点 `.glb`；盲审 v1 `2.7/5`、v2 `2.3/5`（未达 M1 `≥3.5/5` 门禁） | `coldstart/` · `SCOPE.md` |
+| 6 游戏/改城/换图 | **M1 进行中（外框 v1 已落地，塞尚复测未达 ≥3.5 门槛）**。基线 #0（2026-11-27）：`1.7/5`。本次落地 `architect-layer`、`architect-reviewer` 建筑层审计（`2.7/5`）、`coldstart-spec-1`、移轴拟合（`RMS 4.98%`）、5 部件地标、73/73 实走（`299 m`）、720p `59.9 FPS` 与 61 节点 `.glb`；盲审 v1 `2.7/5`、v2 `2.3/5`（未达 M1 `≥3.5/5` 门禁）；11-28 物理层修复：两城实走 PASS、步行机位新规则、吻合度 加尔达讷 `37.5` / 保土谷 `48.0`，盲审 加尔达讷 `2.8/5`、保土谷 `2.7/5`（仍未达门禁） | `coldstart/` · `SCOPE.md` |
 
 ## 修订记录
 

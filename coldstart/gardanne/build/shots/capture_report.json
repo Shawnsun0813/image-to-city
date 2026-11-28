@@ -1,38 +1,58 @@
 {
   "blocked_shots": 0,
-  "exposure_used": 0.85,
-  "luminance_delta": 0.116,
+  "exposure_used": 0.829,
+  "luminance_delta": 0.104,
   "luminance_ref": 0.556,
-  "luminance_render": 0.672,
+  "luminance_render": 0.66,
   "shots": [
     {
       "blocked_ratio": 0.0,
+      "centre_offset_m": 0.0,
       "clear": true,
+      "forward_clear_m": 14.0,
+      "landmark_visible": true,
+      "near_wall_fill": 0.0,
+      "pitch_deg": 7.6,
+      "shot": "walk_0.png",
+      "street": "S2"
+    },
+    {
+      "blocked_ratio": 0.0,
+      "centre_offset_m": 0.0,
+      "clear": true,
+      "forward_clear_m": 14.0,
+      "landmark_visible": true,
+      "near_wall_fill": 0.0,
+      "pitch_deg": 10.0,
+      "shot": "walk_1.png",
+      "street": "S4"
+    },
+    {
+      "blocked_ratio": 0.0,
+      "centre_offset_m": 0.0,
+      "clear": true,
+      "forward_clear_m": 14.0,
       "landmark_visible": false,
-      "shot": "walk_0.png"
+      "near_wall_fill": 0.0,
+      "pitch_deg": 2.0,
+      "shot": "walk_2.png",
+      "street": "S6"
+    },
+    {
+      "blocked_ratio": 0.0,
+      "centre_offset_m": 0.0,
+      "clear": true,
+      "forward_clear_m": 14.0,
+      "landmark_visible": false,
+      "near_wall_fill": 0.0,
+      "pitch_deg": 2.0,
+      "shot": "walk_3.png",
+      "street": "S7"
     },
     {
       "blocked_ratio": 0.0,
       "clear": true,
-      "landmark_visible": true,
-      "shot": "walk_1.png"
-    },
-    {
-      "blocked_ratio": 0.0,
-      "clear": true,
-      "landmark_visible": true,
-      "shot": "walk_2.png"
-    },
-    {
-      "blocked_ratio": 0.0,
-      "clear": true,
-      "landmark_visible": true,
-      "shot": "walk_3.png"
-    },
-    {
-      "blocked_ratio": 0.0,
-      "clear": true,
-      "downhill_roofs": 6,
+      "downhill_roofs": 5,
       "shot": "lookback.png"
     }
   ]

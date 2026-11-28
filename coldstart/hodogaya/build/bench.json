@@ -1,24 +1,24 @@
 {
-  "avg_fps": 31.8,
-  "min_fps": 31.7,
+  "avg_fps": 60.0,
+  "min_fps": 59.8,
   "ok": true,
   "resolution": "1280x720",
   "views": {
     "painting": {
-      "avg_draw_calls": 147,
-      "avg_fps": 31.8
+      "avg_draw_calls": 169,
+      "avg_fps": 60.0
     },
     "top": {
-      "avg_draw_calls": 145,
-      "avg_fps": 31.7
+      "avg_draw_calls": 169,
+      "avg_fps": 60.0
     },
     "walk_0": {
-      "avg_draw_calls": 168,
-      "avg_fps": 31.8
+      "avg_draw_calls": 121,
+      "avg_fps": 60.0
     },
     "walk_2": {
-      "avg_draw_calls": 51,
-      "avg_fps": 31.7
+      "avg_draw_calls": 121,
+      "avg_fps": 59.8
     }
   }
 }

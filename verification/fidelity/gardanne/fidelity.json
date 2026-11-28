@@ -1,16 +1,16 @@
 {
   "schema": "fidelity-audit-1",
   "city": "gardanne",
-  "camera_rms_px": 26.1,
-  "fidelity_score": 28.5,
+  "camera_rms_px": 27.8,
+  "fidelity_score": 37.5,
   "gate_pass": false,
   "errors": [
-    "zone FZ_LEFT_SLOPE (buildings): only 16% matches; render shows mostly 'foliage' (59%)",
-    "zone FZ_EAST_GROUP (buildings): only 23% matches; render shows mostly 'foliage' (54%)",
-    "zone FZ_ORCHARD (foliage): only 34% matches; render shows mostly 'foliage' (34%)",
-    "zone FZ_RIGHT_VOID (void): only 14% matches; render shows mostly 'foliage' (74%)",
-    "landmark east_house: apparent height x0.47 (target 0.8–1.25), top -2.2% H, base -7.6% H",
-    "landmark front_house: apparent height x3.02 (target 0.8–1.25), top -1.2% H, base +12.0% H"
+    "zone FZ_LEFT_SLOPE (buildings): only 33% matches; render shows mostly 'foliage' (43%)",
+    "zone FZ_UPPER_WEST (buildings): only 35% matches; render shows mostly 'ridge' (59%)",
+    "zone FZ_EAST_GROUP (buildings): only 34% matches; render shows mostly 'foliage' (35%)",
+    "zone FZ_ORCHARD (foliage): only 29% matches; render shows mostly 'ground' (37%)",
+    "landmark east_house: apparent height x1.62 (target 0.8–1.25), top -2.1% H, base +4.2% H",
+    "landmark front_house: apparent height x3.10 (target 0.8–1.25), top -1.7% H, base +12.0% H"
   ],
   "warnings": [
     "diagram has no main-subject zone (kind 'bridge' / 'subject' / 'landmark'): the painting's dominant foreground object is not measured. Add one."
@@ -20,15 +20,16 @@
       "id": "FZ_LEFT_SLOPE",
       "kind": "buildings",
       "area_pct_of_frame": 19.7,
-      "match": 0.165,
+      "match": 0.326,
       "expected": [
         "building",
         "landmark"
       ],
       "render_mix": {
-        "ground": 0.231,
-        "building": 0.165,
-        "foliage": 0.589
+        "ground": 0.215,
+        "ridge": 0.031,
+        "building": 0.326,
+        "foliage": 0.428
       },
       "pass": false
     },
@@ -36,31 +37,31 @@
       "id": "FZ_UPPER_WEST",
       "kind": "buildings",
       "area_pct_of_frame": 1.8,
-      "match": 0.566,
+      "match": 0.35,
       "expected": [
         "building",
         "landmark"
       ],
       "render_mix": {
-        "ridge": 0.288,
-        "building": 0.566,
-        "foliage": 0.143
+        "ridge": 0.587,
+        "building": 0.35,
+        "foliage": 0.06
       },
-      "pass": true
+      "pass": false
     },
     {
       "id": "FZ_EAST_GROUP",
       "kind": "buildings",
       "area_pct_of_frame": 8.3,
-      "match": 0.234,
+      "match": 0.341,
       "expected": [
         "building",
         "landmark"
       ],
       "render_mix": {
-        "ridge": 0.225,
-        "building": 0.215,
-        "foliage": 0.538
+        "ridge": 0.292,
+        "building": 0.315,
+        "foliage": 0.352
       },
       "pass": false
     },
@@ -68,15 +69,15 @@
       "id": "FZ_ORCHARD",
       "kind": "foliage",
       "area_pct_of_frame": 30.8,
-      "match": 0.341,
+      "match": 0.293,
       "expected": [
         "foliage"
       ],
       "render_mix": {
-        "ground": 0.329,
-        "building": 0.094,
-        "landmark": 0.235,
-        "foliage": 0.341
+        "ground": 0.374,
+        "building": 0.137,
+        "landmark": 0.197,
+        "foliage": 0.293
       },
       "pass": false
     },
@@ -84,7 +85,7 @@
       "id": "FZ_RIGHT_VOID",
       "kind": "void",
       "area_pct_of_frame": 14.7,
-      "match": 0.139,
+      "match": 0.686,
       "expected": [
         "ground",
         "ridge",
@@ -92,11 +93,11 @@
         "water"
       ],
       "render_mix": {
-        "ground": 0.139,
-        "building": 0.124,
-        "foliage": 0.737
+        "ground": 0.686,
+        "building": 0.225,
+        "foliage": 0.089
       },
-      "pass": false
+      "pass": true
     }
   ],
   "landmarks": [
@@ -108,14 +109,14 @@
         262
       ],
       "render_top_base_px": [
-        42,
-        286
+        40,
+        287
       ],
-      "top_err_pct_H": -2.6,
-      "base_err_pct_H": 3.1,
-      "x_err_pct_W": -4.4,
-      "height_ratio_render_over_painting": 1.22,
-      "visible_area_pct_of_frame": 4.76,
+      "top_err_pct_H": -2.9,
+      "base_err_pct_H": 3.3,
+      "x_err_pct_W": -5.2,
+      "height_ratio_render_over_painting": 1.24,
+      "visible_area_pct_of_frame": 5.13,
       "pass": true
     },
     {
@@ -126,14 +127,14 @@
         304
       ],
       "render_top_base_px": [
-        209,
-        246
+        210,
+        336
       ],
-      "top_err_pct_H": -2.2,
-      "base_err_pct_H": -7.6,
-      "x_err_pct_W": 2.4,
-      "height_ratio_render_over_painting": 0.47,
-      "visible_area_pct_of_frame": 0.14,
+      "top_err_pct_H": -2.1,
+      "base_err_pct_H": 4.2,
+      "x_err_pct_W": 2.9,
+      "height_ratio_render_over_painting": 1.62,
+      "visible_area_pct_of_frame": 0.19,
       "pass": false
     },
     {
@@ -144,31 +145,31 @@
         675
       ],
       "render_top_base_px": [
-        616,
+        612,
         767
       ],
-      "top_err_pct_H": -1.2,
+      "top_err_pct_H": -1.7,
       "base_err_pct_H": 12.0,
-      "x_err_pct_W": 4.7,
-      "height_ratio_render_over_painting": 3.02,
-      "visible_area_pct_of_frame": 8.59,
+      "x_err_pct_W": 1.6,
+      "height_ratio_render_over_painting": 3.1,
+      "visible_area_pct_of_frame": 6.84,
       "pass": false
     }
   ],
   "subject_screen_share_pct": {
-    "landmark:church": 4.76,
-    "landmark:east_house": 0.14,
-    "landmark:front_house": 8.59
+    "landmark:church": 5.13,
+    "landmark:east_house": 0.19,
+    "landmark:front_house": 6.84
   },
   "render_frame_mix_pct": {
-    "sky": 17.9,
-    "ground": 12.9,
-    "ridge": 8.9,
+    "sky": 17.8,
+    "ground": 24.2,
+    "ridge": 10.6,
     "water": 0.0,
     "bridge": 0.0,
-    "building": 10.8,
-    "landmark": 13.5,
-    "foliage": 36.0
+    "building": 19.0,
+    "landmark": 12.2,
+    "foliage": 16.3
   },
   "thresholds": {
     "zone_min_match": 0.55,

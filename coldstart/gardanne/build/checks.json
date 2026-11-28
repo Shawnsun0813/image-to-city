@@ -3,21 +3,21 @@
  "warnings": [],
  "passes": [
   "6 块台地，标高 T0 0.0、T1 4.5、T2 9.5、T3 16.0、T5 21.5、T4 24.0",
-  "14 条街/梯/桥，33 处交接",
+  "14 条街/梯/桥，32 处交接",
   "3 个地标",
-  "原画机位拟合：11 个锚点，RMS 26.1 px（画宽 614），眼高 13.5 m（坡脚 +13.5 m），fov 62.2°，cy +0.178",
+  "原画机位拟合：11 个锚点，RMS 27.8 px（画宽 614），眼高 13.5 m（坡脚 +13.5 m），fov 61.8°，cy +0.206",
   "R1（row）生成 6 栋",
   "R1b（row）生成 7 栋",
-  "R2（row）生成 11 栋",
+  "R2（row）生成 10 栋",
   "R2b（row）生成 3 栋",
-  "R3（row）生成 9 栋",
+  "R3（row）生成 7 栋",
   "R4（row）生成 15 栋",
   "R5（row）生成 2 栋",
-  "R6（cluster）生成 5 栋",
-  "R7（cluster）生成 2 栋",
-  "共 60 栋普通建筑",
-  "路网连通：起点 → church 140 m，爬升 24.0 m",
-  "二维图解重投影对齐：8 条边线/山脊最大偏差 5.6% 画高（≤ 7%）"
+  "R6（cluster）生成 9 栋",
+  "R7（cluster）生成 3 栋",
+  "共 62 栋普通建筑",
+  "路网连通：起点 → church 133 m，爬升 24.0 m",
+  "二维图解重投影对齐：8 条边线/山脊最大偏差 6.1% 画高（≤ 7%）"
  ],
  "autofix": [],
  "counts": {
@@ -25,9 +25,9 @@
   "ridges": 4,
   "water": 0,
   "streets": 14,
-  "buildings": 60,
+  "buildings": 62,
   "landmarks": 3,
-  "trees": 110
+  "trees": 52
  },
  "diagram_alignment": {
   "contours": [
@@ -46,110 +46,110 @@
     "contour_id": "C_T1",
     "target_kind": "terrace",
     "target_id": "T1",
-    "diagram_y_median_px": 601.5,
-    "projected_y_median_px": 565.3,
-    "median_abs_dy_px": 35.8,
-    "signed_dy_px": -35.8,
-    "pct_height": 4.66,
+    "diagram_y_median_px": 602.1,
+    "projected_y_median_px": 554.4,
+    "median_abs_dy_px": 46.8,
+    "signed_dy_px": -46.8,
+    "pct_height": 6.09,
     "ok": true
    },
    {
     "contour_id": "C_T2",
     "target_kind": "terrace",
     "target_id": "T2",
-    "diagram_y_median_px": 410.7,
-    "projected_y_median_px": 395.5,
-    "median_abs_dy_px": 16.6,
-    "signed_dy_px": -16.6,
-    "pct_height": 2.16,
+    "diagram_y_median_px": 411.0,
+    "projected_y_median_px": 396.1,
+    "median_abs_dy_px": 16.1,
+    "signed_dy_px": -16.1,
+    "pct_height": 2.1,
     "ok": true
    },
    {
     "contour_id": "C_T3",
     "target_kind": "terrace",
     "target_id": "T3",
-    "diagram_y_median_px": 312.9,
-    "projected_y_median_px": 311.6,
-    "median_abs_dy_px": 7.3,
-    "signed_dy_px": -1.0,
-    "pct_height": 0.95,
+    "diagram_y_median_px": 312.8,
+    "projected_y_median_px": 313.2,
+    "median_abs_dy_px": 5.5,
+    "signed_dy_px": 0.7,
+    "pct_height": 0.72,
     "ok": true
    },
    {
     "contour_id": "C_T4",
     "target_kind": "terrace",
     "target_id": "T4",
-    "diagram_y_median_px": 260.5,
-    "projected_y_median_px": 255.9,
-    "median_abs_dy_px": 4.7,
-    "signed_dy_px": -4.7,
-    "pct_height": 0.61,
+    "diagram_y_median_px": 260.4,
+    "projected_y_median_px": 257.1,
+    "median_abs_dy_px": 3.5,
+    "signed_dy_px": -3.5,
+    "pct_height": 0.45,
     "ok": true
    },
    {
     "contour_id": "C_T5",
     "target_kind": "terrace",
     "target_id": "T5",
-    "diagram_y_median_px": 276.4,
-    "projected_y_median_px": 275.0,
-    "median_abs_dy_px": 2.9,
-    "signed_dy_px": 2.9,
-    "pct_height": 0.37,
+    "diagram_y_median_px": 276.6,
+    "projected_y_median_px": 276.2,
+    "median_abs_dy_px": 3.9,
+    "signed_dy_px": 3.9,
+    "pct_height": 0.51,
     "ok": true
    },
    {
     "contour_id": "C_NW_RIDGE",
     "target_kind": "ridge",
     "target_id": "nw_green_hill",
-    "diagram_y_median_px": 112.6,
-    "projected_y_median_px": 114.6,
-    "median_abs_dy_px": 22.1,
-    "signed_dy_px": 17.1,
-    "pct_height": 2.88,
+    "diagram_y_median_px": 112.4,
+    "projected_y_median_px": 114.0,
+    "median_abs_dy_px": 24.2,
+    "signed_dy_px": 17.6,
+    "pct_height": 3.15,
     "ok": true
    },
    {
     "contour_id": "C_NE_RIDGE",
     "target_kind": "ridge",
     "target_id": "ne_blue_ridge",
-    "diagram_y_median_px": 129.2,
-    "projected_y_median_px": 172.1,
-    "median_abs_dy_px": 42.9,
-    "signed_dy_px": 42.9,
-    "pct_height": 5.59,
+    "diagram_y_median_px": 129.7,
+    "projected_y_median_px": 170.3,
+    "median_abs_dy_px": 40.6,
+    "signed_dy_px": 40.6,
+    "pct_height": 5.29,
     "ok": true
    }
   ],
   "landmarks": [
    {
     "id": "church",
-    "base_err_px": 9.3,
-    "top_err_px": 19.2,
+    "base_err_px": 10.4,
+    "top_err_px": 21.8,
     "proj_top_px": [
-     371.9,
-     42.9
+     371.7,
+     40.3
     ]
    },
    {
     "id": "east_house",
-    "base_err_px": 22.9,
-    "top_err_px": 52.8,
+    "base_err_px": 23.2,
+    "top_err_px": 52.1,
     "proj_top_px": [
-     500.5,
-     210.6
+     500.1,
+     211.7
     ]
    },
    {
     "id": "front_house",
-    "base_err_px": 77.3,
-    "top_err_px": 13.7,
+    "base_err_px": 31.2,
+    "top_err_px": 21.0,
     "proj_top_px": [
-     93.7,
-     617.2
+     88.0,
+     612.7
     ]
    }
   ],
-  "max_pct_height": 5.59,
+  "max_pct_height": 6.09,
   "ok": true
  }
 }

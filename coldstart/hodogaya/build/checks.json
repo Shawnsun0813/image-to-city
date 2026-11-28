@@ -5,14 +5,14 @@
   "4 块台地，标高 T0 0.0、T_field 0.5、T1 1.8、T2 3.0",
   "12 条街/梯/桥，35 处交接",
   "3 个地标",
-  "原画机位拟合：11 个锚点，RMS 70.7 px（画宽 1920），眼高 5.0 m（坡脚 +5.0 m），fov 55.4°，cy +0.360",
-  "R_tokaido_mid（row）生成 10 栋",
-  "R_west_loop（row）生成 8 栋",
-  "R_hill_back（row）生成 10 栋",
+  "原画机位拟合：13 个锚点，RMS 94.8 px（画宽 1920），眼高 3.9 m（坡脚 +3.9 m），fov 54.6°，cy +0.360",
+  "R_tokaido_mid（row）生成 9 栋",
+  "R_west_loop（row）生成 9 栋",
+  "R_hill_back（row）生成 13 栋",
   "R_tokaido_east（row）生成 2 栋",
-  "共 30 栋普通建筑",
-  "路网连通：起点 → hodogaya_honjin 133 m，爬升 3.0 m",
-  "二维图解重投影对齐：6 条边线/山脊最大偏差 3.6% 画高（≤ 7%）"
+  "共 33 栋普通建筑",
+  "路网连通：起点 → hodogaya_honjin 92 m，爬升 1.3 m",
+  "二维图解重投影对齐：6 条边线/山脊最大偏差 3.7% 画高（≤ 7%）"
  ],
  "autofix": [],
  "counts": {
@@ -20,9 +20,9 @@
   "ridges": 3,
   "water": 1,
   "streets": 12,
-  "buildings": 30,
+  "buildings": 33,
   "landmarks": 3,
-  "trees": 21
+  "trees": 20
  },
  "diagram_alignment": {
   "contours": [
@@ -30,8 +30,8 @@
     "contour_id": "C_T0",
     "target_kind": "terrace",
     "target_id": "T0",
-    "diagram_y_median_px": 987.1,
-    "projected_y_median_px": 987.1,
+    "diagram_y_median_px": 982.0,
+    "projected_y_median_px": 982.0,
     "median_abs_dy_px": 0.0,
     "signed_dy_px": 0.0,
     "pct_height": 0.0,
@@ -41,88 +41,88 @@
     "contour_id": "C_T_FIELD",
     "target_kind": "terrace",
     "target_id": "T_field",
-    "diagram_y_median_px": 794.0,
-    "projected_y_median_px": 775.3,
-    "median_abs_dy_px": 18.0,
-    "signed_dy_px": -18.0,
-    "pct_height": 1.44,
+    "diagram_y_median_px": 793.4,
+    "projected_y_median_px": 765.2,
+    "median_abs_dy_px": 28.2,
+    "signed_dy_px": -28.2,
+    "pct_height": 2.26,
     "ok": true
    },
    {
     "contour_id": "C_T1",
     "target_kind": "terrace",
     "target_id": "T1",
-    "diagram_y_median_px": 788.2,
-    "projected_y_median_px": 762.4,
-    "median_abs_dy_px": 29.1,
-    "signed_dy_px": -29.1,
-    "pct_height": 2.33,
+    "diagram_y_median_px": 788.6,
+    "projected_y_median_px": 746.8,
+    "median_abs_dy_px": 43.8,
+    "signed_dy_px": -43.8,
+    "pct_height": 3.51,
     "ok": true
    },
    {
     "contour_id": "C_T2",
     "target_kind": "terrace",
     "target_id": "T2",
-    "diagram_y_median_px": 678.2,
-    "projected_y_median_px": 704.3,
-    "median_abs_dy_px": 26.5,
-    "signed_dy_px": 26.5,
-    "pct_height": 2.13,
+    "diagram_y_median_px": 678.3,
+    "projected_y_median_px": 703.6,
+    "median_abs_dy_px": 25.6,
+    "signed_dy_px": 25.6,
+    "pct_height": 2.05,
     "ok": true
    },
    {
     "contour_id": "C_EAST_HILL",
     "target_kind": "ridge",
     "target_id": "east_pine_hill",
-    "diagram_y_median_px": 262.8,
-    "projected_y_median_px": 262.4,
-    "median_abs_dy_px": 22.5,
-    "signed_dy_px": 2.3,
-    "pct_height": 1.81,
+    "diagram_y_median_px": 261.6,
+    "projected_y_median_px": 299.6,
+    "median_abs_dy_px": 46.2,
+    "signed_dy_px": 46.2,
+    "pct_height": 3.7,
     "ok": true
    },
    {
     "contour_id": "C_WEST_RIDGE",
     "target_kind": "ridge",
     "target_id": "west_indigo_ridge",
-    "diagram_y_median_px": 410.3,
-    "projected_y_median_px": 365.7,
-    "median_abs_dy_px": 44.5,
-    "signed_dy_px": -44.5,
-    "pct_height": 3.57,
+    "diagram_y_median_px": 434.6,
+    "projected_y_median_px": 477.8,
+    "median_abs_dy_px": 43.2,
+    "signed_dy_px": 43.2,
+    "pct_height": 3.46,
     "ok": true
    }
   ],
   "landmarks": [
    {
     "id": "hodogaya_honjin",
-    "base_err_px": 45.0,
-    "top_err_px": 67.3,
+    "base_err_px": 38.7,
+    "top_err_px": 68.5,
     "proj_top_px": [
-     1642.4,
-     531.4
+     1648.5,
+     534.5
     ]
    },
    {
     "id": "bridgehead_inn",
-    "base_err_px": 130.0,
-    "top_err_px": 44.0,
+    "base_err_px": 140.6,
+    "top_err_px": 41.0,
     "proj_top_px": [
-     802.4,
-     535.9
+     808.8,
+     532.9
     ]
    },
    {
     "id": "west_farmhouse",
-    "base_err_px": 50.9,
-    "top_err_px": 94.9,
+    "base_err_px": 67.1,
+    "top_err_px": 97.7,
     "proj_top_px": [
-     386.4,
-     619.8
+     409.9,
+     619.5
     ]
    }
   ],
-  "max_pct_height": 3.57,
+  "max_pct_height": 3.7,
   "ok": true
  }
 }

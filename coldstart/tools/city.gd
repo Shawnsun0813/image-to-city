@@ -26,6 +26,7 @@ var block := Rect2()             # --block=x0,x1,z0,z1 limits geometry to one ci
 var has_block := false
 var painterly_mat: ShaderMaterial
 var tree_spheres: Array = []     # [{c: Vector3, r: float}] for camera clearance guard
+var tree_trunks: Array = []      # [Vector3 base] for near-field walk-camera guard
 var walk_cam_spots: Array = []   # cached clear walk viewpoints for bench
 
 func inb(x: float, z: float) -> bool:
@@ -1184,6 +1185,7 @@ func _emit_limb(st: SurfaceTool, p0: Vector3, p1: Vector3, r0: float, r1: float,
 func _build_trees() -> void:
 	seed(31)
 	tree_spheres.clear()
+	tree_trunks.clear()
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var bark_base := Color("#6e6355")
@@ -1194,6 +1196,7 @@ func _build_trees() -> void:
 		var c := jitter(Color(str(t.color)), 0.032)
 		var bark := vcol(jitter(bark_base, 0.025), 1)
 		var ttype := str(t.type)
+		tree_trunks.append(base)
 		if ttype == "cypress":
 			var r := h * 0.125
 			_emit_limb(st, base, base + Vector3(0.0, h * 0.14, 0.0), 0.16, 0.11, bark)
@@ -1547,6 +1550,141 @@ func _in_frame_well(eye: Vector3, look_tgt: Vector3, world_pt: Vector3) -> bool:
 	var yn := (rel.dot(up) / zc) / tan_half_v
 	return absf(xn) <= 0.68 and yn >= -0.65 and yn <= 0.80
 
+# ---- street-centreline walk camera (rule 2026-11-28): eye on the street centreline,
+# looking along the street, pitch within ±10°, clear sightline along the street ≥ 6 m ----
+const STREET_CAM_MIN_CLEAR_M := 6.0
+const STREET_CAM_MAX_PITCH := 10.0
+
+func _path_point_ahead(wps: Array, idx: int, dist_m: float) -> Vector3:
+	var acc := 0.0
+	var prev := Vector3(wps[idx].x, float(wps[idx].y), wps[idx].z)
+	for j in range(idx + 1, wps.size()):
+		var cur := Vector3(wps[j].x, float(wps[j].y), wps[j].z)
+		var seg := Vector2(cur.x - prev.x, cur.z - prev.z).length()
+		if acc + seg >= dist_m and seg > 0.001:
+			return prev.lerp(cur, (dist_m - acc) / seg)
+		acc += seg
+		prev = cur
+	return Vector3(INF, INF, INF)
+
+func _segment_clear(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) -> bool:
+	var q := PhysicsRayQueryParameters3D.create(a, b)
+	q.hit_from_inside = true
+	q.hit_back_faces = true
+	if not space.intersect_ray(q).is_empty():
+		return false
+	var d := (b - a)
+	var L := d.length()
+	if L < 0.001:
+		return true
+	d /= L
+	for ts in tree_spheres:
+		var to_c: Vector3 = ts.c - a
+		var t := clampf(to_c.dot(d), 0.0, L)
+		if (to_c - d * t).length() < float(ts.r) * 0.85:
+			return false
+	return true
+
+func _forward_clear_m(space: PhysicsDirectSpaceState3D, wps: Array, idx: int, eye: Vector3, max_m := 14.0) -> float:
+	var clear := 0.0
+	var d := 1.0
+	while d <= max_m + 0.001:
+		var p := _path_point_ahead(wps, idx, d)
+		if p.x == INF:
+			break
+		if not _segment_clear(space, eye, p + Vector3(0, 1.5, 0)):
+			break
+		clear = d
+		d += 1.0
+	return clear
+
+func _dist_to_street_centreline(p: Vector3, street_id: String) -> float:
+	var best := INF
+	for st in L.streets:
+		if str(st.id) != street_id:
+			continue
+		var pts: Array = st.pts
+		for i in range(pts.size() - 1):
+			var a := Vector2(pts[i][0], pts[i][1])
+			var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+			var q := Vector2(p.x, p.z)
+			var ab := b - a
+			var t := clampf((q - a).dot(ab) / maxf(ab.length_squared(), 1e-6), 0.0, 1.0)
+			best = minf(best, (a + ab * t).distance_to(q))
+	return best
+
+const STREET_CAM_TRUNK_NEAR_M := 6.5
+const STREET_CAM_MAX_NEAR_FILL := 0.35
+
+func _near_wall_fill(space: PhysicsDirectSpaceState3D, eye: Vector3, dir: Vector3, reach_m := 6.0) -> float:
+	# share of a 7x3 ray grid across the field of view that hits a wall / stair side (not floor) within reach_m (9 m was tried: too strict for narrow streets)
+	var right := dir.cross(Vector3.UP).normalized()
+	if right == Vector3.ZERO: right = Vector3.RIGHT
+	var up := right.cross(dir).normalized()
+	var hits := 0
+	var total := 0
+	for ydeg in [-40.0, -27.0, -13.0, 0.0, 13.0, 27.0, 40.0]:
+		for pdeg in [-12.0, 0.0, 14.0]:
+			total += 1
+			var d := dir.rotated(up, deg_to_rad(ydeg)).rotated(right, deg_to_rad(pdeg)).normalized()
+			var q := PhysicsRayQueryParameters3D.create(eye, eye + d * reach_m)
+			q.hit_from_inside = true
+			q.hit_back_faces = true
+			var res := space.intersect_ray(q)
+			# walls / stair sides, or any surface above eye level (underside of a stair or ramp rising in front)
+			if not res.is_empty() and (absf(Vector3(res.normal).y) < 0.7 or Vector3(res.position).y > eye.y - 0.3):
+				hits += 1
+	return float(hits) / float(maxi(total, 1))
+
+func _trunk_in_near_view(eye: Vector3, dir: Vector3) -> bool:
+	# a tree trunk within 6.5 m inside the horizontal field of view fills the frame with a pole
+	var f := Vector2(dir.x, dir.z).normalized()
+	for b in tree_trunks:
+		var rel := Vector2(b.x - eye.x, b.z - eye.z)
+		var dist := rel.length()
+		if dist > STREET_CAM_TRUNK_NEAR_M or dist < 0.01:
+			continue
+		if rel.normalized().dot(f) > cos(deg_to_rad(50.0)):
+			return true
+	return false
+
+func _pick_street_cam(wps: Array, base_idx: int, min_idx := 0) -> Dictionary:
+	var space := get_world_3d().direct_space_state
+	var lm_pt := _primary_landmark_target()
+	var max_idx := maxi(0, wps.size() - 2)
+	var center_idx := clampi(maxi(base_idx, mini(min_idx, max_idx)), 0, max_idx)
+	var best := {"eye": Vector3.ZERO, "tgt": Vector3.FORWARD, "score": -INF, "idx": center_idx, "clear_m": 0.0, "pitch": 0.0, "lm_vis": false, "centre_off_m": INF, "ok": false}
+	for di in [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9, 10, -10]:
+		var idx: int = center_idx + int(di)
+		if idx < mini(min_idx, max_idx) or idx > max_idx:
+			continue
+		var a: Dictionary = wps[idx]
+		var eye := Vector3(a.x, float(a.y) + 1.62, a.z)
+		var ahead := _path_point_ahead(wps, idx, 8.0)
+		if ahead.x == INF:
+			ahead = _path_point_ahead(wps, idx, 4.0)
+		if ahead.x == INF:
+			continue
+		var h := Vector2(ahead.x - eye.x, ahead.z - eye.z)
+		if h.length() < 0.5:
+			continue
+		var pitch := clampf(rad_to_deg(atan2(ahead.y + 1.62 - eye.y, h.length())) + 2.0, -STREET_CAM_MAX_PITCH, STREET_CAM_MAX_PITCH)
+		var hu := h.normalized()
+		var dir := Vector3(hu.x * cos(deg_to_rad(pitch)), sin(deg_to_rad(pitch)), hu.y * cos(deg_to_rad(pitch)))
+		var tgt := eye + dir * 20.0
+		var clear_m := _forward_clear_m(space, wps, idx, eye) if space != null else 0.0
+		var view_clear := space == null or _segment_clear(space, eye, eye + dir * STREET_CAM_MIN_CLEAR_M)
+		var centre_off := _dist_to_street_centreline(eye, str(a.get("street", "")))
+		var trunk_near := _trunk_in_near_view(eye, dir)
+		var near_fill := _near_wall_fill(space, eye, dir) if space != null else 0.0
+		var ok := clear_m >= STREET_CAM_MIN_CLEAR_M and view_clear and centre_off <= 0.35 and _has_solid_floor(eye) and not trunk_near and near_fill <= STREET_CAM_MAX_NEAR_FILL
+		var lm_vis := _in_frame_well(eye, tgt, lm_pt) and space != null and _segment_clear(space, eye, eye.lerp(lm_pt, 0.85))
+		var stair := absf(float(wps[mini(idx + 1, wps.size() - 1)].y) - float(a.y)) > 0.45
+		var score := (100.0 if ok else 0.0) + minf(clear_m, 14.0) + (6.0 if lm_vis else 0.0) - (3.0 if stair else 0.0) - 0.4 * absf(float(di)) - 20.0 * near_fill
+		if score > float(best.score):
+			best = {"eye": eye, "tgt": tgt, "score": score, "idx": idx, "clear_m": clear_m, "pitch": pitch, "lm_vis": lm_vis, "centre_off_m": centre_off, "ok": ok, "near_fill": near_fill}
+	return best
+
 func _pick_clear_walk_cam(wps: Array, base_idx: int, look_ahead_steps: int, pitch_deg: float, min_idx := 0, is_final_stop := false) -> Dictionary:
 	var max_idx := (wps.size() - 1) if is_final_stop else maxi(0, wps.size() - 2)
 	var eff_min := mini(min_idx, max_idx)
@@ -1887,18 +2025,27 @@ func _capture() -> void:
 		if wps.size() < 3: break
 		var is_last := (k == stops.size() - 1)
 		var base_idx := clampi(int(stops[k] * (wps.size() - 1)), 0, (wps.size() - 1) if is_last else (wps.size() - 2))
-		var pick := _pick_clear_walk_cam(wps, base_idx, 3, 6.0, next_min_idx, is_last)
+		var pick := _pick_street_cam(wps, base_idx, next_min_idx)
+		if float(pick.score) == -INF:
+			# ran out of path (no point 8 m ahead): search back from the end instead
+			pick = _pick_street_cam(wps, maxi(0, wps.size() - 20), 0)
 		next_min_idx = int(pick.idx) + maxi(2, wps.size() / 10)
 		cam.global_position = pick.eye
 		cam.look_at(pick.tgt, Vector3.UP)
 		cam.make_current()
 		var sname := "walk_%d.png" % k
 		await _shot(dir + "/" + sname)
+		var blk := _ray_fan_blocked(pick.eye, pick.tgt)
 		shot_reports.append({
 			"shot": sname,
-			"blocked_ratio": snappedf(pick.blocked, 0.01),
-			"landmark_visible": bool(pick.get("lm_vis", false)),
-			"clear": pick.blocked <= 0.15,
+			"street": str(wps[int(pick.idx)].get("street", "")),
+			"centre_offset_m": snappedf(float(pick.centre_off_m), 0.01) if is_finite(float(pick.centre_off_m)) else -1.0,
+			"forward_clear_m": snappedf(float(pick.clear_m), 0.1),
+			"pitch_deg": snappedf(float(pick.pitch), 0.1),
+			"blocked_ratio": snappedf(blk, 0.01),
+			"near_wall_fill": snappedf(float(pick.get("near_fill", 0.0)), 0.01),
+			"landmark_visible": bool(pick.lm_vis),
+			"clear": bool(pick.ok),
 		})
 	if wps.size() > 4:
 		var best_lb := _pick_lookback_cam(wps)
@@ -1937,8 +2084,8 @@ func _bench() -> void:
 	views.append({"name": "painting", "fn": func(): painting_view()})
 	views.append({"name": "top", "fn": func(): top_view()})
 	if wps.size() >= 4:
-		var w0 := _pick_clear_walk_cam(wps, int(0.1 * (wps.size() - 1)), 3, 6.0)
-		var w2 := _pick_clear_walk_cam(wps, int(0.65 * (wps.size() - 1)), 3, 6.0)
+		var w0 := _pick_street_cam(wps, int(0.1 * (wps.size() - 1)))
+		var w2 := _pick_street_cam(wps, int(0.65 * (wps.size() - 1)))
 		views.append({"name": "walk_0", "fn": func(): cam.set_perspective(62.0, 0.1, 2000.0); cam.global_position = w0.eye; cam.look_at(w0.tgt, Vector3.UP); cam.make_current()})
 		views.append({"name": "walk_2", "fn": func(): cam.set_perspective(62.0, 0.1, 2000.0); cam.global_position = w2.eye; cam.look_at(w2.tgt, Vector3.UP); cam.make_current()})
 	var out_views := {}

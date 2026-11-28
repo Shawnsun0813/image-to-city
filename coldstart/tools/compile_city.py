@@ -232,7 +232,7 @@ class City:
                 h = (1.0 - t_lin) * y0_g + t_lin * y1_g
             else:
                 h = np.array([max(self.ground_or0(*p), self.ground_or0(*(p + q)), self.ground_or0(*(p - q))) for p, q in zip(samp, nrm)])
-                k = 2   # dilate along the street by ~1 m so ramps top out before a retaining-wall edge
+                k = 3 if kind == "stair" else 2   # dilate ~1 m (stairs ~1.5 m) so ramps top out before a retaining-wall edge
                 h = np.array([h[max(0, i - k):i + k + 1].max() for i in range(len(h))])
             self.streets.append({
                 "id": s["id"],
@@ -1034,6 +1034,12 @@ class City:
 
         lo_b = np.array([-self.W * 2.5, ey_lo, -self.D * 1.5, -math.pi, -0.85, 24.0, -0.36], dtype=float)
         hi_b = np.array([self.W * 2.5, ey_hi, self.D * 3.5, math.pi, 0.85, 68.0, 0.36], dtype=float)
+        # optional: keep the painter where the architect says they stood (stops the fit from backing off
+        # to reconcile non-linear painterly perspective by distance alone)
+        mm = guess.get("max_move_m")
+        if mm is not None:
+            lo_b[0], hi_b[0] = gx - float(mm), gx + float(mm)
+            lo_b[2], hi_b[2] = gz - float(mm), gz + float(mm)
 
         def res(p):
             uv, zc = self.project(p, X, size)
@@ -1044,7 +1050,7 @@ class City:
 
         best = None
         for dy in (0.0, min(3.5, max_eye_above * 0.35), min(8.0, max_eye_above * 0.75)):
-            for dz in (0.0, 22.0, 55.0):
+            for dz in ((0.0,) if mm is not None else (0.0, 22.0, 55.0)):
                 for cy0 in (0.0, 0.14):
                     start = p0 + np.array([0.0, dy, dz, 0.0, 0.0, 0.0, cy0])
                     start = np.minimum(np.maximum(start, lo_b + 1e-4), hi_b - 1e-4)

@@ -1,30 +1,30 @@
 {
   "schema": "fidelity-audit-1",
   "city": "hodogaya",
-  "camera_rms_px": 70.7,
-  "fidelity_score": 47.7,
+  "camera_rms_px": 94.8,
+  "fidelity_score": 48.0,
   "gate_pass": false,
   "errors": [
-    "zone FZ_CEDAR_FRAME (foliage): only 37% matches; render shows mostly 'sky' (44%)",
-    "zone FZ_EAST_PINES (foliage): only 18% matches; render shows mostly 'ridge' (39%)",
-    "landmark hodogaya_honjin: apparent height x0.24 (target 0.8–1.25), top +5.0% H, base -7.9% H",
-    "landmark west_farmhouse: apparent height x0.95 (target 0.8–1.25), top +7.5% H, base +6.8% H"
+    "zone FZ_SHUKUBA (buildings): only 44% matches; render shows mostly 'building' (24%)",
+    "zone FZ_CEDAR_FRAME (foliage): only 38% matches; render shows mostly 'sky' (48%)",
+    "zone FZ_EAST_PINES (foliage): only 36% matches; render shows mostly 'foliage' (36%)",
+    "zone FZ_BRIDGE (bridge): only 48% matches; render shows mostly 'bridge' (48%)",
+    "landmark hodogaya_honjin: apparent height x0.20 (target 0.8–1.25), top +5.2% H, base -8.4% H",
+    "landmark west_farmhouse: apparent height x0.92 (target 0.8–1.25), top +7.5% H, base +6.2% H"
   ],
-  "warnings": [
-    "diagram has no main-subject zone (kind 'bridge' / 'subject' / 'landmark'): the painting's dominant foreground object is not measured. Add one."
-  ],
+  "warnings": [],
   "zones": [
     {
       "id": "FZ_RIVER",
       "kind": "water",
       "area_pct_of_frame": 15.2,
-      "match": 0.976,
+      "match": 0.992,
       "expected": [
         "bridge",
         "water"
       ],
       "render_mix": {
-        "water": 0.976
+        "water": 0.992
       },
       "pass": true
     },
@@ -32,34 +32,34 @@
       "id": "FZ_SHUKUBA",
       "kind": "buildings",
       "area_pct_of_frame": 18.2,
-      "match": 0.559,
+      "match": 0.437,
       "expected": [
         "building",
         "landmark"
       ],
       "render_mix": {
-        "ground": 0.031,
-        "ridge": 0.183,
-        "bridge": 0.083,
-        "building": 0.35,
-        "landmark": 0.209,
-        "foliage": 0.144
+        "ground": 0.044,
+        "ridge": 0.163,
+        "bridge": 0.195,
+        "building": 0.243,
+        "landmark": 0.194,
+        "foliage": 0.156
       },
-      "pass": true
+      "pass": false
     },
     {
       "id": "FZ_CEDAR_FRAME",
       "kind": "foliage",
       "area_pct_of_frame": 10.2,
-      "match": 0.37,
+      "match": 0.378,
       "expected": [
         "foliage"
       ],
       "render_mix": {
-        "sky": 0.436,
-        "ridge": 0.092,
-        "landmark": 0.094,
-        "foliage": 0.37
+        "sky": 0.48,
+        "ridge": 0.037,
+        "landmark": 0.101,
+        "foliage": 0.378
       },
       "pass": false
     },
@@ -67,15 +67,15 @@
       "id": "FZ_EAST_PINES",
       "kind": "foliage",
       "area_pct_of_frame": 15.4,
-      "match": 0.179,
+      "match": 0.358,
       "expected": [
         "foliage"
       ],
       "render_mix": {
-        "sky": 0.179,
-        "ridge": 0.394,
-        "building": 0.238,
-        "foliage": 0.179
+        "sky": 0.205,
+        "ridge": 0.225,
+        "building": 0.204,
+        "foliage": 0.358
       },
       "pass": false
     },
@@ -83,7 +83,7 @@
       "id": "FZ_WEST_PADDY",
       "kind": "void",
       "area_pct_of_frame": 4.3,
-      "match": 0.731,
+      "match": 0.748,
       "expected": [
         "ground",
         "ridge",
@@ -91,13 +91,27 @@
         "water"
       ],
       "render_mix": {
-        "sky": 0.442,
-        "ground": 0.244,
-        "ridge": 0.045,
-        "landmark": 0.212,
-        "foliage": 0.056
+        "sky": 0.514,
+        "ground": 0.228,
+        "landmark": 0.173,
+        "foliage": 0.08
       },
       "pass": true
+    },
+    {
+      "id": "FZ_BRIDGE",
+      "kind": "bridge",
+      "area_pct_of_frame": 11.7,
+      "match": 0.478,
+      "expected": [
+        "bridge"
+      ],
+      "render_mix": {
+        "ground": 0.055,
+        "water": 0.442,
+        "bridge": 0.478
+      },
+      "pass": false
     }
   ],
   "landmarks": [
@@ -109,14 +123,14 @@
         680
       ],
       "render_top_base_px": [
-        530,
-        581
+        533,
+        575
       ],
-      "top_err_pct_H": 5.0,
-      "base_err_pct_H": -7.9,
-      "x_err_pct_W": -1.1,
-      "height_ratio_render_over_painting": 0.24,
-      "visible_area_pct_of_frame": 0.14,
+      "top_err_pct_H": 5.2,
+      "base_err_pct_H": -8.4,
+      "x_err_pct_W": -0.7,
+      "height_ratio_render_over_painting": 0.2,
+      "visible_area_pct_of_frame": 0.09,
       "pass": false
     },
     {
@@ -127,14 +141,14 @@
         835
       ],
       "render_top_base_px": [
-        531,
-        876
+        528,
+        856
       ],
-      "top_err_pct_H": 3.1,
-      "base_err_pct_H": 3.3,
-      "x_err_pct_W": 0.6,
-      "height_ratio_render_over_painting": 1.01,
-      "visible_area_pct_of_frame": 3.94,
+      "top_err_pct_H": 2.9,
+      "base_err_pct_H": 1.7,
+      "x_err_pct_W": 0.8,
+      "height_ratio_render_over_painting": 0.96,
+      "visible_area_pct_of_frame": 3.58,
       "pass": true
     },
     {
@@ -145,32 +159,32 @@
         725
       ],
       "render_top_base_px": [
-        619,
-        810
+        618,
+        802
       ],
       "top_err_pct_H": 7.5,
-      "base_err_pct_H": 6.8,
-      "x_err_pct_W": 0.7,
-      "height_ratio_render_over_painting": 0.95,
-      "visible_area_pct_of_frame": 1.47,
+      "base_err_pct_H": 6.2,
+      "x_err_pct_W": 1.9,
+      "height_ratio_render_over_painting": 0.92,
+      "visible_area_pct_of_frame": 1.36,
       "pass": false
     }
   ],
   "subject_screen_share_pct": {
-    "bridge:B1": 2.28,
-    "landmark:hodogaya_honjin": 0.14,
-    "landmark:west_farmhouse": 1.47,
-    "landmark:bridgehead_inn": 3.94
+    "bridge:B1": 10.02,
+    "landmark:hodogaya_honjin": 0.09,
+    "landmark:west_farmhouse": 1.36,
+    "landmark:bridgehead_inn": 3.58
   },
   "render_frame_mix_pct": {
-    "sky": 30.2,
-    "ground": 4.4,
-    "ridge": 10.4,
-    "water": 31.8,
-    "bridge": 2.3,
-    "building": 7.9,
-    "landmark": 5.5,
-    "foliage": 7.4
+    "sky": 32.8,
+    "ground": 2.9,
+    "ridge": 5.4,
+    "water": 28.3,
+    "bridge": 10.0,
+    "building": 4.9,
+    "landmark": 5.0,
+    "foliage": 10.6
   },
   "thresholds": {
     "zone_min_match": 0.55,
