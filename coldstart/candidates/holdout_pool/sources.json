@@ -1,0 +1,106 @@
+{
+ "N1": {
+  "query": "Café Terrace at Night Van Gogh Kröller-Müller",
+  "title": "File:Vincent van Gogh (1853-1890) Caféterras bij nacht (place du Forum) Kröller-Müller Museum Otterlo 23-8-2016 13-35-40.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_(1853-1890)_Caf%C3%A9terras_bij_nacht_(place_du_Forum)_Kr%C3%B6ller-M%C3%BCller_Museum_Otterlo_23-8-2016_13-35-40.JPG",
+  "license": "Public domain",
+  "artist": "Vincent van Gogh",
+  "date": "19th centurydate QS:P571,+1850",
+  "size": [
+   2864,
+   3568
+  ],
+  "file": "N1.jpg"
+ },
+ "N2": {
+  "query": "Pissarro Boulevard Montmartre at Night National Gallery",
+  "title": "File:Camille Pissarro - Boulevard Montmartre at Night - c 1897 - National Gallery UK.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Boulevard_Montmartre_at_Night_-_c_1897_-_National_Gallery_UK.jpg",
+  "license": "Public domain",
+  "artist": "Camille Pissarro",
+  "date": "1897",
+  "size": [
+   6000,
+   4931
+  ],
+  "file": "N2.jpg"
+ },
+ "R1": {
+  "query": "Caillebotte Paris Street Rainy Day Art Institute",
+  "title": "File:Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "artist": "Gustave Caillebotte",
+  "date": "1877date QS:P571,+1877-00-00T0",
+  "size": [
+   5982,
+   4531
+  ],
+  "file": "R1.jpg"
+ },
+ "S1": {
+  "query": "Bruegel Hunters in the Snow Kunsthistorisches",
+  "title": "File:Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "artist": "Pieter Bruegel the Elder",
+  "date": "1565date QS:P571,+1565-00-00T0",
+  "size": [
+   6819,
+   4853
+  ],
+  "file": "S1.jpg"
+ },
+ "S2": {
+  "query": "Pissarro Boulevard Montmartre Winter Morning Metropolitan",
+  "title": "File:The Boulevard Montmartre on a Winter Morning.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:The_Boulevard_Montmartre_on_a_Winter_Morning.JPG",
+  "license": "Public domain",
+  "artist": "Camille Pissarro",
+  "date": "1897",
+  "size": [
+   3811,
+   3042
+  ],
+  "file": "S2.jpg"
+ },
+ "W1": {
+  "query": "Vermeer View of Delft Mauritshuis",
+  "title": "File:View of Delft, by Johannes Vermeer.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:View_of_Delft,_by_Johannes_Vermeer.jpg",
+  "license": "Public domain",
+  "artist": "Johannes Vermeer",
+  "date": "from 1660 until 1661date QS:P5",
+  "size": [
+   6000,
+   4982
+  ],
+  "file": "W1.jpg"
+ },
+ "C1": {
+  "query": "Vermeer The Little Street Rijksmuseum",
+  "title": "File:Johannes Vermeer - Gezicht op huizen in Delft, bekend als 'Het straatje' - Google Art Project.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Gezicht_op_huizen_in_Delft,_bekend_als_%27Het_straatje%27_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "artist": "Johannes Vermeer",
+  "date": "circa 1658date QS:P571,+1658-0",
+  "size": [
+   4000,
+   4954
+  ],
+  "file": "C1.jpg"
+ },
+ "H1": {
+  "query": "Monet Boulevard des Capucines Nelson-Atkins",
+  "title": "File:Claude Monet - Boulevard des Capucines - Google Art Project.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Boulevard_des_Capucines_-_Google_Art_Project.jpg",
+  "license": "Public domain",
+  "artist": "Claude Monet",
+  "date": "(1873 - 1874)",
+  "size": [
+   2959,
+   3992
+  ],
+  "file": "H1.jpg"
+ }
+}
