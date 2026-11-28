@@ -1,0 +1,986 @@
+{
+ "masterplan": "masterplan-1",
+ "source_sha256": "ab4ac39aa4f6f95811a4abb5192aab5613b69fa4fdfb0c31cb0e264590ce4ac6",
+ "errors": [],
+ "warnings": [
+  {
+   "code": "layout.interaction",
+   "msg": "交互点 city.C.slip 受总图影响：标高 0 → +1.35，V1 重建时需重新验证可达与存档",
+   "object": "city.C.slip"
+  },
+  {
+   "code": "layout.interaction",
+   "msg": "交互点 city.D.slip 受总图影响：标高 0 → +13.50；城区 D → H，V1 重建时需重新验证可达与存档",
+   "object": "city.D.slip"
+  }
+ ],
+ "passes": [
+  {
+   "code": "graph.neighbour",
+   "msg": "A（车站与滨水市场）可步入相邻城区 ['B', 'D', 'H']",
+   "district": "A"
+  },
+  {
+   "code": "graph.neighbour",
+   "msg": "B（对岸住宅）可步入相邻城区 ['A', 'C', 'L']",
+   "district": "B"
+  },
+  {
+   "code": "graph.neighbour",
+   "msg": "L（灯塔岬角）可步入相邻城区 ['B']",
+   "district": "L"
+  },
+  {
+   "code": "graph.neighbour",
+   "msg": "H（山坡老街与寺院）可步入相邻城区 ['A', 'D']",
+   "district": "H"
+  },
+  {
+   "code": "graph.neighbour",
+   "msg": "D（河谷西岸）可步入相邻城区 ['A', 'C', 'H']",
+   "district": "D"
+  },
+  {
+   "code": "graph.neighbour",
+   "msg": "C（河谷东岸）可步入相邻城区 ['B', 'D']",
+   "district": "C"
+  },
+  {
+   "code": "graph.loop",
+   "msg": "拆掉石桥后 A、B 仍连通：存在经上游人行桥的跨区闭环"
+  },
+  {
+   "code": "graph.cycles",
+   "msg": "路网独立环数 9（越多越容易绕楼回到起点）"
+  },
+  {
+   "code": "landmark.level",
+   "msg": "building.station 落在同一标高 0.0",
+   "landmark": "building.station"
+  },
+  {
+   "code": "landmark.level",
+   "msg": "building.market 落在同一标高 0.0",
+   "landmark": "building.market"
+  },
+  {
+   "code": "landmark.level",
+   "msg": "building.market.west 落在同一标高 0.0",
+   "landmark": "building.market.west"
+  },
+  {
+   "code": "landmark.level",
+   "msg": "building.platform 落在同一标高 4.5",
+   "landmark": "building.platform"
+  },
+  {
+   "code": "landmark.line_level",
+   "msg": "rail.line 全线落在 y=4.5",
+   "landmark": "rail.line"
+  },
+  {
+   "code": "bridge.clearance",
+   "msg": "bridge.stone 桥下净空 5.1 米，跨度 17.0 米",
+   "landmark": "bridge.stone"
+  },
+  {
+   "code": "bridge.abutment",
+   "msg": "bridge.stone 桥头 A.bridgehead 标高 0.0 接 A.station.apron.e, A.quay.a, A.river.a",
+   "landmark": "bridge.stone"
+  },
+  {
+   "code": "bridge.abutment",
+   "msg": "bridge.stone 桥头 B.bridgehead 标高 0.0 接 B.crossing.a",
+   "landmark": "bridge.stone"
+  },
+  {
+   "code": "bridge.clearance",
+   "msg": "bridge.upper 桥下净空 4.2 米，跨度 21.0 米",
+   "landmark": "bridge.upper"
+  },
+  {
+   "code": "bridge.abutment",
+   "msg": "bridge.upper 桥头 bridge.upper.w 标高 1.75 接 D.lane.a",
+   "landmark": "bridge.upper"
+  },
+  {
+   "code": "bridge.abutment",
+   "msg": "bridge.upper 桥头 C.4 标高 1.75 接 C.lane.b",
+   "landmark": "bridge.upper"
+  },
+  {
+   "code": "landmark.level",
+   "msg": "skyline.pavilion 落在同一标高 16.0",
+   "landmark": "skyline.pavilion"
+  },
+  {
+   "code": "lots.height_limit",
+   "msg": "拱廊视廊限高：8 栋限高到 4.0 m"
+  },
+  {
+   "code": "lots.count",
+   "msg": "生成 108 栋简化房屋：{'A': 24, 'B': 24, 'C': 16, 'D': 7, 'H': 35, 'L': 2}"
+  },
+  {
+   "code": "section.link",
+   "msg": "S1 H.temple(+16.0) ↔ H.t4(+13.5) 由 H.stair.temple 连接"
+  },
+  {
+   "code": "section.link",
+   "msg": "S1 H.t4(+13.5) ↔ H.t3(+11.0) 由 H.stair.main.3, H.stair.side.34 连接"
+  },
+  {
+   "code": "section.link",
+   "msg": "S1 H.t3(+11.0) ↔ H.t2(+8.5) 由 H.stair.main.2, H.stair.side.23 连接"
+  },
+  {
+   "code": "section.link",
+   "msg": "S1 H.t2(+8.5) ↔ H.t1(+6.0) 由 H.stair.main.1, H.stair.side.12 连接"
+  },
+  {
+   "code": "section.link",
+   "msg": "S1 H.t1(+6.0) ↔ A.rail_terrace(+4.5) 由 A.terrace.hill 连接"
+  },
+  {
+   "code": "section.link",
+   "msg": "S1 A.rail_terrace(+4.5) ↔ A.lowtown(+0.0) 由 A.terrace.stair 连接"
+  }
+ ],
+ "district_adjacency": {
+  "A–B": [
+   "bridge.stone.east",
+   "bridge.stone.west"
+  ],
+  "A–D": [
+   "AD.link"
+  ],
+  "A–H": [
+   "A.back.hill",
+   "A.terrace.hill"
+  ],
+  "B–C": [
+   "BC.link"
+  ],
+  "B–L": [
+   "BL.path"
+  ],
+  "C–D": [
+   "bridge.upper"
+  ],
+  "D–H": [
+   "DH.stair"
+  ]
+ },
+ "independent_cycles": 9,
+ "sections": [
+  {
+   "id": "S1",
+   "title": "山坡—铁路站台—市场—码头水面",
+   "breaks": [
+    {
+     "s": 2.0,
+     "at": [
+      -50.0,
+      -70.0
+     ],
+     "upper": "H.temple",
+     "lower": "H.woods",
+     "high": 16.0,
+     "low": 15.0,
+     "drop": 1.0,
+     "kind": "挡土墙",
+     "connected_by": "背景（不可达一侧）"
+    },
+    {
+     "s": 15.0,
+     "at": [
+      -50.0,
+      -57.0
+     ],
+     "upper": "H.temple",
+     "lower": "H.t4",
+     "high": 16.0,
+     "low": 13.5,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.temple"
+     ]
+    },
+    {
+     "s": 23.0,
+     "at": [
+      -50.0,
+      -49.0
+     ],
+     "upper": "H.t4",
+     "lower": "H.t3",
+     "high": 13.5,
+     "low": 11.0,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.main.3",
+      "H.stair.side.34"
+     ]
+    },
+    {
+     "s": 31.0,
+     "at": [
+      -50.0,
+      -41.0
+     ],
+     "upper": "H.t3",
+     "lower": "H.t2",
+     "high": 11.0,
+     "low": 8.5,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.main.2",
+      "H.stair.side.23"
+     ]
+    },
+    {
+     "s": 39.0,
+     "at": [
+      -50.0,
+      -33.0
+     ],
+     "upper": "H.t2",
+     "lower": "H.t1",
+     "high": 8.5,
+     "low": 6.0,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.main.1",
+      "H.stair.side.12"
+     ]
+    },
+    {
+     "s": 47.0,
+     "at": [
+      -50.0,
+      -25.0
+     ],
+     "upper": "H.t1",
+     "lower": "A.rail_terrace",
+     "high": 6.0,
+     "low": 4.5,
+     "drop": 1.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "A.terrace.hill"
+     ]
+    },
+    {
+     "s": 77.6,
+     "at": [
+      -50.0,
+      5.6
+     ],
+     "upper": "A.rail_terrace",
+     "lower": "A.lowtown",
+     "high": 4.5,
+     "low": 0.0,
+     "drop": 4.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "A.terrace.stair"
+     ]
+    },
+    {
+     "s": 108.9,
+     "at": [
+      -50.0,
+      36.9
+     ],
+     "upper": "A.lowtown",
+     "lower": null,
+     "high": 0.0,
+     "low": -3.5,
+     "drop": 3.5,
+     "kind": "岸壁",
+     "connected_by": [
+      "A.quay.steps"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "两岸街口—石桥桥面",
+   "breaks": [
+    {
+     "s": 18.0,
+     "at": [
+      -8.0,
+      0.0
+     ],
+     "upper": "A.lowtown",
+     "lower": null,
+     "high": 0.0,
+     "low": -3.5,
+     "drop": 3.5,
+     "kind": "岸壁",
+     "connected_by": [
+      "bridge.stone.west"
+     ]
+    },
+    {
+     "s": 34.0,
+     "at": [
+      8.0,
+      0.0
+     ],
+     "upper": "B.bank",
+     "lower": null,
+     "high": 0.0,
+     "low": -3.5,
+     "drop": 3.5,
+     "kind": "岸壁",
+     "connected_by": [
+      "bridge.stone.east"
+     ]
+    }
+   ]
+  }
+ ],
+ "camera": {
+  "current": {
+   "eye": [
+    -57.534,
+    18,
+    67
+   ],
+   "target": [
+    -30.3718,
+    2.6658,
+    9.973
+   ],
+   "fov": 44.874,
+   "rms_fit_px": 88.8
+  },
+  "fitted": {
+   "eye": [
+    -70.33,
+    32.136,
+    98.589
+   ],
+   "target": [
+    -30.682,
+    3.381,
+    9.599
+   ],
+   "fov": 32.271,
+   "rms_fit_px": 21.6,
+   "note": "只作提议；采纳前需与 V1 总览渲染对照，再写入 layout.json。"
+  },
+  "anchors": [
+   {
+    "object": "building.station",
+    "name": "钟楼顶",
+    "world": [
+     -29,
+     14.35,
+     -8.6
+    ],
+    "pixel": [
+     676,
+     280
+    ],
+    "fit": true,
+    "err_current_px": 17.1,
+    "err_fitted_px": 5.4
+   },
+   {
+    "object": "building.station",
+    "name": "钟楼脚（广场）",
+    "world": [
+     -29,
+     0,
+     -6.5
+    ],
+    "pixel": [
+     683,
+     490
+    ],
+    "fit": true,
+    "err_current_px": 7.5,
+    "err_fitted_px": 10.7
+   },
+   {
+    "object": "building.station",
+    "name": "站房东端地面",
+    "world": [
+     -10.5,
+     0,
+     -7.1
+    ],
+    "pixel": [
+     960,
+     480
+    ],
+    "fit": true,
+    "err_current_px": 45.5,
+    "err_fitted_px": 31.7
+   },
+   {
+    "object": "building.market",
+    "name": "市场东端檐口",
+    "world": [
+     -42.907,
+     3.6,
+     30.288
+    ],
+    "pixel": [
+     700,
+     655
+    ],
+    "fit": true,
+    "err_current_px": 9.4,
+    "err_fitted_px": 7.6
+   },
+   {
+    "object": "building.platform",
+    "name": "雨棚屋脊中段",
+    "world": [
+     -48,
+     7.85,
+     -3
+    ],
+    "pixel": [
+     470,
+     440
+    ],
+    "fit": false,
+    "err_current_px": 102.4,
+    "err_fitted_px": 60.5
+   },
+   {
+    "object": "rail.line",
+    "name": "列车车身中段",
+    "world": [
+     -51,
+     6.7,
+     2.4
+    ],
+    "pixel": [
+     400,
+     505
+    ],
+    "fit": false,
+    "err_current_px": 92.6,
+    "err_fitted_px": 44.3
+   },
+   {
+    "object": "bridge.stone",
+    "name": "桥顶桥面",
+    "world": [
+     0,
+     2.4,
+     0
+    ],
+    "pixel": [
+     1100,
+     428
+    ],
+    "fit": true,
+    "err_current_px": 13.1,
+    "err_fitted_px": 20.2
+   },
+   {
+    "object": "bridge.stone",
+    "name": "西桥头",
+    "world": [
+     -8.5,
+     0,
+     0
+    ],
+    "pixel": [
+     998,
+     472
+    ],
+    "fit": true,
+    "err_current_px": 14.0,
+    "err_fitted_px": 18.0
+   },
+   {
+    "object": "bridge.stone",
+    "name": "东桥头",
+    "world": [
+     8.5,
+     0,
+     0
+    ],
+    "pixel": [
+     1222,
+     466
+    ],
+    "fit": true,
+    "err_current_px": 32.5,
+    "err_fitted_px": 9.6
+   },
+   {
+    "object": "skyline.lighthouse",
+    "name": "灯塔脚",
+    "world": [
+     -10,
+     3.5,
+     40
+    ],
+    "pixel": [
+     1455,
+     600
+    ],
+    "fit": true,
+    "err_current_px": 139.4,
+    "err_fitted_px": 33.3
+   },
+   {
+    "object": "skyline.lighthouse",
+    "name": "灯室顶",
+    "world": [
+     -10,
+     13.5,
+     40
+    ],
+    "pixel": [
+     1450,
+     450
+    ],
+    "fit": true,
+    "err_current_px": 218.0,
+    "err_fitted_px": 32.4
+   },
+   {
+    "object": "skyline.pavilion",
+    "name": "寺院正殿屋脊",
+    "world": [
+     -50,
+     22,
+     -65
+    ],
+    "pixel": [
+     220,
+     150
+    ],
+    "fit": false,
+    "err_current_px": 29.1,
+    "err_fitted_px": 39.1
+   },
+   {
+    "object": "skyline.dome",
+    "name": "穹顶",
+    "world": [
+     57.8,
+     18.8,
+     -80
+    ],
+    "pixel": [
+     1140,
+     100
+    ],
+    "fit": false,
+    "err_current_px": 135.5,
+    "err_fitted_px": 6.8
+   },
+   {
+    "object": "background.waterfall",
+    "name": "瀑布顶",
+    "world": [
+     -2,
+     9.7,
+     -110
+    ],
+    "pixel": [
+     580,
+     175
+    ],
+    "fit": false,
+    "err_current_px": 95.2,
+    "err_fitted_px": 7.5
+   }
+  ]
+ },
+ "layout_impact": {
+  "summary": "A 区 2 项；C 区 16 项；D 区 16 项",
+  "items": [
+   {
+    "kind": "plot",
+    "id": "building.platform",
+    "layout_district": "A",
+    "at": [
+     -49,
+     -8
+    ],
+    "plan_zone": "A.rail_terrace",
+    "change": "标高 0 → +4.50"
+   },
+   {
+    "kind": "street_point",
+    "id": "A.station.apron[1]",
+    "layout_district": "A",
+    "at": [
+     -8,
+     0
+    ],
+    "plan_zone": null,
+    "change": "总图中为水面"
+   },
+   {
+    "kind": "plot",
+    "id": "C.home.1",
+    "layout_district": "C",
+    "at": [
+     17,
+     -58
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.65"
+   },
+   {
+    "kind": "plot",
+    "id": "C.home.2",
+    "layout_district": "C",
+    "at": [
+     27,
+     -59
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.70"
+   },
+   {
+    "kind": "plot",
+    "id": "C.home.3",
+    "layout_district": "C",
+    "at": [
+     36,
+     -57
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.60"
+   },
+   {
+    "kind": "plot",
+    "id": "C.home.4",
+    "layout_district": "C",
+    "at": [
+     19,
+     -39
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +0.70"
+   },
+   {
+    "kind": "plot",
+    "id": "C.home.5",
+    "layout_district": "C",
+    "at": [
+     37,
+     -39
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +0.70"
+   },
+   {
+    "kind": "plot",
+    "id": "C.home.6",
+    "layout_district": "C",
+    "at": [
+     31,
+     -32
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +0.35"
+   },
+   {
+    "kind": "plot",
+    "id": "C.home.7",
+    "layout_district": "C",
+    "at": [
+     22,
+     -69
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +2.20"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.crossing[0]",
+    "layout_district": "C",
+    "at": [
+     8,
+     -49
+    ],
+    "plan_zone": null,
+    "change": "总图中为水面"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.crossing[1]",
+    "layout_district": "C",
+    "at": [
+     42,
+     -49
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.20"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.court[0]",
+    "layout_district": "C",
+    "at": [
+     29,
+     -49
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.20"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.court[1]",
+    "layout_district": "C",
+    "at": [
+     29,
+     -36
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +0.55"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.lane[0]",
+    "layout_district": "C",
+    "at": [
+     39,
+     -49
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.20"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.lane[1]",
+    "layout_district": "C",
+    "at": [
+     42,
+     -45
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.00"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.lane[2]",
+    "layout_district": "C",
+    "at": [
+     42,
+     -32
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +0.35"
+   },
+   {
+    "kind": "street_point",
+    "id": "C.lane[3]",
+    "layout_district": "C",
+    "at": [
+     36,
+     -29
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +0.20"
+   },
+   {
+    "kind": "interaction",
+    "id": "city.C.slip",
+    "layout_district": "C",
+    "at": [
+     22,
+     -52
+    ],
+    "plan_zone": "C.valley",
+    "change": "标高 0 → +1.35"
+   },
+   {
+    "kind": "plot",
+    "id": "D.home.1",
+    "layout_district": "D",
+    "at": [
+     -17,
+     -58
+    ],
+    "plan_zone": "D.valley",
+    "change": "标高 0 → +1.65"
+   },
+   {
+    "kind": "plot",
+    "id": "D.home.2",
+    "layout_district": "D",
+    "at": [
+     -27,
+     -59
+    ],
+    "plan_zone": "H.woods",
+    "change": "标高 0 → +15.00；城区 D → H；落在不可达背景"
+   },
+   {
+    "kind": "plot",
+    "id": "D.home.3",
+    "layout_district": "D",
+    "at": [
+     -36,
+     -57
+    ],
+    "plan_zone": "H.t4",
+    "change": "标高 0 → +13.50；城区 D → H"
+   },
+   {
+    "kind": "plot",
+    "id": "D.home.4",
+    "layout_district": "D",
+    "at": [
+     -19,
+     -39
+    ],
+    "plan_zone": "D.valley",
+    "change": "标高 0 → +0.70"
+   },
+   {
+    "kind": "plot",
+    "id": "D.home.5",
+    "layout_district": "D",
+    "at": [
+     -37,
+     -39
+    ],
+    "plan_zone": "H.t2",
+    "change": "标高 0 → +8.50；城区 D → H"
+   },
+   {
+    "kind": "plot",
+    "id": "D.home.6",
+    "layout_district": "D",
+    "at": [
+     -31,
+     -32
+    ],
+    "plan_zone": "H.t1",
+    "change": "标高 0 → +6.00；城区 D → H"
+   },
+   {
+    "kind": "plot",
+    "id": "D.home.7",
+    "layout_district": "D",
+    "at": [
+     -22,
+     -69
+    ],
+    "plan_zone": "H.woods",
+    "change": "标高 0 → +15.00；城区 D → H；落在不可达背景"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.crossing[0]",
+    "layout_district": "D",
+    "at": [
+     -8,
+     -49
+    ],
+    "plan_zone": "D.valley",
+    "change": "标高 0 → +1.20"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.crossing[1]",
+    "layout_district": "D",
+    "at": [
+     -42,
+     -49
+    ],
+    "plan_zone": "H.t3",
+    "change": "标高 0 → +11.00；城区 D → H"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.court[0]",
+    "layout_district": "D",
+    "at": [
+     -29,
+     -49
+    ],
+    "plan_zone": "H.t3",
+    "change": "标高 0 → +11.00；城区 D → H"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.court[1]",
+    "layout_district": "D",
+    "at": [
+     -29,
+     -36
+    ],
+    "plan_zone": "H.t2",
+    "change": "标高 0 → +8.50；城区 D → H"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.lane[0]",
+    "layout_district": "D",
+    "at": [
+     -39,
+     -49
+    ],
+    "plan_zone": "H.t3",
+    "change": "标高 0 → +11.00；城区 D → H"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.lane[1]",
+    "layout_district": "D",
+    "at": [
+     -42,
+     -45
+    ],
+    "plan_zone": "H.t3",
+    "change": "标高 0 → +11.00；城区 D → H"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.lane[2]",
+    "layout_district": "D",
+    "at": [
+     -42,
+     -32
+    ],
+    "plan_zone": "H.t1",
+    "change": "标高 0 → +6.00；城区 D → H"
+   },
+   {
+    "kind": "street_point",
+    "id": "D.lane[3]",
+    "layout_district": "D",
+    "at": [
+     -36,
+     -29
+    ],
+    "plan_zone": "H.t1",
+    "change": "标高 0 → +6.00；城区 D → H"
+   },
+   {
+    "kind": "interaction",
+    "id": "city.D.slip",
+    "layout_district": "D",
+    "at": [
+     -22,
+     -52
+    ],
+    "plan_zone": "H.t4",
+    "change": "标高 0 → +13.50；城区 D → H"
+   }
+  ]
+ }
+}

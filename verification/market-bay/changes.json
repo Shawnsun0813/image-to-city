@@ -1,0 +1,40 @@
+{
+  "changed": [
+    "art/geometry.gd",
+    "art/waterfront.gd",
+    "art/waterfront_wash.gdshader",
+    "city.ps1",
+    "export_presets.cfg",
+    "runtime/harbor.gd",
+    "runtime/harbor_light.gd",
+    "runtime/route_test.gd",
+    "tools/benchmark.ps1",
+    "tools/generate.gd",
+    "waterfront/A.tscn",
+    "waterfront/B.tscn",
+    "waterfront/C.tscn",
+    "waterfront/D.tscn",
+    "waterfront/common.tscn",
+    "waterfront/generation.json"
+  ],
+  "added": [
+    "art/market_bay.gd",
+    "art/market_bay.gd.uid",
+    "art/market_grain.png",
+    "art/market_grain.png.import",
+    "art/market_pigment.gdshader",
+    "art/market_pigment.gdshader.uid",
+    "art/market_view.gd",
+    "art/market_view.gd.uid",
+    "tools/bake-market-grain.py",
+    "tools/market-plates.py",
+    "tools/market_capture.gd",
+    "tools/market_capture.gd.uid"
+  ],
+  "other": [
+    "README.md",
+    "verification/market-bay"
+  ],
+  "exe_sha256": "78ccc576e8f8bffd7ef6ad6f36ebd72a41e609a1052225a55b3407c96ea84065",
+  "pck_sha256": "5c7a7e59b3e19f8d070e1ae64117f5055cb6b92707296f7709101dc517134576"
+}

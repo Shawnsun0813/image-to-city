@@ -1,0 +1,19 @@
+{
+  "art_sha256": "823d55957a098cad692d0df4d5e0926bbe52bea2ff480957ba8b4da4656a6680",
+  "art_version": "art-4",
+  "boats": 4,
+  "bridges": 2,
+  "colliders": 353,
+  "draw_meshes": 40,
+  "generator_sha256": "b78e02ec0cfb57372a74b8008879a2741be329b7b2581db64d3c74e4a61f8e88",
+  "landmarks": 7,
+  "lots": 97,
+  "masterplan": "masterplan-1",
+  "masterplan_sha256": "507b0e73f81564d8165dfb6a143f6ce0e9fa3522a892cbce12974fcd660acf8b",
+  "projection_mode": "ids",
+  "road_edges": 54,
+  "shophouses": 11,
+  "stairs": 12,
+  "terrain_zones": 15,
+  "trees": 246
+}

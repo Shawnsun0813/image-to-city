@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>檐下鱼市 · 样板审片</title>
+<style>
+:root{background:#f6f2e8;color:#253d3e;font:16px/1.6 "Microsoft YaHei",sans-serif}body{max-width:1460px;margin:auto;padding:2rem 4vw 4rem}h1,h2{font-family:Georgia,"SimSun",serif;line-height:1.3}h1{font-size:clamp(36px,5vw,66px);margin:.3em 0}h2{font-size:clamp(22px,3vw,36px);margin-top:1.7em}img,video{display:block;max-width:100%;height:auto}figure{margin:0;min-width:0}figcaption{padding:.5em 0}a{color:#275a61;text-underline-offset:3px}nav{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1em 0}p{max-width:80ch}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1em}header{border-bottom:1px solid #adb4ab;padding-bottom:1em}video{width:min(100%,1080px)}@media(max-width:740px){.pair{grid-template-columns:1fr}}
+</style><header><h1>檐下鱼市</h1><p>两轮独立审核后仍需返修。当前样板可从外檐走到木栈、回看柜台，再去车站领票。点击图片可查原尺寸。</p>
+<nav><a href="#eye">市场眼高</a><a href="#film">侧移回望</a><a href="#detail">局部与色样</a><a href="#overview">总览</a><a href="report.md">审核与实测记录</a></nav></header>
+<h2 id="eye">市场外檐 · 1.60 米</h2><div class="pair">
+<figure><a href="../../harbor-five-views/03-fish-market.png"><img src="../../harbor-five-views/03-fish-market.png" alt="鱼市眼高参考原画"></a><figcaption>鱼市原画 · 同向视角依据</figcaption></figure>
+<figure><a href="delivery/MarketEye.png"><img src="delivery/MarketEye.png" alt="有木构鱼摊、岸阶、近船和桥拱的游戏画面"></a><figcaption>交付版 · 实机，1080 × 720</figcaption></figure></div>
+<nav><a href="delivery/MarketEye-comparison.jpg">同机位修改前／后</a><a href="review1/MarketEye.png">第一轮实机</a><a href="delivery/values.png">去色明暗</a><a href="delivery/locked-cameras.json">双机位参数</a></nav>
+<h2 id="film">走向石阶，转身看棚内</h2><video controls preload="metadata" playsinline poster="delivery/MarketEye.png" src="delivery/fish-market-walk.mp4"></video>
+<nav><a href="delivery/movement.jpg">连续镜头选帧</a><a href="delivery/frame_024.jpg">第 24 帧吊秤</a><a href="delivery/frame_060.jpg">第 60 帧回望</a><a href="delivery/walk.json">逐帧机位与角色位置</a></nav>
+<h2 id="detail">原画局部与返修瓶颈</h2><figure><a href="delivery/fish-veto.jpg"><img loading="lazy" src="delivery/fish-veto.jpg" alt="原画、摊前和回望的鱼篮局部"></a><figcaption>独立审核意见集中在鱼头、腹线和尾柄，以及两尾鱼相压处的明暗。</figcaption></figure>
+<div class="pair"><figure><a href="delivery/tidal-pair.jpg"><img loading="lazy" src="delivery/tidal-pair.jpg" alt="原画与实机的石阶和湿线"></a><figcaption>岸石与系泊点</figcaption></figure>
+<figure><a href="delivery/moored-pair.jpg"><img loading="lazy" src="delivery/moored-pair.jpg" alt="原画与实机近船的舱和船舷"></a><figcaption>近船和驾驶舱</figcaption></figure></div>
+<figure><a href="delivery/five-materials.jpg"><img loading="lazy" src="delivery/five-materials.jpg" alt="木头、墙面、浅水、深水和远山原图与游戏色样"></a><figcaption>取样来自截取的像素。色卡用每个取样框的 sRGB 中位数。</figcaption></figure>
+<nav><a href="delivery/joinery-pair.jpg">梁柱局部</a><a href="reference-details.jpg">原画六处取样</a><a href="delivery/sample-regions.json">色样坐标</a></nav>
+<h2 id="overview">样板放回城中</h2><a href="delivery/Overview-comparison.jpg"><img loading="lazy" src="delivery/Overview-comparison.jpg" alt="同一总览机位的本轮前后对比"></a><nav><a href="baseline/Overview.png">基线</a><a href="delivery/Overview.png">交付帧</a><a href="baseline/registration.json">基线与上一版逐像素验证</a></nav></html>

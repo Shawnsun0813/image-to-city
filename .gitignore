@@ -1,0 +1,15 @@
+.local/
+.godot/
+*.tmp
+*.import
+*.uid
+.playwright-mcp/
+
+# 大文件 / 可重新生成的产物（git 只管源文件与报告文字）
+docs/references/*.pdf
+*.mp4
+*.exe
+*.glb
+verification/**/*.png
+verification/**/*.jpg
+verification/**/*.webp

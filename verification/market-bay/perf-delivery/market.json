@@ -1,0 +1,118 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Started under the auction eaves",
+			"pass": true
+		},
+		{
+			"check": "Reached top of the stone stair",
+			"pass": true
+		},
+		{
+			"check": "Reached lower timber landing",
+			"pass": true
+		},
+		{
+			"check": "Reached climbed back to the stall",
+			"pass": true
+		},
+		{
+			"check": "Reached clear end of market counter",
+			"pass": true
+		},
+		{
+			"check": "Reached clear end of market counter",
+			"pass": true
+		},
+		{
+			"check": "Reached station approach 10",
+			"pass": true
+		},
+		{
+			"check": "Reached station approach 11",
+			"pass": true
+		},
+		{
+			"check": "Reached station approach 12",
+			"pass": true
+		},
+		{
+			"check": "Reached station approach 13",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Station ticket saved after returning from the fish landing",
+			"pass": true
+		}
+	],
+	"claimed": {
+		"city.station.ticket": "ticket"
+	},
+	"errors": [],
+	"final_inventory": {
+		"ticket": 1
+	},
+	"gate_states": {
+
+	},
+	"initial_inventory": {
+
+	},
+	"performance": {
+		"adapter": "AMD Radeon(TM) Graphics",
+		"bay": {
+			"frames": 81,
+			"mean_fps": 6.51256752668203,
+			"p95_ms": 419.28,
+			"p99_ms": 587.896
+		},
+		"driver": "Windows",
+		"first_operable_engine_ms": 8794,
+		"first_physics_engine_ms": 8380,
+		"first_rendered_engine_ms": 8794,
+		"frames": 157,
+		"max_stream_work_ms": 0.0,
+		"mean_fps": 5.46609458126199,
+		"p95_ms": 499.303,
+		"p99_ms": 616.295,
+		"peak_engine_static_bytes": 0,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 0,
+		"stationary_bridge_p95_ms": 0.0,
+		"stationary_bridge_p99_ms": 0.0,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 0.0
+	},
+	"status": "passed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 8367,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 232.217
+		}
+	],
+	"walked_m": 61.7147767432034
+}

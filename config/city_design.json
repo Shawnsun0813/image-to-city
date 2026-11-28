@@ -1,0 +1,265 @@
+{
+  "schema_version": 1,
+  "city_id": "watercolor.harbor",
+  "layout": "res://config/layout.json",
+  "coordinates": "引擎单位按米解读，Y 向上，A 在负 X、B 在正 X。东西岸是项目内部命名；图像没有地理方位和尺度标定。",
+  "landmarks": [
+    {
+      "id": "building.station",
+      "scope": "A",
+      "title": "钟楼车站",
+      "provenance": "图中可见",
+      "sources": [
+        "overview.harbor",
+        "station.square",
+        "station.platform",
+        "hill.temple"
+      ],
+      "basis": "钟面、相邻大拱窗、列车与临水广场组合足以跨视角认定；采用站前图的砖色、暗瓦与方钟楼。"
+    },
+    {
+      "id": "building.market",
+      "scope": "A",
+      "title": "滨水市场厅",
+      "provenance": "图中可见",
+      "sources": [
+        "overview.harbor",
+        "quay.market",
+        "bridge.return"
+      ],
+      "basis": "处在车站同岸、近水柱列和开放摊面的木厅；侧面长度按共享地标与遮挡估计。"
+    },
+    {
+      "id": "bridge.stone",
+      "scope": "shared",
+      "title": "石桥",
+      "provenance": "图中可见",
+      "sources": [
+        "overview.harbor",
+        "quay.market",
+        "bridge.return"
+      ],
+      "basis": "车站右后水道的白石拱及桥上望回市场的石栏互证；未测桥跨、坡度。"
+    },
+    {
+      "id": "skyline.lighthouse",
+      "scope": "shared",
+      "title": "灯塔",
+      "provenance": "图中可见",
+      "sources": [
+        "overview.harbor",
+        "hill.temple",
+        "bridge.return"
+      ],
+      "basis": "红白条纹、小灯室和临海礁石同现，从桥上看移到左侧。"
+    },
+    {
+      "id": "skyline.pavilion",
+      "scope": "shared",
+      "title": "山坡楼阁",
+      "provenance": "跨图推断",
+      "sources": [
+        "overview.harbor",
+        "hill.temple"
+      ],
+      "basis": "总览左上林梢出檐，庭廊反向可看见车站；不能精确确定与庭廊是否同一栋。"
+    },
+    {
+      "id": "skyline.dome",
+      "scope": "shared",
+      "title": "远山穹顶",
+      "provenance": "图中可见",
+      "sources": [
+        "overview.harbor",
+        "quay.market"
+      ],
+      "basis": "白色小穹顶在远山脊线右段，采用轮廓近似。"
+    }
+  ],
+  "spatial_relations": [
+    {
+      "a": "building.station",
+      "b": "building.market",
+      "provenance": "跨图推断",
+      "relation": "同岸，市场低于钟楼且贴近码头，站台沿岸线大致延伸。",
+      "sources": [
+        "overview.harbor",
+        "quay.market",
+        "station.platform"
+      ]
+    },
+    {
+      "a": "bridge.stone",
+      "b": "building.station",
+      "provenance": "跨图推断",
+      "relation": "总览以车站右后侧桥接两岸；保留连续滨水通行面。",
+      "sources": [
+        "overview.harbor",
+        "bridge.return"
+      ]
+    },
+    {
+      "a": "B",
+      "b": "bridge.stone",
+      "provenance": "新增设计",
+      "relation": "由桥接入对岸住宅巷，B 地块、入口和岸线禁建区采用生成配置。",
+      "sources": []
+    }
+  ],
+  "gameplay_additions": [
+    {
+      "feature": "站前可绕行环路的背面段",
+      "provenance": "新增设计"
+    },
+    {
+      "feature": "售票机、市场凭条摊位及领取规则",
+      "provenance": "新增设计"
+    },
+    {
+      "feature": "住宅巷具体拓扑、院门及门扇碰撞",
+      "provenance": "新增设计"
+    },
+    {
+      "feature": "持续 ID、操作距离、角色尺度和街道宽度",
+      "provenance": "新增设计"
+    }
+  ],
+  "unknown_regions": [
+    "站房室内、码头背街、市场后墙",
+    "住宅巷背面、院内与滨水地块进深",
+    "桥墩水下基础、全城道路的精确朝向和坡度"
+  ],
+  "landmark_parameters": {
+    "building.station": {
+      "windows": 3
+    },
+    "building.market": {
+      "windows": 5
+    },
+    "bridge.stone": {
+      "arches": 1
+    }
+  },
+  "parameter_basis": [
+    {
+      "object": "building.station",
+      "parameter": "windows",
+      "provenance": "新增设计",
+      "source": "station.square",
+      "reason": "立面有成组侧窗；三开间为可编辑简化值。"
+    },
+    {
+      "object": "building.market",
+      "parameter": "windows",
+      "provenance": "新增设计",
+      "source": "quay.market",
+      "reason": "以重复木柱划分摊间；有遮挡，五个开间为可编辑简化值。"
+    },
+    {
+      "object": "bridge.stone",
+      "parameter": "arches",
+      "provenance": "跨图推断",
+      "source": "overview.harbor",
+      "reason": "可见主要水拱；一孔为样板桥取值，远端桥台有遮挡。"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "station.shell",
+      "subject": "楼顶、外墙与钟楼相对位置",
+      "sources": [
+        "station.square",
+        "overview.west",
+        "bridge.return"
+      ],
+      "decision": "采用主览与站前图的砖色和暗色屋顶。钟楼按站前图放在拱窗左侧，反向机位允许左右翻转。",
+      "affected": [
+        "A 主站房立面"
+      ],
+      "risk": "局部美术"
+    },
+    {
+      "id": "market.roof",
+      "subject": "市场顶由灰变红、柱间距改变",
+      "sources": [
+        "overview.harbor",
+        "overview.west",
+        "quay.market"
+      ],
+      "decision": "用主览灰瓦维持画面色块，采用鱼市近景柱梁细节。",
+      "affected": [
+        "A 市场屋面"
+      ],
+      "risk": "局部美术"
+    },
+    {
+      "id": "bridge.alignment",
+      "subject": "桥距与塔窗的投影关系在不同画面变化，近石栏有多孔",
+      "sources": [
+        "overview.harbor",
+        "bridge.return",
+        "station.platform"
+      ],
+      "decision": "按总览确定车站相邻的过河方向；桥上图只约束回望时的岸线和栏板关系，不把栏孔计为河拱。",
+      "affected": [
+        "两岸连接线",
+        "桥头路口"
+      ],
+      "risk": "未定标的主路，保留稳定端点"
+    },
+    {
+      "id": "coast.geometry",
+      "subject": "西侧两张总览相近，但浅滩、船和岸宽变化",
+      "sources": [
+        "overview.harbor",
+        "overview.unnamed"
+      ],
+      "decision": "维持主览港湾与灯塔关系，第二张只补材质；沿岸步行净宽由玩法设定。",
+      "affected": [
+        "岸线轮廓"
+      ],
+      "risk": "局部场景"
+    }
+  ],
+  "cameras": [
+    {
+      "id": "overview",
+      "source": "overview.harbor",
+      "match": "市场在左前，钟楼居中，桥与灯塔在右方；比较前中远层次。"
+    },
+    {
+      "id": "bridge",
+      "source": "bridge.return",
+      "match": "石栏近、钟楼在远岸、市场与站房同岸；机位不作像素配准。"
+    },
+    {
+      "id": "corner",
+      "source": null,
+      "match": "缺乏 1–2 米连续绕角原图；检验侧厚、笔触是否游移和碰撞。"
+    },
+    {
+      "id": "holdout",
+      "source": "holdout.east",
+      "match": "仅用于验证。预期图上市场、钟楼、桥、灯塔由左到右，灯塔最大且近，水面占下半部。",
+      "annotated_normalized_centers": {
+        "market": [
+          0.16,
+          0.48
+        ],
+        "clock": [
+          0.406,
+          0.296
+        ],
+        "bridge": [
+          0.71,
+          0.44
+        ],
+        "lighthouse": [
+          0.965,
+          0.36
+        ]
+      }
+    }
+  ],
+  "requested_additional_view": "站在 B 区桥台面向钟楼，画面同时收进桥台、B 侧住宅巷口与车站入口；再补住宅巷墙外 1–2 米绕侧角的画面，可分辨背面与门扇净空。"
+}

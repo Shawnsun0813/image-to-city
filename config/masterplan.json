@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "id": "watercolor.harbor.masterplan",
+  "stage": "2 · 整城总图与剖面",
+  "version": "masterplan-1",
+  "units": "米。x 东西（A 在负 x，B 在正 x），z 南北（+z 朝原画机位/前景，-z 朝山与上游），y 向上。y=0 = A 区码头与市场地面，即现有场景地面。",
+  "main_image": "harbor-five-views/01-harbor.png",
+  "provenance_legend": {
+    "原画可见": "主画里直接看得见的形体或关系",
+    "根据原画推断": "主画透视、遮挡、补充图共同推出，有估计误差",
+    "新增设计": "原画看不见，由设计补全；可自由修改"
+  },
+  "limits": {
+    "grade": { "street": 0.10, "path": 0.15, "ramp": 0.125, "stair": 0.62, "bridge": 0.30 },
+    "seam_step": 0.2,
+    "node_tolerance": 0.05,
+    "min_bridge_clearance": 3.0,
+    "sample_step": 0.5
+  },
+  "water": {
+    "level": -3.5,
+    "upstream": { "z": -75, "level": -3.0 },
+    "provenance": "根据原画推断",
+    "note": "码头面高出水面约 3.5 米，沿用现有场景；上游水面缓升。"
+  },
+  "districts": [
+    {
+      "id": "A", "title": "车站与滨水市场", "workflow_areas": ["市场", "车站", "河口西岸"],
+      "reachable": true, "provenance": "原画可见", "layout_district": "A",
+      "polygon": [[-76,-25],[-14,-25],[-11,-18],[-8,-8],[-8,2],[-11,9],[-17,16],[-22,21],[-29,25],[-36,29],[-42,33],[-49,36],[-54,40],[-59,44],[-69,48],[-76,49]]
+    },
+    {
+      "id": "B", "title": "对岸住宅", "workflow_areas": ["河口东岸"],
+      "reachable": true, "provenance": "根据原画推断", "layout_district": "B",
+      "polygon": [[8,-12],[12,-26],[42,-26],[46,-16],[49,-7],[46,3],[50,12],[46,24],[16,25],[8,13]]
+    },
+    {
+      "id": "L", "title": "灯塔岬角", "workflow_areas": ["灯塔岬角"],
+      "reachable": true, "provenance": "根据原画推断", "layout_district": null,
+      "polygon": [[2,12],[8,10],[8,13],[16,25],[28,25],[20,34],[6,42],[-6,48],[-18,46],[-20,38],[-12,30],[-4,20]]
+    },
+    {
+      "id": "H", "title": "山坡老街与寺院", "workflow_areas": ["山坡老街"],
+      "reachable": true, "provenance": "根据原画推断", "layout_district": null,
+      "polygon": [[-76,-25],[-20,-25],[-20,-75],[-76,-75]]
+    },
+    {
+      "id": "D", "title": "河谷西岸", "workflow_areas": ["河谷"],
+      "reachable": true, "provenance": "新增设计", "layout_district": "D",
+      "polygon": [[-20,-25],[-14,-25],[-9,-30],[-6,-50],[0,-75],[-20,-75]]
+    },
+    {
+      "id": "C", "title": "河谷东岸", "workflow_areas": ["河谷"],
+      "reachable": true, "provenance": "新增设计", "layout_district": "C",
+      "polygon": [[12,-26],[42,-26],[46,-30],[50,-44],[45,-58],[42,-75],[19,-75],[13,-50]]
+    }
+  ],
+  "terrain": [
+    { "id": "BG.west", "district": "BG", "title": "西侧山地与前景岸（背景陆地）", "kind": "ramp", "from": { "at": [-76,0], "y": 4.0 }, "to": { "at": [-135,0], "y": 34.0 }, "walkable": false, "provenance": "根据原画推断",
+      "note": "原画左缘与左下角是连续陆地，不是外海", "polygon": [[-170,-170],[-76,-170],[-76,49],[-90,120],[-170,120]] },
+    { "id": "BG.north", "district": "BG", "title": "寺后与河谷西侧群山（背景）", "kind": "ramp", "from": { "at": [0,-75], "y": 17.0 }, "to": { "at": [0,-140], "y": 30.0 }, "walkable": false, "provenance": "根据原画推断",
+      "polygon": [[-170,-75],[-1,-75],[-4,-108],[30,-112],[30,-170],[-170,-170]] },
+    { "id": "BG.northeast", "district": "BG", "title": "河谷东侧与穹顶山（背景）", "kind": "ramp", "from": { "at": [0,-75], "y": 8.0 }, "to": { "at": [0,-130], "y": 20.0 }, "walkable": false, "provenance": "根据原画推断",
+      "note": "评审 20261126-1220：原画右上是外海，东侧只留穹顶所在的岬山", "polygon": [[19,-75],[42,-75],[64,-70],[76,-86],[70,-112],[52,-140],[30,-170],[30,-112],[6,-108]] },
+    { "id": "A.lowtown", "district": "A", "title": "码头、市场与站前广场", "kind": "flat", "y": 0.0, "walkable": true, "provenance": "原画可见", "polygon": "district" },
+    { "id": "A.rail_terrace", "district": "A", "title": "铁路站台台地", "kind": "flat", "y": 4.5, "walkable": true, "provenance": "根据原画推断",
+      "note": "原画中列车高于市场屋面，前缘是一排拱券挡土墙。",
+      "polygon": [[-76,-25],[-41,-25],[-41,-1],[-50,5.5],[-76,7.5]] },
+    { "id": "B.bank", "district": "B", "title": "对岸住宅地面", "kind": "flat", "y": 0.0, "walkable": true, "provenance": "根据原画推断", "polygon": "district" },
+    { "id": "L.cape", "district": "L", "title": "岬角坡地", "kind": "ramp", "from": { "at": [8,12], "y": 0.0 }, "to": { "at": [-10,38], "y": 3.5 }, "walkable": true, "provenance": "根据原画推断", "polygon": "district" },
+    { "id": "D.valley", "district": "D", "title": "西岸河谷缓坡", "kind": "ramp", "from": { "at": [0,-25], "y": 0.0 }, "to": { "at": [0,-75], "y": 2.5 }, "walkable": true, "provenance": "新增设计", "polygon": "district" },
+    { "id": "C.valley", "district": "C", "title": "东岸河谷缓坡", "kind": "ramp", "from": { "at": [0,-25], "y": 0.0 }, "to": { "at": [0,-75], "y": 2.5 }, "walkable": true, "provenance": "新增设计", "polygon": "district" },
+    { "id": "H.t1", "district": "H", "title": "老街一台", "kind": "flat", "y": 6.0, "walkable": true, "provenance": "根据原画推断", "polygon": [[-76,-25],[-20,-25],[-20,-33],[-76,-33]] },
+    { "id": "H.t2", "district": "H", "title": "老街二台", "kind": "flat", "y": 8.5, "walkable": true, "provenance": "根据原画推断", "polygon": [[-76,-33],[-20,-33],[-20,-41],[-76,-41]] },
+    { "id": "H.t3", "district": "H", "title": "老街三台", "kind": "flat", "y": 11.0, "walkable": true, "provenance": "根据原画推断", "polygon": [[-76,-41],[-20,-41],[-20,-49],[-76,-49]] },
+    { "id": "H.t4", "district": "H", "title": "老街四台", "kind": "flat", "y": 13.5, "walkable": true, "provenance": "根据原画推断", "polygon": [[-76,-49],[-20,-49],[-20,-57],[-76,-57]] },
+    { "id": "H.woods", "district": "H", "title": "寺后林地（背景）", "kind": "flat", "y": 15.0, "walkable": false, "provenance": "根据原画推断", "polygon": [[-76,-57],[-20,-57],[-20,-75],[-76,-75]] },
+    { "id": "H.temple", "district": "H", "title": "寺院台地", "kind": "flat", "y": 16.0, "walkable": true, "provenance": "根据原画推断", "polygon": [[-62,-57],[-38,-57],[-38,-70],[-62,-70]] }
+  ],
+  "nodes": [
+    { "id": "A.spawn", "at": [-23,0] },
+    { "id": "A.ticket", "at": [-24,-3] },
+    { "id": "A.bridgehead", "at": [-8.5,0] },
+    { "id": "A.apron.w", "at": [-40.5,0.5] },
+    { "id": "A.quay.1", "at": [-14,10] },
+    { "id": "A.quay.2", "at": [-21,17] },
+    { "id": "A.quay.3", "at": [-34,24.5] },
+    { "id": "A.quay.4", "at": [-48,33.9] },
+    { "id": "A.quay.5", "at": [-61,40] },
+    { "id": "A.landing", "at": [-47,38.6], "y": -1.5, "on": "structure", "note": "下水石阶底部木栈" },
+    { "id": "A.loop.1", "at": [-32,3] },
+    { "id": "A.loop.2", "at": [-43,19] },
+    { "id": "A.loop.3", "at": [-54,23.5] },
+    { "id": "A.loop.4", "at": [-60,29] },
+    { "id": "A.terrace.stair.lo", "at": [-69.3,14.8] },
+    { "id": "A.terrace.stair.hi", "at": [-70.2,5.6] },
+    { "id": "A.platform", "at": [-48,-3] },
+    { "id": "A.platform.w", "at": [-70,-4] },
+    { "id": "A.station.west", "at": [-41.5,-9] },
+    { "id": "A.terrace.n", "at": [-62,-21] },
+    { "id": "A.river.1", "at": [-12.6,-5.2] },
+    { "id": "A.river.2", "at": [-12.7,-15.6] },
+    { "id": "A.back.e", "at": [-13,-16.5] },
+    { "id": "A.back.stair", "at": [-22,-16.5] },
+    { "id": "A.back.w", "at": [-36,-16.5] },
+    { "id": "bridge.stone.crown", "at": [0,0], "y": 2.4, "on": "structure" },
+    { "id": "B.bridgehead", "at": [8.5,0] },
+    { "id": "B.cross.w", "at": [14,0] },
+    { "id": "B.stall", "at": [22,-3] },
+    { "id": "B.cross.mid", "at": [29,0] },
+    { "id": "B.cross.e", "at": [42,0] },
+    { "id": "B.court.n", "at": [29,13] },
+    { "id": "B.north", "at": [30,-20] },
+    { "id": "L.1", "at": [6,16] },
+    { "id": "L.2", "at": [-2,26] },
+    { "id": "L.3", "at": [-8,34] },
+    { "id": "L.lighthouse", "at": [-10,37] },
+    { "id": "C.2", "at": [30,-32] },
+    { "id": "C.3", "at": [22,-45] },
+    { "id": "C.4", "at": [16.5,-60] },
+    { "id": "bridge.upper.w", "at": [-4.5,-60] },
+    { "id": "D.1", "at": [-15.5,-27] },
+    { "id": "D.2", "at": [-11.5,-34.5] },
+    { "id": "D.3", "at": [-10,-45] },
+    { "id": "H.s1.e", "at": [-27,-26.5] },
+    { "id": "H.s1.stair", "at": [-21.5,-28] },
+    { "id": "H.s1.30", "at": [-30,-26.5] },
+    { "id": "H.s1.48", "at": [-48,-26.5] },
+    { "id": "H.s1.62", "at": [-62,-26.5] },
+    { "id": "H.s1.w", "at": [-70,-26.5] },
+    { "id": "H.s2.30", "at": [-30,-34.5] },
+    { "id": "H.s2.48", "at": [-48,-34.5] },
+    { "id": "H.s2.66", "at": [-66,-34.5] },
+    { "id": "H.s3.30", "at": [-30,-42.5] },
+    { "id": "H.s3.48", "at": [-48,-42.5] },
+    { "id": "H.s3.66", "at": [-66,-42.5] },
+    { "id": "H.s4.30", "at": [-30,-50.5] },
+    { "id": "H.s4.48", "at": [-48,-50.5] },
+    { "id": "H.s4.60", "at": [-60,-50.5] },
+    { "id": "H.temple.gate", "at": [-48,-58.6] },
+    { "id": "H.temple.court", "at": [-50,-60.2] }
+  ],
+  "edges": [
+    { "id": "A.station.apron", "from": "A.apron.w", "to": "A.spawn", "kind": "street", "width": 5.6, "provenance": "新增设计" },
+    { "id": "A.station.apron.e", "from": "A.spawn", "to": "A.bridgehead", "kind": "street", "width": 5.6, "provenance": "根据原画推断" },
+    { "id": "A.ticket.reach", "from": "A.spawn", "to": "A.ticket", "kind": "path", "width": 2.0, "provenance": "新增设计" },
+    { "id": "A.quay.a", "from": "A.bridgehead", "to": "A.quay.1", "kind": "street", "width": 2.3, "provenance": "原画可见" },
+    { "id": "A.quay.b", "from": "A.quay.1", "to": "A.quay.2", "kind": "street", "width": 2.3, "provenance": "原画可见" },
+    { "id": "A.quay.c", "from": "A.quay.2", "to": "A.quay.3", "kind": "street", "width": 2.3, "provenance": "原画可见" },
+    { "id": "A.quay.d", "from": "A.quay.3", "to": "A.quay.4", "kind": "street", "width": 2.3, "provenance": "原画可见" },
+    { "id": "A.quay.e", "from": "A.quay.4", "to": "A.quay.5", "kind": "street", "width": 2.3, "provenance": "原画可见" },
+    { "id": "A.quay.steps", "from": "A.quay.4", "to": "A.landing", "kind": "stair", "width": 2.2, "provenance": "原画可见" },
+    { "id": "A.loop.a", "from": "A.spawn", "to": "A.loop.1", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.loop.b", "from": "A.loop.1", "to": "A.loop.2", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.loop.c", "from": "A.loop.2", "to": "A.loop.3", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.loop.d", "from": "A.loop.3", "to": "A.loop.4", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.loop.e", "from": "A.loop.4", "to": "A.quay.5", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.loop.f", "from": "A.loop.2", "to": "A.quay.3", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.apron.loop", "from": "A.apron.w", "to": "A.terrace.stair.lo", "via": [[-44,5.5]], "kind": "street", "width": 2.4, "provenance": "新增设计", "note": "沿拱券墙前的小街" },
+    { "id": "A.terrace.stair", "from": "A.terrace.stair.lo", "to": "A.terrace.stair.hi", "kind": "stair", "width": 2.4, "provenance": "新增设计", "note": "穿过拱券墙的露天楼梯" },
+    { "id": "A.terrace.cross", "from": "A.terrace.stair.hi", "to": "A.platform.w", "kind": "street", "width": 2.4, "provenance": "新增设计", "note": "在列车尾部以西平交穿过轨道" },
+    { "id": "A.loop.terrace", "from": "A.loop.3", "to": "A.terrace.stair.lo", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.platform.long", "from": "A.platform", "to": "A.platform.w", "kind": "street", "width": 4.0, "provenance": "根据原画推断" },
+    { "id": "A.platform.station", "from": "A.platform", "to": "A.station.west", "kind": "street", "width": 4.0, "provenance": "新增设计" },
+    { "id": "A.terrace.back", "from": "A.platform.w", "to": "A.terrace.n", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.terrace.hill", "from": "A.terrace.n", "to": "H.s1.62", "kind": "stair", "width": 2.0, "provenance": "新增设计" },
+    { "id": "A.river.a", "from": "A.bridgehead", "to": "A.river.1", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.river.b", "from": "A.river.1", "to": "A.river.2", "kind": "street", "width": 2.4, "provenance": "新增设计", "note": "穿过站房东端过街楼" },
+    { "id": "A.river.c", "from": "A.river.2", "to": "A.back.e", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.back.a", "from": "A.back.e", "to": "A.back.stair", "kind": "street", "width": 2.4, "provenance": "新增设计", "note": "站房背街" },
+    { "id": "A.back.b", "from": "A.back.stair", "to": "A.back.w", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "A.back.hill", "from": "A.back.stair", "to": "H.s1.30", "kind": "stair", "width": 2.0, "provenance": "新增设计" },
+    { "id": "bridge.stone.west", "from": "A.bridgehead", "to": "bridge.stone.crown", "kind": "bridge", "width": 6.0, "provenance": "原画可见" },
+    { "id": "bridge.stone.east", "from": "bridge.stone.crown", "to": "B.bridgehead", "kind": "bridge", "width": 6.0, "provenance": "原画可见" },
+    { "id": "B.crossing.a", "from": "B.bridgehead", "to": "B.cross.w", "kind": "street", "width": 4.0, "provenance": "根据原画推断" },
+    { "id": "B.crossing.b", "from": "B.cross.w", "to": "B.cross.mid", "kind": "street", "width": 4.0, "provenance": "新增设计" },
+    { "id": "B.crossing.c", "from": "B.cross.mid", "to": "B.cross.e", "kind": "street", "width": 4.0, "provenance": "新增设计" },
+    { "id": "B.stall.reach", "from": "B.cross.w", "to": "B.stall", "kind": "path", "width": 2.0, "provenance": "新增设计" },
+    { "id": "B.court", "from": "B.cross.mid", "to": "B.court.n", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "B.north.lane", "from": "B.cross.mid", "to": "B.north", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "BC.link", "from": "B.north", "to": "C.2", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "C.lane.a", "from": "C.2", "to": "C.3", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "C.lane.b", "from": "C.3", "to": "C.4", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "bridge.upper", "from": "C.4", "to": "bridge.upper.w", "kind": "bridge", "width": 3.0, "provenance": "新增设计", "note": "上游人行桥，形成两桥环线" },
+    { "id": "D.lane.a", "from": "bridge.upper.w", "to": "D.3", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "D.lane.b", "from": "D.3", "to": "D.1", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "AD.link", "from": "D.1", "to": "A.back.e", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "D.west", "from": "D.1", "to": "D.2", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "H.s1.east", "from": "H.s1.e", "to": "H.s1.stair", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "DH.stair", "from": "D.2", "to": "H.s1.stair", "kind": "stair", "width": 2.0, "provenance": "新增设计" },
+    { "id": "BL.path", "from": "B.cross.w", "to": "L.1", "kind": "path", "width": 2.2, "provenance": "根据原画推断" },
+    { "id": "L.path.a", "from": "L.1", "to": "L.2", "kind": "path", "width": 2.0, "provenance": "根据原画推断" },
+    { "id": "L.path.b", "from": "L.2", "to": "L.3", "kind": "path", "width": 2.0, "provenance": "原画可见", "note": "原画灯塔右侧有栏杆小路" },
+    { "id": "L.path.c", "from": "L.3", "to": "L.lighthouse", "kind": "path", "width": 2.0, "provenance": "原画可见" },
+    { "id": "H.s1.a", "from": "H.s1.e", "to": "H.s1.30", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "H.s1.b", "from": "H.s1.30", "to": "H.s1.48", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.s1.c", "from": "H.s1.48", "to": "H.s1.62", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.s1.d", "from": "H.s1.62", "to": "H.s1.w", "kind": "street", "width": 2.4, "provenance": "新增设计" },
+    { "id": "H.s2.a", "from": "H.s2.30", "to": "H.s2.48", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.s2.b", "from": "H.s2.48", "to": "H.s2.66", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.s3.a", "from": "H.s3.30", "to": "H.s3.48", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.s3.b", "from": "H.s3.48", "to": "H.s3.66", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.s4.a", "from": "H.s4.30", "to": "H.s4.48", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.s4.b", "from": "H.s4.48", "to": "H.s4.60", "kind": "street", "width": 2.4, "provenance": "根据原画推断" },
+    { "id": "H.stair.main.1", "from": "H.s1.48", "to": "H.s2.48", "kind": "stair", "width": 2.4, "provenance": "原画可见", "note": "原画左上通往寺门的长石阶" },
+    { "id": "H.stair.main.2", "from": "H.s2.48", "to": "H.s3.48", "kind": "stair", "width": 2.4, "provenance": "原画可见" },
+    { "id": "H.stair.main.3", "from": "H.s3.48", "to": "H.s4.48", "kind": "stair", "width": 2.4, "provenance": "原画可见" },
+    { "id": "H.stair.temple", "from": "H.s4.48", "to": "H.temple.gate", "kind": "stair", "width": 2.4, "provenance": "原画可见" },
+    { "id": "H.temple.walk", "from": "H.temple.gate", "to": "H.temple.court", "kind": "path", "width": 3.0, "provenance": "新增设计" },
+    { "id": "H.stair.side.12", "from": "H.s1.30", "to": "H.s2.30", "kind": "stair", "width": 1.6, "provenance": "新增设计" },
+    { "id": "H.stair.side.23", "from": "H.s2.66", "to": "H.s3.66", "kind": "stair", "width": 1.6, "provenance": "新增设计" },
+    { "id": "H.stair.side.34", "from": "H.s3.30", "to": "H.s4.30", "kind": "stair", "width": 1.6, "provenance": "新增设计" }
+  ],
+  "landmarks": [
+    { "id": "building.station", "title": "钟楼车站", "kind": "box", "at": [-25.5,-10.6], "size": [30,6.4,7], "yaw": 0, "provenance": "原画可见",
+      "parts": [ { "id": "clock_tower", "kind": "box", "at": [-29,-8.6], "size": [4.2,14.35,4.2] } ],
+      "passage": { "x": [11.0, 14.6], "clear_height": 3.2, "provenance": "新增设计", "note": "站房东端过街楼：沿河小街从底层穿过（实走测试发现站房东角与河岸只剩约 1 m）" },
+      "anchors": [
+        { "name": "钟楼顶", "world": [-29,14.35,-8.6], "pixel": [676,280], "fit": true },
+        { "name": "钟楼脚（广场）", "world": [-29,0,-6.5], "pixel": [683,490], "fit": true },
+        { "name": "站房东端地面", "world": [-10.5,0,-7.1], "pixel": [960,480], "fit": true }
+      ] },
+    { "id": "building.market", "title": "滨水市场厅", "kind": "box", "at": [-50.8,27.9], "size": [15.2,3.6,6.35], "yaw": 6, "provenance": "原画可见",
+      "anchors": [ { "name": "市场东端檐口", "local": [7.6,3.6,3.2], "pixel": [700,655], "fit": true } ] },
+    { "id": "building.market.west", "title": "市场西厅", "kind": "box", "at": [-65.3,36.6], "size": [13.5,3.6,7.05], "yaw": 20, "provenance": "原画可见" },
+    { "id": "building.platform", "title": "站台雨棚", "kind": "box", "at": [-48,-3], "size": [12,3.35,4.6], "yaw": 0, "provenance": "原画可见",
+      "anchors": [ { "name": "雨棚屋脊中段", "world": [-48,7.85,-3], "pixel": [470,440], "fit": false } ] },
+    { "id": "rail.line", "title": "铁路（台地上）", "kind": "line", "path": [[-76,3.5],[-58,3.0],[-50,1.0],[-43,-1.0]], "y": 4.5, "provenance": "根据原画推断",
+      "anchors": [ { "name": "列车车身中段", "world": [-51,6.7,2.4], "pixel": [400,505], "fit": false } ] },
+    { "id": "rail.arcade_wall", "title": "拱券挡土墙", "kind": "line", "path": [[-76,7.5],[-50,5.5],[-41,-1]], "y": 4.5, "base": 0.0, "provenance": "原画可见", "note": "原画列车下方一排拱券" },
+    { "id": "bridge.stone", "title": "石桥", "kind": "bridge", "from": "A.bridgehead", "crown": "bridge.stone.crown", "to": "B.bridgehead", "width": 6.0, "soffit_below_deck": 0.8, "provenance": "原画可见",
+      "anchors": [
+        { "name": "桥顶桥面", "world": [0,2.4,0], "pixel": [1100,428], "fit": true },
+        { "name": "西桥头", "world": [-8.5,0,0], "pixel": [998,472], "fit": true },
+        { "name": "东桥头", "world": [8.5,0,0], "pixel": [1222,466], "fit": true }
+      ] },
+    { "id": "bridge.upper", "title": "上游人行桥", "kind": "bridge", "from": "bridge.upper.w", "to": "C.4", "width": 3.0, "soffit_below_deck": 0.6, "provenance": "新增设计" },
+    { "id": "skyline.lighthouse", "title": "灯塔", "kind": "cylinder", "at": [-10,40], "radius": 1.6, "height": 10.0, "provenance": "原画可见",
+      "anchors": [
+        { "name": "灯塔脚", "world": [-10,3.5,40], "pixel": [1455,600], "fit": true },
+        { "name": "灯室顶", "world": [-10,13.5,40], "pixel": [1450,450], "fit": true }
+      ] },
+    { "id": "skyline.pavilion", "title": "山顶寺院", "kind": "box", "at": [-50,-65], "size": [12,6,8], "yaw": 0, "provenance": "根据原画推断",
+      "anchors": [ { "name": "寺院正殿屋脊", "world": [-50,22,-65], "pixel": [220,150], "fit": false } ] }
+  ],
+  "background": [
+    { "id": "skyline.dome", "title": "远山穹顶（背景）", "at": [57.8,-80], "y": 10.8, "height": 8, "provenance": "原画可见",
+      "anchors": [ { "name": "穹顶", "world": [57.8,18.8,-80], "pixel": [1140,100], "fit": false } ] },
+    { "id": "background.waterfall", "title": "瀑布（背景）", "at": [-2,-110], "y": 4, "height": 5.7, "provenance": "原画可见",
+      "anchors": [ { "name": "瀑布顶", "world": [-2,9.7,-110], "pixel": [580,175], "fit": false } ] },
+    { "id": "background.mountains", "title": "远山（背景，不可达）", "z_beyond": -110, "provenance": "原画可见" },
+    { "id": "background.sea", "title": "外海与帆船（背景）", "x_beyond": 50, "provenance": "原画可见" }
+  ],
+  "lot_rules": {
+    "note": "V1 简化体块：沿街两侧按规则排房，第二排形成背街院落。V2 会把这些规则换成分城区的建筑规则。全部为新增设计。",
+    "clearance": { "road": 0.5, "landmark": 1.5, "rail": 3.0, "lot": 0.0 },
+    "height_limits": [
+      { "id": "view.arcade", "title": "拱廊视廊限高", "max_height": 4.0, "provenance": "新增设计",
+        "reason": "评审 20261126-1300：原画机位下高架拱廊带被前排房屋遮挡；拱券墙前至市场之间限高，让 y≈480–600 的拱廊带露出",
+        "polygon": [[-76,13.5],[-49,11.5],[-37,3],[-28,9],[-40,23],[-76,27]] }
+    ],
+    "open_spaces": [
+      { "id": "A.arcade.forecourt", "title": "拱廊前空地", "provenance": "新增设计", "polygon": [[-76,7.5],[-50,5.5],[-41,-1],[-37,3],[-49,11.5],[-76,13.5]] },
+      { "id": "A.station.plaza", "title": "站前广场", "provenance": "原画可见", "polygon": [[-40,-7],[-10,-7],[-10,4],[-40,4]] }
+    ],
+    "districts": {
+      "A": { "rule": "滨水密排", "width": [4.0,6.0], "depth": [5.0,7.0], "height": [4.6,8.0], "gap": [0.0,0.2], "setback": 0.4, "rows": 2, "back_gap": [1.0,1.6], "infill_step": 6.0, "lane": 1.0 },
+      "B": { "rule": "对岸院宅", "width": [4.5,7.0], "depth": [5.0,7.0], "height": [4.4,7.4], "gap": [0.0,0.8], "setback": 0.6, "rows": 2, "back_gap": [1.0,1.8], "infill_step": 6.5, "lane": 1.2 },
+      "H": { "rule": "坡地分台", "width": [4.0,6.5], "depth": [3.0,4.4], "height": [4.2,7.4], "gap": [0.0,0.3], "setback": 0.2, "rows": 1, "back_gap": [1.0,1.0], "infill_step": 5.5, "lane": 0.8 },
+      "C": { "rule": "河谷散村", "width": [5.0,8.0], "depth": [5.0,7.0], "height": [3.6,5.4], "gap": [1.5,4.0], "setback": 1.5, "rows": 2, "back_gap": [2.0,4.0], "infill_step": 9.0, "lane": 2.0 },
+      "D": { "rule": "河谷散村", "width": [5.0,8.0], "depth": [5.0,7.0], "height": [3.6,5.4], "gap": [1.5,4.0], "setback": 1.5, "rows": 1, "back_gap": [2.0,4.0], "infill_step": 8.0, "lane": 2.0 },
+      "L": { "rule": "岬角小屋", "width": [4.0,6.0], "depth": [4.0,5.0], "height": [3.0,4.0], "gap": [7.0,12.0], "setback": 1.5, "rows": 1, "back_gap": [2.0,2.0], "infill_step": 0, "lane": 3.0 }
+    }
+  },
+  "views": {
+    "painting": { "title": "原画机位", "eye": [-70.551,32.949,98.492], "target": [-30.644,3.508,9.566], "fov": 32.134, "provenance": "根据原画推断", "note": "阶段 2 联合拟合机位，用户 2026-11-26 同意采用" },
+    "painting_legacy": { "title": "原画机位（旧）", "eye": [-57.534,18,67], "target": [-30.3718,2.6658,9.973], "fov": 44.874, "provenance": "根据原画推断", "note": "旧平地版本使用的机位，V1 期间并行对照" },
+    "top": { "title": "全城俯视", "center": [-15,0,-12], "size": 150 },
+    "slices": [
+      { "id": "slice_bridge", "title": "石桥回望车站", "eye": [5.0,4.0,1.5], "target": [-26,6.5,-9], "fov": 62, "provenance": "新增设计", "note": "风格切片：换角度后水彩是否成立" },
+      { "id": "slice_alley", "title": "山坡老街侧巷", "eye": [-36.0,12.6,-42.6], "target": [-58,12.2,-42.6], "fov": 62, "provenance": "新增设计", "note": "风格切片：近景笔触与纵深" }
+    ],
+    "streets": [
+      { "district": "A", "title": "市场码头街口", "node": "A.quay.3", "toward": "A.quay.2" },
+      { "district": "B", "title": "对岸住宅街口", "node": "B.cross.mid", "toward": "B.cross.w" },
+      { "district": "L", "title": "灯塔小路", "node": "L.2", "toward": "L.3" },
+      { "district": "H", "title": "老街二台", "node": "H.s2.48", "toward": "H.s2.30" },
+      { "district": "C", "title": "河谷东岸", "node": "C.3", "toward": "C.4" },
+      { "district": "D", "title": "河谷西岸", "node": "D.3", "toward": "bridge.upper.w" }
+    ]
+  },
+  "sections": [
+    { "id": "S1", "title": "山坡—铁路站台—市场—码头水面", "path": [[-50,-72],[-50,46]],
+      "check": "台地之间的高差由挡土墙或台阶承接；站台台地前缘与市场街面接得上；码头经石阶下到木栈与水面。" },
+    { "id": "S2", "title": "两岸街口—石桥桥面", "path": [[-26,0],[26,0]],
+      "check": "两岸桥头标高等于街口标高；桥面坡度可步行；桥拱下净空可通船。" }
+  ],
+  "camera": {
+    "image": "harbor-five-views/01-harbor.png",
+    "image_size": [1536,1024],
+    "current": "config/layout.json → common.cameras.Overview",
+    "fit_bounds": { "eye_y": [12,60], "fov": [25,65] }
+  },
+  "decisions": [
+    {
+      "id": "D1",
+      "question": "码头面高出水面多少（水位基准）",
+      "value": {
+        "water.level": -3.5,
+        "A.lowtown.y": 0
+      },
+      "provenance": "根据原画推断",
+      "status": "已定",
+      "reason": "沿用阶段 2 总图与 S1 剖面",
+      "rejected": [],
+      "binds": [
+        "water.level",
+        "terrain A.lowtown.y"
+      ],
+      "dependents": [
+        "A.quay.steps 级数",
+        "A.landing y",
+        "石栏高",
+        "篷船吃水",
+        "石桥净空",
+        "S1 剖面",
+        "市场基座",
+        "桥头标高"
+      ]
+    },
+    {
+      "id": "D2",
+      "question": "铁路台地高",
+      "value": {
+        "A.rail_terrace.y": 4.5
+      },
+      "provenance": "根据原画推断",
+      "status": "已定",
+      "reason": "已改过两次，原委见 verification/reviews/",
+      "rejected": [
+        {
+          "value": "3.0",
+          "why": "早期值（conflicts_with_current 记录），后被上调",
+          "source": "masterplan conflicts"
+        }
+      ],
+      "binds": [
+        "terrain A.rail_terrace.y"
+      ],
+      "dependents": [
+        "rail.line y",
+        "拱券墙高与拱数",
+        "A.terrace.stair",
+        "view.arcade 限高",
+        "站台雨棚",
+        "列车锚点"
+      ]
+    },
+    {
+      "id": "D3",
+      "question": "市场厅檐口高 / 临水前挑 / 进深",
+      "value": {
+        "eave_h": 3.6,
+        "front_overhang": 1.2,
+        "depth": 6.35
+      },
+      "provenance": "原画可见（尺寸为推断）",
+      "status": "已定，待搬出代码",
+      "reason": "美术 R4：保住原画机位下的连续暗带，同时不挡码头",
+      "rejected": [
+        {
+          "value": "檐口 3.0 / 前挑 2.0",
+          "why": "暗带过矮、前挑挤占码头",
+          "source": "verification/handoff/art-to-builder.md R4"
+        },
+        {
+          "value": "檐口约 2.8",
+          "why": "首轮评审建议压低，与 R4 方向相反；未记录理由，暂不采纳",
+          "source": "verification/reviews/ 首轮"
+        }
+      ],
+      "binds": [
+        "tools/whitebox.gd 常量（待迁移）"
+      ],
+      "dependents": [
+        "暗带像素",
+        "柜台/摊位",
+        "开间 5/4",
+        "地面阴影",
+        "与 view.arcade 遮挡",
+        "码头余宽"
+      ]
+    },
+    {
+      "id": "D4",
+      "question": "店屋檐廊进深 + 底层高",
+      "value": {
+        "SHOP_DEPTH": 1.4,
+        "SHOP_H": 3.0
+      },
+      "provenance": "新增设计",
+      "status": "已定，待搬出代码",
+      "reason": "目标图 G1",
+      "rejected": [],
+      "binds": [
+        "tools/whitebox.gd SHOP_DEPTH / SHOP_H（待迁移）"
+      ],
+      "dependents": [
+        "柱",
+        "柜台",
+        "货架",
+        "布篷",
+        "二层挑出",
+        "碰撞",
+        "立面模板 template_m 与 4 张已付费立面"
+      ]
+    },
+    {
+      "id": "D5",
+      "question": "开间 / 柱距模块",
+      "value": {
+        "post_spacing": 1.8,
+        "A_lot_width": [
+          4,
+          6
+        ]
+      },
+      "provenance": "新增设计",
+      "status": "已定，待搬出代码",
+      "reason": "与立面纵横比 1.347/1.298 匹配",
+      "rejected": [],
+      "binds": [
+        "tools/whitebox.gd w/1.8（待迁移）"
+      ],
+      "dependents": [
+        "立面纵横比",
+        "柱数",
+        "灯笼隔户",
+        "立面轮换与镜像",
+        "地块数量"
+      ]
+    },
+    {
+      "id": "D6",
+      "question": "码头下水石阶位置与数量",
+      "value": {
+        "steps": [
+          "A.quay.steps @ A.quay.4"
+        ]
+      },
+      "provenance": "原画可见",
+      "status": "待复核（随 D7）",
+      "reason": "D7 放宽后重查与原画石阶锚点是否仍对齐",
+      "rejected": [],
+      "binds": [
+        "edges A.quay.steps"
+      ],
+      "dependents": [
+        "石栏开口",
+        "A.landing",
+        "篷船停靠",
+        "系船桩",
+        "市场正面摊位"
+      ]
+    },
+    {
+      "id": "D7",
+      "question": "码头街宽",
+      "value": {
+        "A.quay.width": 4.5
+      },
+      "provenance": "原画可见（宽度推断）",
+      "status": "已定（Shixuan 2026-11-27），待应用",
+      "reason": "原画是宽卸货带；4.5 m 可放一排摊位且两人并行，地块只需小幅后退",
+      "rejected": [
+        {
+          "value": 2.3,
+          "why": "像走廊不像码头，与原画比例差距明显",
+          "source": "决策会 2026-11-27"
+        },
+        {
+          "value": "6–7",
+          "why": "最接近原画，但市场与地块整体后退，改动最大",
+          "source": "决策会 2026-11-27"
+        }
+      ],
+      "binds": [
+        "edges A.quay.a–e width"
+      ],
+      "dependents": [
+        "地块避让",
+        "市场退界",
+        "石栏位置",
+        "实走",
+        "D6 石阶"
+      ]
+    },
+    {
+      "id": "S1",
+      "question": "原画机位的天空带",
+      "value": {
+        "camera": "views.painting 不变",
+        "sky": "原画机位专用天空/远山绘景层（matte）"
+      },
+      "provenance": "新增设计",
+      "status": "已定（Shixuan 2026-11-27），待制作",
+      "reason": "原画是“下部俯视 + 上部地平线”的组合透视；保持拟合机位锚点 RMS 22.9 px",
+      "rejected": [
+        {
+          "value": "fov 32.1→40，target y→8.7",
+          "why": "锚点 RMS 22.9→116.3 px",
+          "source": "art-to-builder.md R1 / 主控回复"
+        },
+        {
+          "value": "相机上抬 target y→14.7",
+          "why": "RMS→198.2 px，丢前景码头",
+          "source": "同上"
+        }
+      ],
+      "binds": [
+        "views.painting",
+        "art_direction 远景层"
+      ],
+      "dependents": [
+        "painting.png 天空与远山",
+        "BG 背景地形 R2"
+      ]
+    }
+  ],
+  "conflicts_with_current": [
+    { "subject": "bridge.stone", "current": "平直桥面 y=0，跨 16 米", "plan": "拱背桥面，桥顶 +2.4，桥头 ±8.5，宽 6 米", "action": "V1 重建桥身；两岸桥头标高不变" },
+    { "subject": "building.platform", "current": "站台与市场同高 y=0", "plan": "站台台地 +3.0，铁路沿前缘拱券墙顶，雨棚移到站房西侧 (-48, -3)，长 12 米；V1 经露天楼梯上下，站房内楼梯留到 V2", "action": "V1 抬升台地并加两处楼梯" },
+    { "subject": "skyline.lighthouse", "current": "(-3, 28.4)，立在水中礁石上，不可达", "plan": "(-10, 40)，位于灯塔岬角 L，+3.5，经 B 区小路可达", "action": "V1 新建 L 区并移灯塔" },
+    { "subject": "D", "current": "B 区的镜像复制，占 x −46…−8，平地", "plan": "x<−20 划给山坡老街 H；D 收窄为河谷西岸缓坡 0→2.5", "action": "V1 按总图重建 D" },
+    { "subject": "C", "current": "B 区的平移复制，平地", "plan": "河谷东岸缓坡 0→2.5，经上游人行桥与 D 成环", "action": "V1 按总图重建 C" },
+    { "subject": "skyline.dome", "current": "(32, -52)，落在 C 区范围内", "plan": "(57.8, -80) 背景远岬，不可达；位置由原画机位反投影", "action": "移出可达区" },
+    { "subject": "skyline.pavilion", "current": "(-44, -71)，高度取远山地形", "plan": "寺院台地 (-50, -65) +15，可步行到达", "action": "V1 建寺院台地与长石阶" }
+  ]
+}

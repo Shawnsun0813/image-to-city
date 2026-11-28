@@ -1,0 +1,171 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Fresh isolated save",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/01",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/02",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/03",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/04",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/05",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/06",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/07",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/08",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/09",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/10",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/11",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/12",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/13",
+			"pass": true
+		},
+		{
+			"check": "Reached beyond ticket range",
+			"pass": true
+		},
+		{
+			"check": "Out-of-range press blocked",
+			"pass": true
+		},
+		{
+			"check": "Reached A machine operation position",
+			"pass": true
+		},
+		{
+			"check": "Solid wall blocks grant at valid operating distance",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached station street",
+			"pass": true
+		},
+		{
+			"check": "Reached west abutment",
+			"pass": true
+		},
+		{
+			"check": "Reached east abutment",
+			"pass": true
+		},
+		{
+			"check": "B streamed in",
+			"pass": false
+		}
+	],
+	"claimed": {
+		"city.station.ticket": "ticket"
+	},
+	"errors": [
+		"Duplicate/empty object_id 'city.station.ticket' at B/MarketStall, prior A/TicketMachine"
+	],
+	"final_inventory": {
+		"ticket": 1
+	},
+	"gate_states": {
+
+	},
+	"initial_inventory": {
+
+	},
+	"performance": {
+		"adapter": "",
+		"driver": "headless",
+		"first_operable_engine_ms": 1649,
+		"first_physics_engine_ms": 1649,
+		"first_rendered_engine_ms": -1,
+		"frames": 1870,
+		"max_stream_work_ms": 117.009,
+		"p95_ms": 0.404,
+		"p99_ms": 0.526,
+		"peak_engine_static_bytes": 96762150,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 119,
+		"stationary_bridge_p95_ms": 0.326,
+		"stationary_bridge_p99_ms": 0.344,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 120.74
+	},
+	"status": "failed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 1648,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 1202.594
+		},
+		{
+			"action": "load",
+			"at_ms": 2293,
+			"frame_ms": 120.74,
+			"region": "B",
+			"work_ms": 117.009
+		},
+		{
+			"action": "unload",
+			"at_ms": 2365,
+			"frame_ms": 19.124,
+			"region": "A",
+			"work_ms": 17.131
+		}
+	],
+	"walked_m": 151.786174979061
+}

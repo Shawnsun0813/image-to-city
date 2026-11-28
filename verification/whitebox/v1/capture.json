@@ -1,0 +1,340 @@
+{
+  "art_sha256": "823d55957a098cad692d0df4d5e0926bbe52bea2ff480957ba8b4da4656a6680",
+  "captured_at": "2026-11-26T17:17:08",
+  "masterplan_sha256": "507b0e73f81564d8165dfb6a143f6ce0e9fa3522a892cbce12974fcd660acf8b",
+  "masterplan_version": "masterplan-1",
+  "resolution": [
+    1536,
+    1024
+  ],
+  "runtime_sha256": "368a62027c9717f582b2c019ed0d36ccf4e0237026c6c95b92e7d53827b3cd2d",
+  "scene_art_sha256": "823d55957a098cad692d0df4d5e0926bbe52bea2ff480957ba8b4da4656a6680",
+  "scene_generator_sha256": "921215c7d25d24f4019ede8684a3cf55a0fea18338e764669fa340b395405b28",
+  "shots": [
+    {
+      "eye": [
+        -70.55,
+        32.95,
+        98.49
+      ],
+      "file": "painting.png",
+      "kind": "view",
+      "target": [
+        -50.95,
+        18.49,
+        54.82
+      ],
+      "view": "painting"
+    },
+    {
+      "eye": [
+        -57.53,
+        18.0,
+        67.0
+      ],
+      "file": "painting_legacy.png",
+      "kind": "view",
+      "target": [
+        -36.64,
+        6.2,
+        23.13
+      ],
+      "view": "painting_legacy"
+    },
+    {
+      "eye": [
+        -15.0,
+        250.0,
+        -12.0
+      ],
+      "file": "top.png",
+      "kind": "view",
+      "target": [
+        -15.0,
+        200.0,
+        -12.0
+      ],
+      "view": "top"
+    },
+    {
+      "eye": [
+        5.0,
+        4.0,
+        1.5
+      ],
+      "file": "slice_bridge.png",
+      "kind": "slice",
+      "target": [
+        -26.0,
+        6.5,
+        -9.0
+      ],
+      "title": "石桥回望车站"
+    },
+    {
+      "eye": [
+        -36.0,
+        12.6,
+        -42.6
+      ],
+      "file": "slice_alley.png",
+      "kind": "slice",
+      "target": [
+        -58.0,
+        12.2,
+        -42.6
+      ],
+      "title": "山坡老街侧巷"
+    },
+    {
+      "district": "A",
+      "eye": [
+        -34.0,
+        1.54,
+        24.5
+      ],
+      "file": "street_A.png",
+      "kind": "street",
+      "target": [
+        -16.68,
+        1.54,
+        14.51
+      ]
+    },
+    {
+      "district": "B",
+      "eye": [
+        29.0,
+        1.54,
+        0.0
+      ],
+      "file": "street_B.png",
+      "kind": "street",
+      "target": [
+        9.0,
+        1.54,
+        0.0
+      ]
+    },
+    {
+      "district": "L",
+      "eye": [
+        -2.0,
+        3.45,
+        26.0
+      ],
+      "file": "street_L.png",
+      "kind": "street",
+      "target": [
+        -14.0,
+        3.45,
+        42.0
+      ]
+    },
+    {
+      "district": "H",
+      "eye": [
+        -48.0,
+        10.06,
+        -34.5
+      ],
+      "file": "street_H.png",
+      "kind": "street",
+      "target": [
+        -28.0,
+        10.06,
+        -34.5
+      ]
+    },
+    {
+      "district": "C",
+      "eye": [
+        22.0,
+        2.54,
+        -45.0
+      ],
+      "file": "street_C.png",
+      "kind": "street",
+      "target": [
+        15.11,
+        2.54,
+        -63.78
+      ]
+    },
+    {
+      "district": "D",
+      "eye": [
+        -10.0,
+        2.54,
+        -45.0
+      ],
+      "file": "street_D.png",
+      "kind": "street",
+      "target": [
+        -3.11,
+        2.54,
+        -63.78
+      ]
+    },
+    {
+      "eye": [
+        -14.0,
+        1.6,
+        10.0
+      ],
+      "file": "obj_building_station.png",
+      "from_node": "A.quay.1",
+      "kind": "object",
+      "object_id": "building.station",
+      "target": [
+        -25.5,
+        3.2,
+        -10.6
+      ]
+    },
+    {
+      "eye": [
+        -69.3,
+        1.6,
+        14.8
+      ],
+      "file": "obj_building_market.png",
+      "from_node": "A.terrace.stair.lo",
+      "kind": "object",
+      "object_id": "building.market",
+      "target": [
+        -50.8,
+        1.8,
+        27.9
+      ]
+    },
+    {
+      "eye": [
+        -48.0,
+        1.6,
+        33.9
+      ],
+      "file": "obj_building_market_west.png",
+      "from_node": "A.quay.4",
+      "kind": "object",
+      "object_id": "building.market.west",
+      "target": [
+        -65.3,
+        1.8,
+        36.6
+      ]
+    },
+    {
+      "eye": [
+        -70.0,
+        6.1,
+        -4.0
+      ],
+      "file": "obj_building_platform.png",
+      "from_node": "A.platform.w",
+      "kind": "object",
+      "object_id": "building.platform",
+      "target": [
+        -48.0,
+        6.18,
+        -3.0
+      ]
+    },
+    {
+      "eye": [
+        -70.2,
+        6.1,
+        5.6
+      ],
+      "file": "obj_rail_line.png",
+      "from_node": "A.terrace.stair.hi",
+      "kind": "object",
+      "object_id": "rail.line",
+      "target": [
+        -50.0,
+        4.5,
+        1.0
+      ]
+    },
+    {
+      "eye": [
+        -69.3,
+        1.6,
+        14.8
+      ],
+      "file": "obj_rail_arcade_wall.png",
+      "from_node": "A.terrace.stair.lo",
+      "kind": "object",
+      "object_id": "rail.arcade_wall",
+      "target": [
+        -50.0,
+        4.5,
+        5.5
+      ]
+    },
+    {
+      "eye": [
+        22.0,
+        1.6,
+        -3.0
+      ],
+      "file": "obj_bridge_stone.png",
+      "from_node": "B.stall",
+      "kind": "object",
+      "object_id": "bridge.stone",
+      "target": [
+        0.0,
+        2.4,
+        0.0
+      ]
+    },
+    {
+      "eye": [
+        22.0,
+        2.6,
+        -45.0
+      ],
+      "file": "obj_bridge_upper.png",
+      "from_node": "C.3",
+      "kind": "object",
+      "object_id": "bridge.upper",
+      "target": [
+        6.0,
+        1.75,
+        -60.0
+      ]
+    },
+    {
+      "eye": [
+        -21.0,
+        1.6,
+        17.0
+      ],
+      "file": "obj_skyline_lighthouse.png",
+      "from_node": "A.quay.2",
+      "kind": "object",
+      "object_id": "skyline.lighthouse",
+      "target": [
+        -10.0,
+        8.5,
+        40.0
+      ]
+    },
+    {
+      "eye": [
+        -48.0,
+        12.6,
+        -42.5
+      ],
+      "file": "obj_skyline_pavilion.png",
+      "from_node": "H.s3.48",
+      "kind": "object",
+      "object_id": "skyline.pavilion",
+      "target": [
+        -50.0,
+        19.0,
+        -65.0
+      ]
+    }
+  ]
+}

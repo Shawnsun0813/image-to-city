@@ -1,0 +1,27 @@
+{
+  "executable": "C:\\Users\\archi\\OneDrive\\Desktop\\AI PM\\12_Image_to_City\\.local\\build\\Harbor.exe",
+  "pid": 38688,
+  "mode": "capture",
+  "exit_code": 0,
+  "process_launch_to_operable_ms": 6055,
+  "peak_process_working_set_bytes": 288542720,
+  "runtime": {
+    "adapter": "AMD Radeon(TM) Graphics",
+    "driver": "Windows",
+    "first_operable_engine_ms": 5620,
+    "first_physics_engine_ms": 5331,
+    "first_rendered_engine_ms": 5620,
+    "frames": 34,
+    "max_stream_work_ms": 21.823,
+    "p95_ms": 651.031,
+    "p99_ms": 733.306,
+    "peak_engine_static_bytes": 0,
+    "renderer": "gl_compatibility",
+    "stationary_bridge_frames": 0,
+    "stationary_bridge_p95_ms": 0.0,
+    "stationary_bridge_p99_ms": 0.0,
+    "viewport": "(1280.0, 720.0)",
+    "worst_transition_frame_ms": 0.0
+  },
+  "status": "passed"
+}

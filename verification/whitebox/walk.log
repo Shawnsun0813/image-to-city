@@ -1,0 +1,14 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+leg A.spawn → A.landing OK
+leg A.landing → A.platform OK
+leg A.platform → B.cross.mid OK
+leg B.cross.mid → A.spawn OK
+leg A.spawn → H.temple.court OK
+leg H.temple.court → D.3 OK
+leg D.3 → C.3 OK
+leg C.3 → D.3 OK
+leg D.3 → C.3 OK
+leg C.3 → L.lighthouse OK
+leg L.lighthouse → A.spawn OK
+walktest PASS: 0 problems, 938 m, districts ["A", "B", "H", "D", "C", "L"]

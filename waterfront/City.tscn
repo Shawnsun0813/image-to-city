@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://runtime/harbor_light.gd" id="light"]
+[ext_resource type="PackedScene" path="res://waterfront/common.tscn" id="common"]
+[ext_resource type="PackedScene" path="res://waterfront/A.tscn" id="A"]
+[ext_resource type="PackedScene" path="res://waterfront/B.tscn" id="B"]
+[ext_resource type="PackedScene" path="res://waterfront/C.tscn" id="C"]
+[ext_resource type="PackedScene" path="res://waterfront/D.tscn" id="D"]
+
+[node name="City" type="Node3D"]
+script = ExtResource("light")
+
+[node name="common" parent="." instance=ExtResource("common")]
+
+[node name="A" parent="." instance=ExtResource("A")]
+
+[node name="B" parent="." instance=ExtResource("B")]
+
+[node name="C" parent="." instance=ExtResource("C")]
+
+[node name="D" parent="." instance=ExtResource("D")]
+
+[node name="Overview" type="Camera3D" parent="."]
+position = Vector3(-57.5340003967285, 18.0, 67.0)
+rotation = Vector3(-0.23815563321114, -0.4445119202137, 0.0)
+fov = 44.874
+current = true

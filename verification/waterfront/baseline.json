@@ -1,0 +1,84 @@
+{
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "layout_version": "harbor-two-banks-1",
+  "snapshot": "before/project.zip",
+  "snapshot_sha256": "1f5d9af8fcb32c1d0a7235a4cdfd66d5f2c0b38f0a8d66c5b80016cf366f39cf",
+  "entry": "main.tscn -> runtime/harbor.gd -> generated/common.tscn:Overview -> runtime/route_test.gd:take_pictures",
+  "original": {
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "crop": "full image"
+  },
+  "release_before": [
+    1280,
+    720
+  ],
+  "review_before": [
+    1080,
+    720
+  ],
+  "review_crop": "native 3:2 viewport, no post crop",
+  "station_source": "03-square.png",
+  "overview_source": "01-harbor.png",
+  "eaves_source": "03-fish-market.png",
+  "bridge_source": "04-stone-bridge.png",
+  "alley": "design inference behind the market; no matching corner reference",
+  "pigment_samples": [
+    [
+      "Timber",
+      [
+        302,
+        657,
+        438,
+        757
+      ]
+    ],
+    [
+      "Glazed slate",
+      [
+        372,
+        606,
+        511,
+        646
+      ]
+    ],
+    [
+      "Limewash",
+      [
+        111,
+        478,
+        164,
+        523
+      ]
+    ],
+    [
+      "Quay masonry",
+      [
+        542,
+        821,
+        592,
+        882
+      ]
+    ],
+    [
+      "Tidal water",
+      [
+        1100,
+        600,
+        1260,
+        700
+      ]
+    ],
+    [
+      "High country",
+      [
+        473,
+        0,
+        748,
+        102
+      ]
+    ]
+  ]
+}

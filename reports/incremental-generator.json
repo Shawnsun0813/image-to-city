@@ -1,0 +1,7 @@
+{
+  "clean": "ERROR: Could not create directory: 'user://C:'.\r\n   at: make_dir_recursive (core/io/dir_access.cpp:178)\r\nGodot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org\r\n\r\nCity generated in res://.local/incr-ec230f4b/scenes | districts [\"A\", \"B\"] | rebuilt [\"A\", \"B\", \"common\", \"City\"]",
+  "repeat": "Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org\r\n\r\nCity generated in res://.local/incr-ec230f4b/scenes | districts [\"A\", \"B\"] | rebuilt []",
+  "local_palette": "Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org\r\n\r\nCity generated in res://.local/incr-ec230f4b/scenes | districts [\"A\", \"B\"] | rebuilt [\"A\"]",
+  "moved_road": "Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org\r\n\r\nCity generated in res://.local/incr-ec230f4b/scenes | districts [\"A\", \"B\"] | rebuilt [\"B\", \"common\"]",
+  "edited_scene": "Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org\r\n\r\nERROR: Existing scene has edits or belongs to another build. Preserved res://.local/incr-ec230f4b/scenes/A.tscn; choose a fresh --output or save your edits separately.\r\n   at: push_error (core/variant/variant_utility.cpp:1024)\r\n   GDScript backtrace (most recent call first):\r\n       [0] generate (res://tools/generate.gd:123)"
+}

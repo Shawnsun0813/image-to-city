@@ -1,0 +1,7 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+HARBOR_READY_UNIX_MS=1795661514265
+ERROR: Blocked motion route at (-59.57132, -0.010566, 26.05166) toward (-59.75054, 0.0, 24.53716)
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] shoot_motion (res://tools/art_review.gd:170)

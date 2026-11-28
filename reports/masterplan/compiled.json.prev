@@ -1,0 +1,8196 @@
+{
+ "schema_version": 1,
+ "id": "watercolor.harbor.masterplan",
+ "version": "masterplan-1",
+ "source": "res://config/masterplan.json",
+ "source_sha256": "507b0e73f81564d8165dfb6a143f6ce0e9fa3522a892cbce12974fcd660acf8b",
+ "tool_sha256": "ed92c4e3a7cac23b8431c6ba55cbf8c28c6d4c313764ddd70afc83a9b6a7f731",
+ "compiled_ok": true,
+ "units": "米。x 东西（A 在负 x，B 在正 x），z 南北（+z 朝原画机位/前景，-z 朝山与上游），y 向上。y=0 = A 区码头与市场地面，即现有场景地面。",
+ "provenance_legend": {
+  "原画可见": "主画里直接看得见的形体或关系",
+  "根据原画推断": "主画透视、遮挡、补充图共同推出，有估计误差",
+  "新增设计": "原画看不见，由设计补全；可自由修改"
+ },
+ "water": {
+  "level": -3.5,
+  "upstream": {
+   "z": -75,
+   "level": -3.0
+  },
+  "provenance": "根据原画推断",
+  "note": "码头面高出水面约 3.5 米，沿用现有场景；上游水面缓升。"
+ },
+ "districts": [
+  {
+   "id": "A",
+   "title": "车站与滨水市场",
+   "workflow_areas": [
+    "市场",
+    "车站",
+    "河口西岸"
+   ],
+   "reachable": true,
+   "provenance": "原画可见",
+   "layout_district": "A",
+   "polygon": [
+    [
+     -76,
+     -25
+    ],
+    [
+     -14,
+     -25
+    ],
+    [
+     -11,
+     -18
+    ],
+    [
+     -8,
+     -8
+    ],
+    [
+     -8,
+     2
+    ],
+    [
+     -11,
+     9
+    ],
+    [
+     -17,
+     16
+    ],
+    [
+     -22,
+     21
+    ],
+    [
+     -29,
+     25
+    ],
+    [
+     -36,
+     29
+    ],
+    [
+     -42,
+     33
+    ],
+    [
+     -49,
+     36
+    ],
+    [
+     -54,
+     40
+    ],
+    [
+     -59,
+     44
+    ],
+    [
+     -69,
+     48
+    ],
+    [
+     -76,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "title": "对岸住宅",
+   "workflow_areas": [
+    "河口东岸"
+   ],
+   "reachable": true,
+   "provenance": "根据原画推断",
+   "layout_district": "B",
+   "polygon": [
+    [
+     8,
+     -12
+    ],
+    [
+     12,
+     -26
+    ],
+    [
+     42,
+     -26
+    ],
+    [
+     46,
+     -16
+    ],
+    [
+     49,
+     -7
+    ],
+    [
+     46,
+     3
+    ],
+    [
+     50,
+     12
+    ],
+    [
+     46,
+     24
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     8,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "L",
+   "title": "灯塔岬角",
+   "workflow_areas": [
+    "灯塔岬角"
+   ],
+   "reachable": true,
+   "provenance": "根据原画推断",
+   "layout_district": null,
+   "polygon": [
+    [
+     2,
+     12
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     20,
+     34
+    ],
+    [
+     6,
+     42
+    ],
+    [
+     -6,
+     48
+    ],
+    [
+     -18,
+     46
+    ],
+    [
+     -20,
+     38
+    ],
+    [
+     -12,
+     30
+    ],
+    [
+     -4,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "H",
+   "title": "山坡老街与寺院",
+   "workflow_areas": [
+    "山坡老街"
+   ],
+   "reachable": true,
+   "provenance": "根据原画推断",
+   "layout_district": null,
+   "polygon": [
+    [
+     -76,
+     -25
+    ],
+    [
+     -20,
+     -25
+    ],
+    [
+     -20,
+     -75
+    ],
+    [
+     -76,
+     -75
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "title": "河谷西岸",
+   "workflow_areas": [
+    "河谷"
+   ],
+   "reachable": true,
+   "provenance": "新增设计",
+   "layout_district": "D",
+   "polygon": [
+    [
+     -20,
+     -25
+    ],
+    [
+     -14,
+     -25
+    ],
+    [
+     -9,
+     -30
+    ],
+    [
+     -6,
+     -50
+    ],
+    [
+     0,
+     -75
+    ],
+    [
+     -20,
+     -75
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "title": "河谷东岸",
+   "workflow_areas": [
+    "河谷"
+   ],
+   "reachable": true,
+   "provenance": "新增设计",
+   "layout_district": "C",
+   "polygon": [
+    [
+     12,
+     -26
+    ],
+    [
+     42,
+     -26
+    ],
+    [
+     46,
+     -30
+    ],
+    [
+     50,
+     -44
+    ],
+    [
+     45,
+     -58
+    ],
+    [
+     42,
+     -75
+    ],
+    [
+     19,
+     -75
+    ],
+    [
+     13,
+     -50
+    ]
+   ]
+  }
+ ],
+ "terrain": [
+  {
+   "id": "BG.west",
+   "district": "BG",
+   "title": "西侧山地与前景岸（背景陆地）",
+   "kind": "ramp",
+   "from": {
+    "at": [
+     -76,
+     0
+    ],
+    "y": 4.0
+   },
+   "to": {
+    "at": [
+     -135,
+     0
+    ],
+    "y": 34.0
+   },
+   "walkable": false,
+   "provenance": "根据原画推断",
+   "note": "原画左缘与左下角是连续陆地，不是外海",
+   "polygon": [
+    [
+     -170,
+     -170
+    ],
+    [
+     -76,
+     -170
+    ],
+    [
+     -76,
+     49
+    ],
+    [
+     -90,
+     120
+    ],
+    [
+     -170,
+     120
+    ]
+   ]
+  },
+  {
+   "id": "BG.north",
+   "district": "BG",
+   "title": "寺后与河谷西侧群山（背景）",
+   "kind": "ramp",
+   "from": {
+    "at": [
+     0,
+     -75
+    ],
+    "y": 17.0
+   },
+   "to": {
+    "at": [
+     0,
+     -140
+    ],
+    "y": 30.0
+   },
+   "walkable": false,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     -170,
+     -75
+    ],
+    [
+     -1,
+     -75
+    ],
+    [
+     -4,
+     -108
+    ],
+    [
+     30,
+     -112
+    ],
+    [
+     30,
+     -170
+    ],
+    [
+     -170,
+     -170
+    ]
+   ]
+  },
+  {
+   "id": "BG.northeast",
+   "district": "BG",
+   "title": "河谷东侧与穹顶山（背景）",
+   "kind": "ramp",
+   "from": {
+    "at": [
+     0,
+     -75
+    ],
+    "y": 8.0
+   },
+   "to": {
+    "at": [
+     0,
+     -130
+    ],
+    "y": 20.0
+   },
+   "walkable": false,
+   "provenance": "根据原画推断",
+   "note": "评审 20261126-1220：原画右上是外海，东侧只留穹顶所在的岬山",
+   "polygon": [
+    [
+     19,
+     -75
+    ],
+    [
+     42,
+     -75
+    ],
+    [
+     64,
+     -70
+    ],
+    [
+     76,
+     -86
+    ],
+    [
+     70,
+     -112
+    ],
+    [
+     52,
+     -140
+    ],
+    [
+     30,
+     -170
+    ],
+    [
+     30,
+     -112
+    ],
+    [
+     6,
+     -108
+    ]
+   ]
+  },
+  {
+   "id": "A.lowtown",
+   "district": "A",
+   "title": "码头、市场与站前广场",
+   "kind": "flat",
+   "y": 0.0,
+   "walkable": true,
+   "provenance": "原画可见",
+   "polygon": [
+    [
+     -76,
+     -25
+    ],
+    [
+     -14,
+     -25
+    ],
+    [
+     -11,
+     -18
+    ],
+    [
+     -8,
+     -8
+    ],
+    [
+     -8,
+     2
+    ],
+    [
+     -11,
+     9
+    ],
+    [
+     -17,
+     16
+    ],
+    [
+     -22,
+     21
+    ],
+    [
+     -29,
+     25
+    ],
+    [
+     -36,
+     29
+    ],
+    [
+     -42,
+     33
+    ],
+    [
+     -49,
+     36
+    ],
+    [
+     -54,
+     40
+    ],
+    [
+     -59,
+     44
+    ],
+    [
+     -69,
+     48
+    ],
+    [
+     -76,
+     49
+    ]
+   ]
+  },
+  {
+   "id": "A.rail_terrace",
+   "district": "A",
+   "title": "铁路站台台地",
+   "kind": "flat",
+   "y": 4.5,
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "note": "原画中列车高于市场屋面，前缘是一排拱券挡土墙。",
+   "polygon": [
+    [
+     -76,
+     -25
+    ],
+    [
+     -41,
+     -25
+    ],
+    [
+     -41,
+     -1
+    ],
+    [
+     -50,
+     5.5
+    ],
+    [
+     -76,
+     7.5
+    ]
+   ]
+  },
+  {
+   "id": "B.bank",
+   "district": "B",
+   "title": "对岸住宅地面",
+   "kind": "flat",
+   "y": 0.0,
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     8,
+     -12
+    ],
+    [
+     12,
+     -26
+    ],
+    [
+     42,
+     -26
+    ],
+    [
+     46,
+     -16
+    ],
+    [
+     49,
+     -7
+    ],
+    [
+     46,
+     3
+    ],
+    [
+     50,
+     12
+    ],
+    [
+     46,
+     24
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     8,
+     13
+    ]
+   ]
+  },
+  {
+   "id": "L.cape",
+   "district": "L",
+   "title": "岬角坡地",
+   "kind": "ramp",
+   "from": {
+    "at": [
+     8,
+     12
+    ],
+    "y": 0.0
+   },
+   "to": {
+    "at": [
+     -10,
+     38
+    ],
+    "y": 3.5
+   },
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     2,
+     12
+    ],
+    [
+     8,
+     10
+    ],
+    [
+     8,
+     13
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     28,
+     25
+    ],
+    [
+     20,
+     34
+    ],
+    [
+     6,
+     42
+    ],
+    [
+     -6,
+     48
+    ],
+    [
+     -18,
+     46
+    ],
+    [
+     -20,
+     38
+    ],
+    [
+     -12,
+     30
+    ],
+    [
+     -4,
+     20
+    ]
+   ]
+  },
+  {
+   "id": "D.valley",
+   "district": "D",
+   "title": "西岸河谷缓坡",
+   "kind": "ramp",
+   "from": {
+    "at": [
+     0,
+     -25
+    ],
+    "y": 0.0
+   },
+   "to": {
+    "at": [
+     0,
+     -75
+    ],
+    "y": 2.5
+   },
+   "walkable": true,
+   "provenance": "新增设计",
+   "polygon": [
+    [
+     -20,
+     -25
+    ],
+    [
+     -14,
+     -25
+    ],
+    [
+     -9,
+     -30
+    ],
+    [
+     -6,
+     -50
+    ],
+    [
+     0,
+     -75
+    ],
+    [
+     -20,
+     -75
+    ]
+   ]
+  },
+  {
+   "id": "C.valley",
+   "district": "C",
+   "title": "东岸河谷缓坡",
+   "kind": "ramp",
+   "from": {
+    "at": [
+     0,
+     -25
+    ],
+    "y": 0.0
+   },
+   "to": {
+    "at": [
+     0,
+     -75
+    ],
+    "y": 2.5
+   },
+   "walkable": true,
+   "provenance": "新增设计",
+   "polygon": [
+    [
+     12,
+     -26
+    ],
+    [
+     42,
+     -26
+    ],
+    [
+     46,
+     -30
+    ],
+    [
+     50,
+     -44
+    ],
+    [
+     45,
+     -58
+    ],
+    [
+     42,
+     -75
+    ],
+    [
+     19,
+     -75
+    ],
+    [
+     13,
+     -50
+    ]
+   ]
+  },
+  {
+   "id": "H.t1",
+   "district": "H",
+   "title": "老街一台",
+   "kind": "flat",
+   "y": 6.0,
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     -76,
+     -25
+    ],
+    [
+     -20,
+     -25
+    ],
+    [
+     -20,
+     -33
+    ],
+    [
+     -76,
+     -33
+    ]
+   ]
+  },
+  {
+   "id": "H.t2",
+   "district": "H",
+   "title": "老街二台",
+   "kind": "flat",
+   "y": 8.5,
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     -76,
+     -33
+    ],
+    [
+     -20,
+     -33
+    ],
+    [
+     -20,
+     -41
+    ],
+    [
+     -76,
+     -41
+    ]
+   ]
+  },
+  {
+   "id": "H.t3",
+   "district": "H",
+   "title": "老街三台",
+   "kind": "flat",
+   "y": 11.0,
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     -76,
+     -41
+    ],
+    [
+     -20,
+     -41
+    ],
+    [
+     -20,
+     -49
+    ],
+    [
+     -76,
+     -49
+    ]
+   ]
+  },
+  {
+   "id": "H.t4",
+   "district": "H",
+   "title": "老街四台",
+   "kind": "flat",
+   "y": 13.5,
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     -76,
+     -49
+    ],
+    [
+     -20,
+     -49
+    ],
+    [
+     -20,
+     -57
+    ],
+    [
+     -76,
+     -57
+    ]
+   ]
+  },
+  {
+   "id": "H.woods",
+   "district": "H",
+   "title": "寺后林地（背景）",
+   "kind": "flat",
+   "y": 15.0,
+   "walkable": false,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     -76,
+     -57
+    ],
+    [
+     -20,
+     -57
+    ],
+    [
+     -20,
+     -75
+    ],
+    [
+     -76,
+     -75
+    ]
+   ]
+  },
+  {
+   "id": "H.temple",
+   "district": "H",
+   "title": "寺院台地",
+   "kind": "flat",
+   "y": 16.0,
+   "walkable": true,
+   "provenance": "根据原画推断",
+   "polygon": [
+    [
+     -62,
+     -57
+    ],
+    [
+     -38,
+     -57
+    ],
+    [
+     -38,
+     -70
+    ],
+    [
+     -62,
+     -70
+    ]
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "id": "A.spawn",
+   "at": [
+    -23,
+    0
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.ticket",
+   "at": [
+    -24,
+    -3
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.bridgehead",
+   "at": [
+    -8.5,
+    0
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.apron.w",
+   "at": [
+    -40.5,
+    0.5
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.quay.1",
+   "at": [
+    -14,
+    10
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.quay.2",
+   "at": [
+    -21,
+    17
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.quay.3",
+   "at": [
+    -34,
+    24.5
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.quay.4",
+   "at": [
+    -48,
+    33.9
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.quay.5",
+   "at": [
+    -61,
+    40
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.landing",
+   "at": [
+    -47,
+    38.6
+   ],
+   "y": -1.5,
+   "structure": true,
+   "zone": null,
+   "district": null,
+   "note": "下水石阶底部木栈"
+  },
+  {
+   "id": "A.loop.1",
+   "at": [
+    -32,
+    3
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.loop.2",
+   "at": [
+    -43,
+    19
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.loop.3",
+   "at": [
+    -54,
+    23.5
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.loop.4",
+   "at": [
+    -60,
+    29
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.terrace.stair.lo",
+   "at": [
+    -69.3,
+    14.8
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.terrace.stair.hi",
+   "at": [
+    -70.2,
+    5.6
+   ],
+   "y": 4.5,
+   "structure": false,
+   "zone": "A.rail_terrace",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.platform",
+   "at": [
+    -48,
+    -3
+   ],
+   "y": 4.5,
+   "structure": false,
+   "zone": "A.rail_terrace",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.platform.w",
+   "at": [
+    -70,
+    -4
+   ],
+   "y": 4.5,
+   "structure": false,
+   "zone": "A.rail_terrace",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.station.west",
+   "at": [
+    -41.5,
+    -9
+   ],
+   "y": 4.5,
+   "structure": false,
+   "zone": "A.rail_terrace",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.terrace.n",
+   "at": [
+    -62,
+    -21
+   ],
+   "y": 4.5,
+   "structure": false,
+   "zone": "A.rail_terrace",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.river.1",
+   "at": [
+    -12.6,
+    -5.2
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.river.2",
+   "at": [
+    -12.7,
+    -15.6
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.back.e",
+   "at": [
+    -13,
+    -16.5
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.back.stair",
+   "at": [
+    -22,
+    -16.5
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "A.back.w",
+   "at": [
+    -36,
+    -16.5
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "A.lowtown",
+   "district": "A",
+   "note": null
+  },
+  {
+   "id": "bridge.stone.crown",
+   "at": [
+    0,
+    0
+   ],
+   "y": 2.4,
+   "structure": true,
+   "zone": null,
+   "district": null,
+   "note": null
+  },
+  {
+   "id": "B.bridgehead",
+   "at": [
+    8.5,
+    0
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "B.bank",
+   "district": "B",
+   "note": null
+  },
+  {
+   "id": "B.cross.w",
+   "at": [
+    14,
+    0
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "B.bank",
+   "district": "B",
+   "note": null
+  },
+  {
+   "id": "B.stall",
+   "at": [
+    22,
+    -3
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "B.bank",
+   "district": "B",
+   "note": null
+  },
+  {
+   "id": "B.cross.mid",
+   "at": [
+    29,
+    0
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "B.bank",
+   "district": "B",
+   "note": null
+  },
+  {
+   "id": "B.cross.e",
+   "at": [
+    42,
+    0
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "B.bank",
+   "district": "B",
+   "note": null
+  },
+  {
+   "id": "B.court.n",
+   "at": [
+    29,
+    13
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "B.bank",
+   "district": "B",
+   "note": null
+  },
+  {
+   "id": "B.north",
+   "at": [
+    30,
+    -20
+   ],
+   "y": 0.0,
+   "structure": false,
+   "zone": "B.bank",
+   "district": "B",
+   "note": null
+  },
+  {
+   "id": "L.1",
+   "at": [
+    6,
+    16
+   ],
+   "y": 0.49,
+   "structure": false,
+   "zone": "L.cape",
+   "district": "L",
+   "note": null
+  },
+  {
+   "id": "L.2",
+   "at": [
+    -2,
+    26
+   ],
+   "y": 1.904,
+   "structure": false,
+   "zone": "L.cape",
+   "district": "L",
+   "note": null
+  },
+  {
+   "id": "L.3",
+   "at": [
+    -8,
+    34
+   ],
+   "y": 3.01,
+   "structure": false,
+   "zone": "L.cape",
+   "district": "L",
+   "note": null
+  },
+  {
+   "id": "L.lighthouse",
+   "at": [
+    -10,
+    37
+   ],
+   "y": 3.409,
+   "structure": false,
+   "zone": "L.cape",
+   "district": "L",
+   "note": null
+  },
+  {
+   "id": "C.2",
+   "at": [
+    30,
+    -32
+   ],
+   "y": 0.35,
+   "structure": false,
+   "zone": "C.valley",
+   "district": "C",
+   "note": null
+  },
+  {
+   "id": "C.3",
+   "at": [
+    22,
+    -45
+   ],
+   "y": 1.0,
+   "structure": false,
+   "zone": "C.valley",
+   "district": "C",
+   "note": null
+  },
+  {
+   "id": "C.4",
+   "at": [
+    16.5,
+    -60
+   ],
+   "y": 1.75,
+   "structure": false,
+   "zone": "C.valley",
+   "district": "C",
+   "note": null
+  },
+  {
+   "id": "bridge.upper.w",
+   "at": [
+    -4.5,
+    -60
+   ],
+   "y": 1.75,
+   "structure": false,
+   "zone": "D.valley",
+   "district": "D",
+   "note": null
+  },
+  {
+   "id": "D.1",
+   "at": [
+    -15.5,
+    -27
+   ],
+   "y": 0.1,
+   "structure": false,
+   "zone": "D.valley",
+   "district": "D",
+   "note": null
+  },
+  {
+   "id": "D.2",
+   "at": [
+    -11.5,
+    -34.5
+   ],
+   "y": 0.475,
+   "structure": false,
+   "zone": "D.valley",
+   "district": "D",
+   "note": null
+  },
+  {
+   "id": "D.3",
+   "at": [
+    -10,
+    -45
+   ],
+   "y": 1.0,
+   "structure": false,
+   "zone": "D.valley",
+   "district": "D",
+   "note": null
+  },
+  {
+   "id": "H.s1.e",
+   "at": [
+    -27,
+    -26.5
+   ],
+   "y": 6.0,
+   "structure": false,
+   "zone": "H.t1",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s1.stair",
+   "at": [
+    -21.5,
+    -28
+   ],
+   "y": 6.0,
+   "structure": false,
+   "zone": "H.t1",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s1.30",
+   "at": [
+    -30,
+    -26.5
+   ],
+   "y": 6.0,
+   "structure": false,
+   "zone": "H.t1",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s1.48",
+   "at": [
+    -48,
+    -26.5
+   ],
+   "y": 6.0,
+   "structure": false,
+   "zone": "H.t1",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s1.62",
+   "at": [
+    -62,
+    -26.5
+   ],
+   "y": 6.0,
+   "structure": false,
+   "zone": "H.t1",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s1.w",
+   "at": [
+    -70,
+    -26.5
+   ],
+   "y": 6.0,
+   "structure": false,
+   "zone": "H.t1",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s2.30",
+   "at": [
+    -30,
+    -34.5
+   ],
+   "y": 8.5,
+   "structure": false,
+   "zone": "H.t2",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s2.48",
+   "at": [
+    -48,
+    -34.5
+   ],
+   "y": 8.5,
+   "structure": false,
+   "zone": "H.t2",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s2.66",
+   "at": [
+    -66,
+    -34.5
+   ],
+   "y": 8.5,
+   "structure": false,
+   "zone": "H.t2",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s3.30",
+   "at": [
+    -30,
+    -42.5
+   ],
+   "y": 11.0,
+   "structure": false,
+   "zone": "H.t3",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s3.48",
+   "at": [
+    -48,
+    -42.5
+   ],
+   "y": 11.0,
+   "structure": false,
+   "zone": "H.t3",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s3.66",
+   "at": [
+    -66,
+    -42.5
+   ],
+   "y": 11.0,
+   "structure": false,
+   "zone": "H.t3",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s4.30",
+   "at": [
+    -30,
+    -50.5
+   ],
+   "y": 13.5,
+   "structure": false,
+   "zone": "H.t4",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s4.48",
+   "at": [
+    -48,
+    -50.5
+   ],
+   "y": 13.5,
+   "structure": false,
+   "zone": "H.t4",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.s4.60",
+   "at": [
+    -60,
+    -50.5
+   ],
+   "y": 13.5,
+   "structure": false,
+   "zone": "H.t4",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.temple.gate",
+   "at": [
+    -48,
+    -58.6
+   ],
+   "y": 16.0,
+   "structure": false,
+   "zone": "H.temple",
+   "district": "H",
+   "note": null
+  },
+  {
+   "id": "H.temple.court",
+   "at": [
+    -50,
+    -60.2
+   ],
+   "y": 16.0,
+   "structure": false,
+   "zone": "H.temple",
+   "district": "H",
+   "note": null
+  }
+ ],
+ "edges": [
+  {
+   "id": "A.station.apron",
+   "from": "A.apron.w",
+   "to": "A.spawn",
+   "kind": "street",
+   "width": 5.6,
+   "length": 17.51,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.station.apron.e",
+   "from": "A.spawn",
+   "to": "A.bridgehead",
+   "kind": "street",
+   "width": 5.6,
+   "length": 14.5,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.ticket.reach",
+   "from": "A.spawn",
+   "to": "A.ticket",
+   "kind": "path",
+   "width": 2.0,
+   "length": 3.16,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.15,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.quay.a",
+   "from": "A.bridgehead",
+   "to": "A.quay.1",
+   "kind": "street",
+   "width": 2.3,
+   "length": 11.41,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.quay.b",
+   "from": "A.quay.1",
+   "to": "A.quay.2",
+   "kind": "street",
+   "width": 2.3,
+   "length": 9.9,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.quay.c",
+   "from": "A.quay.2",
+   "to": "A.quay.3",
+   "kind": "street",
+   "width": 2.3,
+   "length": 15.01,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.quay.d",
+   "from": "A.quay.3",
+   "to": "A.quay.4",
+   "kind": "street",
+   "width": 2.3,
+   "length": 16.86,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.quay.e",
+   "from": "A.quay.4",
+   "to": "A.quay.5",
+   "kind": "street",
+   "width": 2.3,
+   "length": 14.36,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.quay.steps",
+   "from": "A.quay.4",
+   "to": "A.landing",
+   "kind": "stair",
+   "width": 2.2,
+   "length": 4.81,
+   "rise": -1.5,
+   "grade": 0.312,
+   "limit": 0.62,
+   "provenance": "原画可见",
+   "note": null,
+   "via": [],
+   "steps": 9,
+   "flight": {
+    "lower": [
+     -47.0,
+     -1.5,
+     38.6
+    ],
+    "upper": [
+     -47.67,
+     0.0,
+     35.43
+    ],
+    "run": 3.24,
+    "grade": 0.463
+   }
+  },
+  {
+   "id": "A.loop.a",
+   "from": "A.spawn",
+   "to": "A.loop.1",
+   "kind": "street",
+   "width": 2.4,
+   "length": 9.49,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.loop.b",
+   "from": "A.loop.1",
+   "to": "A.loop.2",
+   "kind": "street",
+   "width": 2.4,
+   "length": 19.42,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.loop.c",
+   "from": "A.loop.2",
+   "to": "A.loop.3",
+   "kind": "street",
+   "width": 2.4,
+   "length": 11.88,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.loop.d",
+   "from": "A.loop.3",
+   "to": "A.loop.4",
+   "kind": "street",
+   "width": 2.4,
+   "length": 8.14,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.loop.e",
+   "from": "A.loop.4",
+   "to": "A.quay.5",
+   "kind": "street",
+   "width": 2.4,
+   "length": 11.05,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.loop.f",
+   "from": "A.loop.2",
+   "to": "A.quay.3",
+   "kind": "street",
+   "width": 2.4,
+   "length": 10.55,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.apron.loop",
+   "from": "A.apron.w",
+   "to": "A.terrace.stair.lo",
+   "kind": "street",
+   "width": 2.4,
+   "length": 33.06,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": "沿拱券墙前的小街",
+   "via": [
+    [
+     -44,
+     5.5
+    ]
+   ]
+  },
+  {
+   "id": "A.terrace.stair",
+   "from": "A.terrace.stair.lo",
+   "to": "A.terrace.stair.hi",
+   "kind": "stair",
+   "width": 2.4,
+   "length": 9.24,
+   "rise": 4.5,
+   "grade": 0.487,
+   "limit": 0.62,
+   "provenance": "新增设计",
+   "note": "穿过拱券墙的露天楼梯",
+   "via": [],
+   "steps": 27,
+   "flight": {
+    "lower": [
+     -69.3,
+     0.0,
+     14.8
+    ],
+    "upper": [
+     -70.06,
+     4.5,
+     7.03
+    ],
+    "run": 7.81,
+    "grade": 0.576
+   }
+  },
+  {
+   "id": "A.terrace.cross",
+   "from": "A.terrace.stair.hi",
+   "to": "A.platform.w",
+   "kind": "street",
+   "width": 2.4,
+   "length": 9.6,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": "在列车尾部以西平交穿过轨道",
+   "via": []
+  },
+  {
+   "id": "A.loop.terrace",
+   "from": "A.loop.3",
+   "to": "A.terrace.stair.lo",
+   "kind": "street",
+   "width": 2.4,
+   "length": 17.6,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.platform.long",
+   "from": "A.platform",
+   "to": "A.platform.w",
+   "kind": "street",
+   "width": 4.0,
+   "length": 22.02,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.platform.station",
+   "from": "A.platform",
+   "to": "A.station.west",
+   "kind": "street",
+   "width": 4.0,
+   "length": 8.85,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.terrace.back",
+   "from": "A.platform.w",
+   "to": "A.terrace.n",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.79,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.terrace.hill",
+   "from": "A.terrace.n",
+   "to": "H.s1.62",
+   "kind": "stair",
+   "width": 2.0,
+   "length": 5.5,
+   "rise": 1.5,
+   "grade": 0.273,
+   "limit": 0.62,
+   "provenance": "新增设计",
+   "note": null,
+   "via": [],
+   "steps": 9,
+   "flight": {
+    "lower": [
+     -62.0,
+     4.5,
+     -21.0
+    ],
+    "upper": [
+     -62.0,
+     6.0,
+     -25.01
+    ],
+    "run": 4.01,
+    "grade": 0.374
+   }
+  },
+  {
+   "id": "A.river.a",
+   "from": "A.bridgehead",
+   "to": "A.river.1",
+   "kind": "street",
+   "width": 2.4,
+   "length": 6.62,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.river.b",
+   "from": "A.river.1",
+   "to": "A.river.2",
+   "kind": "street",
+   "width": 2.4,
+   "length": 10.4,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": "穿过站房东端过街楼",
+   "via": []
+  },
+  {
+   "id": "A.river.c",
+   "from": "A.river.2",
+   "to": "A.back.e",
+   "kind": "street",
+   "width": 2.4,
+   "length": 0.95,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.back.a",
+   "from": "A.back.e",
+   "to": "A.back.stair",
+   "kind": "street",
+   "width": 2.4,
+   "length": 9.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": "站房背街",
+   "via": []
+  },
+  {
+   "id": "A.back.b",
+   "from": "A.back.stair",
+   "to": "A.back.w",
+   "kind": "street",
+   "width": 2.4,
+   "length": 14.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "A.back.hill",
+   "from": "A.back.stair",
+   "to": "H.s1.30",
+   "kind": "stair",
+   "width": 2.0,
+   "length": 12.81,
+   "rise": 6.0,
+   "grade": 0.469,
+   "limit": 0.62,
+   "provenance": "新增设计",
+   "note": null,
+   "via": [],
+   "steps": 36,
+   "flight": {
+    "lower": [
+     -22.0,
+     0.0,
+     -16.5
+    ],
+    "upper": [
+     -28.82,
+     6.0,
+     -25.02
+    ],
+    "run": 10.91,
+    "grade": 0.55
+   }
+  },
+  {
+   "id": "bridge.stone.west",
+   "from": "A.bridgehead",
+   "to": "bridge.stone.crown",
+   "kind": "bridge",
+   "width": 6.0,
+   "length": 8.5,
+   "rise": 2.4,
+   "grade": 0.282,
+   "limit": 0.3,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "bridge.stone.east",
+   "from": "bridge.stone.crown",
+   "to": "B.bridgehead",
+   "kind": "bridge",
+   "width": 6.0,
+   "length": 8.5,
+   "rise": -2.4,
+   "grade": 0.282,
+   "limit": 0.3,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "B.crossing.a",
+   "from": "B.bridgehead",
+   "to": "B.cross.w",
+   "kind": "street",
+   "width": 4.0,
+   "length": 5.5,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "B.crossing.b",
+   "from": "B.cross.w",
+   "to": "B.cross.mid",
+   "kind": "street",
+   "width": 4.0,
+   "length": 15.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "B.crossing.c",
+   "from": "B.cross.mid",
+   "to": "B.cross.e",
+   "kind": "street",
+   "width": 4.0,
+   "length": 13.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "B.stall.reach",
+   "from": "B.cross.w",
+   "to": "B.stall",
+   "kind": "path",
+   "width": 2.0,
+   "length": 8.54,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.15,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "B.court",
+   "from": "B.cross.mid",
+   "to": "B.court.n",
+   "kind": "street",
+   "width": 2.4,
+   "length": 13.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "B.north.lane",
+   "from": "B.cross.mid",
+   "to": "B.north",
+   "kind": "street",
+   "width": 2.4,
+   "length": 20.02,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "BC.link",
+   "from": "B.north",
+   "to": "C.2",
+   "kind": "street",
+   "width": 2.4,
+   "length": 12.0,
+   "rise": 0.35,
+   "grade": 0.029,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "C.lane.a",
+   "from": "C.2",
+   "to": "C.3",
+   "kind": "street",
+   "width": 2.4,
+   "length": 15.26,
+   "rise": 0.65,
+   "grade": 0.043,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "C.lane.b",
+   "from": "C.3",
+   "to": "C.4",
+   "kind": "street",
+   "width": 2.4,
+   "length": 15.98,
+   "rise": 0.75,
+   "grade": 0.047,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "bridge.upper",
+   "from": "C.4",
+   "to": "bridge.upper.w",
+   "kind": "bridge",
+   "width": 3.0,
+   "length": 21.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.3,
+   "provenance": "新增设计",
+   "note": "上游人行桥，形成两桥环线",
+   "via": []
+  },
+  {
+   "id": "D.lane.a",
+   "from": "bridge.upper.w",
+   "to": "D.3",
+   "kind": "street",
+   "width": 2.4,
+   "length": 15.98,
+   "rise": -0.75,
+   "grade": 0.047,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "D.lane.b",
+   "from": "D.3",
+   "to": "D.1",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.82,
+   "rise": -0.9,
+   "grade": 0.048,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "AD.link",
+   "from": "D.1",
+   "to": "A.back.e",
+   "kind": "street",
+   "width": 2.4,
+   "length": 10.79,
+   "rise": -0.1,
+   "grade": 0.009,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "D.west",
+   "from": "D.1",
+   "to": "D.2",
+   "kind": "street",
+   "width": 2.4,
+   "length": 8.5,
+   "rise": 0.38,
+   "grade": 0.044,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s1.east",
+   "from": "H.s1.e",
+   "to": "H.s1.stair",
+   "kind": "street",
+   "width": 2.4,
+   "length": 5.7,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "DH.stair",
+   "from": "D.2",
+   "to": "H.s1.stair",
+   "kind": "stair",
+   "width": 2.0,
+   "length": 11.93,
+   "rise": 5.53,
+   "grade": 0.463,
+   "limit": 0.62,
+   "provenance": "新增设计",
+   "note": null,
+   "via": [],
+   "steps": 33,
+   "flight": {
+    "lower": [
+     -11.5,
+     0.475,
+     -34.5
+    ],
+    "upper": [
+     -20.02,
+     6.0,
+     -28.96
+    ],
+    "run": 10.16,
+    "grade": 0.544
+   }
+  },
+  {
+   "id": "BL.path",
+   "from": "B.cross.w",
+   "to": "L.1",
+   "kind": "path",
+   "width": 2.2,
+   "length": 17.89,
+   "rise": 0.49,
+   "grade": 0.027,
+   "limit": 0.15,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "L.path.a",
+   "from": "L.1",
+   "to": "L.2",
+   "kind": "path",
+   "width": 2.0,
+   "length": 12.81,
+   "rise": 1.41,
+   "grade": 0.11,
+   "limit": 0.15,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "L.path.b",
+   "from": "L.2",
+   "to": "L.3",
+   "kind": "path",
+   "width": 2.0,
+   "length": 10.0,
+   "rise": 1.11,
+   "grade": 0.111,
+   "limit": 0.15,
+   "provenance": "原画可见",
+   "note": "原画灯塔右侧有栏杆小路",
+   "via": []
+  },
+  {
+   "id": "L.path.c",
+   "from": "L.3",
+   "to": "L.lighthouse",
+   "kind": "path",
+   "width": 2.0,
+   "length": 3.61,
+   "rise": 0.4,
+   "grade": 0.111,
+   "limit": 0.15,
+   "provenance": "原画可见",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s1.a",
+   "from": "H.s1.e",
+   "to": "H.s1.30",
+   "kind": "street",
+   "width": 2.4,
+   "length": 3.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s1.b",
+   "from": "H.s1.30",
+   "to": "H.s1.48",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s1.c",
+   "from": "H.s1.48",
+   "to": "H.s1.62",
+   "kind": "street",
+   "width": 2.4,
+   "length": 14.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s1.d",
+   "from": "H.s1.62",
+   "to": "H.s1.w",
+   "kind": "street",
+   "width": 2.4,
+   "length": 8.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s2.a",
+   "from": "H.s2.30",
+   "to": "H.s2.48",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s2.b",
+   "from": "H.s2.48",
+   "to": "H.s2.66",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s3.a",
+   "from": "H.s3.30",
+   "to": "H.s3.48",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s3.b",
+   "from": "H.s3.48",
+   "to": "H.s3.66",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s4.a",
+   "from": "H.s4.30",
+   "to": "H.s4.48",
+   "kind": "street",
+   "width": 2.4,
+   "length": 18.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.s4.b",
+   "from": "H.s4.48",
+   "to": "H.s4.60",
+   "kind": "street",
+   "width": 2.4,
+   "length": 12.0,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.1,
+   "provenance": "根据原画推断",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.stair.main.1",
+   "from": "H.s1.48",
+   "to": "H.s2.48",
+   "kind": "stair",
+   "width": 2.4,
+   "length": 8.0,
+   "rise": 2.5,
+   "grade": 0.312,
+   "limit": 0.62,
+   "provenance": "原画可见",
+   "note": "原画左上通往寺门的长石阶",
+   "via": [],
+   "steps": 15,
+   "flight": {
+    "lower": [
+     -48.0,
+     6.0,
+     -26.5
+    ],
+    "upper": [
+     -48.0,
+     8.5,
+     -33.02
+    ],
+    "run": 6.52,
+    "grade": 0.384
+   }
+  },
+  {
+   "id": "H.stair.main.2",
+   "from": "H.s2.48",
+   "to": "H.s3.48",
+   "kind": "stair",
+   "width": 2.4,
+   "length": 8.0,
+   "rise": 2.5,
+   "grade": 0.312,
+   "limit": 0.62,
+   "provenance": "原画可见",
+   "note": null,
+   "via": [],
+   "steps": 15,
+   "flight": {
+    "lower": [
+     -48.0,
+     8.5,
+     -34.5
+    ],
+    "upper": [
+     -48.0,
+     11.0,
+     -41.02
+    ],
+    "run": 6.52,
+    "grade": 0.384
+   }
+  },
+  {
+   "id": "H.stair.main.3",
+   "from": "H.s3.48",
+   "to": "H.s4.48",
+   "kind": "stair",
+   "width": 2.4,
+   "length": 8.0,
+   "rise": 2.5,
+   "grade": 0.312,
+   "limit": 0.62,
+   "provenance": "原画可见",
+   "note": null,
+   "via": [],
+   "steps": 15,
+   "flight": {
+    "lower": [
+     -48.0,
+     11.0,
+     -42.5
+    ],
+    "upper": [
+     -48.0,
+     13.5,
+     -49.02
+    ],
+    "run": 6.52,
+    "grade": 0.384
+   }
+  },
+  {
+   "id": "H.stair.temple",
+   "from": "H.s4.48",
+   "to": "H.temple.gate",
+   "kind": "stair",
+   "width": 2.4,
+   "length": 8.1,
+   "rise": 2.5,
+   "grade": 0.309,
+   "limit": 0.62,
+   "provenance": "原画可见",
+   "note": null,
+   "via": [],
+   "steps": 15,
+   "flight": {
+    "lower": [
+     -48.0,
+     13.5,
+     -50.5
+    ],
+    "upper": [
+     -48.0,
+     16.0,
+     -57.02
+    ],
+    "run": 6.52,
+    "grade": 0.384
+   }
+  },
+  {
+   "id": "H.temple.walk",
+   "from": "H.temple.gate",
+   "to": "H.temple.court",
+   "kind": "path",
+   "width": 3.0,
+   "length": 2.56,
+   "rise": 0.0,
+   "grade": 0.0,
+   "limit": 0.15,
+   "provenance": "新增设计",
+   "note": null,
+   "via": []
+  },
+  {
+   "id": "H.stair.side.12",
+   "from": "H.s1.30",
+   "to": "H.s2.30",
+   "kind": "stair",
+   "width": 1.6,
+   "length": 8.0,
+   "rise": 2.5,
+   "grade": 0.312,
+   "limit": 0.62,
+   "provenance": "新增设计",
+   "note": null,
+   "via": [],
+   "steps": 15,
+   "flight": {
+    "lower": [
+     -30.0,
+     6.0,
+     -26.5
+    ],
+    "upper": [
+     -30.0,
+     8.5,
+     -33.02
+    ],
+    "run": 6.52,
+    "grade": 0.384
+   }
+  },
+  {
+   "id": "H.stair.side.23",
+   "from": "H.s2.66",
+   "to": "H.s3.66",
+   "kind": "stair",
+   "width": 1.6,
+   "length": 8.0,
+   "rise": 2.5,
+   "grade": 0.312,
+   "limit": 0.62,
+   "provenance": "新增设计",
+   "note": null,
+   "via": [],
+   "steps": 15,
+   "flight": {
+    "lower": [
+     -66.0,
+     8.5,
+     -34.5
+    ],
+    "upper": [
+     -66.0,
+     11.0,
+     -41.02
+    ],
+    "run": 6.52,
+    "grade": 0.384
+   }
+  },
+  {
+   "id": "H.stair.side.34",
+   "from": "H.s3.30",
+   "to": "H.s4.30",
+   "kind": "stair",
+   "width": 1.6,
+   "length": 8.0,
+   "rise": 2.5,
+   "grade": 0.312,
+   "limit": 0.62,
+   "provenance": "新增设计",
+   "note": null,
+   "via": [],
+   "steps": 15,
+   "flight": {
+    "lower": [
+     -30.0,
+     11.0,
+     -42.5
+    ],
+    "upper": [
+     -30.0,
+     13.5,
+     -49.02
+    ],
+    "run": 6.52,
+    "grade": 0.384
+   }
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "building.station",
+   "title": "钟楼车站",
+   "kind": "box",
+   "at": [
+    -25.5,
+    -10.6
+   ],
+   "size": [
+    30,
+    6.4,
+    7
+   ],
+   "yaw": 0,
+   "provenance": "原画可见",
+   "parts": [
+    {
+     "id": "clock_tower",
+     "kind": "box",
+     "at": [
+      -29,
+      -8.6
+     ],
+     "size": [
+      4.2,
+      14.35,
+      4.2
+     ]
+    }
+   ],
+   "passage": {
+    "x": [
+     11.0,
+     14.6
+    ],
+    "clear_height": 3.2,
+    "provenance": "新增设计",
+    "note": "站房东端过街楼：沿河小街从底层穿过（实走测试发现站房东角与河岸只剩约 1 m）"
+   },
+   "anchors": [
+    {
+     "name": "钟楼顶",
+     "world": [
+      -29,
+      14.35,
+      -8.6
+     ],
+     "pixel": [
+      676,
+      280
+     ],
+     "fit": true
+    },
+    {
+     "name": "钟楼脚（广场）",
+     "world": [
+      -29,
+      0,
+      -6.5
+     ],
+     "pixel": [
+      683,
+      490
+     ],
+     "fit": true
+    },
+    {
+     "name": "站房东端地面",
+     "world": [
+      -10.5,
+      0,
+      -7.1
+     ],
+     "pixel": [
+      960,
+      480
+     ],
+     "fit": true
+    }
+   ],
+   "base": 0.0,
+   "district": "A",
+   "footprint": [
+    [
+     -40.5,
+     -14.1
+    ],
+    [
+     -10.5,
+     -14.1
+    ],
+    [
+     -10.5,
+     -7.1
+    ],
+    [
+     -40.5,
+     -7.1
+    ]
+   ]
+  },
+  {
+   "id": "building.market",
+   "title": "滨水市场厅",
+   "kind": "box",
+   "at": [
+    -50.8,
+    27.9
+   ],
+   "size": [
+    15.2,
+    3.6,
+    6.35
+   ],
+   "yaw": 6,
+   "provenance": "原画可见",
+   "anchors": [
+    {
+     "name": "市场东端檐口",
+     "local": [
+      7.6,
+      3.6,
+      3.2
+     ],
+     "pixel": [
+      700,
+      655
+     ],
+     "fit": true
+    }
+   ],
+   "base": 0.0,
+   "district": "A",
+   "footprint": [
+    [
+     -58.69,
+     25.54
+    ],
+    [
+     -43.57,
+     23.95
+    ],
+    [
+     -42.91,
+     30.26
+    ],
+    [
+     -58.03,
+     31.85
+    ]
+   ]
+  },
+  {
+   "id": "building.market.west",
+   "title": "市场西厅",
+   "kind": "box",
+   "at": [
+    -65.3,
+    36.6
+   ],
+   "size": [
+    13.5,
+    3.6,
+    7.05
+   ],
+   "yaw": 20,
+   "provenance": "原画可见",
+   "base": 0.0,
+   "district": "A",
+   "footprint": [
+    [
+     -72.85,
+     35.6
+    ],
+    [
+     -60.16,
+     30.98
+    ],
+    [
+     -57.75,
+     37.6
+    ],
+    [
+     -70.44,
+     42.22
+    ]
+   ]
+  },
+  {
+   "id": "building.platform",
+   "title": "站台雨棚",
+   "kind": "box",
+   "at": [
+    -48,
+    -3
+   ],
+   "size": [
+    12,
+    3.35,
+    4.6
+   ],
+   "yaw": 0,
+   "provenance": "原画可见",
+   "anchors": [
+    {
+     "name": "雨棚屋脊中段",
+     "world": [
+      -48,
+      7.85,
+      -3
+     ],
+     "pixel": [
+      470,
+      440
+     ],
+     "fit": false
+    }
+   ],
+   "base": 4.5,
+   "district": "A",
+   "footprint": [
+    [
+     -54.0,
+     -5.3
+    ],
+    [
+     -42.0,
+     -5.3
+    ],
+    [
+     -42.0,
+     -0.7
+    ],
+    [
+     -54.0,
+     -0.7
+    ]
+   ]
+  },
+  {
+   "id": "rail.line",
+   "title": "铁路（台地上）",
+   "kind": "line",
+   "path": [
+    [
+     -76,
+     3.5
+    ],
+    [
+     -58,
+     3.0
+    ],
+    [
+     -50,
+     1.0
+    ],
+    [
+     -43,
+     -1.0
+    ]
+   ],
+   "y": 4.5,
+   "provenance": "根据原画推断",
+   "anchors": [
+    {
+     "name": "列车车身中段",
+     "world": [
+      -51,
+      6.7,
+      2.4
+     ],
+     "pixel": [
+      400,
+      505
+     ],
+     "fit": false
+    }
+   ],
+   "base": 4.5
+  },
+  {
+   "id": "rail.arcade_wall",
+   "title": "拱券挡土墙",
+   "kind": "line",
+   "path": [
+    [
+     -76,
+     7.5
+    ],
+    [
+     -50,
+     5.5
+    ],
+    [
+     -41,
+     -1
+    ]
+   ],
+   "y": 4.5,
+   "base": 0.0,
+   "provenance": "原画可见",
+   "note": "原画列车下方一排拱券"
+  },
+  {
+   "id": "bridge.stone",
+   "title": "石桥",
+   "kind": "bridge",
+   "from": "A.bridgehead",
+   "crown": "bridge.stone.crown",
+   "to": "B.bridgehead",
+   "width": 6.0,
+   "soffit_below_deck": 0.8,
+   "provenance": "原画可见",
+   "anchors": [
+    {
+     "name": "桥顶桥面",
+     "world": [
+      0,
+      2.4,
+      0
+     ],
+     "pixel": [
+      1100,
+      428
+     ],
+     "fit": true
+    },
+    {
+     "name": "西桥头",
+     "world": [
+      -8.5,
+      0,
+      0
+     ],
+     "pixel": [
+      998,
+      472
+     ],
+     "fit": true
+    },
+    {
+     "name": "东桥头",
+     "world": [
+      8.5,
+      0,
+      0
+     ],
+     "pixel": [
+      1222,
+      466
+     ],
+     "fit": true
+    }
+   ],
+   "abutments": {
+    "A.bridgehead": 0.0,
+    "B.bridgehead": 0.0
+   },
+   "deck_top": 2.4,
+   "span": 17.0,
+   "clearance": 5.1,
+   "base": 2.4
+  },
+  {
+   "id": "bridge.upper",
+   "title": "上游人行桥",
+   "kind": "bridge",
+   "from": "bridge.upper.w",
+   "to": "C.4",
+   "width": 3.0,
+   "soffit_below_deck": 0.6,
+   "provenance": "新增设计",
+   "abutments": {
+    "bridge.upper.w": 1.75,
+    "C.4": 1.75
+   },
+   "deck_top": 1.75,
+   "span": 21.0,
+   "clearance": 4.25,
+   "base": 1.75
+  },
+  {
+   "id": "skyline.lighthouse",
+   "title": "灯塔",
+   "kind": "cylinder",
+   "at": [
+    -10,
+    40
+   ],
+   "radius": 1.6,
+   "height": 10.0,
+   "provenance": "原画可见",
+   "anchors": [
+    {
+     "name": "灯塔脚",
+     "world": [
+      -10,
+      3.5,
+      40
+     ],
+     "pixel": [
+      1455,
+      600
+     ],
+     "fit": true
+    },
+    {
+     "name": "灯室顶",
+     "world": [
+      -10,
+      13.5,
+      40
+     ],
+     "pixel": [
+      1450,
+      450
+     ],
+     "fit": true
+    }
+   ],
+   "base": 3.5,
+   "district": "L"
+  },
+  {
+   "id": "skyline.pavilion",
+   "title": "山顶寺院",
+   "kind": "box",
+   "at": [
+    -50,
+    -65
+   ],
+   "size": [
+    12,
+    6,
+    8
+   ],
+   "yaw": 0,
+   "provenance": "根据原画推断",
+   "anchors": [
+    {
+     "name": "寺院正殿屋脊",
+     "world": [
+      -50,
+      22,
+      -65
+     ],
+     "pixel": [
+      220,
+      150
+     ],
+     "fit": false
+    }
+   ],
+   "base": 16.0,
+   "district": "H",
+   "footprint": [
+    [
+     -56.0,
+     -69.0
+    ],
+    [
+     -44.0,
+     -69.0
+    ],
+    [
+     -44.0,
+     -61.0
+    ],
+    [
+     -56.0,
+     -61.0
+    ]
+   ]
+  }
+ ],
+ "lots": [
+  {
+   "id": "lot.A.quay.b.L00",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.quay.b",
+   "row": 0,
+   "at": [
+    -20.18,
+    9.29
+   ],
+   "base": 0.0,
+   "yaw": 45.0,
+   "size": [
+    5.73,
+    5.85,
+    5.65
+   ],
+   "footprint": [
+    [
+     -24.2,
+     9.32
+    ],
+    [
+     -20.15,
+     5.26
+    ],
+    [
+     -16.16,
+     9.26
+    ],
+    [
+     -20.21,
+     13.31
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.quay.c.L00",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.quay.c",
+   "row": 0,
+   "at": [
+    -26.73,
+    15.03
+   ],
+   "base": 0.0,
+   "yaw": 29.98,
+   "size": [
+    5.95,
+    4.88,
+    5.04
+   ],
+   "footprint": [
+    [
+     -30.56,
+     14.33
+    ],
+    [
+     -25.41,
+     11.36
+    ],
+    [
+     -22.89,
+     15.72
+    ],
+    [
+     -28.05,
+     18.7
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.quay.c.L01",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.quay.c",
+   "row": 0,
+   "at": [
+    -31.72,
+    17.82
+   ],
+   "base": 0.0,
+   "yaw": 29.98,
+   "size": [
+    5.39,
+    4.0,
+    5.19
+   ],
+   "footprint": [
+    [
+     -35.35,
+     16.92
+    ],
+    [
+     -30.68,
+     14.22
+    ],
+    [
+     -28.09,
+     18.72
+    ],
+    [
+     -32.76,
+     21.42
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.A.loop.b.R00",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.loop.b",
+   "row": 0,
+   "at": [
+    -30.2,
+    8.57
+   ],
+   "base": 0.0,
+   "yaw": -124.51,
+   "size": [
+    5.15,
+    4.0,
+    5.08
+   ],
+   "footprint": [
+    [
+     -26.65,
+     7.89
+    ],
+    [
+     -29.57,
+     12.14
+    ],
+    [
+     -33.76,
+     9.26
+    ],
+    [
+     -30.84,
+     5.01
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.A.loop.c.L00",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.loop.c",
+   "row": 0,
+   "at": [
+    -48.45,
+    15.78
+   ],
+   "base": 0.0,
+   "yaw": 22.25,
+   "size": [
+    5.64,
+    4.0,
+    5.89
+   ],
+   "footprint": [
+    [
+     -52.17,
+     14.12
+    ],
+    [
+     -46.95,
+     11.98
+    ],
+    [
+     -44.72,
+     17.43
+    ],
+    [
+     -49.94,
+     19.57
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.A.loop.terrace.L01",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.loop.terrace",
+   "row": 0,
+   "at": [
+    -55.53,
+    17.09
+   ],
+   "base": 0.0,
+   "yaw": -29.62,
+   "size": [
+    5.0,
+    4.0,
+    5.42
+   ],
+   "footprint": [
+    [
+     -56.37,
+     13.5
+    ],
+    [
+     -52.02,
+     15.97
+    ],
+    [
+     -54.7,
+     20.69
+    ],
+    [
+     -59.05,
+     18.21
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.A.loop.terrace.R04",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.loop.terrace",
+   "row": 0,
+   "at": [
+    -62.57,
+    24.07
+   ],
+   "base": 0.0,
+   "yaw": 150.38,
+   "size": [
+    4.32,
+    4.0,
+    5.27
+   ],
+   "footprint": [
+    [
+     -61.99,
+     27.43
+    ],
+    [
+     -65.75,
+     25.3
+    ],
+    [
+     -63.14,
+     20.72
+    ],
+    [
+     -59.38,
+     22.85
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.A.loop.terrace.R04b",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.loop.terrace",
+   "row": 1,
+   "at": [
+    -65.76,
+    29.69
+   ],
+   "base": 0.0,
+   "yaw": 150.38,
+   "size": [
+    4.32,
+    5.78,
+    5.15
+   ],
+   "footprint": [
+    [
+     -65.15,
+     32.99
+    ],
+    [
+     -68.91,
+     30.85
+    ],
+    [
+     -66.36,
+     26.38
+    ],
+    [
+     -62.6,
+     28.52
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.loop.terrace.R05",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.loop.terrace",
+   "row": 0,
+   "at": [
+    -66.87,
+    22.38
+   ],
+   "base": 0.0,
+   "yaw": 150.38,
+   "size": [
+    4.55,
+    4.0,
+    6.57
+   ],
+   "footprint": [
+    [
+     -66.51,
+     26.36
+    ],
+    [
+     -70.47,
+     24.11
+    ],
+    [
+     -67.22,
+     18.4
+    ],
+    [
+     -63.26,
+     20.65
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.A.loop.terrace.R05b",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "A.loop.terrace",
+   "row": 1,
+   "at": [
+    -70.57,
+    28.89
+   ],
+   "base": 0.0,
+   "yaw": 150.38,
+   "size": [
+    4.55,
+    4.0,
+    6.16
+   ],
+   "footprint": [
+    [
+     -70.11,
+     32.69
+    ],
+    [
+     -74.07,
+     30.44
+    ],
+    [
+     -71.02,
+     25.09
+    ],
+    [
+     -67.07,
+     27.34
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.A.platform.long.L00",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.platform.long",
+   "row": 0,
+   "at": [
+    -51.13,
+    -9.48
+   ],
+   "base": 4.5,
+   "yaw": -2.6,
+   "size": [
+    4.85,
+    6.74,
+    6.87
+   ],
+   "footprint": [
+    [
+     -53.4,
+     -13.03
+    ],
+    [
+     -48.56,
+     -12.81
+    ],
+    [
+     -48.87,
+     -5.94
+    ],
+    [
+     -53.71,
+     -6.16
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.platform.long.L00b",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.platform.long",
+   "row": 1,
+   "at": [
+    -50.75,
+    -17.82
+   ],
+   "base": 4.5,
+   "yaw": -2.6,
+   "size": [
+    4.85,
+    7.48,
+    6.97
+   ],
+   "footprint": [
+    [
+     -53.02,
+     -21.41
+    ],
+    [
+     -48.17,
+     -21.19
+    ],
+    [
+     -48.49,
+     -14.23
+    ],
+    [
+     -53.34,
+     -14.45
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.platform.long.L01",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.platform.long",
+   "row": 0,
+   "at": [
+    -56.59,
+    -9.69
+   ],
+   "base": 4.5,
+   "yaw": -2.6,
+   "size": [
+    5.73,
+    7.87,
+    6.79
+   ],
+   "footprint": [
+    [
+     -59.3,
+     -13.22
+    ],
+    [
+     -53.58,
+     -12.96
+    ],
+    [
+     -53.88,
+     -6.17
+    ],
+    [
+     -59.61,
+     -6.43
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.platform.long.L01b",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.platform.long",
+   "row": 1,
+   "at": [
+    -56.24,
+    -17.41
+   ],
+   "base": 4.5,
+   "yaw": -2.6,
+   "size": [
+    5.73,
+    7.15,
+    6.28
+   ],
+   "footprint": [
+    [
+     -58.96,
+     -20.68
+    ],
+    [
+     -53.24,
+     -20.42
+    ],
+    [
+     -53.52,
+     -14.15
+    ],
+    [
+     -59.25,
+     -14.41
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.platform.long.L02",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.platform.long",
+   "row": 0,
+   "at": [
+    -61.79,
+    -9.72
+   ],
+   "base": 4.5,
+   "yaw": -2.6,
+   "size": [
+    4.45,
+    7.94,
+    6.37
+   ],
+   "footprint": [
+    [
+     -63.87,
+     -13.0
+    ],
+    [
+     -59.42,
+     -12.8
+    ],
+    [
+     -59.71,
+     -6.44
+    ],
+    [
+     -64.16,
+     -6.64
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.terrace.back.R01",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.terrace.back",
+   "row": 0,
+   "at": [
+    -72.56,
+    -9.66
+   ],
+   "base": 4.5,
+   "yaw": 64.8,
+   "size": [
+    4.07,
+    7.11,
+    5.26
+   ],
+   "footprint": [
+    [
+     -75.8,
+     -8.94
+    ],
+    [
+     -74.07,
+     -12.62
+    ],
+    [
+     -69.32,
+     -10.38
+    ],
+    [
+     -71.05,
+     -6.7
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.terrace.back.R02",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.terrace.back",
+   "row": 0,
+   "at": [
+    -70.82,
+    -14.1
+   ],
+   "base": 4.5,
+   "yaw": 64.8,
+   "size": [
+    5.29,
+    6.68,
+    5.89
+   ],
+   "footprint": [
+    [
+     -74.61,
+     -12.96
+    ],
+    [
+     -72.36,
+     -17.75
+    ],
+    [
+     -67.03,
+     -15.25
+    ],
+    [
+     -69.28,
+     -10.46
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.A.terrace.back.R03",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "A.terrace.back",
+   "row": 0,
+   "at": [
+    -68.54,
+    -18.25
+   ],
+   "base": 4.5,
+   "yaw": 64.8,
+   "size": [
+    4.15,
+    7.2,
+    5.3
+   ],
+   "footprint": [
+    [
+     -71.82,
+     -17.5
+    ],
+    [
+     -70.06,
+     -21.26
+    ],
+    [
+     -65.26,
+     -19.0
+    ],
+    [
+     -67.03,
+     -15.25
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.b.L00",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.b",
+   "row": 0,
+   "at": [
+    17.99,
+    5.69
+   ],
+   "base": 0.0,
+   "yaw": 180.0,
+   "size": [
+    5.97,
+    4.64,
+    5.17
+   ],
+   "footprint": [
+    [
+     20.97,
+     8.27
+    ],
+    [
+     15.0,
+     8.27
+    ],
+    [
+     15.0,
+     3.1
+    ],
+    [
+     20.97,
+     3.1
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.b.L00b",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.b",
+   "row": 1,
+   "at": [
+    17.99,
+    12.48
+   ],
+   "base": 0.0,
+   "yaw": 180.0,
+   "size": [
+    5.97,
+    6.15,
+    6.3
+   ],
+   "footprint": [
+    [
+     20.97,
+     15.63
+    ],
+    [
+     15.0,
+     15.63
+    ],
+    [
+     15.0,
+     9.33
+    ],
+    [
+     20.97,
+     9.33
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.b.L01",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.b",
+   "row": 0,
+   "at": [
+    24.48,
+    5.96
+   ],
+   "base": 0.0,
+   "yaw": 180.0,
+   "size": [
+    5.43,
+    6.59,
+    5.72
+   ],
+   "footprint": [
+    [
+     27.19,
+     8.82
+    ],
+    [
+     21.76,
+     8.82
+    ],
+    [
+     21.76,
+     3.1
+    ],
+    [
+     27.19,
+     3.1
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.b.L01b",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.b",
+   "row": 1,
+   "at": [
+    24.48,
+    13.39
+   ],
+   "base": 0.0,
+   "yaw": 180.0,
+   "size": [
+    5.43,
+    4.71,
+    6.06
+   ],
+   "footprint": [
+    [
+     27.19,
+     16.42
+    ],
+    [
+     21.76,
+     16.42
+    ],
+    [
+     21.76,
+     10.36
+    ],
+    [
+     27.19,
+     10.36
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.c.L01",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.c",
+   "row": 0,
+   "at": [
+    33.56,
+    5.76
+   ],
+   "base": 0.0,
+   "yaw": 180.0,
+   "size": [
+    5.12,
+    6.05,
+    5.32
+   ],
+   "footprint": [
+    [
+     36.12,
+     8.42
+    ],
+    [
+     31.0,
+     8.42
+    ],
+    [
+     31.0,
+     3.1
+    ],
+    [
+     36.12,
+     3.1
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.c.L01b",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.c",
+   "row": 1,
+   "at": [
+    33.56,
+    13.42
+   ],
+   "base": 0.0,
+   "yaw": 180.0,
+   "size": [
+    5.12,
+    7.03,
+    6.49
+   ],
+   "footprint": [
+    [
+     36.12,
+     16.66
+    ],
+    [
+     31.0,
+     16.66
+    ],
+    [
+     31.0,
+     10.17
+    ],
+    [
+     36.12,
+     10.17
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.c.R02",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.c",
+   "row": 0,
+   "at": [
+    34.95,
+    -6.11
+   ],
+   "base": 0.0,
+   "yaw": -0.0,
+   "size": [
+    5.91,
+    5.37,
+    6.02
+   ],
+   "footprint": [
+    [
+     32.0,
+     -9.12
+    ],
+    [
+     37.91,
+     -9.12
+    ],
+    [
+     37.91,
+     -3.1
+    ],
+    [
+     32.0,
+     -3.1
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.crossing.c.R02b",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.crossing.c",
+   "row": 1,
+   "at": [
+    34.95,
+    -13.24
+   ],
+   "base": 0.0,
+   "yaw": -0.0,
+   "size": [
+    5.91,
+    6.0,
+    5.46
+   ],
+   "footprint": [
+    [
+     32.0,
+     -15.97
+    ],
+    [
+     37.91,
+     -15.97
+    ],
+    [
+     37.91,
+     -10.51
+    ],
+    [
+     32.0,
+     -10.51
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.stall.reach.R01",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.stall.reach",
+   "row": 0,
+   "at": [
+    16.21,
+    -6.25
+   ],
+   "base": 0.0,
+   "yaw": 20.56,
+   "size": [
+    4.52,
+    5.88,
+    5.95
+   ],
+   "footprint": [
+    [
+     13.05,
+     -8.24
+    ],
+    [
+     17.28,
+     -9.83
+    ],
+    [
+     19.37,
+     -4.26
+    ],
+    [
+     15.14,
+     -2.67
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.stall.reach.R01b",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.stall.reach",
+   "row": 1,
+   "at": [
+    13.72,
+    -12.89
+   ],
+   "base": 0.0,
+   "yaw": 20.56,
+   "size": [
+    4.52,
+    6.68,
+    5.26
+   ],
+   "footprint": [
+    [
+     10.68,
+     -14.55
+    ],
+    [
+     14.91,
+     -16.14
+    ],
+    [
+     16.76,
+     -11.22
+    ],
+    [
+     12.53,
+     -9.63
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.north.lane.R04",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.north.lane",
+   "row": 0,
+   "at": [
+    24.6,
+    -8.62
+   ],
+   "base": 0.0,
+   "yaw": 87.14,
+   "size": [
+    6.77,
+    5.4,
+    5.05
+   ],
+   "footprint": [
+    [
+     21.91,
+     -5.36
+    ],
+    [
+     22.25,
+     -12.13
+    ],
+    [
+     27.29,
+     -11.87
+    ],
+    [
+     26.95,
+     -5.11
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.B.north.lane.R05",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": "B.north.lane",
+   "row": 0,
+   "at": [
+    24.94,
+    -14.9
+   ],
+   "base": 0.0,
+   "yaw": 87.14,
+   "size": [
+    4.92,
+    5.56,
+    5.01
+   ],
+   "footprint": [
+    [
+     22.31,
+     -12.56
+    ],
+    [
+     22.56,
+     -17.48
+    ],
+    [
+     27.56,
+     -17.23
+    ],
+    [
+     27.31,
+     -12.31
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.C.lane.a.L00",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": "C.lane.a",
+   "row": 0,
+   "at": [
+    33.55,
+    -38.92
+   ],
+   "base": 0.696,
+   "yaw": -58.39,
+   "size": [
+    6.06,
+    4.72,
+    6.9
+   ],
+   "footprint": [
+    [
+     34.9,
+     -43.31
+    ],
+    [
+     38.08,
+     -38.15
+    ],
+    [
+     32.2,
+     -34.53
+    ],
+    [
+     29.02,
+     -39.69
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.C.lane.a.L00b",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": "C.lane.a",
+   "row": 1,
+   "at": [
+    42.37,
+    -44.34
+   ],
+   "base": 0.967,
+   "yaw": -58.39,
+   "size": [
+    6.06,
+    4.6,
+    5.81
+   ],
+   "footprint": [
+    [
+     43.25,
+     -48.45
+    ],
+    [
+     46.43,
+     -43.28
+    ],
+    [
+     41.48,
+     -40.24
+    ],
+    [
+     38.3,
+     -45.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.C.lane.a.R00",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": "C.lane.a",
+   "row": 0,
+   "at": [
+    22.23,
+    -32.17
+   ],
+   "base": 0.358,
+   "yaw": 121.61,
+   "size": [
+    6.43,
+    5.06,
+    6.66
+   ],
+   "footprint": [
+    [
+     21.08,
+     -27.68
+    ],
+    [
+     17.7,
+     -33.16
+    ],
+    [
+     23.38,
+     -36.65
+    ],
+    [
+     26.75,
+     -31.17
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.C.lane.a.R01",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": "C.lane.a",
+   "row": 0,
+   "at": [
+    18.77,
+    -38.82
+   ],
+   "base": 0.691,
+   "yaw": 121.61,
+   "size": [
+    5.06,
+    3.77,
+    5.57
+   ],
+   "footprint": [
+    [
+     17.73,
+     -35.21
+    ],
+    [
+     15.08,
+     -39.52
+    ],
+    [
+     19.82,
+     -42.44
+    ],
+    [
+     22.47,
+     -38.13
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.C.lane.b.L00",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": "C.lane.b",
+   "row": 0,
+   "at": [
+    26.19,
+    -51.31
+   ],
+   "base": 1.316,
+   "yaw": -69.86,
+   "size": [
+    6.96,
+    4.96,
+    5.81
+   ],
+   "footprint": [
+    [
+     27.72,
+     -55.58
+    ],
+    [
+     30.12,
+     -49.04
+    ],
+    [
+     24.66,
+     -47.04
+    ],
+    [
+     22.26,
+     -53.58
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.C.lane.b.L00b",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": "C.lane.b",
+   "row": 1,
+   "at": [
+    34.9,
+    -54.5
+   ],
+   "base": 1.475,
+   "yaw": -69.86,
+   "size": [
+    6.96,
+    4.99,
+    6.99
+   ],
+   "footprint": [
+    [
+     36.98,
+     -58.98
+    ],
+    [
+     39.38,
+     -52.44
+    ],
+    [
+     32.82,
+     -50.03
+    ],
+    [
+     30.42,
+     -56.57
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.D.lane.a.L00",
+   "district": "D",
+   "zone": "D.valley",
+   "rule": "河谷散村",
+   "street": "D.lane.a",
+   "row": 0,
+   "at": [
+    -11.3,
+    -58.15
+   ],
+   "base": 1.657,
+   "yaw": 69.86,
+   "size": [
+    6.15,
+    4.05,
+    5.09
+   ],
+   "footprint": [
+    [
+     -14.74,
+     -56.14
+    ],
+    [
+     -12.62,
+     -61.91
+    ],
+    [
+     -7.85,
+     -60.16
+    ],
+    [
+     -9.97,
+     -54.38
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.L.path.a.R00",
+   "district": "L",
+   "zone": "L.cape",
+   "rule": "岬角小屋",
+   "street": "L.path.a",
+   "row": 0,
+   "at": [
+    8.21,
+    21.62
+   ],
+   "base": 0.862,
+   "yaw": -128.66,
+   "size": [
+    4.02,
+    3.24,
+    4.47
+   ],
+   "footprint": [
+    [
+     11.21,
+     21.45
+    ],
+    [
+     8.7,
+     24.59
+    ],
+    [
+     5.21,
+     21.8
+    ],
+    [
+     7.72,
+     18.65
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.L.path.b.R00",
+   "district": "L",
+   "zone": "L.cape",
+   "rule": "岬角小屋",
+   "street": "L.path.b",
+   "row": 0,
+   "at": [
+    -0.05,
+    32.16
+   ],
+   "base": 2.341,
+   "yaw": -126.87,
+   "size": [
+    5.51,
+    3.57,
+    4.52
+   ],
+   "footprint": [
+    [
+     3.41,
+     31.31
+    ],
+    [
+     0.11,
+     35.71
+    ],
+    [
+     -3.5,
+     33.0
+    ],
+    [
+     -0.2,
+     28.6
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s1.b.L01",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": "H.s1.b",
+   "row": 0,
+   "at": [
+    -34.28,
+    -30.03
+   ],
+   "base": 6.0,
+   "yaw": 0.0,
+   "size": [
+    4.57,
+    6.39,
+    3.26
+   ],
+   "footprint": [
+    [
+     -36.57,
+     -31.66
+    ],
+    [
+     -32.0,
+     -31.66
+    ],
+    [
+     -32.0,
+     -28.4
+    ],
+    [
+     -36.57,
+     -28.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s1.b.L02",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": "H.s1.b",
+   "row": 0,
+   "at": [
+    -39.6,
+    -30.26
+   ],
+   "base": 6.0,
+   "yaw": 0.0,
+   "size": [
+    5.5,
+    6.31,
+    3.73
+   ],
+   "footprint": [
+    [
+     -42.35,
+     -32.13
+    ],
+    [
+     -36.85,
+     -32.13
+    ],
+    [
+     -36.85,
+     -28.4
+    ],
+    [
+     -42.35,
+     -28.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s1.b.R00",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "H.s1.b",
+   "row": 0,
+   "at": [
+    -33.64,
+    -21.63
+   ],
+   "base": 0.0,
+   "yaw": -180.0,
+   "size": [
+    5.28,
+    6.89,
+    5.55
+   ],
+   "footprint": [
+    [
+     -31.0,
+     -18.85
+    ],
+    [
+     -36.28,
+     -18.85
+    ],
+    [
+     -36.28,
+     -24.4
+    ],
+    [
+     -31.0,
+     -24.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s1.b.R01",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": "H.s1.b",
+   "row": 0,
+   "at": [
+    -38.62,
+    -21.68
+   ],
+   "base": 0.0,
+   "yaw": -180.0,
+   "size": [
+    4.3,
+    6.6,
+    5.45
+   ],
+   "footprint": [
+    [
+     -36.47,
+     -18.95
+    ],
+    [
+     -40.77,
+     -18.95
+    ],
+    [
+     -40.77,
+     -24.4
+    ],
+    [
+     -36.47,
+     -24.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s1.b.R03",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": "H.s1.b",
+   "row": 0,
+   "at": [
+    -44.2,
+    -21.31
+   ],
+   "base": 4.5,
+   "yaw": -180.0,
+   "size": [
+    4.86,
+    4.95,
+    6.18
+   ],
+   "footprint": [
+    [
+     -41.77,
+     -18.22
+    ],
+    [
+     -46.63,
+     -18.22
+    ],
+    [
+     -46.63,
+     -24.4
+    ],
+    [
+     -41.77,
+     -24.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s1.c.L01",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": "H.s1.c",
+   "row": 0,
+   "at": [
+    -53.19,
+    -30.44
+   ],
+   "base": 6.0,
+   "yaw": 0.0,
+   "size": [
+    6.38,
+    5.68,
+    4.07
+   ],
+   "footprint": [
+    [
+     -56.38,
+     -32.47
+    ],
+    [
+     -50.0,
+     -32.47
+    ],
+    [
+     -50.0,
+     -28.4
+    ],
+    [
+     -56.38,
+     -28.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s1.d.L00",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": "H.s1.d",
+   "row": 0,
+   "at": [
+    -65.08,
+    -30.37
+   ],
+   "base": 6.0,
+   "yaw": 0.0,
+   "size": [
+    4.16,
+    6.28,
+    3.94
+   ],
+   "footprint": [
+    [
+     -67.16,
+     -32.34
+    ],
+    [
+     -63.0,
+     -32.34
+    ],
+    [
+     -63.0,
+     -28.4
+    ],
+    [
+     -67.16,
+     -28.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s2.a.L00",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": "H.s2.a",
+   "row": 0,
+   "at": [
+    -33.02,
+    -38.59
+   ],
+   "base": 8.5,
+   "yaw": 0.0,
+   "size": [
+    4.04,
+    7.2,
+    4.38
+   ],
+   "footprint": [
+    [
+     -35.04,
+     -40.78
+    ],
+    [
+     -31.0,
+     -40.78
+    ],
+    [
+     -31.0,
+     -36.4
+    ],
+    [
+     -35.04,
+     -36.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s2.a.L01",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": "H.s2.a",
+   "row": 0,
+   "at": [
+    -38.31,
+    -38.3
+   ],
+   "base": 8.5,
+   "yaw": 0.0,
+   "size": [
+    6.24,
+    7.37,
+    3.8
+   ],
+   "footprint": [
+    [
+     -41.43,
+     -40.2
+    ],
+    [
+     -35.19,
+     -40.2
+    ],
+    [
+     -35.19,
+     -36.4
+    ],
+    [
+     -41.43,
+     -36.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s2.b.L01",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": "H.s2.b",
+   "row": 0,
+   "at": [
+    -52.06,
+    -38.28
+   ],
+   "base": 8.5,
+   "yaw": 0.0,
+   "size": [
+    4.12,
+    6.92,
+    3.77
+   ],
+   "footprint": [
+    [
+     -54.12,
+     -40.17
+    ],
+    [
+     -50.0,
+     -40.17
+    ],
+    [
+     -50.0,
+     -36.4
+    ],
+    [
+     -54.12,
+     -36.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s2.b.L02",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": "H.s2.b",
+   "row": 0,
+   "at": [
+    -57.23,
+    -38.44
+   ],
+   "base": 8.5,
+   "yaw": 0.0,
+   "size": [
+    5.75,
+    4.35,
+    4.08
+   ],
+   "footprint": [
+    [
+     -60.1,
+     -40.48
+    ],
+    [
+     -54.35,
+     -40.48
+    ],
+    [
+     -54.35,
+     -36.4
+    ],
+    [
+     -60.1,
+     -36.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s2.b.R08",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": "H.s2.b",
+   "row": 0,
+   "at": [
+    -59.19,
+    -30.6
+   ],
+   "base": 6.0,
+   "yaw": -180.0,
+   "size": [
+    4.37,
+    6.58,
+    4.0
+   ],
+   "footprint": [
+    [
+     -57.0,
+     -28.6
+    ],
+    [
+     -61.37,
+     -28.6
+    ],
+    [
+     -61.37,
+     -32.6
+    ],
+    [
+     -57.0,
+     -32.6
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s3.a.L01",
+   "district": "H",
+   "zone": "H.t3",
+   "rule": "坡地分台",
+   "street": "H.s3.a",
+   "row": 0,
+   "at": [
+    -34.18,
+    -46.22
+   ],
+   "base": 11.0,
+   "yaw": 0.0,
+   "size": [
+    4.36,
+    5.05,
+    3.64
+   ],
+   "footprint": [
+    [
+     -36.36,
+     -48.04
+    ],
+    [
+     -32.0,
+     -48.04
+    ],
+    [
+     -32.0,
+     -44.4
+    ],
+    [
+     -36.36,
+     -44.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s3.a.L02",
+   "district": "H",
+   "zone": "H.t3",
+   "rule": "坡地分台",
+   "street": "H.s3.a",
+   "row": 0,
+   "at": [
+    -39.37,
+    -45.97
+   ],
+   "base": 11.0,
+   "yaw": 0.0,
+   "size": [
+    5.78,
+    5.0,
+    3.13
+   ],
+   "footprint": [
+    [
+     -42.26,
+     -47.53
+    ],
+    [
+     -36.48,
+     -47.53
+    ],
+    [
+     -36.48,
+     -44.4
+    ],
+    [
+     -42.26,
+     -44.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s3.b.L01",
+   "district": "H",
+   "zone": "H.t3",
+   "rule": "坡地分台",
+   "street": "H.s3.b",
+   "row": 0,
+   "at": [
+    -52.7,
+    -46.07
+   ],
+   "base": 11.0,
+   "yaw": 0.0,
+   "size": [
+    5.41,
+    6.84,
+    3.33
+   ],
+   "footprint": [
+    [
+     -55.41,
+     -47.73
+    ],
+    [
+     -50.0,
+     -47.73
+    ],
+    [
+     -50.0,
+     -44.4
+    ],
+    [
+     -55.41,
+     -44.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s3.b.L02",
+   "district": "H",
+   "zone": "H.t3",
+   "rule": "坡地分台",
+   "street": "H.s3.b",
+   "row": 0,
+   "at": [
+    -58.82,
+    -46.27
+   ],
+   "base": 11.0,
+   "yaw": 0.0,
+   "size": [
+    6.31,
+    4.9,
+    3.74
+   ],
+   "footprint": [
+    [
+     -61.98,
+     -48.14
+    ],
+    [
+     -55.67,
+     -48.14
+    ],
+    [
+     -55.67,
+     -44.4
+    ],
+    [
+     -61.98,
+     -44.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s4.a.L00",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": "H.s4.a",
+   "row": 0,
+   "at": [
+    -33.07,
+    -54.51
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    4.15,
+    5.62,
+    4.22
+   ],
+   "footprint": [
+    [
+     -35.15,
+     -56.62
+    ],
+    [
+     -31.0,
+     -56.62
+    ],
+    [
+     -31.0,
+     -52.4
+    ],
+    [
+     -35.15,
+     -52.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s4.a.L01",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": "H.s4.a",
+   "row": 0,
+   "at": [
+    -37.48,
+    -54.17
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    4.26,
+    6.6,
+    3.53
+   ],
+   "footprint": [
+    [
+     -39.61,
+     -55.93
+    ],
+    [
+     -35.35,
+     -55.93
+    ],
+    [
+     -35.35,
+     -52.4
+    ],
+    [
+     -39.61,
+     -52.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s4.a.L02",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": "H.s4.a",
+   "row": 0,
+   "at": [
+    -41.83,
+    -53.97
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    4.38,
+    7.14,
+    3.13
+   ],
+   "footprint": [
+    [
+     -44.02,
+     -55.53
+    ],
+    [
+     -39.64,
+     -55.53
+    ],
+    [
+     -39.64,
+     -52.4
+    ],
+    [
+     -44.02,
+     -52.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.H.s4.b.L01",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": "H.s4.b",
+   "row": 0,
+   "at": [
+    -52.87,
+    -54.49
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    5.75,
+    5.11,
+    4.17
+   ],
+   "footprint": [
+    [
+     -55.75,
+     -56.57
+    ],
+    [
+     -50.0,
+     -56.57
+    ],
+    [
+     -50.0,
+     -52.4
+    ],
+    [
+     -55.75,
+     -52.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.A.lowtown.000",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": null,
+   "row": 2,
+   "at": [
+    -71.25,
+    20.3
+   ],
+   "base": 0.0,
+   "yaw": 150.38,
+   "size": [
+    3.48,
+    4.0,
+    4.47
+   ],
+   "footprint": [
+    [
+     -70.84,
+     23.1
+    ],
+    [
+     -73.86,
+     21.38
+    ],
+    [
+     -71.65,
+     17.5
+    ],
+    [
+     -68.63,
+     19.22
+    ]
+   ],
+   "provenance": "新增设计",
+   "limits": [
+    "view.arcade"
+   ]
+  },
+  {
+   "id": "lot.infill.A.lowtown.001",
+   "district": "A",
+   "zone": "A.lowtown",
+   "rule": "滨水密排",
+   "street": null,
+   "row": 2,
+   "at": [
+    -70.39,
+    43.62
+   ],
+   "base": 0.0,
+   "yaw": 25.14,
+   "size": [
+    4.79,
+    5.93,
+    4.34
+   ],
+   "footprint": [
+    [
+     -73.48,
+     42.68
+    ],
+    [
+     -69.14,
+     40.64
+    ],
+    [
+     -67.29,
+     44.57
+    ],
+    [
+     -71.63,
+     46.61
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.A.rail_terrace.000",
+   "district": "A",
+   "zone": "A.rail_terrace",
+   "rule": "滨水密排",
+   "street": null,
+   "row": 2,
+   "at": [
+    -71.94,
+    -22.0
+   ],
+   "base": 4.5,
+   "yaw": -180.0,
+   "size": [
+    2.75,
+    6.91,
+    3.76
+   ],
+   "footprint": [
+    [
+     -70.57,
+     -20.12
+    ],
+    [
+     -73.32,
+     -20.12
+    ],
+    [
+     -73.32,
+     -23.88
+    ],
+    [
+     -70.57,
+     -23.88
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.000",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    13.92,
+    -20.0
+   ],
+   "base": 0.0,
+   "yaw": 87.14,
+   "size": [
+    3.77,
+    5.69,
+    3.72
+   ],
+   "footprint": [
+    [
+     11.97,
+     -18.21
+    ],
+    [
+     12.16,
+     -21.98
+    ],
+    [
+     15.88,
+     -21.79
+    ],
+    [
+     15.69,
+     -18.02
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.001",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    25.32,
+    -19.88
+   ],
+   "base": 0.0,
+   "yaw": 87.14,
+   "size": [
+    3.82,
+    4.98,
+    4.62
+   ],
+   "footprint": [
+    [
+     22.92,
+     -18.09
+    ],
+    [
+     23.11,
+     -21.9
+    ],
+    [
+     27.73,
+     -21.67
+    ],
+    [
+     27.53,
+     -17.85
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.002",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    38.8,
+    -22.11
+   ],
+   "base": 0.0,
+   "yaw": -90.0,
+   "size": [
+    6.84,
+    6.89,
+    5.1
+   ],
+   "footprint": [
+    [
+     41.35,
+     -25.53
+    ],
+    [
+     41.35,
+     -18.7
+    ],
+    [
+     36.24,
+     -18.7
+    ],
+    [
+     36.24,
+     -25.53
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.003",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    18.4,
+    -19.08
+   ],
+   "base": 0.0,
+   "yaw": 87.14,
+   "size": [
+    4.67,
+    6.73,
+    5.09
+   ],
+   "footprint": [
+    [
+     15.74,
+     -16.88
+    ],
+    [
+     15.98,
+     -21.54
+    ],
+    [
+     21.06,
+     -21.29
+    ],
+    [
+     20.83,
+     -16.62
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.004",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    43.98,
+    -13.79
+   ],
+   "base": 0.0,
+   "yaw": -0.0,
+   "size": [
+    3.93,
+    5.87,
+    3.77
+   ],
+   "footprint": [
+    [
+     42.01,
+     -15.67
+    ],
+    [
+     45.94,
+     -15.67
+    ],
+    [
+     45.94,
+     -11.9
+    ],
+    [
+     42.01,
+     -11.9
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.005",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    40.07,
+    -11.56
+   ],
+   "base": 0.0,
+   "yaw": -92.86,
+   "size": [
+    3.27,
+    6.07,
+    3.63
+   ],
+   "footprint": [
+    [
+     41.96,
+     -13.1
+    ],
+    [
+     41.8,
+     -9.83
+    ],
+    [
+     38.17,
+     -10.02
+    ],
+    [
+     38.34,
+     -13.28
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.006",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    43.73,
+    -7.43
+   ],
+   "base": 0.0,
+   "yaw": -0.0,
+   "size": [
+    5.4,
+    6.56,
+    4.41
+   ],
+   "footprint": [
+    [
+     41.03,
+     -9.63
+    ],
+    [
+     46.43,
+     -9.63
+    ],
+    [
+     46.43,
+     -5.22
+    ],
+    [
+     41.03,
+     -5.22
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.007",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    39.34,
+    12.35
+   ],
+   "base": 0.0,
+   "yaw": -90.0,
+   "size": [
+    4.65,
+    6.65,
+    4.43
+   ],
+   "footprint": [
+    [
+     41.56,
+     10.03
+    ],
+    [
+     41.56,
+     14.68
+    ],
+    [
+     37.13,
+     14.68
+    ],
+    [
+     37.13,
+     10.03
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.008",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    44.63,
+    11.2
+   ],
+   "base": 0.0,
+   "yaw": 180.0,
+   "size": [
+    4.56,
+    6.81,
+    5.57
+   ],
+   "footprint": [
+    [
+     46.91,
+     13.99
+    ],
+    [
+     42.35,
+     13.99
+    ],
+    [
+     42.35,
+     8.42
+    ],
+    [
+     46.91,
+     8.42
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.009",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    18.38,
+    18.81
+   ],
+   "base": 0.0,
+   "yaw": 90.0,
+   "size": [
+    4.85,
+    5.87,
+    4.09
+   ],
+   "footprint": [
+    [
+     16.34,
+     21.23
+    ],
+    [
+     16.34,
+     16.38
+    ],
+    [
+     20.43,
+     16.38
+    ],
+    [
+     20.43,
+     21.23
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.010",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    25.93,
+    18.27
+   ],
+   "base": 0.0,
+   "yaw": 90.0,
+   "size": [
+    3.7,
+    5.13,
+    5.46
+   ],
+   "footprint": [
+    [
+     23.2,
+     20.12
+    ],
+    [
+     23.2,
+     16.42
+    ],
+    [
+     28.66,
+     16.42
+    ],
+    [
+     28.66,
+     20.12
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.B.bank.011",
+   "district": "B",
+   "zone": "B.bank",
+   "rule": "对岸院宅",
+   "street": null,
+   "row": 2,
+   "at": [
+    39.29,
+    18.8
+   ],
+   "base": 0.0,
+   "yaw": -90.0,
+   "size": [
+    4.13,
+    5.24,
+    3.68
+   ],
+   "footprint": [
+    [
+     41.13,
+     16.74
+    ],
+    [
+     41.13,
+     20.87
+    ],
+    [
+     37.45,
+     20.87
+    ],
+    [
+     37.45,
+     16.74
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.D.valley.000",
+   "district": "D",
+   "zone": "D.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    -16.77,
+    -70.14
+   ],
+   "base": 2.257,
+   "yaw": 0.0,
+   "size": [
+    5.14,
+    3.85,
+    5.93
+   ],
+   "footprint": [
+    [
+     -19.34,
+     -73.1
+    ],
+    [
+     -14.19,
+     -73.1
+    ],
+    [
+     -14.19,
+     -67.17
+    ],
+    [
+     -19.34,
+     -67.17
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.D.valley.001",
+   "district": "D",
+   "zone": "D.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    -5.68,
+    -70.33
+   ],
+   "base": 2.267,
+   "yaw": 0.0,
+   "size": [
+    5.04,
+    4.49,
+    5.86
+   ],
+   "footprint": [
+    [
+     -8.2,
+     -73.26
+    ],
+    [
+     -3.16,
+     -73.26
+    ],
+    [
+     -3.16,
+     -67.4
+    ],
+    [
+     -8.2,
+     -67.4
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.D.valley.002",
+   "district": "D",
+   "zone": "D.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    -10.68,
+    -65.97
+   ],
+   "base": 2.048,
+   "yaw": 0.0,
+   "size": [
+    4.54,
+    3.71,
+    4.07
+   ],
+   "footprint": [
+    [
+     -12.95,
+     -68.0
+    ],
+    [
+     -8.41,
+     -68.0
+    ],
+    [
+     -8.41,
+     -63.93
+    ],
+    [
+     -12.95,
+     -63.93
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.D.valley.003",
+   "district": "D",
+   "zone": "D.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    -14.62,
+    -51.75
+   ],
+   "base": 1.337,
+   "yaw": 69.86,
+   "size": [
+    4.67,
+    3.7,
+    5.43
+   ],
+   "footprint": [
+    [
+     -17.97,
+     -50.49
+    ],
+    [
+     -16.36,
+     -54.88
+    ],
+    [
+     -11.26,
+     -53.01
+    ],
+    [
+     -12.87,
+     -48.62
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.D.valley.004",
+   "district": "D",
+   "zone": "D.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    -15.38,
+    -47.1
+   ],
+   "base": 1.105,
+   "yaw": 69.86,
+   "size": [
+    4.2,
+    5.33,
+    3.4
+   ],
+   "footprint": [
+    [
+     -17.7,
+     -45.71
+    ],
+    [
+     -16.25,
+     -49.65
+    ],
+    [
+     -13.05,
+     -48.48
+    ],
+    [
+     -14.5,
+     -44.54
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.D.valley.005",
+   "district": "D",
+   "zone": "D.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    -16.73,
+    -42.08
+   ],
+   "base": 0.854,
+   "yaw": 73.01,
+   "size": [
+    4.69,
+    3.76,
+    3.72
+   ],
+   "footprint": [
+    [
+     -19.19,
+     -40.37
+    ],
+    [
+     -17.82,
+     -44.86
+    ],
+    [
+     -14.26,
+     -43.78
+    ],
+    [
+     -15.63,
+     -39.29
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.000",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    23.61,
+    -67.13
+   ],
+   "base": 2.106,
+   "yaw": -69.86,
+   "size": [
+    7.44,
+    4.87,
+    5.78
+   ],
+   "footprint": [
+    [
+     25.05,
+     -71.62
+    ],
+    [
+     27.61,
+     -64.63
+    ],
+    [
+     22.18,
+     -62.64
+    ],
+    [
+     19.62,
+     -69.63
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.001",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    32.31,
+    -67.25
+   ],
+   "base": 2.112,
+   "yaw": -69.86,
+   "size": [
+    5.76,
+    5.38,
+    3.98
+   ],
+   "footprint": [
+    [
+     33.19,
+     -70.64
+    ],
+    [
+     35.18,
+     -65.23
+    ],
+    [
+     31.43,
+     -63.85
+    ],
+    [
+     29.45,
+     -69.27
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.002",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    39.55,
+    -69.81
+   ],
+   "base": 2.241,
+   "yaw": -69.86,
+   "size": [
+    5.17,
+    4.4,
+    3.93
+   ],
+   "footprint": [
+    [
+     40.51,
+     -72.92
+    ],
+    [
+     42.29,
+     -68.06
+    ],
+    [
+     38.6,
+     -66.7
+    ],
+    [
+     36.82,
+     -71.56
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.003",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    23.13,
+    -59.24
+   ],
+   "base": 1.712,
+   "yaw": -69.86,
+   "size": [
+    5.54,
+    3.9,
+    4.97
+   ],
+   "footprint": [
+    [
+     24.52,
+     -62.7
+    ],
+    [
+     26.42,
+     -57.5
+    ],
+    [
+     21.75,
+     -55.79
+    ],
+    [
+     19.85,
+     -60.99
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.004",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    32.74,
+    -60.77
+   ],
+   "base": 1.789,
+   "yaw": -69.86,
+   "size": [
+    5.66,
+    3.82,
+    4.8
+   ],
+   "footprint": [
+    [
+     34.02,
+     -64.26
+    ],
+    [
+     35.97,
+     -58.94
+    ],
+    [
+     31.46,
+     -57.29
+    ],
+    [
+     29.51,
+     -62.6
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.005",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    40.83,
+    -59.23
+   ],
+   "base": 1.712,
+   "yaw": -69.86,
+   "size": [
+    6.33,
+    4.57,
+    5.79
+   ],
+   "footprint": [
+    [
+     42.46,
+     -63.2
+    ],
+    [
+     44.63,
+     -57.26
+    ],
+    [
+     39.2,
+     -55.26
+    ],
+    [
+     37.02,
+     -61.21
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.006",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    28.21,
+    -43.67
+   ],
+   "base": 0.934,
+   "yaw": -58.39,
+   "size": [
+    3.87,
+    4.44,
+    3.94
+   ],
+   "footprint": [
+    [
+     28.87,
+     -46.35
+    ],
+    [
+     30.9,
+     -43.05
+    ],
+    [
+     27.54,
+     -40.99
+    ],
+    [
+     25.51,
+     -44.29
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.007",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    34.86,
+    -47.43
+   ],
+   "base": 1.122,
+   "yaw": -58.39,
+   "size": [
+    5.1,
+    4.76,
+    5.66
+   ],
+   "footprint": [
+    [
+     35.93,
+     -51.08
+    ],
+    [
+     38.6,
+     -46.74
+    ],
+    [
+     33.78,
+     -43.78
+    ],
+    [
+     31.11,
+     -48.12
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.008",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    37.57,
+    -30.98
+   ],
+   "base": 0.299,
+   "yaw": -90.0,
+   "size": [
+    5.59,
+    4.82,
+    6.33
+   ],
+   "footprint": [
+    [
+     40.74,
+     -33.78
+    ],
+    [
+     40.74,
+     -28.19
+    ],
+    [
+     34.41,
+     -28.19
+    ],
+    [
+     34.41,
+     -33.78
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.C.valley.009",
+   "district": "C",
+   "zone": "C.valley",
+   "rule": "河谷散村",
+   "street": null,
+   "row": 2,
+   "at": [
+    41.03,
+    -37.6
+   ],
+   "base": 0.63,
+   "yaw": -90.0,
+   "size": [
+    4.8,
+    4.06,
+    5.38
+   ],
+   "footprint": [
+    [
+     43.72,
+     -40.0
+    ],
+    [
+     43.72,
+     -35.2
+    ],
+    [
+     38.34,
+     -35.2
+    ],
+    [
+     38.34,
+     -40.0
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t1.000",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -72.11,
+    -30.19
+   ],
+   "base": 6.0,
+   "yaw": 0.0,
+   "size": [
+    4.31,
+    5.32,
+    3.19
+   ],
+   "footprint": [
+    [
+     -74.26,
+     -31.78
+    ],
+    [
+     -69.95,
+     -31.78
+    ],
+    [
+     -69.95,
+     -28.59
+    ],
+    [
+     -74.26,
+     -28.59
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t1.001",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -44.99,
+    -30.16
+   ],
+   "base": 6.0,
+   "yaw": -90.0,
+   "size": [
+    3.08,
+    7.02,
+    2.18
+   ],
+   "footprint": [
+    [
+     -43.9,
+     -31.7
+    ],
+    [
+     -43.9,
+     -28.62
+    ],
+    [
+     -46.08,
+     -28.62
+    ],
+    [
+     -46.08,
+     -31.7
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t1.002",
+   "district": "H",
+   "zone": "H.t1",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -25.96,
+    -31.28
+   ],
+   "base": 6.0,
+   "yaw": -90.0,
+   "size": [
+    2.95,
+    5.86,
+    2.33
+   ],
+   "footprint": [
+    [
+     -24.8,
+     -32.75
+    ],
+    [
+     -24.8,
+     -29.8
+    ],
+    [
+     -27.13,
+     -29.8
+    ],
+    [
+     -27.13,
+     -32.75
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t2.000",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -71.76,
+    -35.95
+   ],
+   "base": 8.5,
+   "yaw": 90.0,
+   "size": [
+    5.24,
+    6.13,
+    2.6
+   ],
+   "footprint": [
+    [
+     -73.06,
+     -33.33
+    ],
+    [
+     -73.06,
+     -38.57
+    ],
+    [
+     -70.46,
+     -38.57
+    ],
+    [
+     -70.46,
+     -33.33
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t2.001",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -68.5,
+    -37.71
+   ],
+   "base": 8.5,
+   "yaw": 90.0,
+   "size": [
+    3.27,
+    6.99,
+    2.02
+   ],
+   "footprint": [
+    [
+     -69.51,
+     -36.07
+    ],
+    [
+     -69.51,
+     -39.34
+    ],
+    [
+     -67.49,
+     -39.34
+    ],
+    [
+     -67.49,
+     -36.07
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t2.002",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -44.75,
+    -38.79
+   ],
+   "base": 8.5,
+   "yaw": -90.0,
+   "size": [
+    3.5,
+    5.74,
+    2.19
+   ],
+   "footprint": [
+    [
+     -43.66,
+     -40.54
+    ],
+    [
+     -43.66,
+     -37.04
+    ],
+    [
+     -45.84,
+     -37.04
+    ],
+    [
+     -45.84,
+     -40.54
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t2.003",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -27.93,
+    -38.83
+   ],
+   "base": 8.5,
+   "yaw": -180.0,
+   "size": [
+    4.83,
+    6.03,
+    3.17
+   ],
+   "footprint": [
+    [
+     -25.51,
+     -37.25
+    ],
+    [
+     -30.34,
+     -37.25
+    ],
+    [
+     -30.34,
+     -40.41
+    ],
+    [
+     -25.51,
+     -40.41
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t2.004",
+   "district": "H",
+   "zone": "H.t2",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -22.54,
+    -38.06
+   ],
+   "base": 8.5,
+   "yaw": 0.0,
+   "size": [
+    4.77,
+    6.88,
+    2.76
+   ],
+   "footprint": [
+    [
+     -24.92,
+     -39.45
+    ],
+    [
+     -20.15,
+     -39.45
+    ],
+    [
+     -20.15,
+     -36.68
+    ],
+    [
+     -24.92,
+     -36.68
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t3.000",
+   "district": "H",
+   "zone": "H.t3",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -72.4,
+    -46.66
+   ],
+   "base": 11.0,
+   "yaw": 0.0,
+   "size": [
+    4.62,
+    5.65,
+    2.85
+   ],
+   "footprint": [
+    [
+     -74.71,
+     -48.08
+    ],
+    [
+     -70.08,
+     -48.08
+    ],
+    [
+     -70.08,
+     -45.23
+    ],
+    [
+     -74.71,
+     -45.23
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t3.001",
+   "district": "H",
+   "zone": "H.t3",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -67.29,
+    -46.82
+   ],
+   "base": 11.0,
+   "yaw": 0.0,
+   "size": [
+    3.64,
+    6.0,
+    2.87
+   ],
+   "footprint": [
+    [
+     -69.12,
+     -48.26
+    ],
+    [
+     -65.47,
+     -48.26
+    ],
+    [
+     -65.47,
+     -45.39
+    ],
+    [
+     -69.12,
+     -45.39
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t3.002",
+   "district": "H",
+   "zone": "H.t3",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -24.03,
+    -45.53
+   ],
+   "base": 11.0,
+   "yaw": -90.0,
+   "size": [
+    4.71,
+    5.11,
+    3.05
+   ],
+   "footprint": [
+    [
+     -22.51,
+     -47.88
+    ],
+    [
+     -22.51,
+     -43.17
+    ],
+    [
+     -25.56,
+     -43.17
+    ],
+    [
+     -25.56,
+     -47.88
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t4.000",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -71.2,
+    -53.19
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    4.23,
+    6.89,
+    3.0
+   ],
+   "footprint": [
+    [
+     -73.31,
+     -54.68
+    ],
+    [
+     -69.08,
+     -54.68
+    ],
+    [
+     -69.08,
+     -51.69
+    ],
+    [
+     -73.31,
+     -51.69
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t4.001",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -66.79,
+    -54.61
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    4.5,
+    7.11,
+    3.01
+   ],
+   "footprint": [
+    [
+     -69.04,
+     -56.11
+    ],
+    [
+     -64.54,
+     -56.11
+    ],
+    [
+     -64.54,
+     -53.1
+    ],
+    [
+     -69.04,
+     -53.1
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t4.002",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -57.68,
+    -54.67
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    3.27,
+    7.23,
+    2.76
+   ],
+   "footprint": [
+    [
+     -59.31,
+     -56.05
+    ],
+    [
+     -56.05,
+     -56.05
+    ],
+    [
+     -56.05,
+     -53.29
+    ],
+    [
+     -59.31,
+     -53.29
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.t4.003",
+   "district": "H",
+   "zone": "H.t4",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -23.08,
+    -53.18
+   ],
+   "base": 13.5,
+   "yaw": 0.0,
+   "size": [
+    3.27,
+    4.72,
+    2.94
+   ],
+   "footprint": [
+    [
+     -24.71,
+     -54.65
+    ],
+    [
+     -21.44,
+     -54.65
+    ],
+    [
+     -21.44,
+     -51.71
+    ],
+    [
+     -24.71,
+     -51.71
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.temple.000",
+   "district": "H",
+   "zone": "H.temple",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -58.6,
+    -65.38
+   ],
+   "base": 16.0,
+   "yaw": 141.34,
+   "size": [
+    5.12,
+    4.36,
+    3.35
+   ],
+   "footprint": [
+    [
+     -57.65,
+     -62.47
+    ],
+    [
+     -61.65,
+     -65.67
+    ],
+    [
+     -59.55,
+     -68.28
+    ],
+    [
+     -55.56,
+     -65.09
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.temple.001",
+   "district": "H",
+   "zone": "H.temple",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -59.29,
+    -60.49
+   ],
+   "base": 16.0,
+   "yaw": 141.34,
+   "size": [
+    2.68,
+    6.99,
+    2.43
+   ],
+   "footprint": [
+    [
+     -59.01,
+     -58.71
+    ],
+    [
+     -61.1,
+     -60.38
+    ],
+    [
+     -59.58,
+     -62.28
+    ],
+    [
+     -57.49,
+     -60.6
+    ]
+   ],
+   "provenance": "新增设计"
+  },
+  {
+   "id": "lot.infill.H.temple.002",
+   "district": "H",
+   "zone": "H.temple",
+   "rule": "坡地分台",
+   "street": null,
+   "row": 2,
+   "at": [
+    -41.49,
+    -61.28
+   ],
+   "base": 16.0,
+   "yaw": -90.0,
+   "size": [
+    4.5,
+    4.83,
+    3.65
+   ],
+   "footprint": [
+    [
+     -39.67,
+     -63.53
+    ],
+    [
+     -39.67,
+     -59.03
+    ],
+    [
+     -43.32,
+     -59.03
+    ],
+    [
+     -43.32,
+     -63.53
+    ]
+   ],
+   "provenance": "新增设计"
+  }
+ ],
+ "background": [
+  {
+   "id": "skyline.dome",
+   "title": "远山穹顶（背景）",
+   "at": [
+    57.8,
+    -80
+   ],
+   "y": 10.8,
+   "height": 8,
+   "provenance": "原画可见",
+   "anchors": [
+    {
+     "name": "穹顶",
+     "world": [
+      57.8,
+      18.8,
+      -80
+     ],
+     "pixel": [
+      1140,
+      100
+     ],
+     "fit": false
+    }
+   ]
+  },
+  {
+   "id": "background.waterfall",
+   "title": "瀑布（背景）",
+   "at": [
+    -2,
+    -110
+   ],
+   "y": 4,
+   "height": 5.7,
+   "provenance": "原画可见",
+   "anchors": [
+    {
+     "name": "瀑布顶",
+     "world": [
+      -2,
+      9.7,
+      -110
+     ],
+     "pixel": [
+      580,
+      175
+     ],
+     "fit": false
+    }
+   ]
+  },
+  {
+   "id": "background.mountains",
+   "title": "远山（背景，不可达）",
+   "z_beyond": -110,
+   "provenance": "原画可见"
+  },
+  {
+   "id": "background.sea",
+   "title": "外海与帆船（背景）",
+   "x_beyond": 50,
+   "provenance": "原画可见"
+  }
+ ],
+ "lot_rules": {
+  "note": "V1 简化体块：沿街两侧按规则排房，第二排形成背街院落。V2 会把这些规则换成分城区的建筑规则。全部为新增设计。",
+  "clearance": {
+   "road": 0.5,
+   "landmark": 1.5,
+   "rail": 3.0,
+   "lot": 0.0
+  },
+  "height_limits": [
+   {
+    "id": "view.arcade",
+    "title": "拱廊视廊限高",
+    "max_height": 4.0,
+    "provenance": "新增设计",
+    "reason": "评审 20261126-1300：原画机位下高架拱廊带被前排房屋遮挡；拱券墙前至市场之间限高，让 y≈480–600 的拱廊带露出",
+    "polygon": [
+     [
+      -76,
+      13.5
+     ],
+     [
+      -49,
+      11.5
+     ],
+     [
+      -37,
+      3
+     ],
+     [
+      -28,
+      9
+     ],
+     [
+      -40,
+      23
+     ],
+     [
+      -76,
+      27
+     ]
+    ]
+   }
+  ],
+  "open_spaces": [
+   {
+    "id": "A.arcade.forecourt",
+    "title": "拱廊前空地",
+    "provenance": "新增设计",
+    "polygon": [
+     [
+      -76,
+      7.5
+     ],
+     [
+      -50,
+      5.5
+     ],
+     [
+      -41,
+      -1
+     ],
+     [
+      -37,
+      3
+     ],
+     [
+      -49,
+      11.5
+     ],
+     [
+      -76,
+      13.5
+     ]
+    ]
+   },
+   {
+    "id": "A.station.plaza",
+    "title": "站前广场",
+    "provenance": "原画可见",
+    "polygon": [
+     [
+      -40,
+      -7
+     ],
+     [
+      -10,
+      -7
+     ],
+     [
+      -10,
+      4
+     ],
+     [
+      -40,
+      4
+     ]
+    ]
+   }
+  ],
+  "districts": {
+   "A": {
+    "rule": "滨水密排",
+    "width": [
+     4.0,
+     6.0
+    ],
+    "depth": [
+     5.0,
+     7.0
+    ],
+    "height": [
+     4.6,
+     8.0
+    ],
+    "gap": [
+     0.0,
+     0.2
+    ],
+    "setback": 0.4,
+    "rows": 2,
+    "back_gap": [
+     1.0,
+     1.6
+    ],
+    "infill_step": 6.0,
+    "lane": 1.0
+   },
+   "B": {
+    "rule": "对岸院宅",
+    "width": [
+     4.5,
+     7.0
+    ],
+    "depth": [
+     5.0,
+     7.0
+    ],
+    "height": [
+     4.4,
+     7.4
+    ],
+    "gap": [
+     0.0,
+     0.8
+    ],
+    "setback": 0.6,
+    "rows": 2,
+    "back_gap": [
+     1.0,
+     1.8
+    ],
+    "infill_step": 6.5,
+    "lane": 1.2
+   },
+   "H": {
+    "rule": "坡地分台",
+    "width": [
+     4.0,
+     6.5
+    ],
+    "depth": [
+     3.0,
+     4.4
+    ],
+    "height": [
+     4.2,
+     7.4
+    ],
+    "gap": [
+     0.0,
+     0.3
+    ],
+    "setback": 0.2,
+    "rows": 1,
+    "back_gap": [
+     1.0,
+     1.0
+    ],
+    "infill_step": 5.5,
+    "lane": 0.8
+   },
+   "C": {
+    "rule": "河谷散村",
+    "width": [
+     5.0,
+     8.0
+    ],
+    "depth": [
+     5.0,
+     7.0
+    ],
+    "height": [
+     3.6,
+     5.4
+    ],
+    "gap": [
+     1.5,
+     4.0
+    ],
+    "setback": 1.5,
+    "rows": 2,
+    "back_gap": [
+     2.0,
+     4.0
+    ],
+    "infill_step": 9.0,
+    "lane": 2.0
+   },
+   "D": {
+    "rule": "河谷散村",
+    "width": [
+     5.0,
+     8.0
+    ],
+    "depth": [
+     5.0,
+     7.0
+    ],
+    "height": [
+     3.6,
+     5.4
+    ],
+    "gap": [
+     1.5,
+     4.0
+    ],
+    "setback": 1.5,
+    "rows": 1,
+    "back_gap": [
+     2.0,
+     4.0
+    ],
+    "infill_step": 8.0,
+    "lane": 2.0
+   },
+   "L": {
+    "rule": "岬角小屋",
+    "width": [
+     4.0,
+     6.0
+    ],
+    "depth": [
+     4.0,
+     5.0
+    ],
+    "height": [
+     3.0,
+     4.0
+    ],
+    "gap": [
+     7.0,
+     12.0
+    ],
+    "setback": 1.5,
+    "rows": 1,
+    "back_gap": [
+     2.0,
+     2.0
+    ],
+    "infill_step": 0,
+    "lane": 3.0
+   }
+  }
+ },
+ "views": {
+  "painting": {
+   "title": "原画机位",
+   "eye": [
+    -70.551,
+    32.949,
+    98.492
+   ],
+   "target": [
+    -30.644,
+    3.508,
+    9.566
+   ],
+   "fov": 32.134,
+   "provenance": "根据原画推断",
+   "note": "阶段 2 联合拟合机位，用户 2026-11-26 同意采用"
+  },
+  "painting_legacy": {
+   "title": "原画机位（旧）",
+   "eye": [
+    -57.534,
+    18,
+    67
+   ],
+   "target": [
+    -30.3718,
+    2.6658,
+    9.973
+   ],
+   "fov": 44.874,
+   "provenance": "根据原画推断",
+   "note": "旧平地版本使用的机位，V1 期间并行对照"
+  },
+  "top": {
+   "title": "全城俯视",
+   "center": [
+    -15,
+    0,
+    -12
+   ],
+   "size": 150
+  },
+  "slices": [
+   {
+    "id": "slice_bridge",
+    "title": "石桥回望车站",
+    "eye": [
+     5.0,
+     4.0,
+     1.5
+    ],
+    "target": [
+     -26,
+     6.5,
+     -9
+    ],
+    "fov": 62,
+    "provenance": "新增设计",
+    "note": "风格切片：换角度后水彩是否成立"
+   },
+   {
+    "id": "slice_alley",
+    "title": "山坡老街侧巷",
+    "eye": [
+     -36.0,
+     12.6,
+     -42.6
+    ],
+    "target": [
+     -58,
+     12.2,
+     -42.6
+    ],
+    "fov": 62,
+    "provenance": "新增设计",
+    "note": "风格切片：近景笔触与纵深"
+   }
+  ],
+  "streets": [
+   {
+    "district": "A",
+    "title": "市场码头街口",
+    "node": "A.quay.3",
+    "toward": "A.quay.2"
+   },
+   {
+    "district": "B",
+    "title": "对岸住宅街口",
+    "node": "B.cross.mid",
+    "toward": "B.cross.w"
+   },
+   {
+    "district": "L",
+    "title": "灯塔小路",
+    "node": "L.2",
+    "toward": "L.3"
+   },
+   {
+    "district": "H",
+    "title": "老街二台",
+    "node": "H.s2.48",
+    "toward": "H.s2.30"
+   },
+   {
+    "district": "C",
+    "title": "河谷东岸",
+    "node": "C.3",
+    "toward": "C.4"
+   },
+   {
+    "district": "D",
+    "title": "河谷西岸",
+    "node": "D.3",
+    "toward": "bridge.upper.w"
+   }
+  ]
+ },
+ "sections": [
+  {
+   "id": "S1",
+   "title": "山坡—铁路站台—市场—码头水面",
+   "breaks": [
+    {
+     "s": 2.0,
+     "at": [
+      -50.0,
+      -70.0
+     ],
+     "upper": "H.temple",
+     "lower": "H.woods",
+     "high": 16.0,
+     "low": 15.0,
+     "drop": 1.0,
+     "kind": "挡土墙",
+     "connected_by": "背景（不可达一侧）"
+    },
+    {
+     "s": 15.0,
+     "at": [
+      -50.0,
+      -57.0
+     ],
+     "upper": "H.temple",
+     "lower": "H.t4",
+     "high": 16.0,
+     "low": 13.5,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.temple"
+     ]
+    },
+    {
+     "s": 23.0,
+     "at": [
+      -50.0,
+      -49.0
+     ],
+     "upper": "H.t4",
+     "lower": "H.t3",
+     "high": 13.5,
+     "low": 11.0,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.main.3",
+      "H.stair.side.34"
+     ]
+    },
+    {
+     "s": 31.0,
+     "at": [
+      -50.0,
+      -41.0
+     ],
+     "upper": "H.t3",
+     "lower": "H.t2",
+     "high": 11.0,
+     "low": 8.5,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.main.2",
+      "H.stair.side.23"
+     ]
+    },
+    {
+     "s": 39.0,
+     "at": [
+      -50.0,
+      -33.0
+     ],
+     "upper": "H.t2",
+     "lower": "H.t1",
+     "high": 8.5,
+     "low": 6.0,
+     "drop": 2.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "H.stair.main.1",
+      "H.stair.side.12"
+     ]
+    },
+    {
+     "s": 47.0,
+     "at": [
+      -50.0,
+      -25.0
+     ],
+     "upper": "H.t1",
+     "lower": "A.rail_terrace",
+     "high": 6.0,
+     "low": 4.5,
+     "drop": 1.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "A.terrace.hill"
+     ]
+    },
+    {
+     "s": 77.6,
+     "at": [
+      -50.0,
+      5.6
+     ],
+     "upper": "A.rail_terrace",
+     "lower": "A.lowtown",
+     "high": 4.5,
+     "low": 0.0,
+     "drop": 4.5,
+     "kind": "挡土墙",
+     "connected_by": [
+      "A.terrace.stair"
+     ]
+    },
+    {
+     "s": 108.9,
+     "at": [
+      -50.0,
+      36.9
+     ],
+     "upper": "A.lowtown",
+     "lower": null,
+     "high": 0.0,
+     "low": -3.5,
+     "drop": 3.5,
+     "kind": "岸壁",
+     "connected_by": [
+      "A.quay.steps"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "title": "两岸街口—石桥桥面",
+   "breaks": [
+    {
+     "s": 18.0,
+     "at": [
+      -8.0,
+      0.0
+     ],
+     "upper": "A.lowtown",
+     "lower": null,
+     "high": 0.0,
+     "low": -3.5,
+     "drop": 3.5,
+     "kind": "岸壁",
+     "connected_by": [
+      "bridge.stone.west"
+     ]
+    },
+    {
+     "s": 34.0,
+     "at": [
+      8.0,
+      0.0
+     ],
+     "upper": "B.bank",
+     "lower": null,
+     "high": 0.0,
+     "low": -3.5,
+     "drop": 3.5,
+     "kind": "岸壁",
+     "connected_by": [
+      "bridge.stone.east"
+     ]
+    }
+   ]
+  }
+ ],
+ "district_adjacency": {
+  "A–B": [
+   "bridge.stone.east",
+   "bridge.stone.west"
+  ],
+  "A–D": [
+   "AD.link"
+  ],
+  "A–H": [
+   "A.back.hill",
+   "A.terrace.hill"
+  ],
+  "B–C": [
+   "BC.link"
+  ],
+  "B–L": [
+   "BL.path"
+  ],
+  "C–D": [
+   "bridge.upper"
+  ],
+  "D–H": [
+   "DH.stair"
+  ]
+ },
+ "camera": {
+  "current": {
+   "eye": [
+    -57.534,
+    18,
+    67
+   ],
+   "target": [
+    -30.3718,
+    2.6658,
+    9.973
+   ],
+   "fov": 44.874,
+   "rms_fit_px": 88.8
+  },
+  "fitted": {
+   "eye": [
+    -70.33,
+    32.136,
+    98.589
+   ],
+   "target": [
+    -30.682,
+    3.381,
+    9.599
+   ],
+   "fov": 32.271,
+   "rms_fit_px": 21.6,
+   "note": "只作提议；采纳前需与 V1 总览渲染对照，再写入 layout.json。"
+  }
+ },
+ "conflicts_with_current": [
+  {
+   "subject": "bridge.stone",
+   "current": "平直桥面 y=0，跨 16 米",
+   "plan": "拱背桥面，桥顶 +2.4，桥头 ±8.5，宽 6 米",
+   "action": "V1 重建桥身；两岸桥头标高不变"
+  },
+  {
+   "subject": "building.platform",
+   "current": "站台与市场同高 y=0",
+   "plan": "站台台地 +3.0，铁路沿前缘拱券墙顶，雨棚移到站房西侧 (-48, -3)，长 12 米；V1 经露天楼梯上下，站房内楼梯留到 V2",
+   "action": "V1 抬升台地并加两处楼梯"
+  },
+  {
+   "subject": "skyline.lighthouse",
+   "current": "(-3, 28.4)，立在水中礁石上，不可达",
+   "plan": "(-10, 40)，位于灯塔岬角 L，+3.5，经 B 区小路可达",
+   "action": "V1 新建 L 区并移灯塔"
+  },
+  {
+   "subject": "D",
+   "current": "B 区的镜像复制，占 x −46…−8，平地",
+   "plan": "x<−20 划给山坡老街 H；D 收窄为河谷西岸缓坡 0→2.5",
+   "action": "V1 按总图重建 D"
+  },
+  {
+   "subject": "C",
+   "current": "B 区的平移复制，平地",
+   "plan": "河谷东岸缓坡 0→2.5，经上游人行桥与 D 成环",
+   "action": "V1 按总图重建 C"
+  },
+  {
+   "subject": "skyline.dome",
+   "current": "(32, -52)，落在 C 区范围内",
+   "plan": "(57.8, -80) 背景远岬，不可达；位置由原画机位反投影",
+   "action": "移出可达区"
+  },
+  {
+   "subject": "skyline.pavilion",
+   "current": "(-44, -71)，高度取远山地形",
+   "plan": "寺院台地 (-50, -65) +15，可步行到达",
+   "action": "V1 建寺院台地与长石阶"
+  }
+ ],
+ "check_summary": {
+  "errors": 0,
+  "warnings": 2,
+  "passes": 28
+ }
+}

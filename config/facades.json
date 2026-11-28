@@ -1,0 +1,128 @@
+{
+  "note": "单面墙正视立面直贴（WORKFLOW v1.4）。texture 覆盖整面墙 0…w × 0…h。",
+  "facades": [],
+  "library": {
+    "A_single:front": {
+      "aspect": 1.347,
+      "template_m": [
+        5.39,
+        4.0
+      ],
+      "variants": [
+        {
+          "face": "front",
+          "texture": "res://art/facades/library/A_single_front_v0.png",
+          "provenance": "新增设计",
+          "model": "google/gemini-nano-banana-2.1",
+          "api_calls": 1,
+          "cost_usd": 0.0475965,
+          "seconds": 12.4,
+          "raw_size": [
+            1200,
+            896
+          ],
+          "template": "verification/concept/facades/A_single_front_v0_template.png",
+          "at": "2026-11-26 17:12",
+          "variant": 0,
+          "prompt_file": "verification/concept/facades/prompts/A_single_front_v0.txt"
+        },
+        {
+          "face": "front",
+          "texture": "res://art/facades/library/A_single_front_v1.png",
+          "provenance": "新增设计",
+          "model": "google/gemini-nano-banana-2.1",
+          "api_calls": 1,
+          "cost_usd": 0.0476505,
+          "seconds": 10.9,
+          "raw_size": [
+            1200,
+            896
+          ],
+          "template": "verification/concept/facades/A_single_front_v1_template.png",
+          "at": "2026-11-26 17:14",
+          "variant": 1,
+          "prompt_file": "verification/concept/facades/prompts/A_single_front_v1.txt",
+          "rejected_attempts": [
+            {
+              "cost_usd": 0.047196,
+              "reason": "门画成 2.7 m 高、窗画成 1.2 m 高，与模板不符",
+              "kept": "verification/concept/facades/A_single_front_v1_try1_rejected.png"
+            }
+          ],
+          "postprocess": "顶部 0–43 px 模型照抄了模板灰带（平灰 207），已用下方 50–112 px 灰泥纵向平移覆盖并在 46–62 px 渐变融合；未修原件 verification/concept/facades/A_single_front_v1_try2_unpatched.png"
+        },
+        {
+          "face": "front",
+          "texture": "res://art/facades/library/A_single_front_v2.png",
+          "provenance": "新增设计",
+          "model": "google/gemini-nano-banana-2.1",
+          "api_calls": 1,
+          "cost_usd": 0.0483855,
+          "seconds": 10.7,
+          "raw_size": [
+            1200,
+            896
+          ],
+          "template": "verification/concept/facades/A_single_front_v2_template.png",
+          "at": "2026-11-26 17:13",
+          "variant": 2,
+          "prompt_file": "verification/concept/facades/prompts/A_single_front_v2.txt"
+        }
+      ]
+    },
+    "A_single:left": {
+      "aspect": 1.298,
+      "template_m": [
+        5.19,
+        4.0
+      ],
+      "variants": [
+        {
+          "face": "left",
+          "texture": "res://art/facades/library/A_single_left_v0.png",
+          "provenance": "新增设计",
+          "model": "google/gemini-nano-banana-2.1",
+          "api_calls": 1,
+          "cost_usd": 0.0467625,
+          "seconds": 12.2,
+          "raw_size": [
+            1200,
+            896
+          ],
+          "template": "verification/concept/facades/A_single_left_v0_template.png",
+          "at": "2026-11-26 17:13",
+          "variant": 0,
+          "prompt_file": "verification/concept/facades/prompts/A_single_left_v0.txt"
+        }
+      ]
+    }
+  },
+  "superseded": [
+    {
+      "lot": "lot.A.quay.c.L01",
+      "face": "front",
+      "texture": "res://art/facades/lot_A_quay_c_L01_front.png",
+      "provenance": "新增设计",
+      "model": "google/gemini-nano-banana-2.1",
+      "api_calls": 1,
+      "cost_usd": 0.046968,
+      "seconds": 13.6,
+      "raw_size": [
+        1200,
+        896
+      ],
+      "template": "verification/concept/facades/lot_A_quay_c_L01_front_template.png",
+      "at": "2026-11-26 16:23"
+    },
+    {
+      "lot": "lot.A.loop.c.L00",
+      "face": "front",
+      "texture": "res://art/facades/lot_A_quay_c_L01_front.png",
+      "provenance": "新增设计（复用）",
+      "reused_from": "art/facades/lot_A_quay_c_L01_front.png",
+      "api_calls": 0,
+      "cost_usd": 0.0,
+      "at": "2026-11-26 16:24"
+    }
+  ]
+}

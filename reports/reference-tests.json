@@ -1,0 +1,21 @@
+{
+    "tool":  "tools/test-references.ps1",
+    "platform":  "Microsoft Windows NT 10.0.26200.0",
+    "powershell":  "5.1.26100.9711",
+    "fixture":  "temporary isolated directory",
+    "checks":  {
+                   "single_original":  "pass",
+                   "missing_view_unavailable":  "pass",
+                   "crop_is_detail_only":  "pass",
+                   "duplicate_not_a_view":  "pass",
+                   "add_redundant_images_no_geometry":  "pass",
+                   "local_parameter_change":  "pass",
+                   "idempotent_rerun":  "pass",
+                   "local_conflict_resolved_without_prompt":  "pass",
+                   "unannotated_color_match":  "pass",
+                   "automatic_local_material_only":  "pass",
+                   "headless_regenerated_only_A_scene":  "pass",
+                   "weak_match_preserves_city":  "pass",
+                   "single_view_has_no_held_out_score":  "pass"
+               }
+}

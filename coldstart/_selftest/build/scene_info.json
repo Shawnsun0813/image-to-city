@@ -1,0 +1,103 @@
+{
+  "schema": "coldstart-scene-info-1",
+  "camera": {
+    "fitted": true,
+    "eye": [
+      42.44,
+      16.0,
+      119.76
+    ],
+    "eye_above_guess_ground_m": 16.0,
+    "rms_px": 55.52,
+    "rms_pct_width": 13.88,
+    "fov_deg": 68.0,
+    "cy_offset": 0.36
+  },
+  "diagram_alignment": {
+    "contours": [],
+    "landmarks": [],
+    "max_pct_height": 0.0,
+    "ok": true
+  },
+  "terraces": [
+    {
+      "id": "T0",
+      "label": "T0",
+      "y_m": 0.0,
+      "area_m2": 14400.0,
+      "edge": "slope"
+    },
+    {
+      "id": "T1",
+      "label": "T1",
+      "y_m": 5.0,
+      "area_m2": 5760.0,
+      "edge": "retaining_wall"
+    },
+    {
+      "id": "T2",
+      "label": "T2",
+      "y_m": 9.0,
+      "area_m2": 1152.0,
+      "edge": "retaining_wall"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "church",
+      "type": "church",
+      "part_count": 1,
+      "world_aabb_min": [
+        -5.0,
+        9.0,
+        -42.6
+      ],
+      "world_aabb_max": [
+        5.0,
+        35.0,
+        -24.6
+      ],
+      "projected_px_bbox": [
+        188.7,
+        130.1,
+        231.4,
+        224.4
+      ],
+      "provenance": ""
+    }
+  ],
+  "building_rules": [
+    {
+      "rule": "R1",
+      "kind": "row",
+      "count": 20,
+      "rej_no_build": 0,
+      "rej_street": 4,
+      "rej_overlap": 1
+    },
+    {
+      "rule": "R2",
+      "kind": "cluster",
+      "count": 6,
+      "rej_no_build": 0,
+      "rej_street": 0,
+      "rej_overlap": 0
+    }
+  ],
+  "counts": {
+    "terraces": 3,
+    "ridges": 0,
+    "water": 0,
+    "streets": 3,
+    "buildings": 26,
+    "landmarks": 1,
+    "trees": 2
+  },
+  "walk": {
+    "ok": true,
+    "length_m": 70.8,
+    "climb_m": 5.0,
+    "goal": "church",
+    "gap_to_goal_m": 16.8
+  }
+}

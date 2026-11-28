@@ -1,0 +1,188 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Expanded regions available",
+			"pass": true
+		},
+		{
+			"check": "Expansion preserves A/B save",
+			"pass": true
+		},
+		{
+			"check": "Reached expanded city street",
+			"pass": true
+		},
+		{
+			"check": "Reached B approach to northern districts",
+			"pass": true
+		},
+		{
+			"check": "Reached east expansion street (42.0, 0.0, -15.0)",
+			"pass": true
+		},
+		{
+			"check": "Reached east expansion street (40.0, 0.0, -23.0)",
+			"pass": true
+		},
+		{
+			"check": "Reached east expansion street (40.0, 0.0, -27.0)",
+			"pass": true
+		},
+		{
+			"check": "Reached east expansion street (44.0, 0.0, -36.0)",
+			"pass": true
+		},
+		{
+			"check": "Reached east expansion street (44.0, 0.0, -49.0)",
+			"pass": true
+		},
+		{
+			"check": "Reached east expansion street (22.0, 0.0, -49.0)",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.C.slip",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.C.slip",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.C.slip",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.C.slip",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.C.slip",
+			"pass": true
+		},
+		{
+			"check": "Reached east northern bridgehead",
+			"pass": true
+		},
+		{
+			"check": "Reached west northern bridgehead",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.D.slip",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.D.slip",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.D.slip",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.D.slip",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.D.slip",
+			"pass": true
+		},
+		{
+			"check": "Saved all four grants in D",
+			"pass": true
+		}
+	],
+	"claimed": {
+		"city.C.slip": "slip_C",
+		"city.D.slip": "slip_D",
+		"city.market.slip": "market_slip",
+		"city.station.ticket": "ticket"
+	},
+	"errors": [],
+	"final_inventory": {
+		"market_slip": 1.0,
+		"slip_C": 1,
+		"slip_D": 1,
+		"ticket": 1.0
+	},
+	"gate_states": {
+		"city.court.gate": true
+	},
+	"initial_inventory": {
+		"market_slip": 1.0,
+		"ticket": 1.0
+	},
+	"performance": {
+		"adapter": "",
+		"driver": "headless",
+		"first_operable_engine_ms": 466,
+		"first_physics_engine_ms": 466,
+		"first_rendered_engine_ms": -1,
+		"frames": 2045,
+		"max_stream_work_ms": 9.155,
+		"p95_ms": 2.451,
+		"p99_ms": 3.248,
+		"peak_engine_static_bytes": 0,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 0,
+		"stationary_bridge_p95_ms": 0.0,
+		"stationary_bridge_p99_ms": 0.0,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 11.286
+	},
+	"status": "passed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 464,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 14.625
+		},
+		{
+			"action": "load",
+			"at_ms": 581,
+			"frame_ms": 11.286,
+			"region": "B",
+			"work_ms": 9.155
+		},
+		{
+			"action": "unload",
+			"at_ms": 624,
+			"frame_ms": 8.028,
+			"region": "A",
+			"work_ms": 6.077
+		},
+		{
+			"action": "load",
+			"at_ms": 758,
+			"frame_ms": 8.277,
+			"region": "C",
+			"work_ms": 7.89
+		},
+		{
+			"action": "unload",
+			"at_ms": 800,
+			"frame_ms": 4.191,
+			"region": "B",
+			"work_ms": 3.879
+		},
+		{
+			"action": "load",
+			"at_ms": 1253,
+			"frame_ms": 10.585,
+			"region": "D",
+			"work_ms": 8.884
+		},
+		{
+			"action": "unload",
+			"at_ms": 1674,
+			"frame_ms": 5.957,
+			"region": "C",
+			"work_ms": 3.661
+		}
+	],
+	"walked_m": 187.000204950571
+}

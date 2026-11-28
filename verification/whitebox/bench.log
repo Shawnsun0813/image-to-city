@@ -1,0 +1,8 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 3.3.0 Core Profile Context 25.10.37.03.260407 - Compatibility - Using Device: ATI Technologies Inc. - AMD Radeon(TM) Graphics
+
+bench painting {"avg_fps":56.7,"draw_calls":103,"p95_ms":24.0}
+bench top {"avg_fps":59.9,"draw_calls":142,"p95_ms":19.2}
+bench street:A {"avg_fps":59.7,"draw_calls":136,"p95_ms":19.4}
+bench street:H {"avg_fps":54.6,"draw_calls":128,"p95_ms":22.5}
+bench street:B {"avg_fps":59.7,"draw_calls":133,"p95_ms":18.5}

@@ -1,0 +1,35 @@
+{
+  "A-hilltown-cezanne-gardanne": {
+    "title": "File:Brooklyn Museum - The Village of Gardanne (Le Village de Gardanne) - Paul Cézanne.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_The_Village_of_Gardanne_(Le_Village_de_Gardanne)_-_Paul_C%C3%A9zanne.jpg",
+    "license": "Public domain",
+    "artist": "<bdi><a href=\"https://en.wikipedia.org/wiki/en:Paul_C%C3%A9zanne\" class=\"extiw\" title=\"w:en:Paul Cézanne\"><span title=\"F",
+    "date": "between 1885 and 1886<div style=\"display: none;\">date QS:P57",
+    "size": [
+      614,
+      768
+    ]
+  },
+  "B-canal-canaletto-grandcanal": {
+    "title": "File:The Grand Canal in Venice from Palazzo Flangini to Campo San Marcuola by Canaletto, Getty Museum.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:The_Grand_Canal_in_Venice_from_Palazzo_Flangini_to_Campo_San_Marcuola_by_Canaletto,_Getty_Museum.jpg",
+    "license": "Public domain",
+    "artist": "<div class=\"fn value\">\nGiovanni Antonio Canal, known as Canaletto</div>",
+    "date": "circa 1738<div style=\"display: none;\">date QS:P571,+1738-00-",
+    "size": [
+      956,
+      571
+    ]
+  },
+  "C-woodblock-hiroshige-hodogaya": {
+    "title": "File:Hodogaya No. 5. Hodogaya One of the fifty-three noted places on Tokaido. Painted by Hiroshige. (titel op object) De Tôkaidô van Hiroshige (serietitel) Hiroshige no fude Tôkaidô (serietitel op object), RP-P-2010-310-95-5.jpg",
+    "page": "https://commons.wikimedia.org/wiki/File:Hodogaya_No._5._Hodogaya_One_of_the_fifty-three_noted_places_on_Tokaido._Painted_by_Hiroshige._(titel_op_object)_De_T%C3%B4kaid%C3%B4_van_Hiroshige_(serietitel)_Hiroshige_no_fude_T%C3%B4kaid%C3%B4_(serietitel_op_object),_RP-P-2010-310-95-5.jpg",
+    "license": "CC0",
+    "artist": "Rijksmuseum",
+    "date": "1906",
+    "size": [
+      4588,
+      2982
+    ]
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "digests": {
+    "A": "91dd3332606e61b7e4b9c688cdd3230a1e08659886195a51f7708f84838905f4",
+    "B": "a5d8c232adfb17f2694d79adc7a1af0773ca390e89ee19cbc91132c05f87693e",
+    "C": "944151df9e8dd5c84bed56179b679beebee6d1f0d79edc83d3c2cbd27e22365c",
+    "City": "629ad7e21153cda4d79cbdd2e412e82b619781fb32ffa8a230a7722579becc79",
+    "D": "93a5d9f66989674b7e6f495e5a9d6244cda09c303e4eaf63314aff3a4fce32e6",
+    "common": "7846899afebe06872d254d24cfe2954d6a0ae21ce1cc50d80fea9dcdb7814fe1"
+  },
+  "districts": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "moved_street": false,
+  "scene_hashes": {
+    "A": "fd2f8e41d02284a2cdf006842fbb8483432d23ab08a089e4ae311127cad60460",
+    "B": "a2c3b9defc516b659e89b65442d6f50b97ab224f944217f877ecf67726f33883",
+    "C": "3e099b212dee2775be70e94b304aae140ab00f0ec813a8b658980a8bb9c11640",
+    "City": "513168cd5cb75adb91d66c6cbbfddad9a7a03c4b7113bf72686a8ce1a4bc8e0e",
+    "D": "5349b1746027b6fc75c1fcc48e2d98cec76b30528b18072e9df3091ef12fa7c7",
+    "common": "82ac932edf937f8e7afd5edea562b61168d5a0e2c68ed0be5d7244a79dd67d03"
+  },
+  "updated": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "common",
+    "City"
+  ],
+  "version": "harbor-two-banks-1"
+}

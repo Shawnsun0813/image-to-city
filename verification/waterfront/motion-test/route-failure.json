@@ -1,0 +1,52 @@
+[
+  {
+    "frame": 1,
+    "position": "(5.509999, 1.48, 0.85)",
+    "segment": "bridge"
+  },
+  {
+    "frame": 58,
+    "position": "(-7.734672, 0.273802, 0.85)",
+    "segment": "bridge"
+  },
+  {
+    "frame": 94,
+    "position": "(-13.20952, -0.009166, 5.521935)",
+    "segment": "station approach"
+  },
+  {
+    "frame": 134,
+    "position": "(-18.44573, -0.009163, 13.121)",
+    "segment": "quay"
+  },
+  {
+    "frame": 184,
+    "position": "(-28.7093, -0.009163, 18.65139)",
+    "segment": "quay"
+  },
+  {
+    "frame": 240,
+    "position": "(-39.30857, -0.009163, 25.04482)",
+    "segment": "market approach"
+  },
+  {
+    "frame": 267,
+    "position": "(-42.23938, -0.009163, 28.75285)",
+    "segment": "east opening"
+  },
+  {
+    "frame": 303,
+    "position": "(-47.83077, -0.009163, 29.41717)",
+    "segment": "under eaves"
+  },
+  {
+    "frame": 345,
+    "position": "(-53.7852, -0.009166, 30.04377)",
+    "segment": "under eaves"
+  },
+  {
+    "frame": 387,
+    "position": "(-59.00309, -0.009178, 30.59221)",
+    "segment": "west opening"
+  }
+]

@@ -1,0 +1,221 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Fresh isolated save",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/01",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/02",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/03",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/04",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/05",
+			"pass": true
+		},
+		{
+			"check": "Reached beyond ticket range",
+			"pass": true
+		},
+		{
+			"check": "Out-of-range press blocked",
+			"pass": true
+		},
+		{
+			"check": "Reached A machine operation position",
+			"pass": true
+		},
+		{
+			"check": "Solid wall blocks grant at valid operating distance",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached station street",
+			"pass": true
+		},
+		{
+			"check": "Reached west abutment",
+			"pass": true
+		},
+		{
+			"check": "Reached east abutment",
+			"pass": true
+		},
+		{
+			"check": "B streamed in",
+			"pass": true
+		},
+		{
+			"check": "Reached market street",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "A scene and A machine unloaded",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/01",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/02",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/03",
+			"pass": true
+		},
+		{
+			"check": "Courtyard gate exists",
+			"pass": true
+		},
+		{
+			"check": "Reached gate operation position",
+			"pass": true
+		},
+		{
+			"check": "Closed gate blocks interaction ray",
+			"pass": true
+		},
+		{
+			"check": "Gate opens",
+			"pass": true
+		},
+		{
+			"check": "Reached through open gate into court",
+			"pass": true
+		},
+		{
+			"check": "Reached out of court",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/03",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/02",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/01",
+			"pass": true
+		},
+		{
+			"check": "Reached saved position at B",
+			"pass": true
+		},
+		{
+			"check": "Saved two distinct items at B",
+			"pass": true
+		}
+	],
+	"claimed": {
+		"city.market.slip": "market_slip",
+		"city.station.ticket": "ticket"
+	},
+	"errors": [],
+	"final_inventory": {
+		"market_slip": 1,
+		"ticket": 1
+	},
+	"gate_states": {
+		"city.court.gate": true
+	},
+	"initial_inventory": {
+
+	},
+	"performance": {
+		"adapter": "AMD Radeon(TM) Graphics",
+		"driver": "Windows",
+		"first_operable_engine_ms": 8152,
+		"frames": 1685,
+		"max_stream_work_ms": 26.967,
+		"p95_ms": 20.047,
+		"p99_ms": 27.073,
+		"peak_engine_static_bytes": 0,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 119,
+		"stationary_bridge_p95_ms": 19.256,
+		"stationary_bridge_p99_ms": 24.294,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 42.478
+	},
+	"status": "passed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 8140,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 23.161
+		},
+		{
+			"action": "load",
+			"at_ms": 26218,
+			"frame_ms": 42.478,
+			"region": "B",
+			"work_ms": 26.967
+		},
+		{
+			"action": "unload",
+			"at_ms": 29107,
+			"frame_ms": 31.849,
+			"region": "A",
+			"work_ms": 17.301
+		}
+	],
+	"walked_m": 144.558465898037
+}

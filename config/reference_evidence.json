@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "images": [
+    {
+      "id": "overview.harbor",
+      "sha256": "9988d5bcd82fe6d12ea2d28d0766f25ed53c0574dd7a836686751bf2fc2a7aea",
+      "original_name": "01-harbor.png",
+      "relationship": "overview",
+      "use": "fit",
+      "orientation": "高处，从市场一侧向钟楼、内港与出海口斜望。",
+      "landmarks": [
+        "building.market",
+        "building.station",
+        "bridge.stone",
+        "skyline.pavilion",
+        "skyline.dome",
+        "skyline.lighthouse"
+      ],
+      "occlusion": "前景鱼市和树冠遮住部分码头，列车在站房前横向穿过；石桥位于站房右后方水道，灯塔隔水。",
+      "details": "市场木桁架开敞、灰瓦，赭黄车站配浅色石边，港湾有碎白浪。",
+      "confidence": 0.94,
+      "basis": "总览主图；采用地标顺序与遮挡关系。"
+    },
+    {
+      "id": "overview.west",
+      "sha256": "c5f92224212fafd37c9f6ba9d1c3800f370d76027fef2f8f7c85397040166440",
+      "original_name": "01-west-overlook.png",
+      "relationship": "repainted_similar_view",
+      "use": "detail_only",
+      "orientation": "同属市场侧高机位，水平位置接近主览。",
+      "landmarks": [
+        "building.market",
+        "building.station",
+        "bridge.stone",
+        "skyline.pavilion",
+        "skyline.dome",
+        "skyline.lighthouse"
+      ],
+      "occlusion": "市场比主览更占前景，钟塔与远桥仍中后排。",
+      "details": "砖红市场屋面，站顶呈青绿色；码头桩列、桁架及鱼摊可补细节。",
+      "confidence": 0.89,
+      "basis": "笔画、屋顶、屋形、码头和舟位置均变化；无纯裁切证据，不增加独立视差。"
+    },
+    {
+      "id": "holdout.east",
+      "sha256": "826e5e326b519518b292839dfdff62749e5d5b6da4d976b814e3f8775520b7ca",
+      "original_name": "02-east-overlook.png",
+      "relationship": "distinct_view",
+      "use": "holdout",
+      "orientation": "从灯塔所在岸边斜望车站。",
+      "landmarks": [
+        "building.market",
+        "building.station",
+        "bridge.stone",
+        "skyline.pavilion",
+        "skyline.dome",
+        "skyline.lighthouse"
+      ],
+      "occlusion": "灯塔占画面右前并遮档远海；市场在左前，站房隔水，桥在其右。",
+      "details": "只用于核对前后顺序和构图；该图的材质与形状未参加参数或颜色拟合。",
+      "confidence": 0.97,
+      "basis": "整图留出；其近重复灯塔画也排除空间拟合。"
+    },
+    {
+      "id": "hill.temple",
+      "sha256": "830c0a796c466b245ae64c56f185bff9ae7506837795b9571eaa4466adfd2374",
+      "original_name": "02-temple.png",
+      "relationship": "distinct_view",
+      "use": "fit",
+      "orientation": "山坡庭院内俯望站房背侧和出海口。",
+      "landmarks": [
+        "building.station",
+        "skyline.lighthouse",
+        "skyline.pavilion"
+      ],
+      "occlusion": "左前庭廊、檐角和圆洞门重叠站后屋群，近院墙截断底部视野。",
+      "details": "厚木檐、石墙脚、月洞门以及有厚度的板瓦；站房侧面成排方窗。",
+      "confidence": 0.86,
+      "basis": "支持侧向厚度、海口方向；不能量取楼深。"
+    },
+    {
+      "id": "quay.market",
+      "sha256": "a06559f11e585ccf84bbf36d711501980523d62276ca4f6070928923757dd02e",
+      "original_name": "03-fish-market.png",
+      "relationship": "distinct_view",
+      "use": "fit",
+      "orientation": "鱼市柱廊下沿岸望向钟楼和桥。",
+      "landmarks": [
+        "building.market",
+        "building.station",
+        "bridge.stone",
+        "skyline.lighthouse",
+        "skyline.dome"
+      ],
+      "occlusion": "近柱和挑檐遮住左缘和上缘；舟、麻绳、筐位于钟楼前；市场和车站之间有通行面。",
+      "details": "斜撑、檐下深阴影、近水反光、石铺地、木榫与鱼筐。",
+      "confidence": 0.94,
+      "basis": "近景可约束檐下和走道材质，不提供绕楼全程视野。"
+    },
+    {
+      "id": "station.square",
+      "sha256": "dd8a79d0d214d94f508184844a25070d4ac5b0b564ef0e5b14d1e1deb2b1ab11",
+      "original_name": "03-square.png",
+      "relationship": "distinct_view",
+      "use": "fit",
+      "orientation": "从站前广场正看主立面。",
+      "landmarks": [
+        "building.station"
+      ],
+      "occlusion": "左侧站台和列车占据前景；檐篷、行人遮挡门扇，钟楼在拱窗左边。",
+      "details": "大拱形玻璃窗、暖赭砖、浅石分层线、出挑门廊、暗瓦和四坡钟顶。",
+      "confidence": 0.97,
+      "basis": "站房正立面细部主图。"
+    },
+    {
+      "id": "station.platform",
+      "sha256": "cdfc3c4dc9febc2b5eda480f7aac37a8c950fc4a3b42e0d43eee3855442e8508",
+      "original_name": "04-platform.png",
+      "relationship": "distinct_view",
+      "use": "fit",
+      "orientation": "站台雨棚下沿列车向钟楼看。",
+      "landmarks": [
+        "building.station",
+        "bridge.stone"
+      ],
+      "occlusion": "列车挡住左侧站台边，前排木柱和斜撑重复遮住后排；水桥从右侧缝隙露出。",
+      "details": "雨棚有明显侧厚和梁底，青绿车身、金色窗边、木座与石地。",
+      "confidence": 0.91,
+      "basis": "约束站台窄长关系，无法准确推得列车长度。"
+    },
+    {
+      "id": "bridge.return",
+      "sha256": "13f7ed9f3dec1ee1fb00d40f500bacd715b0760ff24ae6757d8b276328d27afd",
+      "original_name": "04-stone-bridge.png",
+      "relationship": "distinct_view",
+      "use": "fit",
+      "orientation": "石桥上回望临水市场、车站和开阔海面。",
+      "landmarks": [
+        "bridge.stone",
+        "building.market",
+        "building.station",
+        "skyline.pavilion",
+        "skyline.lighthouse"
+      ],
+      "occlusion": "带孔石栏遮住底部水面，右侧岸上站房在花树和步道之后；灯塔在左侧海口。",
+      "details": "石桥压顶平整、栏板有连续小拱孔及叠砌石柱。",
+      "confidence": 0.96,
+      "basis": "桥上构图主图；小栏孔不能用于推断水下桥墩数。"
+    },
+    {
+      "id": "lighthouse.variant",
+      "sha256": "791c59ec354fc19472eaf98304bf852ef31f0e22a46565a154e9181522d05645",
+      "original_name": "05-lighthouse.png",
+      "relationship": "repainted_similar_view",
+      "use": "style_only",
+      "orientation": "灯塔基座旁，隔水看市场和钟楼；与留出图方位相近。",
+      "landmarks": [
+        "skyline.lighthouse",
+        "building.market",
+        "building.station",
+        "bridge.stone",
+        "skyline.pavilion",
+        "skyline.dome"
+      ],
+      "occlusion": "右前灯塔裁到画面外，近树和礁石在步道前，远岸保持可见。",
+      "details": "白浪在礁石边断开，水从岸绿过渡到深蓝。",
+      "confidence": 0.93,
+      "basis": "与留出图比较，灯塔剪影、舟和树枝均不同；禁止以此图拟合留出机位。"
+    },
+    {
+      "id": "overview.unnamed",
+      "sha256": "9a040bd59124a1f56600205136e8ef41340043d8ca40967a982c87d17f23c3eb",
+      "original_name": "exec-bf1cf65d-8503-4dbc-a0bc-647900b034b8.png",
+      "relationship": "repainted_similar_view",
+      "use": "detail_only",
+      "orientation": "未命名；从市场上方俯看，视角接近西侧总览。",
+      "landmarks": [
+        "building.market",
+        "building.station",
+        "bridge.stone",
+        "skyline.pavilion",
+        "skyline.dome",
+        "skyline.lighthouse"
+      ],
+      "occlusion": "左前市场，白浪和沙滩比主览更占右下，车站、桥、灯塔仍彼此分离。",
+      "details": "暖石屋身、褪色背景、岸边留白与浅滩颜色。",
+      "confidence": 0.9,
+      "basis": "远近布局相似但沙湾宽度、檐线和舟只改变；未建立裁切变换。"
+    }
+  ]
+}

@@ -1,0 +1,829 @@
+{
+  "schema": "coldstart-spec-1",
+  "painting": {
+    "file": "painting.jpg",
+    "size_px": [1920, 1248],
+    "title": "Utagawa Hiroshige, Hodogaya: Shinmachi Bridge — Fifty-Three Stations of the Tōkaidō (c. 1833–34)",
+    "reading_summary": "立意：江户浮世绘宿场町《保土谷（新町桥）》以斜跨帷子川的木排架拱桥为前景动势核心，北岸凸出的石垣桥台（ishigaki）托起二八荞麦茶屋与陡坡茅葺旅笼群，连排平入町家沿东海道微折延展至东端高台本阵，高耸柳杉林与右后圆润松丘、左后靛蓝平顶远山构成四重景深框景。剖面：帷子川水面(-1.5m)→南岸桥头芦苇台地(T0, 0.0m)→西岸低平稻田(T_field, +0.5m)→北岸石垣宿场主台地(T1, +1.8m)→北东山麓本阵回望高台(T2, +5.2m)→右后苍翠松丘(+50m)与左远靛蓝平顶山脊(+39m)。序列：南岸桥头起步→踏木拱桥凌水过河→经石垣桥头二八荞麦茶屋偏转入东海道连排町家→拾级登北东本阵前庭广场→凭栏回望层叠茅葺屋脊、木桥与水岸。"
+  },
+  "site": {
+    "extent_m": [136, 116],
+    "scale_evidence": "桥上挑担旅人与轿夫身高约 1.62 m（前景桥南端约 215 px，北岸荞麦店檐下行人约 58 px）；新町桥宽约 3.8 m（二间）、跨河长约 24.8 m，桥下设 3–4 排斜撑木排架桥墩；北岸石垣护岸高出水面约 3.3 m（水面 -1.5 m 至 T1 +1.8 m）；江户厨子二阶町家开间 4.6–5.6 m（2.5–3 间）、檐高 4.5–4.7 m；桥头左侧高耸柳杉群高 17–22 m，总场地 136×116 m。"
+  },
+  "diagram": {
+    "contours": [
+      {
+        "id": "C_T0",
+        "terrace": "T0",
+        "kind": "foreground",
+        "points_px": [[1080, 1045], [1420, 1020], [1680, 995], [1855, 980]],
+        "label": "T0 南岸桥头与芦苇近岸前缘",
+        "provenance": "原画可见"
+      },
+      {
+        "id": "C_T_FIELD",
+        "terrace": "T_field",
+        "kind": "terrace_edge",
+        "points_px": [[120, 812], [310, 825], [510, 845]],
+        "label": "T_field 西岸稻田低石垣护岸",
+        "provenance": "原画可见"
+      },
+      {
+        "id": "C_T1",
+        "terrace": "T1",
+        "kind": "terrace_edge",
+        "points_px": [[555, 825], [645, 845], [815, 840], [985, 800], [1720, 755]],
+        "label": "T1 北岸石垣桥台与宿场护岸上口",
+        "provenance": "原画可见"
+      },
+      {
+        "id": "C_T2",
+        "terrace": "T2",
+        "kind": "terrace_edge",
+        "points_px": [[1180, 665], [1480, 655], [1750, 660]],
+        "label": "T2 北东本阵台地基准线",
+        "provenance": "根据原画推断"
+      },
+      {
+        "id": "C_EAST_HILL",
+        "ridge": "east_pine_hill",
+        "kind": "ridge",
+        "points_px": [[780, 430], [1120, 295], [1435, 178], [1710, 290]],
+        "label": "右后苍翠松林圆丘脊线",
+        "provenance": "原画可见"
+      },
+      {
+        "id": "C_WEST_RIDGE",
+        "ridge": "west_indigo_ridge",
+        "kind": "ridge",
+        "points_px": [[60, 472], [350, 425], [610, 422], [785, 425]],
+        "label": "左后浮世绘靛蓝平顶远山",
+        "provenance": "原画可见"
+      }
+    ],
+    "sightlines": [
+      {
+        "id": "SL_BRIDGE",
+        "from_px": [1710, 995],
+        "to_px": [805, 492],
+        "label": "新町桥过河对景桥头二八荞麦茶屋轴线"
+      },
+      {
+        "id": "SL_TOKAIDO",
+        "from_px": [935, 775],
+        "to_px": [1665, 458],
+        "label": "东海道宿场町连排屋脊与东本阵视廊"
+      }
+    ],
+    "fabric_zones": [
+      {
+        "id": "FZ_RIVER",
+        "kind": "water",
+        "polygon_px": [[28, 815], [535, 865], [945, 965], [1050, 1080], [28, 1080]],
+        "label": "帷子川普鲁士灰蓝水面"
+      },
+      {
+        "id": "FZ_SHUKUBA",
+        "kind": "buildings",
+        "polygon_px": [[570, 465], [1760, 458], [1760, 815], [570, 845]],
+        "ridge_dir_deg": -8,
+        "label": "保土谷宿东海道茅葺町家与旅笼群"
+      },
+      {
+        "id": "FZ_CEDAR_FRAME",
+        "kind": "foliage",
+        "polygon_px": [[425, 28], [825, 28], [760, 680], [455, 760]],
+        "label": "桥头左侧高耸柳杉/榉木框景群"
+      },
+      {
+        "id": "FZ_EAST_PINES",
+        "kind": "foliage",
+        "polygon_px": [[1080, 185], [1640, 210], [1620, 665], [1220, 665]],
+        "label": "宿场后方舒展大松/榉树冠"
+      },
+      {
+        "id": "FZ_WEST_PADDY",
+        "kind": "void",
+        "polygon_px": [[28, 520], [435, 520], [435, 815], [28, 805]],
+        "label": "西侧低平稻田留白与村舍"
+      }
+    ],
+    "landmark_markers": [
+      {
+        "id": "hodogaya_honjin",
+        "base_px": [1655, 675],
+        "top_px": [1665, 458],
+        "label": "东侧宿场大旅笼/本阵双山墙高顶"
+      },
+      {
+        "id": "bridgehead_inn",
+        "base_px": [785, 835],
+        "top_px": [805, 492],
+        "label": "北岸石垣桥头二八荞麦茶屋与角屋旅笼"
+      },
+      {
+        "id": "west_farmhouse",
+        "base_px": [365, 725],
+        "top_px": [385, 525],
+        "label": "柳杉林西侧稻田茅葺农家"
+      }
+    ]
+  },
+  "terraces": [
+    {
+      "id": "T0",
+      "label": "南岸坡脚广场：新町桥南桥头与芦苇岸（0.0m）",
+      "polygon_uv": [[0.55, 0.852], [0.75, 0.852], [0.96, 0.860], [0.96, 1.040], [0.55, 1.040]],
+      "level": {"of": "ground", "rise_m": 0.0},
+      "edge": "retaining_wall",
+      "provenance": "原画可见",
+      "evidence": [{"px": [1680, 995], "note": "右下新町桥南岸桥头与挑夫落脚面"}]
+    },
+    {
+      "id": "T_field",
+      "label": "西岸田园果园：帷子川北畔低平稻田（+0.5m）",
+      "polygon_uv": [[0.02, 0.45], [0.33, 0.45], [0.33, 0.695], [0.02, 0.695]],
+      "level": {"of": "T0", "rise_m": 0.5},
+      "edge": "retaining_wall",
+      "provenance": "原画可见",
+      "evidence": [{"px": [240, 710], "note": "左侧水平田畴与低矮石砌护岸"}]
+    },
+    {
+      "id": "T1",
+      "label": "保土谷宿本町：北岸凸出石垣桥台与东海道街区（+1.8m）",
+      "polygon_uv": [
+        [0.33, 0.40], [0.60, 0.40], [0.92, 0.46], [0.92, 0.720],
+        [0.70, 0.720], [0.56, 0.712], [0.51, 0.745], [0.37, 0.745], [0.33, 0.695]
+      ],
+      "level": {"of": "T0", "rise_m": 1.8},
+      "edge": "retaining_wall",
+      "provenance": "原画可见",
+      "evidence": [
+        {"px": [725, 842], "note": "桥头向外凸出的石垣（ishigaki）方形桥台半岛"},
+        {"px": [935, 785], "note": "二八荞麦茶屋门前东海道地面"}
+      ]
+    },
+    {
+      "id": "T2",
+      "label": "北东高台：宿场大旅笼本阵与回望观景台（+5.2m）",
+      "polygon_uv": [[0.60, 0.19], [0.91, 0.20], [0.91, 0.465], [0.72, 0.465], [0.60, 0.455]],
+      "level": {"of": "T1", "rise_m": 3.4},
+      "edge": "retaining_wall",
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [1665, 462], "note": "东端抬升的双重陡坡茅葺旅笼高屋脊与山麓高台"}]
+    }
+  ],
+  "ridges": [
+    {
+      "id": "east_pine_hill",
+      "points_uv": [[0.38, -0.05], [0.62, -0.09], [0.85, -0.10], [1.10, -0.06]],
+      "peak_y_m": 51.5,
+      "width_m": 58.0,
+      "end_ratio": 0.38,
+      "color": "#a4af96",
+      "crest_color": "#586852",
+      "provenance": "原画可见"
+    },
+    {
+      "id": "west_indigo_ridge",
+      "points_uv": [[-0.16, -0.28], [0.10, -0.33], [0.36, -0.33], [0.54, -0.29]],
+      "peak_y_m": 40.5,
+      "width_m": 48.0,
+      "end_ratio": 0.82,
+      "color": "#6882a6",
+      "crest_color": "#506a90",
+      "provenance": "原画可见"
+    },
+    {
+      "id": "west_foothill",
+      "points_uv": [[-0.10, 0.05], [0.16, 0.03], [0.38, 0.06]],
+      "peak_y_m": 19.5,
+      "width_m": 32.0,
+      "end_ratio": 0.54,
+      "color": "#9fa992",
+      "crest_color": "#637059",
+      "provenance": "原画可见"
+    }
+  ],
+  "water": [
+    {
+      "id": "katabira_river",
+      "polygon_uv": [
+        [-0.12, 0.690], [0.335, 0.690], [0.375, 0.740], [0.515, 0.740],
+        [0.565, 0.708], [1.05, 0.716], [1.05, 0.865], [0.75, 0.856],
+        [0.555, 0.856], [0.555, 1.15], [-0.12, 1.15]
+      ],
+      "level_m": -1.5,
+      "color": "#7b96a6",
+      "shallow_color": "#9bb4bf",
+      "boats": [
+        {
+          "at_uv": [0.45, 0.88],
+          "yaw_deg": -14,
+          "length_m": 8.0,
+          "width_m": 1.5,
+          "style": "skiff",
+          "color": "#bca98c",
+          "cabin": false
+        },
+        {
+          "at_uv": [0.22, 0.85],
+          "yaw_deg": 10,
+          "length_m": 7.4,
+          "width_m": 1.45,
+          "style": "skiff",
+          "color": "#a8967a",
+          "cabin": false
+        }
+      ],
+      "mooring_poles": [
+        {
+          "points_uv": [[0.535, 0.858], [0.575, 0.848], [0.365, 0.752], [0.505, 0.752]],
+          "height_m": 2.3,
+          "color": "#6b5d47"
+        }
+      ],
+      "provenance": "原画可见"
+    }
+  ],
+  "no_build_zones": [
+    {
+      "id": "NB_south_bank",
+      "kind": "foreground_void",
+      "polygon_uv": [[0.55, 0.852], [0.96, 0.852], [0.96, 1.040], [0.55, 1.040]],
+      "note": "南岸桥头前景空地与水边芦苇坡岸，避免无据前景建筑遮挡木桥"
+    },
+    {
+      "id": "NB_west_paddy",
+      "kind": "garden",
+      "polygon_uv": [[0.02, 0.45], [0.33, 0.45], [0.33, 0.695], [0.02, 0.695]],
+      "note": "西侧低平稻田与农家前坪留白（对应原画左侧水平田畴肌理）"
+    },
+    {
+      "id": "NB_honjin_parvis",
+      "kind": "plaza",
+      "polygon_uv": [[0.61, 0.39], [0.71, 0.39], [0.71, 0.465], [0.61, 0.465]],
+      "note": "北东大旅笼/本阵前偏心小广场与南向回望观景台（Sitte 斜向视点 + 俯瞰木桥水岸）"
+    }
+  ],
+  "streets": [
+    {
+      "id": "S0_south",
+      "kind": "street",
+      "points_uv": [[0.712, 0.915], [0.672, 0.858]],
+      "width_m": 3.8,
+      "provenance": "原画可见",
+      "evidence": [{"px": [1710, 995], "note": "南岸新町桥头引道"}]
+    },
+    {
+      "id": "B1",
+      "kind": "bridge",
+      "bridge_style": "timber_trestle",
+      "points_uv": [[0.672, 0.858], [0.535, 0.712]],
+      "width_m": 3.8,
+      "arch_rise_m": 1.80,
+      "deck_color": "#d0c4a6",
+      "railing_color": "#b8a88a",
+      "provenance": "原画可见",
+      "evidence": [{"px": [1220, 775], "note": "斜跨帷子川的起拱木排架新町桥与双横档木栏杆"}]
+    },
+    {
+      "id": "S1_bridge_neck",
+      "kind": "street",
+      "points_uv": [[0.535, 0.712], [0.535, 0.620]],
+      "width_m": 4.0,
+      "provenance": "原画可见",
+      "evidence": [{"px": [925, 775], "note": "北岸桥头二八荞麦茶屋东侧丁字节点"}]
+    },
+    {
+      "id": "S1_tokaido_mid",
+      "kind": "street",
+      "points_uv": [[0.535, 0.620], [0.618, 0.592], [0.702, 0.605]],
+      "width_m": 4.2,
+      "provenance": "原画可见",
+      "evidence": [{"px": [1120, 725], "note": "东海道宿场町主街微折中段（Cullen 20° 视线偏转）"}]
+    },
+    {
+      "id": "S1_tokaido_east",
+      "kind": "street",
+      "points_uv": [[0.702, 0.605], [0.785, 0.625], [0.868, 0.605]],
+      "width_m": 4.0,
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [1480, 710], "note": "东海道向东延伸段（Cullen 19° 偏转收口）"}]
+    },
+    {
+      "id": "S2_tokaido_west",
+      "kind": "street",
+      "points_uv": [[0.535, 0.620], [0.445, 0.580], [0.358, 0.592]],
+      "width_m": 3.8,
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [680, 745], "note": "桥头茶屋北后折向西侧田畴的东海道西段"}]
+    },
+    {
+      "id": "S3_west_loop",
+      "kind": "lane",
+      "points_uv": [[0.358, 0.592], [0.365, 0.440], [0.465, 0.422], [0.555, 0.440]],
+      "width_m": 2.8,
+      "provenance": "新增设计",
+      "evidence": [{"px": [580, 560], "note": "Caniggia Stage 2/3 西侧支巷与宿场北背街连接环巷"}]
+    },
+    {
+      "id": "S4_mid_cross",
+      "kind": "lane",
+      "points_uv": [[0.535, 0.620], [0.555, 0.440]],
+      "width_m": 2.8,
+      "provenance": "新增设计",
+      "evidence": [{"px": [980, 620], "note": "宿场中段垂直贯通支巷（渗透率间距 24m）"}]
+    },
+    {
+      "id": "S5_stair_parvis",
+      "kind": "stair",
+      "points_uv": [[0.702, 0.605], [0.665, 0.435]],
+      "width_m": 3.0,
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [1380, 665], "note": "由东海道登北东本阵回望高台的偏心石阶"}]
+    },
+    {
+      "id": "S6_honjin_front",
+      "kind": "street",
+      "points_uv": [[0.665, 0.435], [0.768, 0.428]],
+      "width_m": 3.4,
+      "provenance": "原画可见",
+      "evidence": [{"px": [1610, 665], "note": "本阵前庭广场南侧步道"}]
+    },
+    {
+      "id": "S7_stair_east",
+      "kind": "stair",
+      "points_uv": [[0.768, 0.428], [0.868, 0.605]],
+      "width_m": 2.8,
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [1740, 685], "note": "东端高台回接东海道主街的闭合坡阶"}]
+    },
+    {
+      "id": "S8a_stair_nw",
+      "kind": "stair",
+      "points_uv": [[0.555, 0.440], [0.625, 0.245]],
+      "width_m": 2.6,
+      "provenance": "新增设计",
+      "evidence": [{"px": [1180, 520], "note": "连接北背街与上台后巷的台阶"}]
+    },
+    {
+      "id": "S8b_hill_back",
+      "kind": "lane",
+      "points_uv": [[0.625, 0.245], [0.785, 0.232], [0.885, 0.315], [0.875, 0.422], [0.768, 0.428]],
+      "width_m": 2.8,
+      "provenance": "新增设计",
+      "evidence": [{"px": [1550, 480], "note": "北东高台本阵后方闭合环巷"}]
+    }
+  ],
+  "building_rules": [
+    {
+      "id": "R_tokaido_mid",
+      "rule": "row",
+      "along": "S1_tokaido_mid",
+      "side": "both",
+      "setback_m": 0.16,
+      "gap_m": [0.0, 0.14],
+      "gap_prob": 0.0,
+      "bay_m": [4.6, 5.6],
+      "depth_m": [6.4, 7.6],
+      "storeys": [2, 2],
+      "storey_h_m": 2.35,
+      "roof": "gable",
+      "roof_pitch_deg": 33,
+      "ridge": "parallel",
+      "eave_m": 0.85,
+      "ground_interface": "eave",
+      "chimney_prob": 0.0,
+      "plinth_color": "#969083",
+      "wall_colors": ["#d4cab5", "#cbc0ab", "#dad0bc", "#c2b7a3"],
+      "roof_colors": ["#aba08e", "#9e9483", "#b5aa97"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [1085, 565], "note": "东海道两侧平入（hirairi）深挑庇檐（hisashi）厨子二阶町家与旅笼联排"}]
+    },
+    {
+      "id": "R_tokaido_east",
+      "rule": "row",
+      "along": "S1_tokaido_east",
+      "side": "both",
+      "setback_m": 0.16,
+      "gap_m": [0.0, 0.14],
+      "gap_prob": 0.0,
+      "bay_m": [4.6, 5.6],
+      "depth_m": [6.4, 7.6],
+      "storeys": [2, 2],
+      "storey_h_m": 2.35,
+      "roof": "hip",
+      "roof_pitch_deg": 32,
+      "ridge": "parallel",
+      "eave_m": 0.80,
+      "ground_interface": "eave",
+      "chimney_prob": 0.0,
+      "plinth_color": "#969083",
+      "wall_colors": ["#d1c7b2", "#c7bc9f", "#d8ceba"],
+      "roof_colors": ["#a89d8b", "#9b9180", "#b3a895"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [1320, 545], "note": "东海道东段连排陡坡茅葺/木瓦旅笼"}]
+    },
+    {
+      "id": "R_west_loop",
+      "rule": "row",
+      "along": "S3_west_loop",
+      "side": "both",
+      "setback_m": 0.16,
+      "gap_m": [0.0, 0.18],
+      "gap_prob": 0.0,
+      "bay_m": [4.8, 5.8],
+      "depth_m": [5.8, 7.0],
+      "storeys": [2, 2],
+      "storey_h_m": 2.25,
+      "roof": "gable",
+      "roof_pitch_deg": 29,
+      "ridge": "parallel",
+      "eave_m": 0.68,
+      "ground_interface": "eave",
+      "chimney_prob": 0.0,
+      "plinth_color": "#948e81",
+      "wall_colors": ["#cec4b0", "#c4ba9f", "#bab09c"],
+      "roof_colors": ["#a29786", "#968c7b"],
+      "provenance": "新增设计",
+      "evidence": [{"px": [820, 490], "note": "宿场后街土藏与附属町家围合肌理"}]
+    },
+    {
+      "id": "R_mid_cross",
+      "rule": "row",
+      "along": "S4_mid_cross",
+      "side": "both",
+      "setback_m": 0.16,
+      "gap_m": [0.0, 0.18],
+      "gap_prob": 0.0,
+      "bay_m": [4.5, 5.4],
+      "depth_m": [5.4, 6.4],
+      "storeys": [2, 2],
+      "storey_h_m": 2.25,
+      "roof": "gable",
+      "roof_pitch_deg": 29,
+      "ridge": "parallel",
+      "eave_m": 0.65,
+      "ground_interface": "wall",
+      "chimney_prob": 0.0,
+      "plinth_color": "#948e81",
+      "wall_colors": ["#d0c6b2", "#c5bba7"],
+      "roof_colors": ["#a19685", "#948a79"],
+      "provenance": "新增设计",
+      "evidence": [{"px": [1010, 520], "note": "中段横巷两侧连排厢房"}]
+    },
+    {
+      "id": "R_hill_back",
+      "rule": "row",
+      "along": "S8b_hill_back",
+      "side": "both",
+      "setback_m": 0.18,
+      "gap_m": [0.0, 0.18],
+      "gap_prob": 0.0,
+      "bay_m": [4.8, 5.8],
+      "depth_m": [5.8, 7.0],
+      "storeys": [2, 2],
+      "storey_h_m": 2.25,
+      "roof": "gable",
+      "roof_pitch_deg": 29,
+      "ridge": "parallel",
+      "eave_m": 0.70,
+      "ground_interface": "eave",
+      "chimney_prob": 0.0,
+      "plinth_color": "#948e81",
+      "wall_colors": ["#d3c9b5", "#c8bea9", "#dad0bd"],
+      "roof_colors": ["#a69b89", "#998f7e"],
+      "provenance": "新增设计",
+      "evidence": [{"px": [1580, 495], "note": "北东本阵后街宿场附属屋群"}]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "hodogaya_honjin",
+      "type": "house",
+      "at_uv": [0.768, 0.358],
+      "on": "T2",
+      "footprint_m": [19.0, 12.5],
+      "height_m": 11.2,
+      "rotation_deg": -6,
+      "roof": "gable",
+      "roof_pitch_deg": 35,
+      "wall_color": "#d4cab5",
+      "roof_color": "#a49885",
+      "plinth_color": "#918b7e",
+      "parts": [
+        {
+          "id": "main_hall",
+          "shape": "gable",
+          "size_m": [11.6, 8.8, 6.8],
+          "attach_to": null,
+          "on_face": "center",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 36,
+          "ridge_along_w": true,
+          "windows": 3,
+          "wall_color": "#d4cab5",
+          "roof_color": "#a49885"
+        },
+        {
+          "id": "ridge_yagura",
+          "shape": "gable",
+          "size_m": [4.4, 2.4, 1.3],
+          "attach_to": "main_hall",
+          "on_face": "top",
+          "align": "flush_bottom",
+          "offset_m": [0.0, 2.5, 0.0],
+          "roof_pitch_deg": 34,
+          "ridge_along_w": true,
+          "wall_color": "#e2dacb",
+          "roof_color": "#7e786f"
+        },
+        {
+          "id": "front_genkan",
+          "shape": "gable",
+          "size_m": [5.8, 3.2, 5.2],
+          "attach_to": "main_hall",
+          "on_face": "south",
+          "align": "flush_bottom",
+          "offset_m": [-1.4, 0.0, 0.0],
+          "roof_pitch_deg": 34,
+          "ridge_along_w": false,
+          "arch_door": true,
+          "wall_color": "#dbd1bc",
+          "roof_color": "#afa390"
+        },
+        {
+          "id": "east_kura",
+          "shape": "gable",
+          "size_m": [4.6, 6.8, 6.0],
+          "attach_to": "main_hall",
+          "on_face": "east",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 31,
+          "ridge_along_w": false,
+          "windows": 2,
+          "wall_color": "#e4ded0",
+          "roof_color": "#7d8082"
+        }
+      ],
+      "anchors": [
+        {"part": "ridge_yagura.top", "px": [1665, 458]},
+        {"part": "front_genkan.base", "px": [1655, 675]}
+      ],
+      "provenance": "原画可见",
+      "evidence": [
+        {"px": [1665, 458], "note": "画面右中景高耸的双重陡坡入母屋/切妻旅笼本阵屋脊"},
+        {"px": [1655, 675], "note": "东端旅笼立面木骨白壁基部"}
+      ]
+    },
+    {
+      "id": "bridgehead_inn",
+      "type": "house",
+      "at_uv": [0.438, 0.678],
+      "on": "T1",
+      "footprint_m": [16.0, 12.0],
+      "height_m": 9.2,
+      "rotation_deg": 0,
+      "roof": "hip",
+      "roof_pitch_deg": 37,
+      "wall_color": "#d0c5b0",
+      "roof_color": "#b8ab96",
+      "plinth_color": "#918b7e",
+      "parts": [
+        {
+          "id": "main_hall",
+          "shape": "gable",
+          "size_m": [9.4, 7.8, 5.8],
+          "attach_to": null,
+          "on_face": "center",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 38,
+          "ridge_along_w": true,
+          "windows": 2,
+          "wall_color": "#d0c5b0",
+          "roof_color": "#b2a590"
+        },
+        {
+          "id": "soba_pavilion",
+          "shape": "hip",
+          "size_m": [5.4, 5.0, 4.1],
+          "attach_to": "main_hall",
+          "on_face": "south",
+          "align": "flush_bottom",
+          "offset_m": [-2.0, 0.0, -1.3],
+          "roof_pitch_deg": 36,
+          "ridge_along_w": true,
+          "wall_color": "#d6cbb6",
+          "roof_color": "#bcb09b"
+        },
+        {
+          "id": "east_hisashi",
+          "shape": "mono",
+          "size_m": [2.6, 6.8, 3.4],
+          "attach_to": "main_hall",
+          "on_face": "east",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 18,
+          "ridge_along_w": false,
+          "arch_door": true,
+          "wall_color": "#d4c9b4",
+          "roof_color": "#a39885"
+        },
+        {
+          "id": "west_wing",
+          "shape": "gable",
+          "size_m": [3.4, 6.0, 4.6],
+          "attach_to": "main_hall",
+          "on_face": "west",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 32,
+          "ridge_along_w": true,
+          "wall_color": "#c8bda8",
+          "roof_color": "#a89d8a"
+        }
+      ],
+      "anchors": [
+        {"part": "main_hall.roof_ridge", "px": [805, 492]},
+        {"part": "soba_pavilion.roof_ridge", "px": [695, 582]},
+        {"part": "soba_pavilion.base", "px": [715, 835]}
+      ],
+      "provenance": "原画可见",
+      "evidence": [
+        {"px": [805, 492], "note": "北岸桥头二八荞麦主屋高耸茅葺大顶"},
+        {"px": [695, 582], "note": "凸出于石垣桥台之上的方形茅葺茶亭屋顶"},
+        {"px": [875, 755], "note": "挂有“二八そば”招牌的临桥单坡木檐廊"}
+      ]
+    },
+    {
+      "id": "west_farmhouse",
+      "type": "house",
+      "at_uv": [0.235, 0.580],
+      "on": "T_field",
+      "footprint_m": [12.5, 9.0],
+      "height_m": 7.4,
+      "rotation_deg": 8,
+      "roof": "hip",
+      "roof_pitch_deg": 39,
+      "wall_color": "#d4c8b2",
+      "roof_color": "#c2b59f",
+      "plinth_color": "#948e81",
+      "parts": [
+        {
+          "id": "thatched_body",
+          "shape": "hip",
+          "size_m": [9.4, 7.6, 4.3],
+          "attach_to": null,
+          "on_face": "center",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 40,
+          "ridge_along_w": true,
+          "wall_color": "#d4c8b2",
+          "roof_color": "#c2b59f"
+        },
+        {
+          "id": "east_shed",
+          "shape": "mono",
+          "size_m": [3.0, 5.4, 2.8],
+          "attach_to": "thatched_body",
+          "on_face": "east",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 20,
+          "ridge_along_w": false,
+          "wall_color": "#cabda7",
+          "roof_color": "#afa28d"
+        },
+        {
+          "id": "south_eave",
+          "shape": "mono",
+          "size_m": [6.8, 2.0, 2.5],
+          "attach_to": "thatched_body",
+          "on_face": "south",
+          "align": "flush_bottom",
+          "roof_pitch_deg": 18,
+          "ridge_along_w": true,
+          "wall_color": "#d0c4ae",
+          "roof_color": "#b8ab96"
+        }
+      ],
+      "anchors": [
+        {"part": "thatched_body.roof_ridge", "px": [385, 525]},
+        {"part": "thatched_body.base", "px": [365, 725]}
+      ],
+      "provenance": "原画可见",
+      "evidence": [
+        {"px": [385, 525], "note": "柳杉群左侧稻田畔的大型寄栋茅葺农家"}
+      ]
+    }
+  ],
+  "vegetation": [
+    {
+      "type": "cypress",
+      "points_uv": [
+        [0.338, 0.675], [0.352, 0.652], [0.332, 0.635],
+        [0.365, 0.688], [0.348, 0.615], [0.325, 0.658], [0.375, 0.642]
+      ],
+      "height_m": [17.5, 22.0],
+      "colors": ["#7c8a67", "#6d7b5a", "#8a9775"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "broadleaf",
+      "points_uv": [
+        [0.635, 0.525], [0.685, 0.528], [0.730, 0.525],
+        [0.835, 0.515], [0.875, 0.495]
+      ],
+      "height_m": [15.5, 19.2],
+      "colors": ["#7d8b68", "#6f7d5c", "#8b9875"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "cypress",
+      "points_uv": [
+        [0.888, 0.655], [0.905, 0.635], [0.898, 0.678], [0.918, 0.660]
+      ],
+      "height_m": [14.0, 18.0],
+      "colors": ["#748260", "#82906e", "#697756"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "broadleaf",
+      "polygon_uv": [[0.06, 0.45], [0.31, 0.45], [0.31, 0.52], [0.06, 0.52]],
+      "count": 10,
+      "min_sep_m": 4.2,
+      "height_m": [6.5, 9.5],
+      "colors": ["#788664", "#6b7958", "#869472"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "broadleaf",
+      "polygon_uv": [[0.60, 0.19], [0.89, 0.19], [0.89, 0.23], [0.60, 0.23]],
+      "count": 8,
+      "min_sep_m": 4.5,
+      "height_m": [8.5, 12.5],
+      "colors": ["#758361", "#687655", "#83916f"],
+      "provenance": "根据原画推断"
+    }
+  ],
+  "camera": {
+    "guess": {
+      "from_uv": [0.57, 0.94],
+      "eye_rise_m": 2.2,
+      "max_eye_above_ground_m": 2.4,
+      "fov_deg": 42,
+      "note": "画家立于帷子川南岸堤岸人眼高度（约 +4.2m），向北平视新町桥、石垣茶屋、柳杉框景与远山"
+    },
+    "anchors": [
+      {"uv": [0.672, 0.858], "on": "T0", "y_offset_m": 0.0, "px": [1680, 995], "note": "新町桥南岸桥头落脚点"},
+      {"uv": [0.535, 0.712], "on": "T1", "y_offset_m": 0.0, "px": [935, 785], "note": "新町桥北岸桥头二八荞麦前"},
+      {"uv": [0.370, 0.745], "on": "T1", "y_offset_m": 0.0, "px": [585, 835], "note": "北岸石垣桥台西南角上口"},
+      {"uv": [0.330, 0.695], "on": "T_field", "y_offset_m": 0.0, "px": [485, 840], "note": "西侧稻田石垣与桥台交界点"}
+    ]
+  },
+  "sections": [
+    {
+      "id": "A-A",
+      "from_uv": [0.70, 0.92],
+      "to_uv": [0.44, 0.44],
+      "why": "跨河主剖面：南岸桥头(T0, 0m) → 帷子川(-1.5m)与新町桥拱顶 → 北岸石垣二八荞麦茶屋(T1, +1.8m) → 背街环巷"
+    },
+    {
+      "id": "B-B",
+      "from_uv": [0.22, 0.58],
+      "to_uv": [0.86, 0.36],
+      "why": "东西纵剖面：西侧稻田农家(T_field, +0.5m) → 柳杉框景 → 东海道宿场町(T1, +1.8m) → 东本阵回望高台(T2, +5.2m)"
+    }
+  ],
+  "walk": {
+    "start_uv": [0.712, 0.915],
+    "goal": "hodogaya_honjin",
+    "note": "南岸桥头出发 → 踏上木排架拱桥（新町桥）跨帷子川 → 经石垣桥头“二八荞麦”茶屋拐入东海道连排町家 → 折转拾级登北东本阵前庭高台回望木桥与水岸"
+  },
+  "unknowns": [
+    {
+      "what": "东海道宿场町连排街屋背后的北侧街区纵深与支巷形态",
+      "choice": "按江户宿场町“短册形町割”与 Caniggia Stage 2/3 闭合街廓法则，在主街后方 16–20 m 设平行背街环巷与垂直支巷，实现全镇 0 断头路闭合成环",
+      "why": "原画为南岸低视点，北侧背街被连排陡坡茅葺屋脊与松杉林遮挡，属典型画外不可见区域"
+    },
+    {
+      "what": "画面右端双山墙高大茅葺屋群的进深院落与台地高差",
+      "choice": "定为宿场大旅笼/本阵组团（T2 +5.2m），设偏心前庭小广场（NB_honjin_parvis）作漫游终点与回望观景台",
+      "why": "原画右端屋脊显著高于中段町家且地势向后山抬升，符合保土谷宿东端近权太坂坡脚地形"
+    }
+  ],
+  "palette": {
+    "sky": "#dcd2c2",
+    "sky_zenith": "#d6cdbb",
+    "sky_mid": "#ddd3c3",
+    "sky_horizon": "#e5d3b7",
+    "ground": "#aba992",
+    "retaining_wall": "#9e988a",
+    "street": "#c7bba1",
+    "stair": "#b4a890",
+    "hill": "#a4af96",
+    "ridge_far": "#6882a6",
+    "shadow_tint": "#738291",
+    "sun_azimuth_deg": -135.0,
+    "sun_altitude_deg": 44.0
+  }
+}

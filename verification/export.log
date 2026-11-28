@@ -1,0 +1,39 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+[   0% ] first_scan_filesystem | Started Project initialization (5 steps)
+[   0% ] first_scan_filesystem | Scanning file structure...
+[  16% ] first_scan_filesystem | Loading global class names...
+[  33% ] first_scan_filesystem | Verifying GDExtensions...
+[  50% ] first_scan_filesystem | Creating autoload scripts...
+[  66% ] first_scan_filesystem | Initializing plugins...
+[  83% ] first_scan_filesystem | Starting file scan...
+[ DONE ] first_scan_filesystem
+
+[   0% ] savepack | Started Packing (102 steps)
+[   1% ] savepack | Storing File: res://.godot/exported/133200997/export-3070c538c03ee49b7677ff960a3f5195-main.scn
+[   9% ] savepack | Storing File: res://runtime/harbor.gdc
+[  17% ] savepack | Storing File: res://.godot/exported/133200997/export-73728c670cb04596d4cc40f827ca0d5a-City.scn
+[  26% ] savepack | Storing File: res://runtime/harbor_light.gdc
+[  33% ] savepack | Storing File: res://.godot/exported/133200997/export-7414b7c93b88d49710428348eb730ab6-common.scn
+[  41% ] savepack | Storing File: res://art/waterfront_wash.gdshader
+[  50% ] savepack | Storing File: res://.godot/exported/133200997/export-a404687438d29889c79bffd1a20ffeb5-A.scn
+[  58% ] savepack | Storing File: res://art/market_pigment.gdshader
+[  66% ] savepack | Storing File: res://.godot/imported/market_grain.png-92e329141c6644c4a387a5c588e7ce31.ctex
+[  66% ] savepack | Storing File: res://art/market_grain.png.import
+[  74% ] savepack | Storing File: res://.godot/exported/133200997/export-40b9e923e914a702ee0159f3f071e307-B.scn
+[  82% ] savepack | Storing File: res://.godot/exported/133200997/export-1ff0f9e86505cb34f77f1005e5fbd70f-C.scn
+[  90% ] savepack | Storing File: res://.godot/exported/133200997/export-b8de5f25df9f4beb252484443ef030b1-D.scn
+[  90% ] savepack | Storing File: res://main.tscn.remap
+[  90% ] savepack | Storing File: res://runtime/harbor.gd.remap
+[  90% ] savepack | Storing File: res://waterfront/City.tscn.remap
+[  90% ] savepack | Storing File: res://runtime/harbor_light.gd.remap
+[  90% ] savepack | Storing File: res://waterfront/common.tscn.remap
+[  90% ] savepack | Storing File: res://waterfront/A.tscn.remap
+[  90% ] savepack | Storing File: res://waterfront/B.tscn.remap
+[  90% ] savepack | Storing File: res://waterfront/C.tscn.remap
+[  90% ] savepack | Storing File: res://waterfront/D.tscn.remap
+[  90% ] savepack | Storing File: res://.godot/global_script_class_cache.cfg
+[  90% ] savepack | Storing File: res://.godot/uid_cache.bin
+[  90% ] savepack | Storing File: res://project.binary
+[ DONE ] savepack
+

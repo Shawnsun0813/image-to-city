@@ -1,0 +1,17 @@
+{
+	"claimed": {
+		"city.station.ticket": "ticket"
+	},
+	"gates": {
+
+	},
+	"inventory": {
+		"ticket": 1
+	},
+	"position": [
+		-23.9984645843506,
+		-0.00916587561368942,
+		-1.43601369857788
+	],
+	"schema": 1
+}

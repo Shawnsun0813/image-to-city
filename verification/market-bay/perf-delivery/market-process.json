@@ -1,0 +1,34 @@
+{
+  "executable": "C:\\Users\\archi\\OneDrive\\Desktop\\AI PM\\12_Image_to_City\\.local\\market-build\\Harbor.exe",
+  "pid": 26772,
+  "mode": "market",
+  "exit_code": 0,
+  "process_launch_to_operable_ms": 9432,
+  "peak_process_working_set_bytes": 310755328,
+  "runtime": {
+    "adapter": "AMD Radeon(TM) Graphics",
+    "bay": {
+      "frames": 81,
+      "mean_fps": 6.51256752668203,
+      "p95_ms": 419.28,
+      "p99_ms": 587.896
+    },
+    "driver": "Windows",
+    "first_operable_engine_ms": 8794,
+    "first_physics_engine_ms": 8380,
+    "first_rendered_engine_ms": 8794,
+    "frames": 157,
+    "max_stream_work_ms": 0.0,
+    "mean_fps": 5.46609458126199,
+    "p95_ms": 499.303,
+    "p99_ms": 616.295,
+    "peak_engine_static_bytes": 0,
+    "renderer": "gl_compatibility",
+    "stationary_bridge_frames": 0,
+    "stationary_bridge_p95_ms": 0.0,
+    "stationary_bridge_p99_ms": 0.0,
+    "viewport": "(1280.0, 720.0)",
+    "worst_transition_frame_ms": 0.0
+  },
+  "status": "passed"
+}

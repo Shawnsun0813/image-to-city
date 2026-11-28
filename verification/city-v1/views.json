@@ -1,0 +1,23 @@
+{
+  "checks": [
+    "Visible renderer and review directory",
+    "Walking camera at startup",
+    "Fresh market spawn",
+    "F1 includes four full districts",
+    "Overview screenshot",
+    "F2 orthographic district map",
+    "Map screenshot",
+    "F3 restores pedestrian at original location",
+    "Grounded street entry A",
+    "Walked from A",
+    "Street screenshot",
+    "Grounded street entry B",
+    "Walked from B",
+    "Grounded street entry C",
+    "Walked from C",
+    "Grounded street entry D",
+    "Walked from D",
+    "No scene or persistent ID errors"
+  ],
+  "status": "passed"
+}

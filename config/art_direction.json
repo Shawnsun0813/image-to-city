@@ -1,0 +1,190 @@
+{
+  "schema_version": 1,
+  "owner": "水彩环境美术 Agent（直接修改）；主控只读。空间改动（地形、桥头、占地、屋脊高度）不在这里改，写到 verification/handoff/art-to-builder.md 交给主控改总图。",
+  "version": "art-4",
+  "version_note": [
+    "art-2（2026-11-26，基于 art-1 + masterplan 9074e8fc 的截图）：第一遍全城色稿",
+    "ambient 改暖、能量 0.5→0.72，sun 1.3→1.1：背光白墙在 painting 渲成冷灰 #b1b4af，迎光墙在 legacy 冲成 #ffffff；要暖白而不是纸白、也不是灰",
+    "plaster/plaster_warm 稍压暖：配合更亮的环境光，防止迎光面过曝",
+    "tile/tile_dark 压暗一档：屋顶在渲染里只有 #47–#59，读不出原画的深炭灰屋群",
+    "eave_dark/market_floor_shade 压到明度约 15–20%：市场檐下要一条连续暗带",
+    "brick/brick_light 提亮偏砂金：车站渲成暗土色 #a28766，原画是砂金色，要从白灰屋群里跳出来",
+    "sea_far 更深更饱和、sea_near 偏青：渲染水面只有灰蓝 #43859e，原画远深蓝、近岸青绿",
+    "fog 0.0006→0.0005 且偏蓝：近山和外海被灰雾罩住；空气透视交给山层颜色分级，雾只做最后一层",
+    "woods/hinterland_near/pine 提饱和、hinterland_far 偏冷：原画近城山是浓绿，向远处变冷变淡",
+    "cape 由灰改为灰绿草地色：岬角在 painting 里是一整块中灰平面（x1080–1536,y420–720），原画灯塔脚下是草地，礁石只在水边",
+    "quay_wall/wall_stone 压暗偏暖石色：大片米色挡土墙和岬角崖面像素墙，和地面同明度",
+    "valley 略降饱和：C/D 谷地草面在街景里是荧光绿大平面",
+    "mountains 四层重排（近绿→蓝灰→冷蓝→淡雪），最高约 4°：给天空留带；当前 painting 机位地平线在画框以上，远山要等机位调整后才看得到（见 handoff）",
+    "houses.terracotta_roof_share_B 0.15→0.05、wall_jitter 0.03→0.05：原画屋顶几乎全是炭灰，变化靠白墙冷暖而不是红瓦",
+    "art-2b（主控）：加入 projection 区块；tonemap 改 linear，避免投影的原画颜色被 filmic 曲线改掉",
+    "art-3（2026-11-26，近景水彩材质第一版）：新增 materials 区块，art/watercolor_surface.gdshaderinc 实现 wc_surface（屋瓦/木/石为主，抹灰墙与铺地轻处理）",
+    "materials.textures.wc_pattern（512²，四通道各一种图案，均值 0.5）：图案烘成贴图靠 mipmap 抗锯齿，远处自动退回 base 色，和原画投影无缝衔接",
+    "materials.textures.wc_noise（256²）：纸纹(屏幕空间)、颜料颗粒、低频晕染、干后水迹线，给所有近景面统一的水彩手感",
+    "wc_roof_contrast 0.55 + wc_roof_sheen 0.45：原画 01 市场屋顶是炭灰瓦沟+偏紫灰的瓦背，要读出一垄一垄的瓦，而不是一块平灰",
+    "wc_stone_contrast 0.42：照 04 石桥栏杆/码头墙的条石错缝，块与块之间暖赭和冷灰交替",
+    "wc_timber_contrast 0.40：照 03 鱼市木柱，深褐木缝+风化灰白木面，竖向木板 0.16 m",
+    "wc_paving_contrast 0.30：照 03 码头铺地，桃色与淡紫石块交替，接缝要轻，不抢建筑",
+    "wc_brick_contrast 0.22：只在饱和的墙色（车站砂金、寺庙红）上显淡砖缝，白墙保持干净的暖白晕染",
+    "wc_moss 0.35：苔藓只进凹处（瓦沟、石缝），原画屋顶和桥栏都有点点绿",
+    "palette.timber #6e4630→#7a5a40：03 鱼市木柱是偏灰的暖褐（亮部 #bbac9f 风化灰），原值太红太饱和，加了木纹后像红木家具",
+    "wc_edge_amp 0.30：干后水迹线在深色木头和白墙上像裂缝/污渍，减弱到只在近看时隐约可见",
+    "art-3a（主控，诊断 2026-11-26）：projection 增加 region_mask（原画水像素只落水面、远景像素只落背景）、按观察角度淡出 view_cos_full/zero、facing_min 0.08→0.20；原画机位上这些规则自动让位，构图保持不变",
+    "art-4（2026-11-26，A 码头街口，按目标图 #0 04_target_…_0.png 的 M1–M4 取色；取样图 verification/art/art4_samples.png；渲染折算系数按 03_current 实测 ≈ albedo×(0.83,0.79,0.75)）",
+    "M1 wc_pattern.a 改为不规则大石板：6 行 0.62–0.95 m、每块 0.6–1.1 m、每行接缝斜 ±0.14、块边错位 ±3 cm、深窄缝+块内晕斑；取样 x250–760,y600–848 前景铺地",
+    "M1 wc_surface 铺地 span 3.2→4.8 m：一块石板落在 0.6–1.0 m（原 0.40×0.32 m 半砖错缝像小方砖）",
+    "M1 palette.paving #d9ccb3→#d6d0c4、paving_hi #e6dcc6→#e0dacd：目标亮石板 #e3d5c1、阴石板蓝灰 #747f8d，混合约 #b8ad9f；当前渲成橙褐 #b4a186，基色去黄偏灰，让光照的暖色自己补回奶油色",
+    "M1 wc_paving_contrast 0.30→0.42 + 铺地冷暖色改为蓝灰/奶油：目标里石板一块亮一块暗，冷暖交替明显（x250–760,y600–848）",
+    "M1 新增 wc_pave_moss 0.55：苔只长在石缝里、成片出现，缝色取 #43512c（目标近岸、墙脚处的绿缝）",
+    "M2 palette.timber #7a5a40→#735545：目标檐柱中间调 #664c3b、木板墙 #694e42，当前渲染 #644830 偏橙；去饱和、略压暗（x198–232,y240–640 檐柱；x95–300,y20–200 二层木板）",
+    "M2 wc_timber_contrast 0.40→0.46，亮面色调改偏灰蓝 (0.97,0.99,1.04)：目标格窗/门板亮部是风化灰 #99897f–#9e8a7c，不是黄褐（x138–185,y350–600）",
+    "M3 palette.canvas #efe6d2→#f3ebdc：目标布篷亮面 #e6d6bf（p25 #d6c5ad），光照会压暗变暖，基色要更白一点（x240–540,y265–400）",
+    "M3 新增 kind 8 = 布（wc_cloth_stain 0.45，水渍只占布面约 20%）：浅褐水渍 #af9279 + 一圈干后水线；需主控把布篷设 b.kind = 8（见 handoff）",
+    "M4 palette.willow #a3c95a→#9fbb58（中档黄绿，目标 #858e42，x640–1000,y20–180）；新增 willow_light #dfd266（暖黄，目标 #c0a84d，x760–960,y190–360）、willow_dark #5a945f（深绿偏冷，目标 #637d44/#416c4b，x960–1200,y120–300）",
+    "M4 新增 wc_leaf_amp 0.4 + wc_leaf_warm 0.08（预览里 0.25 几乎看不出叶簇）：kind 7 加 1.1 m 一团的叶簇明暗，亮团偏暖黄、暗团偏冷绿；远处 mipmap 后均值不变，远山不受影响"
+  ],
+  "palette": {
+    "paving": "#d6d0c4",
+    "paving_hi": "#e0dacd",
+    "quay_wall": "#9c9282",
+    "wall_stone": "#a39883",
+    "terrace": "#cdbf9f",
+    "hill": "#c4b896",
+    "valley": "#94b562",
+    "cape": "#8f9a6e",
+    "woods": "#4a7a36",
+    "plaster": "#e4dccb",
+    "plaster_warm": "#e0cfb0",
+    "tile": "#33363b",
+    "tile_dark": "#27292d",
+    "timber": "#735545",
+    "eave_dark": "#2a221d",
+    "brick": "#d1a066",
+    "brick_light": "#e2bb7c",
+    "glass": "#3e4f56",
+    "door": "#4a3a30",
+    "stone": "#cfc5b4",
+    "water": "#4a90b6",
+    "red": "#b8473a",
+    "white": "#f4f1ea",
+    "train": "#355f47",
+    "rail": "#4b4540",
+    "temple_wall": "#a8503c",
+    "temple_yellow": "#d6b25e",
+    "willow": "#9fbb58",
+    "cherry": "#eea3b5",
+    "rock": "#8f877c",
+    "snow": "#eef1f4",
+    "sea_far": "#2858b0",
+    "sea_near": "#2aa3c4",
+    "pine": "#4f7448",
+    "canvas": "#f3ebdc",
+    "market_floor_shade": "#3b2f26",
+    "hinterland_near": "#4e7f38",
+    "hinterland_far": "#86a2b8",
+    "willow_light": "#dfd266",
+    "willow_dark": "#5a945f"
+  },
+  "mountains": {
+    "note": "art-2：四层山脊，越远越冷越淡；最高层角高约 (100−33)/950≈4.0°，第三层约 3.6°，第二层 2.75°，第一层 1.6°。需 painting 机位地平线落在画框内（y≈130–160/864）才可见；地平线以上留约 1–2° 天空带",
+    "layers": [
+      {
+        "distance": 320,
+        "color": "#5b7f6a",
+        "peak": 42
+      },
+      {
+        "distance": 480,
+        "color": "#6c8ea3",
+        "peak": 56
+      },
+      {
+        "distance": 680,
+        "color": "#85a0bd",
+        "peak": 76
+      },
+      {
+        "distance": 950,
+        "color": "#a9bccf",
+        "peak": 100,
+        "snow": true
+      }
+    ]
+  },
+  "houses": {
+    "wall_jitter": 0.05,
+    "warm_wall_share_A_front": 0.45,
+    "terracotta_roof_share_B": 0.05,
+    "horse_head_gable_share": 0.8,
+    "horse_head_districts": [
+      "A",
+      "H",
+      "B"
+    ]
+  },
+  "atmosphere": {
+    "sky": "#d3e4f0",
+    "ambient": "#ece4d4",
+    "ambient_energy": 0.72,
+    "fog": "#c2d5e6",
+    "fog_density": 0.0005,
+    "sun": "#ffeacc",
+    "sun_energy": 1.1,
+    "sun_rotation": [
+      -48,
+      -35,
+      0
+    ],
+    "tonemap": "linear"
+  },
+  "projection": {
+    "enabled": true,
+    "image": "res://art/projection/01-harbor.png",
+    "strength": 1.0,
+    "facing_min": 0.2,
+    "facing_soft": 0.25,
+    "depth_bias": 0.8,
+    "depth_resolution": [
+      480,
+      320
+    ],
+    "matte_distance": 1400,
+    "note": "主控 2026-11-26 新增的结构（用户同意先做原画投影）；数值由美术调。matte_distance=绘景卡距离（天空/雪山/帆船来自原画）；near_start/near_end：离玩家近于 near_start 只用材质，远于 near_end 全用原画投影（影视绘景规则：投影只管远景）",
+    "near_start": 15.0,
+    "near_end": 45.0,
+    "region_mask": "res://art/projection/01-harbor_mask.png",
+    "far_min_dist": 170.0,
+    "view_cos_full": 0.97,
+    "view_cos_zero": 0.82
+  },
+  "materials": {
+    "note": "美术 art-3：近景水彩材质。textures/params 由生成器绑定到 projection.gdshader 里 #include 的 art/watercolor_surface.gdshaderinc。贴图生成脚本 art/textures/make_textures.py；预览 verification/art/materials_preview.png",
+    "textures": {
+      "wc_pattern": "res://art/textures/wc_pattern.png",
+      "wc_noise": "res://art/textures/wc_noise.png"
+    },
+    "params": {
+      "wc_pattern_amp": 1.0,
+      "wc_roof_contrast": 0.55,
+      "wc_stone_contrast": 0.42,
+      "wc_timber_contrast": 0.46,
+      "wc_paving_contrast": 0.42,
+      "wc_brick_contrast": 0.22,
+      "wc_roof_sheen": 0.35,
+      "wc_wash_amp": 0.3,
+      "wc_wash_light": 0.05,
+      "wc_gran_amp": 0.18,
+      "wc_edge_amp": 0.3,
+      "wc_edge_mean": 0.1331,
+      "wc_moss": 0.35,
+      "wc_paper_amp": 0.05,
+      "wc_paper_tiles": 2.8,
+      "wc_screen_aspect": 1.7778,
+      "wc_other_amp": 0.6,
+      "wc_pave_moss": 0.55,
+      "wc_cloth_stain": 0.45,
+      "wc_leaf_amp": 0.4,
+      "wc_leaf_warm": 0.08
+    }
+  }
+}

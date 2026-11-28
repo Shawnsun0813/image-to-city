@@ -1,0 +1,25 @@
+{
+  "executable": "C:\\Users\\archi\\OneDrive\\Desktop\\AI PM\\12_Image_to_City\\.local\\godot\\Godot_v4.5.1-stable_win64.exe",
+  "pid": 89504,
+  "mode": "capture",
+  "exit_code": 0,
+  "process_launch_to_operable_ms": 9232,
+  "peak_process_working_set_bytes": 308547584,
+  "runtime": {
+    "adapter": "AMD Radeon(TM) Graphics",
+    "driver": "Windows",
+    "first_operable_engine_ms": 8693,
+    "frames": 34,
+    "max_stream_work_ms": 51.728,
+    "p95_ms": 807.813,
+    "p99_ms": 1833.295,
+    "peak_engine_static_bytes": 79157121,
+    "renderer": "gl_compatibility",
+    "stationary_bridge_frames": 0,
+    "stationary_bridge_p95_ms": 0.0,
+    "stationary_bridge_p99_ms": 0.0,
+    "viewport": "(1280.0, 720.0)",
+    "worst_transition_frame_ms": 1833.295
+  },
+  "status": "passed"
+}

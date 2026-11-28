@@ -1,0 +1,29 @@
+{
+  "art_sha256": "823d55957a098cad692d0df4d5e0926bbe52bea2ff480957ba8b4da4656a6680",
+  "art_version": "art-4",
+  "boats": 8,
+  "bridges": 2,
+  "colliders": 327,
+  "draw_meshes": 41,
+  "facades": 23,
+  "generator_sha256": "921215c7d25d24f4019ede8684a3cf55a0fea18338e764669fa340b395405b28",
+  "landmarks": 7,
+  "lots": 97,
+  "masterplan": "masterplan-1",
+  "masterplan_sha256": "507b0e73f81564d8165dfb6a143f6ce0e9fa3522a892cbce12974fcd660acf8b",
+  "projection": {
+    "depth_hits": 145884,
+    "depth_px": [
+      480,
+      320
+    ],
+    "image": "res://art/projection/01-harbor.png",
+    "meshes": 40
+  },
+  "projection_mode": "on",
+  "road_edges": 54,
+  "shophouses": 11,
+  "stairs": 12,
+  "terrain_zones": 15,
+  "trees": 246
+}

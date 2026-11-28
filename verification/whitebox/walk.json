@@ -1,0 +1,170 @@
+{
+  "distance": 937.938239245821,
+  "districts": [
+    "A",
+    "B",
+    "H",
+    "D",
+    "C",
+    "L"
+  ],
+  "legs": [
+    {
+      "edges": [
+        "A.loop.a",
+        "A.loop.b",
+        "A.loop.f",
+        "A.quay.d",
+        "A.quay.steps"
+      ],
+      "from": "A.spawn",
+      "ok": true,
+      "to": "A.landing"
+    },
+    {
+      "edges": [
+        "A.quay.steps",
+        "A.quay.d",
+        "A.loop.f",
+        "A.loop.c",
+        "A.loop.terrace",
+        "A.terrace.stair",
+        "A.terrace.cross",
+        "A.platform.long"
+      ],
+      "from": "A.landing",
+      "ok": true,
+      "to": "A.platform"
+    },
+    {
+      "edges": [
+        "A.platform.long",
+        "A.terrace.cross",
+        "A.terrace.stair",
+        "A.apron.loop",
+        "A.apron.loop",
+        "A.station.apron",
+        "A.station.apron.e",
+        "bridge.stone.west",
+        "bridge.stone.east",
+        "B.crossing.a",
+        "B.crossing.b"
+      ],
+      "from": "A.platform",
+      "ok": true,
+      "to": "B.cross.mid"
+    },
+    {
+      "edges": [
+        "B.crossing.b",
+        "B.crossing.a",
+        "bridge.stone.east",
+        "bridge.stone.west",
+        "A.station.apron.e"
+      ],
+      "from": "B.cross.mid",
+      "ok": true,
+      "to": "A.spawn"
+    },
+    {
+      "edges": [
+        "A.station.apron",
+        "A.apron.loop",
+        "A.apron.loop",
+        "A.terrace.stair",
+        "A.terrace.cross",
+        "A.terrace.back",
+        "A.terrace.hill",
+        "H.s1.c",
+        "H.stair.main.1",
+        "H.stair.main.2",
+        "H.stair.main.3",
+        "H.stair.temple",
+        "H.temple.walk"
+      ],
+      "from": "A.spawn",
+      "ok": true,
+      "to": "H.temple.court"
+    },
+    {
+      "edges": [
+        "H.temple.walk",
+        "H.stair.temple",
+        "H.stair.main.3",
+        "H.stair.main.2",
+        "H.s2.a",
+        "H.stair.side.12",
+        "A.back.hill",
+        "A.back.a",
+        "AD.link",
+        "D.lane.b"
+      ],
+      "from": "H.temple.court",
+      "ok": true,
+      "to": "D.3"
+    },
+    {
+      "edges": [
+        "D.lane.a",
+        "bridge.upper",
+        "C.lane.b"
+      ],
+      "from": "D.3",
+      "ok": true,
+      "to": "C.3"
+    },
+    {
+      "edges": [
+        "C.lane.b",
+        "bridge.upper",
+        "D.lane.a"
+      ],
+      "from": "C.3",
+      "ok": true,
+      "to": "D.3"
+    },
+    {
+      "edges": [
+        "D.lane.a",
+        "bridge.upper",
+        "C.lane.b"
+      ],
+      "from": "D.3",
+      "ok": true,
+      "to": "C.3"
+    },
+    {
+      "edges": [
+        "C.lane.a",
+        "BC.link",
+        "B.north.lane",
+        "B.crossing.b",
+        "BL.path",
+        "L.path.a",
+        "L.path.b",
+        "L.path.c"
+      ],
+      "from": "C.3",
+      "ok": true,
+      "to": "L.lighthouse"
+    },
+    {
+      "edges": [
+        "L.path.c",
+        "L.path.b",
+        "L.path.a",
+        "BL.path",
+        "B.crossing.a",
+        "bridge.stone.east",
+        "bridge.stone.west",
+        "A.station.apron.e"
+      ],
+      "from": "L.lighthouse",
+      "ok": true,
+      "to": "A.spawn"
+    }
+  ],
+  "masterplan_sha256": "507b0e73f81564d8165dfb6a143f6ce0e9fa3522a892cbce12974fcd660acf8b",
+  "ok": true,
+  "problems": []
+}

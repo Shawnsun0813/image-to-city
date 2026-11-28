@@ -1,0 +1,19 @@
+{
+	"claimed": {
+		"city.market.slip": "market_slip",
+		"city.station.ticket": "ticket"
+	},
+	"gates": {
+		"city.court.gate": true
+	},
+	"inventory": {
+		"market_slip": 1.0,
+		"ticket": 1.0
+	},
+	"position": [
+		-23.9902477264404,
+		-0.00917173456400633,
+		-1.37108111381531
+	],
+	"schema": 1
+}

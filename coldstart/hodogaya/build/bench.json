@@ -1,0 +1,24 @@
+{
+  "avg_fps": 31.8,
+  "min_fps": 31.7,
+  "ok": true,
+  "resolution": "1280x720",
+  "views": {
+    "painting": {
+      "avg_draw_calls": 152,
+      "avg_fps": 31.8
+    },
+    "top": {
+      "avg_draw_calls": 145,
+      "avg_fps": 31.7
+    },
+    "walk_0": {
+      "avg_draw_calls": 76,
+      "avg_fps": 31.7
+    },
+    "walk_2": {
+      "avg_draw_calls": 105,
+      "avg_fps": 31.9
+    }
+  }
+}

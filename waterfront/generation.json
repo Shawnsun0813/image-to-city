@@ -1,0 +1,34 @@
+{
+  "digests": {
+    "A": "bde574414a7ccb25a4c9b2201b5580a02ba3f17f117d1acb4fac00cffc0d5021",
+    "B": "5df306d02f78337d13e71a264042a3e58b2982589ccade8c8746853830466d7c",
+    "C": "b4ade39c3dd5d2421d4c9d8bcc7c36e17c77ef7b1e5dd49ba82c7c4b857556a0",
+    "City": "ad34af31279446fc317926041cd26a537bb96399d3a185b16ff49e292af6f0b8",
+    "D": "dd540a356793f23b8e7d729e973158c1dbeebabd326e2c1e0917470d24f739d3",
+    "common": "ba1b5d0b0f46881c25ef6d4419bef0de0cc2f4bf32ea5c6432521460e88bf0d0"
+  },
+  "districts": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "moved_street": false,
+  "scene_hashes": {
+    "A": "ae8c4dd91d37c50b208e5b421d15dc18a1f3c28925552b73a59f8699e5a82f21",
+    "B": "b6e6d5232a271ef6b7a38b4275c52939792fc753792296dff14af14566859946",
+    "C": "2ecee8dde43f7dbc351890f2ddf63098da23ddef3fcf48d7089748abac5e9ffd",
+    "City": "ab53f98fe3ae58708fa24b48f2df0fab2327d025ea1ae4f4ee3af33ffd9799d4",
+    "D": "66b37cf3d94f6b2c28b9b0618ace68b524bf604b24c85ff70acd83ff3dafec13",
+    "common": "9778e43a6bd4300adc67ec36e9d7357a3d7a5339da329e3d7d599cd78bbf84e3"
+  },
+  "updated": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "common",
+    "City"
+  ],
+  "version": "harbor-waterfront-2"
+}

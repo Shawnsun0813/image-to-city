@@ -1,0 +1,129 @@
+{
+ "errors": [],
+ "warnings": [],
+ "passes": [
+  "4 块台地，标高 T0 0.0、T_field 0.5、T1 1.8、T2 5.2",
+  "13 条街/梯/桥，42 处交接",
+  "3 个地标",
+  "原画机位拟合：11 个锚点，RMS 78.9 px（画宽 1920），眼高 4.6 m（坡脚 +4.6 m），fov 54.9°，cy +0.360",
+  "R_tokaido_mid（row）生成 3 栋",
+  "R_tokaido_east（row）生成 4 栋",
+  "R_west_loop（row）生成 7 栋",
+  "R_mid_cross（row）生成 2 栋",
+  "R_hill_back（row）生成 11 栋",
+  "共 27 栋普通建筑",
+  "路网连通：起点 → hodogaya_honjin 99 m，爬升 5.2 m",
+  "二维图解重投影对齐：6 条边线/山脊最大偏差 4.2% 画高（≤ 7%）"
+ ],
+ "autofix": [],
+ "counts": {
+  "terraces": 4,
+  "ridges": 3,
+  "water": 1,
+  "streets": 13,
+  "buildings": 27,
+  "landmarks": 3,
+  "trees": 27
+ },
+ "diagram_alignment": {
+  "contours": [
+   {
+    "contour_id": "C_T0",
+    "target_kind": "terrace",
+    "target_id": "T0",
+    "diagram_y_median_px": 1012.6,
+    "projected_y_median_px": 1012.6,
+    "median_abs_dy_px": 0.0,
+    "signed_dy_px": 0.0,
+    "pct_height": 0.0,
+    "ok": true
+   },
+   {
+    "contour_id": "C_T_FIELD",
+    "target_kind": "terrace",
+    "target_id": "T_field",
+    "diagram_y_median_px": 828.4,
+    "projected_y_median_px": 783.4,
+    "median_abs_dy_px": 44.1,
+    "signed_dy_px": -44.1,
+    "pct_height": 3.53,
+    "ok": true
+   },
+   {
+    "contour_id": "C_T1",
+    "target_kind": "terrace",
+    "target_id": "T1",
+    "diagram_y_median_px": 793.8,
+    "projected_y_median_px": 772.4,
+    "median_abs_dy_px": 22.8,
+    "signed_dy_px": -22.8,
+    "pct_height": 1.83,
+    "ok": true
+   },
+   {
+    "contour_id": "C_T2",
+    "target_kind": "terrace",
+    "target_id": "T2",
+    "diagram_y_median_px": 657.8,
+    "projected_y_median_px": 684.9,
+    "median_abs_dy_px": 26.9,
+    "signed_dy_px": 26.9,
+    "pct_height": 2.15,
+    "ok": true
+   },
+   {
+    "contour_id": "C_EAST_HILL",
+    "target_kind": "ridge",
+    "target_id": "east_pine_hill",
+    "diagram_y_median_px": 248.9,
+    "projected_y_median_px": 259.1,
+    "median_abs_dy_px": 52.2,
+    "signed_dy_px": 43.3,
+    "pct_height": 4.18,
+    "ok": true
+   },
+   {
+    "contour_id": "C_WEST_RIDGE",
+    "target_kind": "ridge",
+    "target_id": "west_indigo_ridge",
+    "diagram_y_median_px": 423.0,
+    "projected_y_median_px": 456.6,
+    "median_abs_dy_px": 33.9,
+    "signed_dy_px": 33.9,
+    "pct_height": 2.71,
+    "ok": true
+   }
+  ],
+  "landmarks": [
+   {
+    "id": "hodogaya_honjin",
+    "base_err_px": 19.6,
+    "top_err_px": 35.4,
+    "proj_top_px": [
+     1670.0,
+     493.1
+    ]
+   },
+   {
+    "id": "bridgehead_inn",
+    "base_err_px": 75.4,
+    "top_err_px": 69.3,
+    "proj_top_px": [
+     767.1,
+     550.0
+    ]
+   },
+   {
+    "id": "west_farmhouse",
+    "base_err_px": 68.4,
+    "top_err_px": 110.9,
+    "proj_top_px": [
+     401.2,
+     634.7
+    ]
+   }
+  ],
+  "max_pct_height": 4.18,
+  "ok": true
+ }
+}

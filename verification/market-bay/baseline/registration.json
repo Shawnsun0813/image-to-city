@@ -1,0 +1,16 @@
+{
+  "starting_release": "harbor-waterfront-2",
+  "reproduced_from": "main.tscn -> waterfront/common.tscn/Overview",
+  "engine": "4.5.1.stable.f62fdbde1",
+  "camera_file": "baseline/locked-cameras.json",
+  "reference_market": "harbor-five-views/03-fish-market.png",
+  "reference_overview": "harbor-five-views/01-harbor.png",
+  "camera_authorship": "Art direction matches the fish-market painting. Eye position, lens, shore section and object spacing are fitted design values.",
+  "resolution": [
+    1080,
+    720
+  ],
+  "mean_abs_difference_rgb_255": 0.0,
+  "pixels_identical_pct": 100.0,
+  "baseline_zip_sha256": "5af149eec30bb37d13e9c0a4d9c9625370113033f5bb18995016838173006a0f"
+}

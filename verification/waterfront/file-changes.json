@@ -1,0 +1,47 @@
+{
+  "version": "harbor-waterfront-2",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "changed_from_archive": [
+    "art/architecture.gd",
+    "art/geometry.gd",
+    "art/landscape.gd",
+    "city.ps1",
+    "config/layout.json",
+    "export_presets.cfg",
+    "project.godot",
+    "runtime/harbor.gd",
+    "runtime/route_test.gd",
+    "tools/benchmark.ps1",
+    "tools/generate.gd",
+    "tools/test-runtime.ps1"
+  ],
+  "new_sources_and_generated": [
+    "art/waterfront.gd",
+    "art/waterfront.gd.uid",
+    "art/waterfront_wash.gdshader",
+    "art/waterfront_wash.gdshader.uid",
+    "runtime/harbor_light.gd",
+    "runtime/harbor_light.gd.uid",
+    "tools/art_review.gd",
+    "tools/art_review.gd.uid",
+    "tools/assemble-waterfront-film.py",
+    "tools/render-waterfront.ps1",
+    "tools/waterfront-evidence.py",
+    "waterfront/A.tscn",
+    "waterfront/B.tscn",
+    "waterfront/C.tscn",
+    "waterfront/City.tscn",
+    "waterfront/D.tscn",
+    "waterfront/common.tscn",
+    "waterfront/generation.json"
+  ],
+  "additional_documentation": [
+    "README.md",
+    "verification/waterfront/index.html",
+    "verification/waterfront/report.md"
+  ],
+  "release": {
+    ".local\\waterfront-build\\Harbor.exe": "78ccc576e8f8bffd7ef6ad6f36ebd72a41e609a1052225a55b3407c96ea84065",
+    ".local\\waterfront-build\\Harbor.pck": "947aa8733c891b241dd099fefe3876c7a7b661617900a2da20ca9c777f44fb9e"
+  }
+}

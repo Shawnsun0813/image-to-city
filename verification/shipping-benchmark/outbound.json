@@ -1,0 +1,239 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Fresh isolated save",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/01",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/02",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/03",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/04",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/05",
+			"pass": true
+		},
+		{
+			"check": "Reached beyond ticket range",
+			"pass": true
+		},
+		{
+			"check": "Out-of-range press blocked",
+			"pass": true
+		},
+		{
+			"check": "Reached A machine operation position",
+			"pass": true
+		},
+		{
+			"check": "Solid wall blocks grant at valid operating distance",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached station street",
+			"pass": true
+		},
+		{
+			"check": "Reached west abutment",
+			"pass": true
+		},
+		{
+			"check": "Reached east abutment",
+			"pass": true
+		},
+		{
+			"check": "B streamed in",
+			"pass": true
+		},
+		{
+			"check": "Reached market street",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "A scene and A machine unloaded",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/01",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/02",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/03",
+			"pass": true
+		},
+		{
+			"check": "Courtyard gate exists",
+			"pass": true
+		},
+		{
+			"check": "Reached gate operation position",
+			"pass": true
+		},
+		{
+			"check": "Closed gate blocks interaction ray",
+			"pass": true
+		},
+		{
+			"check": "Closed gate stops the walking capsule",
+			"pass": true
+		},
+		{
+			"check": "Reached return to gate latch",
+			"pass": true
+		},
+		{
+			"check": "Gate opens",
+			"pass": true
+		},
+		{
+			"check": "Reached through open gate into court",
+			"pass": true
+		},
+		{
+			"check": "Reached out of court",
+			"pass": true
+		},
+		{
+			"check": "Open gate can close from its latch",
+			"pass": true
+		},
+		{
+			"check": "Gate can reopen and persist",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/03",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/02",
+			"pass": true
+		},
+		{
+			"check": "Reached GateRoute/01",
+			"pass": true
+		},
+		{
+			"check": "Reached saved position at B",
+			"pass": true
+		},
+		{
+			"check": "Saved two distinct items at B",
+			"pass": true
+		}
+	],
+	"claimed": {
+		"city.market.slip": "market_slip",
+		"city.station.ticket": "ticket"
+	},
+	"errors": [],
+	"final_inventory": {
+		"market_slip": 1,
+		"ticket": 1
+	},
+	"gate_states": {
+		"city.court.gate": true
+	},
+	"initial_inventory": {
+
+	},
+	"performance": {
+		"adapter": "AMD Radeon(TM) Graphics",
+		"driver": "Windows",
+		"first_operable_engine_ms": 4239,
+		"first_physics_engine_ms": 4074,
+		"first_rendered_engine_ms": 4239,
+		"frames": 1733,
+		"max_stream_work_ms": 20.967,
+		"p95_ms": 18.384,
+		"p99_ms": 21.288,
+		"peak_engine_static_bytes": 0,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 119,
+		"stationary_bridge_p95_ms": 19.377,
+		"stationary_bridge_p99_ms": 20.686,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 38.972
+	},
+	"status": "passed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 4061,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 19.764
+		},
+		{
+			"action": "load",
+			"at_ms": 21791,
+			"frame_ms": 38.972,
+			"region": "B",
+			"work_ms": 20.967
+		},
+		{
+			"action": "unload",
+			"at_ms": 24701,
+			"frame_ms": 26.012,
+			"region": "A",
+			"work_ms": 9.401
+		}
+	],
+	"walked_m": 145.291784249246
+}

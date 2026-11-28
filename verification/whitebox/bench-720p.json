@@ -1,0 +1,35 @@
+{
+  "adapter": "AMD Radeon(TM) Graphics",
+  "driver": "3.3.0 Core Profile Context 25.10.37.03.260407",
+  "resolution": [
+    1280,
+    720
+  ],
+  "views": {
+    "painting": {
+      "avg_fps": 56.7,
+      "draw_calls": 103,
+      "p95_ms": 24.0
+    },
+    "street:A": {
+      "avg_fps": 59.7,
+      "draw_calls": 136,
+      "p95_ms": 19.4
+    },
+    "street:B": {
+      "avg_fps": 59.7,
+      "draw_calls": 133,
+      "p95_ms": 18.5
+    },
+    "street:H": {
+      "avg_fps": 54.6,
+      "draw_calls": 128,
+      "p95_ms": 22.5
+    },
+    "top": {
+      "avg_fps": 59.9,
+      "draw_calls": 142,
+      "p95_ms": 19.2
+    }
+  }
+}

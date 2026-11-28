@@ -1,0 +1,67 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Fresh isolated save",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/01",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/02",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/03",
+			"pass": true
+		},
+		{
+			"check": "Unreachable MarketLoop/04 from (-58.57406, -0.009161, 25.63159) toward (-60.0, 0.0, 26.0)",
+			"pass": false
+		}
+	],
+	"claimed": {
+
+	},
+	"errors": [],
+	"final_inventory": {
+
+	},
+	"gate_states": {
+
+	},
+	"initial_inventory": {
+
+	},
+	"performance": {
+		"adapter": "",
+		"driver": "headless",
+		"first_operable_engine_ms": 1834,
+		"first_physics_engine_ms": 1834,
+		"first_rendered_engine_ms": -1,
+		"frames": 651,
+		"max_stream_work_ms": 0.0,
+		"p95_ms": 0.685,
+		"p99_ms": 1.029,
+		"peak_engine_static_bytes": 79180354,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 0,
+		"stationary_bridge_p95_ms": 0.0,
+		"stationary_bridge_p99_ms": 0.0,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 0.0
+	},
+	"status": "failed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 1832,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 906.058
+		}
+	],
+	"walked_m": 46.805128429085
+}

@@ -1,0 +1,6 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+whitebox: masterplan masterplan-1 sha256 507b0e73f815
+whitebox: art direction art-4 sha256 823d55957a09
+whitebox: projected painting onto 40 meshes (depth 480x320, 145884 hits)
+whitebox: wrote res://whitebox_diag/off/City.scn {"art_sha256":"823d55957a098cad692d0df4d5e0926bbe52bea2ff480957ba8b4da4656a6680","art_version":"art-4","boats":4,"bridges":2,"colliders":353,"draw_meshes":41,"facades":2,"generator_sha256":"6b1be5aa05209df566e3345fe97106d726d8fd84c655e38f949fc529dfab2a47","landmarks":7,"lots":97,"masterplan":"masterplan-1","masterplan_sha256":"507b0e73f81564d8165dfb6a143f6ce0e9fa3522a892cbce12974fcd660acf8b","projection":{"depth_hits":145884,"depth_px":[480,320],"image":"res://art/projection/01-harbor.png","meshes":40},"projection_mode":"off","road_edges":54,"shophouses":11,"stairs":12,"terrain_zones":15,"trees":246}

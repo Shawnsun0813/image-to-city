@@ -1,0 +1,15 @@
+{
+  "observed_at": "2026-11-25T21:11:15.1382668-05:00",
+  "computer": "SHIXUAN_SUN",
+  "windows": "Microsoft Windows NT 10.0.26200.0",
+  "uptime_minutes": 44005.1,
+  "memory_load_percent": 93,
+  "physical_total_bytes": 15869358080,
+  "available_bytes": 1026199552,
+  "gpu": [
+    {
+      "DriverDesc": "AMD Radeon(TM) Graphics",
+      "HardwareInformation.qwMemorySize": 1073741824
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Fresh process loaded both items and stable identities",
+			"pass": true
+		},
+		{
+			"check": "Saved gate state loaded",
+			"pass": true
+		},
+		{
+			"check": "Resumed at B with A unloaded",
+			"pass": true
+		},
+		{
+			"check": "Saved rotation applied to physical gate",
+			"pass": true
+		},
+		{
+			"check": "Saved B grant remains claimed",
+			"pass": true
+		},
+		{
+			"check": "Reached east market street",
+			"pass": true
+		},
+		{
+			"check": "Reached back to east abutment",
+			"pass": true
+		},
+		{
+			"check": "Reached back to station shore",
+			"pass": true
+		},
+		{
+			"check": "A machine loaded again",
+			"pass": true
+		},
+		{
+			"check": "Reached station entrance",
+			"pass": true
+		},
+		{
+			"check": "Reached original machine operating position",
+			"pass": true
+		},
+		{
+			"check": "Same A machine reachable and still claimed once",
+			"pass": true
+		},
+		{
+			"check": "Saved return to A",
+			"pass": true
+		}
+	],
+	"claimed": {
+		"city.market.slip": "market_slip",
+		"city.station.ticket": "ticket"
+	},
+	"errors": [],
+	"final_inventory": {
+		"market_slip": 1.0,
+		"ticket": 1.0
+	},
+	"gate_states": {
+		"city.court.gate": true
+	},
+	"initial_inventory": {
+		"market_slip": 1.0,
+		"ticket": 1.0
+	},
+	"performance": {
+		"adapter": "",
+		"bay": {
+
+		},
+		"driver": "headless",
+		"first_operable_engine_ms": 1267,
+		"first_physics_engine_ms": 1267,
+		"first_rendered_engine_ms": -1,
+		"frames": 548,
+		"max_stream_work_ms": 2853.312,
+		"mean_fps": 168.126833901733,
+		"p95_ms": 0.872,
+		"p99_ms": 2.15,
+		"peak_engine_static_bytes": 101917146,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 0,
+		"stationary_bridge_p95_ms": 0.0,
+		"stationary_bridge_p99_ms": 0.0,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 2873.496
+	},
+	"status": "passed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 1266,
+			"frame_ms": 0.0,
+			"region": "B",
+			"work_ms": 231.432
+		},
+		{
+			"action": "load",
+			"at_ms": 4342,
+			"frame_ms": 2873.496,
+			"region": "A",
+			"work_ms": 2853.312
+		},
+		{
+			"action": "unload",
+			"at_ms": 4488,
+			"frame_ms": 25.772,
+			"region": "B",
+			"work_ms": 18.971
+		}
+	],
+	"walked_m": 48.6352451518178
+}

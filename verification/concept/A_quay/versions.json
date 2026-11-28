@@ -1,0 +1,116 @@
+{
+  "camera": {
+    "eye": [
+      -34,
+      1.6,
+      24.5
+    ],
+    "target": [
+      -16.68,
+      1.6,
+      14.51
+    ],
+    "fov": 62,
+    "resolution": [
+      1536,
+      1024
+    ],
+    "node": "A.quay.3 → A.quay.2"
+  },
+  "adjacent_camera": {
+    "eye": [
+      -21,
+      1.6,
+      17
+    ],
+    "target": [
+      -36,
+      2.2,
+      25.5
+    ],
+    "fov": 62,
+    "purpose": "第三角度验收（不参与补绘）"
+  },
+  "masterplan_sha256": "dfd39833733f8841bb792278462c175a14f85b53b833927ae58e881392549a90",
+  "art_version": "art-3a",
+  "art_sha256": "8f32c725c7b825d52e1b1471d7c4f315aae7f601ebac44af25dade64b87cad38",
+  "generator_sha256": "8c9fc86293c399dbf842fb0cf10e2efa71f228b15e5f63dadb58d6cd077180c6",
+  "files": {
+    "01_painting.png": "主水彩原画",
+    "02a-02e": "原画局部：市场木构摊位、民居墙门、柳树樱花树冠、码头石阶与船、鱼市眼高视角",
+    "03_current.png": "当前游戏实拍（投影 + art-3 材质）",
+    "03_noproj.png": "无投影（只有 art-3 材质）",
+    "03_clay.png": "灰模",
+    "03_depth.png": "深度（白近黑远，0–120 m）",
+    "03_ids.png": "对象分区（颜色→对象见 whitebox_diag/ids/ids_legend.json）",
+    "09_adjacent_current.png": "相邻机位当前实拍"
+  },
+  "generations": [
+    {
+      "model": "google/gemini-nano-banana-2.1",
+      "files": [
+        "04_target_google-gemini-nano-banana-2-1_0.png"
+      ],
+      "seconds": 20.1,
+      "usage": {
+        "prompt_tokens": 10470,
+        "completion_tokens": 2436,
+        "total_tokens": 12906,
+        "cost": 0.059175,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 3583,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.059175,
+          "upstream_inference_prompt_cost": 0.015705,
+          "upstream_inference_completions_cost": 0.04347
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 1120,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "provenance": "新增设计",
+      "at": "2026-11-26 15:40"
+    },
+    {
+      "model": "google/gemini-nano-banana-2.1",
+      "files": [
+        "04_target_google-gemini-nano-banana-2-1_1.png"
+      ],
+      "seconds": 15.6,
+      "usage": {
+        "prompt_tokens": 10470,
+        "completion_tokens": 2059,
+        "total_tokens": 12529,
+        "cost": 0.0563475,
+        "is_byok": false,
+        "prompt_tokens_details": {
+          "cached_tokens": 7282,
+          "cache_write_tokens": 0,
+          "audio_tokens": 0,
+          "video_tokens": 0
+        },
+        "cost_details": {
+          "upstream_inference_cost": 0.0563475,
+          "upstream_inference_prompt_cost": 0.015705,
+          "upstream_inference_completions_cost": 0.0406425
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "image_tokens": 1120,
+          "audio_tokens": 0
+        }
+      },
+      "text": "",
+      "provenance": "新增设计",
+      "at": "2026-11-26 15:41"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  [
+    "eaves",
+    "03-fish-market.png",
+    [
+      0,
+      0,
+      726,
+      486
+    ],
+    "Eaves",
+    [
+      270,
+      0,
+      810,
+      360
+    ],
+    "Timber post and lintel"
+  ],
+  [
+    "tide",
+    "01-harbor.png",
+    [
+      493,
+      789,
+      695,
+      924
+    ],
+    "Tide",
+    [
+      461,
+      232,
+      1067,
+      637
+    ],
+    "Wet quay courses and footing"
+  ]
+]

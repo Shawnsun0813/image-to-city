@@ -1,0 +1,39 @@
+{
+  "blocked_shots": 0,
+  "exposure_used": 1.06,
+  "luminance_delta": -0.11,
+  "luminance_ref": 0.556,
+  "luminance_render": 0.446,
+  "shots": [
+    {
+      "blocked_ratio": 0.0,
+      "clear": true,
+      "landmark_visible": true,
+      "shot": "walk_0.png"
+    },
+    {
+      "blocked_ratio": 0.0,
+      "clear": true,
+      "landmark_visible": true,
+      "shot": "walk_1.png"
+    },
+    {
+      "blocked_ratio": 0.0,
+      "clear": true,
+      "landmark_visible": true,
+      "shot": "walk_2.png"
+    },
+    {
+      "blocked_ratio": 0.0,
+      "clear": true,
+      "landmark_visible": true,
+      "shot": "walk_3.png"
+    },
+    {
+      "blocked_ratio": 0.0,
+      "clear": true,
+      "downhill_roofs": 8,
+      "shot": "lookback.png"
+    }
+  ]
+}

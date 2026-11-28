@@ -1,0 +1,25 @@
+{
+  "version": "harbor-two-banks-1",
+  "engine": "4.5.1.stable.official.f62fdbde1",
+  "tested_regions": [
+    "A",
+    "B"
+  ],
+  "expansion": [
+    "C",
+    "D"
+  ],
+  "sha256": {
+    "tools/generate.gd": "1f9f72976bd74a2039a0d21a18642f734358ca40d8f4199bbccfe0e7740ab725",
+    "tools/update_references.ps1": "c2756dd1bbfb6c3312a594d916b5ab718bff3c30f9a390385844f8045629841b",
+    "config/layout.json": "3817485dbe58ac5b302d87cf9820b758b9f1b3d240e36ab8df9aff70e9928a73",
+    "config/city_design.json": "a45dbcae845ffbfb994db8bad941f6a02719fbe5bae9554a2e855f2256c39773",
+    "config/reference_evidence.json": "99bd63562ead3f0858df5b2af95d31f39b3396482b349c979bbc8e732db473dc",
+    "art/architecture.gd": "6b7b6d6064e98454e8fda1865cef434915952f13add76535e5a4a8cf02960207",
+    "art/landscape.gd": "12941b29f2dad98a7bcc874f5e72ec91ed00a0c5ab6046be3fd698a5b7262e96",
+    "art/geometry.gd": "3995013617dd3d60376013a754cfcdc2250f52507f24010a6005019f7151ca15",
+    "art/wash.gdshader": "8587ef6fb0104abe0956f1cbdea9195fe9e97a0b9673069db90912ea5d7abf0c",
+    "art/harbor_sky.res": "67680f7b69aca70ca407d571b513c47a97803b50a5f53350c3815bd2f84b0abe",
+    "tools/reference_matching.ps1": "f4e824d86d11047dc84e4a2683b1b3863a8dfc2480b44796e0de4a5dbafb94a2"
+  }
+}

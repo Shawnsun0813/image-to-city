@@ -1,0 +1,17 @@
+{
+  "added": [],
+  "changed": [],
+  "removed": [],
+  "changed_geometry_or_material_inputs": [],
+  "fit_views": [
+    "overview.harbor",
+    "hill.temple",
+    "quay.market",
+    "station.square",
+    "station.platform",
+    "bridge.return"
+  ],
+  "withheld": [
+    "holdout.east"
+  ]
+}

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>水彩港城 · 机位对照</title>
+<style>
+:root{color-scheme:light;--paper:#faf7ef;--ink:#222f2d;--secondary:#4e625a;--line:#cac3af;--accent:#854830}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Source Sans 3","Microsoft YaHei",sans-serif}main{max-width:1480px;margin:auto;padding:30px clamp(18px,4vw,70px) 56px}header{display:flex;gap:22px;align-items:end;justify-content:space-between;border-bottom:1px solid var(--line);padding:14px 0 22px}h1,h2{font-family:"STIX Two Text","SimSun",serif;line-height:1.2;letter-spacing:.02em;margin:0}h1{font-size:clamp(32px,4vw,60px)}h2{font-size:clamp(22px,2.4vw,34px)}p{max-width:74ch;margin:10px 0 16px}nav,.links{display:flex;gap:14px;flex-wrap:wrap}a{color:var(--accent);text-underline-offset:4px}section{padding:32px 0;border-bottom:1px solid var(--line);scroll-margin:15px}.pair{margin:12px 0;display:grid;grid-template-columns:3fr 3.55fr;gap:10px}.pair figure,.corner{margin:0}img{display:block;max-width:100%;height:auto}figure img{width:100%;background:#dedbce}figcaption{color:var(--secondary);font-size:14px;padding:6px 0}.corner{max-width:1000px}.controls{display:flex;align-items:center;gap:14px;margin-top:10px}.controls button{color:var(--paper);background:var(--ink);font:inherit;padding:3px 18px;border:0;border-radius:3px;min-width:78px;cursor:pointer}.controls input{flex:1;min-width:50px;accent-color:var(--accent)}output{min-width:100px;font-variant-numeric:tabular-nums;color:var(--secondary)}footer{padding-top:24px}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #35667b;outline-offset:3px}@media(max-width:760px){header{align-items:start;flex-direction:column}.pair{grid-template-columns:1fr}.controls{gap:8px}main{padding-top:14px}}
+</style>
+<main>
+<header><h1>水彩港城 · 机位对照</h1><nav aria-label="机位"><a href="#overview">港湾总览</a><a href="#bridge">桥头回望</a><a href="#corner">贴墙绕角</a><a href="#east">留出视角</a></nav></header>
+<section id="overview"><h2>港湾总览</h2><p>从高处看市场、钟楼与两岸的连通关系。左图是十张原画中用于确定全城构图的主览。</p>
+<div class="pair"><figure><a href="../../harbor-five-views/01-harbor.png"><img src="../../harbor-five-views/01-harbor.png" alt="原画中木市场位于左前，钟楼在中景，灯塔在右岸"></a><figcaption>总览原画 · 1536 × 1024</figcaption></figure><figure><a href="Overview.png"><img src="Overview.png" alt="游戏固定总览机位"></a><figcaption>游戏总览 · 1280 × 720</figcaption></figure></div><a href="comparison-overview.png">打开并排对照图</a></section>
+<section id="bridge"><h2>桥头回望</h2><p>以石栏为近景寻找市场与钟楼。桥上原画保留大段水面，游戏画面可用来检查通行净宽、桥头视线和两岸相接位置。</p>
+<div class="pair"><figure><a href="../../harbor-five-views/04-stone-bridge.png"><img loading="lazy" src="../../harbor-five-views/04-stone-bridge.png" alt="原画从石栏旁回望临水步道、市场和车站"></a><figcaption>石桥原画 · 1536 × 1024</figcaption></figure><figure><a href="BridgeView.png"><img loading="lazy" src="BridgeView.png" alt="游戏固定桥头回望机位"></a><figcaption>游戏桥头 · 1280 × 720</figcaption></figure></div><a href="comparison-bridge.png">打开并排对照图</a></section>
+<section id="corner"><h2>贴墙绕角</h2><p>拖动时间轴，观察窗台侧面、檐下阴影和转角处笔触的连续性。现有原画没有与这段路线对应的贴墙视角。</p>
+<figure class="corner"><a id="full" href="corner/frame_00.png"><img id="frame" src="corner/frame_00.png" alt="摄像机沿站房转角移动的连续帧"></a>
+<div class="controls"><button type="button" id="play">播放</button><input type="range" id="seek" aria-label="绕角帧编号" min="0" max="30" step="1" value="0"><output id="time" for="seek">0.0 / 5.0 秒</output></div><figcaption>31 张实机连续机位截图，按每秒 6 帧回放。点画面可查看当前帧原尺寸。</figcaption></figure></section>
+<section id="east"><h2>留出视角 · 对岸望向钟楼</h2><p>这张灯塔侧总览未参与拟合。游戏画面中，市场在钟楼左前，右侧能看到石桥。原画右缘近处的灯塔在游戏验证机位里缺席，山坡和水岸的细节也更稀疏。<a href="holdout-review.md">查看五项实拍判读</a></p>
+<div class="pair"><figure><a href="../../harbor-five-views/02-east-overlook.png"><img loading="lazy" src="../../harbor-five-views/02-east-overlook.png" alt="留出原画右缘有大灯塔，水对面排列鱼市、钟楼与石桥"></a><figcaption>未参与拟合的原画 · 1536 × 1024</figcaption></figure><figure><a href="HoldoutView.png"><img loading="lazy" src="HoldoutView.png" alt="游戏从对岸看向车站的留出机位截图"></a><figcaption>游戏验证机位 · 1280 × 720</figcaption></figure></div><a href="comparison-holdout.png">打开并排对照图</a></section>
+<footer class="links"><a href="../../references_manifest.json">十张图的来源与判读</a><a href="../../city.plan.json">城市规划与冲突决策</a><a href="../../references/更新参考图.md">追加原画</a><a href="capture.json">截图运行记录</a></footer>
+</main>
+<script>
+const frame=document.getElementById('frame'),seek=document.getElementById('seek'),btn=document.getElementById('play'),full=document.getElementById('full'),time=document.getElementById('time');
+let timer=null;
+function show(index){const path='corner/frame_'+String(index).padStart(2,'0')+'.png';frame.src=path;full.href=path;seek.value=index;time.value=(index/6).toFixed(1)+' / 5.0 秒'}
+function stop(){clearInterval(timer);timer=null;btn.textContent='播放';btn.setAttribute('aria-pressed','false')}
+seek.addEventListener('input',()=>{stop();show(Number(seek.value))});
+btn.setAttribute('aria-pressed','false');
+btn.addEventListener('click',()=>{if(timer!==null){stop();return}if(Number(seek.value)===30)show(0);btn.textContent='暂停';btn.setAttribute('aria-pressed','true');timer=setInterval(()=>{const next=Number(seek.value)+1;show(next);if(next===30)stop()},1000/6)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+</script>
+</html>

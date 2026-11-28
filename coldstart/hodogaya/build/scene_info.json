@@ -1,0 +1,273 @@
+{
+  "schema": "coldstart-scene-info-1",
+  "camera": {
+    "fitted": true,
+    "eye": [
+      13.24,
+      4.6,
+      73.63
+    ],
+    "eye_above_guess_ground_m": 4.6,
+    "rms_px": 78.87,
+    "rms_pct_width": 4.11,
+    "fov_deg": 54.88,
+    "cy_offset": 0.36
+  },
+  "diagram_alignment": {
+    "contours": [
+      {
+        "contour_id": "C_T0",
+        "target_kind": "terrace",
+        "target_id": "T0",
+        "diagram_y_median_px": 1012.6,
+        "projected_y_median_px": 1012.6,
+        "median_abs_dy_px": 0.0,
+        "signed_dy_px": 0.0,
+        "pct_height": 0.0,
+        "ok": true
+      },
+      {
+        "contour_id": "C_T_FIELD",
+        "target_kind": "terrace",
+        "target_id": "T_field",
+        "diagram_y_median_px": 828.4,
+        "projected_y_median_px": 783.4,
+        "median_abs_dy_px": 44.1,
+        "signed_dy_px": -44.1,
+        "pct_height": 3.53,
+        "ok": true
+      },
+      {
+        "contour_id": "C_T1",
+        "target_kind": "terrace",
+        "target_id": "T1",
+        "diagram_y_median_px": 793.8,
+        "projected_y_median_px": 772.4,
+        "median_abs_dy_px": 22.8,
+        "signed_dy_px": -22.8,
+        "pct_height": 1.83,
+        "ok": true
+      },
+      {
+        "contour_id": "C_T2",
+        "target_kind": "terrace",
+        "target_id": "T2",
+        "diagram_y_median_px": 657.8,
+        "projected_y_median_px": 684.9,
+        "median_abs_dy_px": 26.9,
+        "signed_dy_px": 26.9,
+        "pct_height": 2.15,
+        "ok": true
+      },
+      {
+        "contour_id": "C_EAST_HILL",
+        "target_kind": "ridge",
+        "target_id": "east_pine_hill",
+        "diagram_y_median_px": 248.9,
+        "projected_y_median_px": 259.1,
+        "median_abs_dy_px": 52.2,
+        "signed_dy_px": 43.3,
+        "pct_height": 4.18,
+        "ok": true
+      },
+      {
+        "contour_id": "C_WEST_RIDGE",
+        "target_kind": "ridge",
+        "target_id": "west_indigo_ridge",
+        "diagram_y_median_px": 423.0,
+        "projected_y_median_px": 456.6,
+        "median_abs_dy_px": 33.9,
+        "signed_dy_px": 33.9,
+        "pct_height": 2.71,
+        "ok": true
+      }
+    ],
+    "landmarks": [
+      {
+        "id": "hodogaya_honjin",
+        "base_err_px": 19.6,
+        "top_err_px": 35.4,
+        "proj_top_px": [
+          1670.0,
+          493.1
+        ]
+      },
+      {
+        "id": "bridgehead_inn",
+        "base_err_px": 75.4,
+        "top_err_px": 69.3,
+        "proj_top_px": [
+          767.1,
+          550.0
+        ]
+      },
+      {
+        "id": "west_farmhouse",
+        "base_err_px": 68.4,
+        "top_err_px": 110.9,
+        "proj_top_px": [
+          401.2,
+          634.7
+        ]
+      }
+    ],
+    "max_pct_height": 4.18,
+    "ok": true
+  },
+  "terraces": [
+    {
+      "id": "T0",
+      "label": "南岸坡脚广场：新町桥南桥头与芦苇岸（0.0m）",
+      "y_m": 0.0,
+      "area_m2": 1202.8,
+      "edge": "retaining_wall"
+    },
+    {
+      "id": "T_field",
+      "label": "西岸田园果园：帷子川北畔低平稻田（+0.5m）",
+      "y_m": 0.5,
+      "area_m2": 1198.2,
+      "edge": "retaining_wall"
+    },
+    {
+      "id": "T1",
+      "label": "保土谷宿本町：北岸凸出石垣桥台与东海道街区（+1.8m）",
+      "y_m": 1.8,
+      "area_m2": 2880.1,
+      "edge": "retaining_wall"
+    },
+    {
+      "id": "T2",
+      "label": "北东高台：宿场大旅笼本阵与回望观景台（+5.2m）",
+      "y_m": 5.2,
+      "area_m2": 1311.0,
+      "edge": "retaining_wall"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "hodogaya_honjin",
+      "type": "house",
+      "part_count": 4,
+      "world_aabb_min": [
+        30.22,
+        5.2,
+        -21.45
+      ],
+      "world_aabb_max": [
+        47.15,
+        16.61,
+        -8.46
+      ],
+      "projected_px_bbox": [
+        1520.6,
+        462.2,
+        1935.4,
+        686.9
+      ],
+      "provenance": "原画可见"
+    },
+    {
+      "id": "bridgehead_inn",
+      "type": "house",
+      "part_count": 4,
+      "world_aabb_min": [
+        -16.53,
+        1.8,
+        16.75
+      ],
+      "world_aabb_max": [
+        -1.13,
+        10.65,
+        28.25
+      ],
+      "projected_px_bbox": [
+        498.3,
+        520.8,
+        952.3,
+        772.3
+      ],
+      "provenance": "原画可见"
+    },
+    {
+      "id": "west_farmhouse",
+      "type": "house",
+      "part_count": 3,
+      "world_aabb_min": [
+        -41.22,
+        0.5,
+        4.86
+      ],
+      "world_aabb_max": [
+        -28.04,
+        7.99,
+        15.5
+      ],
+      "projected_px_bbox": [
+        242.0,
+        627.3,
+        577.7,
+        775.9
+      ],
+      "provenance": "原画可见"
+    }
+  ],
+  "building_rules": [
+    {
+      "rule": "R_tokaido_mid",
+      "kind": "row",
+      "count": 3,
+      "rej_no_build": 0,
+      "rej_street": 7,
+      "rej_overlap": 0
+    },
+    {
+      "rule": "R_tokaido_east",
+      "kind": "row",
+      "count": 4,
+      "rej_no_build": 0,
+      "rej_street": 5,
+      "rej_overlap": 1
+    },
+    {
+      "rule": "R_west_loop",
+      "kind": "row",
+      "count": 7,
+      "rej_no_build": 3,
+      "rej_street": 6,
+      "rej_overlap": 1
+    },
+    {
+      "rule": "R_mid_cross",
+      "kind": "row",
+      "count": 2,
+      "rej_no_build": 0,
+      "rej_street": 5,
+      "rej_overlap": 1
+    },
+    {
+      "rule": "R_hill_back",
+      "kind": "row",
+      "count": 11,
+      "rej_no_build": 0,
+      "rej_street": 9,
+      "rej_overlap": 4
+    }
+  ],
+  "counts": {
+    "terraces": 4,
+    "ridges": 3,
+    "water": 1,
+    "streets": 13,
+    "buildings": 27,
+    "landmarks": 3,
+    "trees": 27
+  },
+  "walk": {
+    "ok": true,
+    "length_m": 99.00352139636811,
+    "climb_m": 5.2,
+    "goal": "hodogaya_honjin",
+    "gap_to_goal_m": 8.120000000000001
+  }
+}

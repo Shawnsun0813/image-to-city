@@ -1,0 +1,32 @@
+{
+ "errors": [],
+ "warnings": [
+  "原画机位拟合：5 个锚点，RMS 55.5 px（画宽 400），眼高 16.0 m（坡脚 +16.0 m），fov 68.0°，cy +0.360",
+  "路网最近点离目标地标还有 17 m"
+ ],
+ "passes": [
+  "3 块台地，标高 T0 0.0、T1 5.0、T2 9.0",
+  "3 条街/梯/桥，2 处交接",
+  "1 个地标",
+  "R1（row）生成 20 栋",
+  "R2（cluster）生成 6 栋",
+  "共 26 栋普通建筑",
+  "路网连通：起点 → church 71 m，爬升 5.0 m"
+ ],
+ "autofix": [],
+ "counts": {
+  "terraces": 3,
+  "ridges": 0,
+  "water": 0,
+  "streets": 3,
+  "buildings": 26,
+  "landmarks": 1,
+  "trees": 2
+ },
+ "diagram_alignment": {
+  "contours": [],
+  "landmarks": [],
+  "max_pct_height": 0.0,
+  "ok": true
+ }
+}

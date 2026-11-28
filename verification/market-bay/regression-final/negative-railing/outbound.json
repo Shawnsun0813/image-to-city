@@ -1,0 +1,189 @@
+{
+	"captures": [],
+	"checks": [
+		{
+			"check": "Fresh isolated save",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/01",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/02",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/03",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/04",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/05",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/06",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/07",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/08",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/09",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/10",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/11",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/12",
+			"pass": true
+		},
+		{
+			"check": "Reached MarketLoop/13",
+			"pass": true
+		},
+		{
+			"check": "Reached beyond ticket range",
+			"pass": true
+		},
+		{
+			"check": "Out-of-range press blocked",
+			"pass": true
+		},
+		{
+			"check": "Reached A machine operation position",
+			"pass": true
+		},
+		{
+			"check": "Solid wall blocks grant at valid operating distance",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "First press grants city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Repeated press blocked city.station.ticket",
+			"pass": true
+		},
+		{
+			"check": "Reached station street",
+			"pass": true
+		},
+		{
+			"check": "Reached west abutment",
+			"pass": true
+		},
+		{
+			"check": "Reached east abutment",
+			"pass": true
+		},
+		{
+			"check": "B streamed in",
+			"pass": true
+		},
+		{
+			"check": "Reached market street",
+			"pass": true
+		},
+		{
+			"check": "Loaded city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Reached operation position city.market.slip",
+			"pass": true
+		},
+		{
+			"check": "Reachable prompt city.market.slip",
+			"pass": false
+		}
+	],
+	"claimed": {
+		"city.station.ticket": "ticket"
+	},
+	"errors": [],
+	"final_inventory": {
+		"ticket": 1
+	},
+	"gate_states": {
+
+	},
+	"initial_inventory": {
+
+	},
+	"performance": {
+		"adapter": "",
+		"bay": {
+
+		},
+		"driver": "headless",
+		"first_operable_engine_ms": 4933,
+		"first_physics_engine_ms": 4933,
+		"first_rendered_engine_ms": -1,
+		"frames": 2033,
+		"max_stream_work_ms": 196.964,
+		"mean_fps": 1566.03378257627,
+		"p95_ms": 0.818,
+		"p99_ms": 1.44,
+		"peak_engine_static_bytes": 106164242,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 119,
+		"stationary_bridge_p95_ms": 0.586,
+		"stationary_bridge_p99_ms": 0.721,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 200.044
+	},
+	"status": "failed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 4931,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 3989.019
+		},
+		{
+			"action": "load",
+			"at_ms": 6076,
+			"frame_ms": 200.044,
+			"region": "B",
+			"work_ms": 196.964
+		},
+		{
+			"action": "unload",
+			"at_ms": 6206,
+			"frame_ms": 49.833,
+			"region": "A",
+			"work_ms": 46.098
+		}
+	],
+	"walked_m": 166.610814794898
+}

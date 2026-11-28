@@ -1,0 +1,17 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+HARBOR_READY_UNIX_MS=1795659746193
+ERROR: Duplicate/empty object_id 'city.station.ticket' at B/MarketStall, prior A/TicketMachine
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] fail (res://runtime/harbor.gd:145)
+       [1] load_district (res://runtime/harbor.gd:178)
+       [2] refresh_stream (res://runtime/harbor.gd:158)
+       [3] _physics_process (res://runtime/harbor.gd:211)
+ERROR: B streamed in
+   at: push_error (core/variant/variant_utility.cpp:1024)
+   GDScript backtrace (most recent call first):
+       [0] check (res://runtime/route_test.gd:35)
+       [1] outbound (res://runtime/route_test.gd:128)
+       [2] walk (res://runtime/route_test.gd:52)
+{"captures":[],"checks":[{"check":"Fresh isolated save","pass":true},{"check":"Reached MarketLoop/01","pass":true},{"check":"Reached MarketLoop/02","pass":true},{"check":"Reached MarketLoop/03","pass":true},{"check":"Reached MarketLoop/04","pass":true},{"check":"Reached MarketLoop/05","pass":true},{"check":"Reached beyond ticket range","pass":true},{"check":"Out-of-range press blocked","pass":true},{"check":"Reached A machine operation position","pass":true},{"check":"Solid wall blocks grant at valid operating distance","pass":true},{"check":"Loaded city.station.ticket","pass":true},{"check":"Reached operation position city.station.ticket","pass":true},{"check":"Reachable prompt city.station.ticket","pass":true},{"check":"First press grants city.station.ticket","pass":true},{"check":"Repeated press blocked city.station.ticket","pass":true},{"check":"Reached station street","pass":true},{"check":"Reached west abutment","pass":true},{"check":"Reached east abutment","pass":true},{"check":"B streamed in","pass":false}],"claimed":{"city.station.ticket":"ticket"},"errors":["Duplicate/empty object_id 'city.station.ticket' at B/MarketStall, prior A/TicketMachine"],"final_inventory":{"ticket":1},"gate_states":{},"initial_inventory":{},"performance":{"adapter":"","driver":"headless","first_operable_engine_ms":780,"frames":1244,"max_stream_work_ms":131.124,"p95_ms":0.484,"p99_ms":0.728,"peak_engine_static_bytes":75825802,"renderer":"gl_compatibility","stationary_bridge_frames":119,"stationary_bridge_p95_ms":0.427,"stationary_bridge_p99_ms":0.491,"viewport":"(1280.0, 720.0)","worst_transition_frame_ms":135.97},"status":"failed","stream_events":[{"action":"load","at_ms":780,"frame_ms":9.072,"region":"A","work_ms":224.949},{"action":"load","at_ms":1377,"frame_ms":135.97,"region":"B","work_ms":131.124},{"action":"unload","at_ms":1445,"frame_ms":12.067,"region":"A","work_ms":9.254}],"walked_m":102.116633236408}

@@ -1,0 +1,116 @@
+{
+	"captures": [
+		"Overview.png",
+		"BridgeView.png",
+		"CornerView.png",
+		"HoldoutView.png",
+		"frame_00.png",
+		"frame_01.png",
+		"frame_02.png",
+		"frame_03.png",
+		"frame_04.png",
+		"frame_05.png",
+		"frame_06.png",
+		"frame_07.png",
+		"frame_08.png",
+		"frame_09.png",
+		"frame_10.png",
+		"frame_11.png",
+		"frame_12.png",
+		"frame_13.png",
+		"frame_14.png",
+		"frame_15.png",
+		"frame_16.png",
+		"frame_17.png",
+		"frame_18.png",
+		"frame_19.png",
+		"frame_20.png",
+		"frame_21.png",
+		"frame_22.png",
+		"frame_23.png",
+		"frame_24.png",
+		"frame_25.png",
+		"frame_26.png",
+		"frame_27.png",
+		"frame_28.png",
+		"frame_29.png",
+		"frame_30.png"
+	],
+	"checks": [
+		{
+			"check": "Visible renderer available for capture",
+			"pass": true
+		},
+		{
+			"check": "Camera marker Overview",
+			"pass": true
+		},
+		{
+			"check": "Camera marker BridgeView",
+			"pass": true
+		},
+		{
+			"check": "Camera marker CornerView",
+			"pass": true
+		},
+		{
+			"check": "Camera marker HoldoutView",
+			"pass": true
+		},
+		{
+			"check": "Three authored viewpoints along corner",
+			"pass": true
+		},
+		{
+			"check": "31 ordered near-wall frames across a five-second orbit at 6 fps",
+			"pass": true
+		}
+	],
+	"claimed": {
+
+	},
+	"errors": [],
+	"final_inventory": {
+
+	},
+	"gate_states": {
+
+	},
+	"initial_inventory": {
+
+	},
+	"performance": {
+		"adapter": "AMD Radeon(TM) Graphics",
+		"driver": "Windows",
+		"first_operable_engine_ms": 8693,
+		"frames": 34,
+		"max_stream_work_ms": 51.728,
+		"p95_ms": 807.813,
+		"p99_ms": 1833.295,
+		"peak_engine_static_bytes": 79157121,
+		"renderer": "gl_compatibility",
+		"stationary_bridge_frames": 0,
+		"stationary_bridge_p95_ms": 0.0,
+		"stationary_bridge_p99_ms": 0.0,
+		"viewport": "(1280.0, 720.0)",
+		"worst_transition_frame_ms": 1833.295
+	},
+	"status": "passed",
+	"stream_events": [
+		{
+			"action": "load",
+			"at_ms": 8676,
+			"frame_ms": 0.0,
+			"region": "A",
+			"work_ms": 87.547
+		},
+		{
+			"action": "load",
+			"at_ms": 8832,
+			"frame_ms": 1833.295,
+			"region": "B",
+			"work_ms": 51.728
+		}
+	],
+	"walked_m": 0.0
+}
