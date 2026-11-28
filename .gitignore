@@ -13,3 +13,5 @@ docs/references/*.pdf
 verification/**/*.png
 verification/**/*.jpg
 verification/**/*.webp
+
+__pycache__/
