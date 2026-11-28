@@ -108,10 +108,11 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
                 fh.write(f"\n- round {r} rolled back by monotonic lock: {'; '.join(why)} (attempt kept in {keep.relative_to(ROOT).as_posix()})\n")
             log(f"  [monotonic lock] {city.name} round {r} rolled back: {'; '.join(why)}")
             m = lib.build_city(city, logdir)
+            m["layer_guard"] = "PASS" if rc == 0 else "FAIL"
             m["rolled_back"] = why
         hist.append(m)
         log(f"  {city.name} build {r}: compile={m['compile_ok']} walk={m.get('walk_ok')} gate={m.get('gate')} "
-            f"({m.get('gate_fails')} fails) guard={m['layer_guard']}")
+            f"({m.get('gate_fails')} fails) guard={m.get('layer_guard')}" + (" ROLLED BACK" if m.get("rolled_back") else ""))
     score, issues, rpath = (None, [], None)
     if review and hist[-1].get("capture_ok"):
         score, issues, rpath = lib.review(city, logdir, tag, out_dir=(lib.VAULT / "reviews") if holdout else None)
