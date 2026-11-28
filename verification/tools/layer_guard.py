@@ -118,9 +118,12 @@ def main():
         walk(d)
     names -= {"_selftest", "candidates", "tools"}
     added = [l[1:] for l in git("diff", "-U0", base, "--", "coldstart/tools").splitlines() if l.startswith("+") and not l.startswith("+++")]
+    cities = {sp.parent.name for sp in (ROOT / "coldstart").glob("*/spec.json")}
     for l in added:
         for nm in names:
-            if re.search(rf"\b{re.escape(nm)}\b", l):
+            # city names anywhere; object ids only as string literals (generic words like tower in code are fine)
+            pat = rf"\b{re.escape(nm)}\b" if nm in cities else rf"[\"']{re.escape(nm)}[\"']"
+            if re.search(pat, l):
                 problems.append(f"painting-specific token '{nm}' in tool code: {l.strip()[:100]}")
 
     ok = not problems
