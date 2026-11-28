@@ -1,0 +1,115 @@
+shader_type spatial;
+render_mode cull_disabled, specular_disabled;
+
+// Painting-agnostic painterly watercolor/woodblock shader for Godot GL Compatibility (GLSL ES 3.0 safe).
+// Surface kind encoded in COLOR.a:
+//   0 = terrain/ground, 1 = wall, 2 = roof, 3 = foliage, 4 = water, 5 = retaining_stone.
+
+uniform vec3 shadow_tint : source_color = vec3(0.47, 0.50, 0.58);
+uniform float wash_amp = 0.065;
+uniform float grain_amp = 0.028;
+
+varying vec3 wpos;
+varying float surf_kind;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float vnoise(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	surf_kind = floor(COLOR.a * 10.0 + 0.5);
+}
+
+void fragment() {
+	vec3 c = clamp(COLOR.rgb, 0.0, 1.0);
+	vec2 uv_p = wpos.xz * 0.22 + vec2(wpos.y * 0.17, -wpos.y * 0.13);
+	float n1 = vnoise(uv_p);
+	float n2 = vnoise(uv_p * 3.1 + vec2(7.3, 2.9));
+	float wash = (n1 * 0.65 + n2 * 0.35 - 0.5) * 2.0;
+	float k = wash * wash_amp;
+
+	if (surf_kind < 0.5) {
+		// 0 = Terrain: subtle warm linen & sage watercolor wash without yellow oversaturation
+		c = mix(c, c * vec3(1.025, 1.02, 0.985), smoothstep(0.38, 0.78, n1) * 0.32);
+		c = mix(c, c * vec3(0.92, 0.96, 0.88), smoothstep(0.55, 0.88, n2) * 0.22);
+	} else if (surf_kind < 1.5) {
+		// 1 = Wall: fine vertical wood-lattice / lime-plaster brushwork micro-texture (±0.035)
+		float h_coord = (wpos.x + wpos.z) * 4.2;
+		float aa = clamp(1.0 - fwidth(h_coord) * 1.4, 0.0, 1.0);
+		float v_slat = sin(h_coord * 6.28318) * 0.5;
+		float plaster = vnoise(vec2((wpos.x - wpos.z) * 1.35, wpos.y * 0.55)) - 0.5;
+		float tex_w = (v_slat * 0.55 * aa + plaster * 0.85) * 0.035;
+		c = clamp(c * (1.0 + tex_w), 0.0, 1.0);
+	} else if (surf_kind < 2.5) {
+		// 2 = Roof: fine thatch / terracotta tile ridge furrow micro-texture (±0.04)
+		float rib_coord = (wpos.x + wpos.z) * 3.1;
+		float aa_r = clamp(1.0 - fwidth(rib_coord) * 1.3, 0.0, 1.0);
+		float furrow = sin(rib_coord * 6.28318) * 0.5 * aa_r;
+		float slope_wash = vnoise(vec2((wpos.x - wpos.z) * 1.8, wpos.y * 2.4)) - 0.5;
+		c = clamp(c * (1.0 + (furrow * 0.65 + slope_wash * 0.75) * 0.04), 0.0, 1.0);
+	} else if (surf_kind < 3.5) {
+		// 3 = Foliage: loose painterly brushstroke dapple and warm-cool leaf clusters
+		k *= 1.25;
+		c = clamp(c + vec3(0.018, 0.024, -0.006) * wash, 0.0, 1.0);
+	} else if (surf_kind < 4.5) {
+		// 4 = Water: calm horizontal woodblock/watercolor ripple wash
+		float rip = vnoise(vec2(wpos.x * 0.45, wpos.z * 1.25));
+		k *= 0.55;
+		c = mix(c, clamp(c * vec3(0.96, 1.01, 1.04) + vec3(0.025), 0.0, 1.0), smoothstep(0.42, 0.82, rip) * 0.36);
+	} else {
+		// 5 = Retaining stone / ishigaki: soft painterly coursed stone blocks (±0.055)
+		float row_f = wpos.y / 0.62;
+		float row_id = floor(row_f);
+		float fy = fract(row_f);
+		float aa_s = clamp(1.0 - fwidth(row_f) * 1.6, 0.15, 1.0);
+		float along = (wpos.x + wpos.z) + mod(row_id, 2.0) * 0.72 + hash21(vec2(row_id, 3.1)) * 0.35;
+		float col_f = along / 1.32;
+		float col_id = floor(col_f);
+		float fx = fract(col_f);
+		float h_seam = 1.0 - smoothstep(0.0, 0.11, min(fy, 1.0 - fy));
+		float v_seam = 1.0 - smoothstep(0.0, 0.08, min(fx, 1.0 - fx));
+		float seam = max(h_seam, v_seam * 0.78);
+		float block_tone = (hash21(vec2(col_id, row_id)) - 0.5) * 0.065;
+		float stone_mod = (block_tone - seam * 0.068) * aa_s;
+		c = clamp(c + vec3(stone_mod), 0.0, 1.0);
+	}
+
+	c = clamp(c * (1.0 + k * 0.65), 0.0, 1.0);
+
+	// Subtle cold-press paper tooth
+	float tooth = (vnoise(SCREEN_UV * vec2(320.0, 180.0)) - 0.5) * grain_amp;
+	ALBEDO = clamp(c * (1.0 + tooth), 0.0, 1.0);
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
+}
+
+void light() {
+	float ndl = dot(NORMAL, LIGHT);
+	float ramp = smoothstep(-0.18, 0.45, ndl);
+	vec3 sun_c = clamp(LIGHT_COLOR / 3.14159265, 0.0, 1.2);
+	float lum = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
+	vec3 shadow_col = mix(ALBEDO * vec3(0.70, 0.74, 0.83), shadow_tint * (0.44 + 0.56 * lum), 0.35);
+	vec3 lit_col = ALBEDO * sun_c * 0.96;
+	float lit_amt = clamp(ramp * (0.28 + 0.72 * ATTENUATION), 0.0, 1.0);
+	if (surf_kind > 2.5 && surf_kind < 3.5) {
+		float f_ramp = smoothstep(-0.32, 0.42, ndl);
+		lit_amt = mix(0.46, 1.0, clamp(f_ramp * (0.36 + 0.64 * ATTENUATION), 0.0, 1.0));
+	}
+	vec3 target_rgb = mix(shadow_col, lit_col, lit_amt);
+	// Godot 4 Spatial Shader multiplies DIFFUSE_LIGHT * ALBEDO after light(); divide out ALBEDO so colors are never squared.
+	DIFFUSE_LIGHT += target_rgb / max(ALBEDO, vec3(0.025));
+}

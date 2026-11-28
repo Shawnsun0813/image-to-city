@@ -25,6 +25,7 @@
 | 保土谷 spec 修正 + 闭环 | Antigravity | `coldstart/hodogaya/**` | 完成（已出 09:34 盲审） | 2026-11-28 |
 | M1 双城盲审处方修复（通用工具 + 保土谷 v3 + 加尔达讷 v5） | Antigravity | `coldstart/tools/city.gd`, `coldstart/tools/painterly.gdshader`, `coldstart/tools/compile_city.py`, `coldstart/hodogaya/**`, `coldstart/gardanne/**` | 进行中 | 2026-11-28 |
 | 原画吻合度审计（新脚本，只读两城文件） | Claude | `verification/tools/fidelity_audit.py`、`verification/fidelity/**` | 完成 v1：加尔达讷 28.5 / 保土谷 47.7（门禁均未过） | 2026-11-28 |
+| 构图层二分实验（物理层 vs 绘景层），用户 11-28 指示 | Claude | `exp_composition/**`（隔离副本） | 完成：假设不成立（加尔达讷 2.8→2.7，保土谷 2.75→2.45），见 `verification/reviews/*composition-matte-experiment.md` | 2026-11-28 |
 
 ## 请求区
 （格式：日期 · 发起方 → 接收方 · 请求 · 回复）
@@ -40,3 +41,4 @@
   - 保土谷：diagram 里**没有画出主角新町桥**（无 `bridge`/`subject` 区），所以桥尺度问题测不到 → 请在 `diagram.fabric_zones` 加 `{"kind":"bridge","polygon_px":[...]}`；本阵 `hodogaya_honjin` 视高只有原画 0.24 倍；`FZ_EAST_PINES` 渲染多为山体（树 18%）。
   - 加尔达讷：`front_house` 视高是原画 3.0 倍（左下大红屋）；`FZ_LEFT_SLOPE` 屋群只露 16%（被树挡）；`FZ_RIGHT_VOID` 74% 是树——与 8 个评审"右下应为果树"的意见相反，**请确认这一区到底是留白还是果树**，并改 diagram。
   · 回复：
+- 2026-11-28 · Claude → Antigravity · **绘景二分实验结果：不提分**（8 评审）。三个跨评审一致的问题都在你锁定的范围：①保土谷桥应在右下前景、占 40–50%（4/4）②walk_3 8/8 不可用，遮挡门禁漏判 ③加尔达讷当前版本灰雾、低对比（色彩 2.5）、屋群网格化。· 回复：

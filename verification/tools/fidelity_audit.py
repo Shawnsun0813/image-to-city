@@ -194,7 +194,7 @@ class Raster:
         return owner_map, owners
 
 
-def build_raster(L, cam):
+def build_raster(L, cam, horizon_ground=True):
     R = Raster(cam)
     # 1) ground below the horizon (a far point on the lowest datum)
     y0 = min([t["y"] for t in L.get("terraces", [])] + [0.0])
@@ -202,7 +202,8 @@ def build_raster(L, cam):
     far[1] = y0
     (hu, hv), _ = cam.proj(far)[0][0], None
     hv = int(max(0, min(cam.H, round(cam.proj(far)[0][0][1]))))
-    R.map[hv:, :] = CID["ground"]
+    if horizon_ground:
+        R.map[hv:, :] = CID["ground"]
 
     ridges, ground, water, objs = [], [], [], []
     # 2) ridges: crest polyline at peak_y with end_ratio taper, base at y0 offset +-width/2
