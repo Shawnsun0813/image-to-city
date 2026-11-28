@@ -3,15 +3,15 @@
   "camera": {
     "fitted": true,
     "eye": [
-      -6.32,
+      -15.46,
       13.5,
-      80.86
+      69.23
     ],
     "eye_above_guess_ground_m": 13.5,
-    "rms_px": 16.23,
-    "rms_pct_width": 2.64,
-    "fov_deg": 50.78,
-    "cy_offset": -0.36
+    "rms_px": 26.08,
+    "rms_pct_width": 4.25,
+    "fov_deg": 62.18,
+    "cy_offset": 0.1777
   },
   "diagram_alignment": {
     "contours": [
@@ -19,8 +19,8 @@
         "contour_id": "C_T0",
         "target_kind": "terrace",
         "target_id": "T0",
-        "diagram_y_median_px": 726.5,
-        "projected_y_median_px": 726.5,
+        "diagram_y_median_px": 733.2,
+        "projected_y_median_px": 733.2,
         "median_abs_dy_px": 0.0,
         "signed_dy_px": 0.0,
         "pct_height": 0.0,
@@ -30,153 +30,153 @@
         "contour_id": "C_T1",
         "target_kind": "terrace",
         "target_id": "T1",
-        "diagram_y_median_px": 605.6,
-        "projected_y_median_px": 562.3,
-        "median_abs_dy_px": 42.4,
-        "signed_dy_px": -42.4,
-        "pct_height": 5.52,
+        "diagram_y_median_px": 601.5,
+        "projected_y_median_px": 565.3,
+        "median_abs_dy_px": 35.8,
+        "signed_dy_px": -35.8,
+        "pct_height": 4.66,
         "ok": true
       },
       {
         "contour_id": "C_T2",
         "target_kind": "terrace",
         "target_id": "T2",
-        "diagram_y_median_px": 409.6,
-        "projected_y_median_px": 397.9,
-        "median_abs_dy_px": 11.2,
-        "signed_dy_px": -11.2,
-        "pct_height": 1.46,
+        "diagram_y_median_px": 410.7,
+        "projected_y_median_px": 395.5,
+        "median_abs_dy_px": 16.6,
+        "signed_dy_px": -16.6,
+        "pct_height": 2.16,
         "ok": true
       },
       {
         "contour_id": "C_T3",
         "target_kind": "terrace",
         "target_id": "T3",
-        "diagram_y_median_px": 311.4,
-        "projected_y_median_px": 307.9,
-        "median_abs_dy_px": 6.7,
-        "signed_dy_px": -3.7,
-        "pct_height": 0.88,
+        "diagram_y_median_px": 312.9,
+        "projected_y_median_px": 311.6,
+        "median_abs_dy_px": 7.3,
+        "signed_dy_px": -1.0,
+        "pct_height": 0.95,
         "ok": true
       },
       {
         "contour_id": "C_T4",
         "target_kind": "terrace",
         "target_id": "T4",
-        "diagram_y_median_px": 259.8,
-        "projected_y_median_px": 250.8,
-        "median_abs_dy_px": 9.0,
-        "signed_dy_px": -9.0,
-        "pct_height": 1.17,
+        "diagram_y_median_px": 260.5,
+        "projected_y_median_px": 255.9,
+        "median_abs_dy_px": 4.7,
+        "signed_dy_px": -4.7,
+        "pct_height": 0.61,
         "ok": true
       },
       {
         "contour_id": "C_T5",
         "target_kind": "terrace",
         "target_id": "T5",
-        "diagram_y_median_px": 275.6,
-        "projected_y_median_px": 269.5,
-        "median_abs_dy_px": 3.1,
-        "signed_dy_px": -3.1,
-        "pct_height": 0.4,
+        "diagram_y_median_px": 276.4,
+        "projected_y_median_px": 275.0,
+        "median_abs_dy_px": 2.9,
+        "signed_dy_px": 2.9,
+        "pct_height": 0.37,
         "ok": true
       },
       {
         "contour_id": "C_NW_RIDGE",
         "target_kind": "ridge",
         "target_id": "nw_green_hill",
-        "diagram_y_median_px": 110.6,
-        "projected_y_median_px": 99.8,
-        "median_abs_dy_px": 19.1,
-        "signed_dy_px": 0.9,
-        "pct_height": 2.49,
+        "diagram_y_median_px": 112.6,
+        "projected_y_median_px": 114.6,
+        "median_abs_dy_px": 22.1,
+        "signed_dy_px": 17.1,
+        "pct_height": 2.88,
         "ok": true
       },
       {
         "contour_id": "C_NE_RIDGE",
         "target_kind": "ridge",
         "target_id": "ne_blue_ridge",
-        "diagram_y_median_px": 128.7,
-        "projected_y_median_px": 128.2,
-        "median_abs_dy_px": 5.6,
-        "signed_dy_px": -1.5,
-        "pct_height": 0.73,
+        "diagram_y_median_px": 129.2,
+        "projected_y_median_px": 172.1,
+        "median_abs_dy_px": 42.9,
+        "signed_dy_px": 42.9,
+        "pct_height": 5.59,
         "ok": true
       }
     ],
     "landmarks": [
       {
         "id": "church",
-        "base_err_px": 2.7,
-        "top_err_px": 5.9,
+        "base_err_px": 9.3,
+        "top_err_px": 19.2,
         "proj_top_px": [
-          377.8,
-          65.4
+          371.9,
+          42.9
         ]
       },
       {
         "id": "east_house",
-        "base_err_px": 10.0,
-        "top_err_px": 29.2,
+        "base_err_px": 22.9,
+        "top_err_px": 52.8,
         "proj_top_px": [
-          474.4,
-          212.0
+          500.5,
+          210.6
         ]
       },
       {
         "id": "front_house",
-        "base_err_px": 92.3,
-        "top_err_px": 19.9,
+        "base_err_px": 77.3,
+        "top_err_px": 13.7,
         "proj_top_px": [
-          92.4,
-          609.6
+          93.7,
+          617.2
         ]
       }
     ],
-    "max_pct_height": 5.52,
+    "max_pct_height": 5.59,
     "ok": true
   },
   "terraces": [
     {
       "id": "T0",
-      "label": "坡脚果园与浅土石坡（0.0m）",
+      "label": "坡脚果园与右下亚麻草石自然斜坡（0.0m）",
       "y_m": 0.0,
-      "area_m2": 1657.6,
+      "area_m2": 3895.2,
       "edge": "slope"
     },
     {
       "id": "T1",
-      "label": "下城：弧形石砌台地（+4.5m）",
+      "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）",
       "y_m": 4.5,
-      "area_m2": 1961.7,
-      "edge": "retaining_wall"
+      "area_m2": 1196.6,
+      "edge": "slope"
     },
     {
       "id": "T2",
-      "label": "中台：黄赭联排与丝柏台地（+9.5m）",
+      "label": "中坡：丝柏林与错动民居折曲缓坡（+9.5m）",
       "y_m": 9.5,
-      "area_m2": 2269.0,
-      "edge": "retaining_wall"
+      "area_m2": 1516.2,
+      "edge": "slope"
     },
     {
       "id": "T3",
-      "label": "上城：主街与东侧大宅台地（+16.0m）",
+      "label": "上城：折曲横街、教堂西下草坡与东侧大宅台地（+16.0m）",
       "y_m": 16.0,
-      "area_m2": 3283.7,
+      "area_m2": 3598.2,
       "edge": "retaining_wall"
     },
     {
       "id": "T5",
-      "label": "西上台：左上草坡房组（+21.5m）",
+      "label": "西上台：左上不规则草坡房组（+21.5m）",
       "y_m": 21.5,
-      "area_m2": 1025.0,
+      "area_m2": 1008.2,
       "edge": "slope"
     },
     {
       "id": "T4",
-      "label": "山顶卫城：教堂与偏心广场（+23.5m）",
-      "y_m": 23.5,
-      "area_m2": 1104.3,
+      "label": "山顶卫城：教堂与东南观景前广场（+24.0m）",
+      "y_m": 24.0,
+      "area_m2": 1031.5,
       "edge": "retaining_wall"
     }
   ],
@@ -186,20 +186,20 @@
       "type": "church",
       "part_count": 5,
       "world_aabb_min": [
-        -13.69,
-        23.5,
-        -43.4
+        -18.72,
+        24.0,
+        -47.88
       ],
       "world_aabb_max": [
-        13.21,
-        54.05,
-        -27.6
+        10.87,
+        54.75,
+        -28.26
       ],
       "projected_px_bbox": [
-        212.1,
-        38.6,
-        414.7,
-        266.9
+        186.0,
+        -0.7,
+        412.0,
+        274.3
       ],
       "provenance": "原画可见"
     },
@@ -208,20 +208,20 @@
       "type": "house",
       "part_count": 3,
       "world_aabb_min": [
-        10.6,
+        12.16,
         16.0,
-        -23.75
+        -25.58
       ],
       "world_aabb_max": [
+        32.07,
         29.5,
-        28.4,
-        -14.65
+        -14.71
       ],
       "projected_px_bbox": [
-        398.7,
-        205.6,
-        575.6,
-        314.8
+        413.6,
+        202.1,
+        594.4,
+        319.1
       ],
       "provenance": "原画可见"
     },
@@ -230,20 +230,20 @@
       "type": "house",
       "part_count": 2,
       "world_aabb_min": [
-        -15.16,
+        -23.17,
         0.0,
-        47.0
+        47.31
       ],
       "world_aabb_max": [
-        -6.56,
-        4.48,
-        51.6
+        -13.77,
+        4.97,
+        52.74
       ],
       "projected_px_bbox": [
-        -36.4,
-        587.1,
-        257.4,
-        806.5
+        -53.6,
+        577.6,
+        294.4,
+        819.2
       ],
       "provenance": "原画可见"
     }
@@ -252,33 +252,33 @@
     {
       "rule": "R1",
       "kind": "row",
-      "count": 7,
+      "count": 6,
       "rej_no_build": 0,
-      "rej_street": 3,
-      "rej_overlap": 0
+      "rej_street": 2,
+      "rej_overlap": 1
     },
     {
       "rule": "R1b",
       "kind": "row",
-      "count": 6,
+      "count": 7,
       "rej_no_build": 0,
-      "rej_street": 1,
+      "rej_street": 2,
       "rej_overlap": 0
     },
     {
       "rule": "R2",
       "kind": "row",
-      "count": 12,
+      "count": 11,
       "rej_no_build": 0,
-      "rej_street": 6,
+      "rej_street": 2,
       "rej_overlap": 1
     },
     {
       "rule": "R2b",
       "kind": "row",
       "count": 3,
-      "rej_no_build": 0,
-      "rej_street": 1,
+      "rej_no_build": 4,
+      "rej_street": 2,
       "rej_overlap": 0
     },
     {
@@ -286,31 +286,23 @@
       "kind": "row",
       "count": 9,
       "rej_no_build": 0,
-      "rej_street": 3,
-      "rej_overlap": 0
-    },
-    {
-      "rule": "R3b",
-      "kind": "row",
-      "count": 7,
-      "rej_no_build": 0,
-      "rej_street": 5,
+      "rej_street": 2,
       "rej_overlap": 0
     },
     {
       "rule": "R4",
       "kind": "row",
-      "count": 14,
+      "count": 15,
       "rej_no_build": 0,
       "rej_street": 5,
-      "rej_overlap": 6
+      "rej_overlap": 4
     },
     {
       "rule": "R5",
       "kind": "row",
       "count": 2,
-      "rej_no_build": 0,
-      "rej_street": 2,
+      "rej_no_build": 3,
+      "rej_street": 0,
       "rej_overlap": 0
     },
     {
@@ -324,26 +316,26 @@
     {
       "rule": "R7",
       "kind": "cluster",
-      "count": 6,
-      "rej_no_build": 0,
-      "rej_street": 17,
-      "rej_overlap": 12
+      "count": 2,
+      "rej_no_build": 1,
+      "rej_street": 14,
+      "rej_overlap": 14
     }
   ],
   "counts": {
     "terraces": 6,
-    "ridges": 3,
+    "ridges": 4,
     "water": 0,
-    "streets": 15,
-    "buildings": 71,
+    "streets": 14,
+    "buildings": 60,
     "landmarks": 3,
-    "trees": 109
+    "trees": 110
   },
   "walk": {
     "ok": true,
-    "length_m": 173.82925159006075,
-    "climb_m": 23.5,
+    "length_m": 140.0136479172508,
+    "climb_m": 24.0,
     "goal": "church",
-    "gap_to_goal_m": 10.970480836365319
+    "gap_to_goal_m": 13.280736579656264
   }
 }

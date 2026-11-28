@@ -441,13 +441,13 @@ class City:
                     return False
         return True
 
-    def free(self, center, yaw, w, d, placed, own_row_rule=None):
+    def free(self, center, yaw, w, d, placed, own_row_rule=None, same_row_tol=-0.36):
         p = self.box_corners(center, yaw, w, d)
         for b in placed:
             if abs(center[0] - b["c"][0]) > (w + b["w"] + d + b["d"]) * 0.65:
                 continue
-            # Adjacent row houses in the same rule share masonry party walls along slightly curved contours
-            tol = -0.36 if (own_row_rule and b.get("rule") == own_row_rule) else -0.06
+            # Adjacent row houses in the same rule share/interlock party walls along curved or staggered contours
+            tol = same_row_tol if (own_row_rule and b.get("rule") == own_row_rule) else -0.06
             if self.sat_overlap(p, self.box_corners(b["c"], b["yaw"], b["w"], b["d"]), margin=tol):
                 return False
         for lm in self.landmarks:
@@ -651,7 +651,10 @@ class City:
                 total = st["s"][-1]
                 gap_range = rule.get("gap_m")
                 gap_prob = float(rule.get("gap_prob", 0.0 if gap_range is not None else 0.05))
-                offset_rad = math.radians(max(-12.0, min(12.0, float(rule.get("ridge_offset_deg", 0.0)))))
+                offset_rad = math.radians(max(-18.0, min(18.0, float(rule.get("ridge_offset_deg", 0.0)))))
+                yaw_jit_rad = math.radians(max(0.0, min(22.0, float(rule.get("yaw_jitter_deg", 3.5)))))
+                sb_jit_m = max(0.0, min(3.5, float(rule.get("setback_jitter_m", 0.35))))
+                same_row_tol = -min(1.65, 0.42 + math.sin(yaw_jit_rad) * 5.2 + sb_jit_m * 0.45)
                 for side in sides:
                     t = 0.5
                     front_face = 0 if side == 1 else 2
@@ -668,9 +671,11 @@ class City:
                         tan = tan / (np.linalg.norm(tan) + 1e-9)
                         normal = np.array([-tan[1], tan[0]]) * side
                         street_yaw = math.atan2(tan[1], tan[0])
-                        yaw = street_yaw + offset_rad
-                        extra = abs(math.sin(offset_rad)) * (w * 0.25)
-                        setback = max(float(rule.get("setback_m", 0.0)), 0.08)
+                        dyaw = self.rng.uniform(-yaw_jit_rad, yaw_jit_rad)
+                        dsb = self.rng.uniform(0.0, sb_jit_m) if sb_jit_m > 0.0 else 0.0
+                        yaw = street_yaw + offset_rad + dyaw
+                        extra = abs(math.sin(offset_rad + dyaw)) * (w * 0.25)
+                        setback = max(float(rule.get("setback_m", 0.0)) + dsb, 0.08)
                         center = p + normal * (st["width"] * 0.5 + setback + d * 0.5 + extra)
                         step_gap = self.rng.uniform(*gap_range) if gap_range is not None else 0.05
                         t += w + step_gap
@@ -682,7 +687,7 @@ class City:
                         if not self.clears_streets(center, yaw, w, d, own=st["id"]):
                             rej_st += 1
                             continue
-                        if not self.free(center, yaw, w, d, self.buildings, own_row_rule=rule["id"]):
+                        if not self.free(center, yaw, w, d, self.buildings, own_row_rule=rule["id"], same_row_tol=same_row_tol):
                             rej_ov += 1
                             continue
                         b_obj = self.make_building(rule, idx, center, yaw, w, d, front_face, self.sightline_cap_at(*center))

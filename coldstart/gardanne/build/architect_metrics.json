@@ -1,6 +1,6 @@
 {
   "schema": "architect-audit-1",
-  "timestamp_utc": "2026-11-28T13:20:23Z",
+  "timestamp_utc": "2026-11-28T15:04:17Z",
   "city": "gardanne",
   "sources": [
     "芦原义信《外部空间设计》(Exterior Design in Architecture)",
@@ -9,57 +9,52 @@
     "Gordon Cullen《简明城镇景观设计》(The Concise Townscape)"
   ],
   "health_score": {
-    "total": 84.6,
+    "total": 92.4,
     "max": 100.0,
-    "grade": "B (空间合格，局部可精修)",
+    "grade": "A (经典城镇肌理)",
     "breakdown": {
-      "1_ashihara_dh_enclosure_25": 22.0,
+      "1_ashihara_dh_enclosure_25": 25.0,
       "2_caniggia_terrace_efficiency_20": 20.0,
       "3_ashihara_landmark_elevation_15": 11.0,
       "4_jacobs_wd_party_wall_20": 20.0,
-      "5_cullen_deflection_connectivity_20": 11.6
+      "5_cullen_deflection_connectivity_20": 16.4
     }
   },
   "top_3_prescriptions": [
-    "[street:S7] -> [零偏转死直路段长=61.6m (>60m 红线)] -> [按戈登·卡伦《简明城镇景观设计》Deflection(偏转)法则，在 S7 每 25–40m 插入 12°–28° 折点并用远端山墙/塔楼作对景收口]",
-    "[street:S1] -> [中位 D/H=3.57, 贴线率=57.1% (长 19.2m)] -> [按芦原义信《外部空间设计》D/H=0.6–2.0 与贴线率≥60% 要求，在 S1 两侧增设紧凑联排 row 规则（setback_m≤0.3, gap_m=[0,0.2]）或收窄路宽]",
-    "[walk_3->church] -> [终点仰角=60.0°] -> [按芦原义信 18°–27°(D/H=2..3) 纪念性整体仰角与 Sitte 偏心前广场法则，调整终点广场与主地标距离至 1.0–3.0 倍地标高度]"
+    "[walk_3->church] -> [终点仰角=61.9°] -> [按芦原义信 18°–27°(D/H=2..3) 纪念性整体仰角与 Sitte 偏心前广场法则，调整终点广场与主地标距离至 1.0–3.0 倍地标高度]",
+    "[streets_dead_ends] -> [非门户断头路端点=6 处 (S3(start), S3(end), S5(end), S5b(end))] -> [按 Lynch/Jacobs 街区渗透性法则，将过长断头支巷用短阶或环巷闭合回主街网]"
   ],
   "metrics": {
     "1_ashihara_street_enclosure": {
-      "city_median_d_over_h": 0.94,
-      "weighted_frontage_coverage_pct": 84.3,
-      "disqualified_street_ids": [
-        "S1"
-      ],
+      "city_median_d_over_h": 1.13,
+      "weighted_frontage_coverage_pct": 81.9,
+      "disqualified_street_ids": [],
       "streets": [
         {
           "id": "S1",
           "kind": "street",
-          "length_m": 19.2,
-          "width_m": 2.8,
-          "median_d_m": 12.15,
-          "median_h_m": 3.5,
-          "median_d_over_h": 3.57,
-          "frontage_coverage_pct": 57.1,
+          "length_m": 12.4,
+          "width_m": 2.3,
+          "median_d_m": 7.87,
+          "median_h_m": 3.9,
+          "median_d_over_h": 2.15,
+          "frontage_coverage_pct": 70.0,
           "two_sided_enclosure_pct": 0.0,
           "waterfront": false,
           "exempt_connector": false,
-          "status": "FAIL",
-          "reasons": [
-            "D/H=3.57>3.5 丧失围合"
-          ]
+          "status": "OK",
+          "reasons": []
         },
         {
           "id": "S2",
           "kind": "stair",
-          "length_m": 22.5,
-          "width_m": 2.4,
-          "median_d_m": 9.57,
-          "median_h_m": 4.5,
-          "median_d_over_h": 2.35,
-          "frontage_coverage_pct": 75.0,
-          "two_sided_enclosure_pct": 50.0,
+          "length_m": 22.4,
+          "width_m": 2.0,
+          "median_d_m": 12.77,
+          "median_h_m": 4.75,
+          "median_d_over_h": 2.34,
+          "frontage_coverage_pct": 87.5,
+          "two_sided_enclosure_pct": 43.8,
           "waterfront": false,
           "exempt_connector": true,
           "status": "OK",
@@ -68,13 +63,13 @@
         {
           "id": "S3",
           "kind": "lane",
-          "length_m": 48.7,
-          "width_m": 2.4,
-          "median_d_m": 2.7,
-          "median_h_m": 4.35,
-          "median_d_over_h": 0.67,
-          "frontage_coverage_pct": 79.4,
-          "two_sided_enclosure_pct": 82.4,
+          "length_m": 51.7,
+          "width_m": 2.3,
+          "median_d_m": 4.22,
+          "median_h_m": 4.12,
+          "median_d_over_h": 0.9,
+          "frontage_coverage_pct": 86.1,
+          "two_sided_enclosure_pct": 77.8,
           "waterfront": false,
           "exempt_connector": false,
           "status": "OK",
@@ -83,13 +78,13 @@
         {
           "id": "S4",
           "kind": "stair",
-          "length_m": 21.7,
-          "width_m": 2.5,
-          "median_d_m": 12.78,
-          "median_h_m": 5.62,
-          "median_d_over_h": 2.2,
-          "frontage_coverage_pct": 87.5,
-          "two_sided_enclosure_pct": 6.2,
+          "length_m": 23.1,
+          "width_m": 2.0,
+          "median_d_m": 13.83,
+          "median_h_m": 4.12,
+          "median_d_over_h": 3.29,
+          "frontage_coverage_pct": 100.0,
+          "two_sided_enclosure_pct": 100.0,
           "waterfront": false,
           "exempt_connector": true,
           "status": "OK",
@@ -98,13 +93,13 @@
         {
           "id": "S5",
           "kind": "lane",
-          "length_m": 50.0,
-          "width_m": 2.4,
-          "median_d_m": 2.7,
-          "median_h_m": 5.8,
-          "median_d_over_h": 0.47,
-          "frontage_coverage_pct": 77.1,
-          "two_sided_enclosure_pct": 80.0,
+          "length_m": 39.4,
+          "width_m": 2.3,
+          "median_d_m": 4.43,
+          "median_h_m": 7.12,
+          "median_d_over_h": 0.55,
+          "frontage_coverage_pct": 85.7,
+          "two_sided_enclosure_pct": 96.4,
           "waterfront": false,
           "exempt_connector": false,
           "status": "OK",
@@ -113,13 +108,13 @@
         {
           "id": "S5b",
           "kind": "lane",
-          "length_m": 20.5,
-          "width_m": 2.2,
-          "median_d_m": 5.35,
-          "median_h_m": 5.7,
-          "median_d_over_h": 0.94,
-          "frontage_coverage_pct": 80.0,
-          "two_sided_enclosure_pct": 0.0,
+          "length_m": 24.7,
+          "width_m": 2.1,
+          "median_d_m": 6.41,
+          "median_h_m": 5.6,
+          "median_d_over_h": 1.14,
+          "frontage_coverage_pct": 66.7,
+          "two_sided_enclosure_pct": 44.4,
           "waterfront": false,
           "exempt_connector": false,
           "status": "OK",
@@ -128,13 +123,13 @@
         {
           "id": "S6",
           "kind": "stair",
-          "length_m": 21.0,
-          "width_m": 2.5,
-          "median_d_m": 10.79,
-          "median_h_m": 5.8,
-          "median_d_over_h": 1.82,
-          "frontage_coverage_pct": 93.8,
-          "two_sided_enclosure_pct": 93.8,
+          "length_m": 19.5,
+          "width_m": 2.1,
+          "median_d_m": 11.57,
+          "median_h_m": 7.12,
+          "median_d_over_h": 1.62,
+          "frontage_coverage_pct": 100.0,
+          "two_sided_enclosure_pct": 93.3,
           "waterfront": false,
           "exempt_connector": true,
           "status": "OK",
@@ -143,13 +138,13 @@
         {
           "id": "S7",
           "kind": "street",
-          "length_m": 61.6,
+          "length_m": 67.6,
           "width_m": 2.6,
-          "median_d_m": 2.9,
-          "median_h_m": 5.8,
-          "median_d_over_h": 0.52,
-          "frontage_coverage_pct": 86.0,
-          "two_sided_enclosure_pct": 76.7,
+          "median_d_m": 6.72,
+          "median_h_m": 5.7,
+          "median_d_over_h": 1.16,
+          "frontage_coverage_pct": 87.2,
+          "two_sided_enclosure_pct": 27.7,
           "waterfront": false,
           "exempt_connector": false,
           "status": "OK",
@@ -158,43 +153,13 @@
         {
           "id": "S7b",
           "kind": "lane",
-          "length_m": 67.7,
-          "width_m": 2.4,
-          "median_d_m": 5.86,
-          "median_h_m": 5.9,
-          "median_d_over_h": 0.88,
+          "length_m": 71.8,
+          "width_m": 2.3,
+          "median_d_m": 8.16,
+          "median_h_m": 8.65,
+          "median_d_over_h": 0.97,
           "frontage_coverage_pct": 100.0,
-          "two_sided_enclosure_pct": 100.0,
-          "waterfront": false,
-          "exempt_connector": false,
-          "status": "OK",
-          "reasons": []
-        },
-        {
-          "id": "S8",
-          "kind": "stair",
-          "length_m": 15.7,
-          "width_m": 2.7,
-          "median_d_m": 11.49,
-          "median_h_m": 6.9,
-          "median_d_over_h": 1.64,
-          "frontage_coverage_pct": 75.0,
-          "two_sided_enclosure_pct": 83.3,
-          "waterfront": false,
-          "exempt_connector": true,
-          "status": "OK",
-          "reasons": []
-        },
-        {
-          "id": "S9",
-          "kind": "street",
-          "length_m": 18.0,
-          "width_m": 3.8,
-          "median_d_m": 10.32,
-          "median_h_m": 6.9,
-          "median_d_over_h": 1.49,
-          "frontage_coverage_pct": 100.0,
-          "two_sided_enclosure_pct": 100.0,
+          "two_sided_enclosure_pct": 98.0,
           "waterfront": false,
           "exempt_connector": false,
           "status": "OK",
@@ -203,13 +168,13 @@
         {
           "id": "S10",
           "kind": "stair",
-          "length_m": 25.2,
-          "width_m": 2.4,
-          "median_d_m": 15.44,
-          "median_h_m": 5.4,
-          "median_d_over_h": 2.83,
-          "frontage_coverage_pct": 66.7,
-          "two_sided_enclosure_pct": 27.8,
+          "length_m": 22.5,
+          "width_m": 2.1,
+          "median_d_m": 9.68,
+          "median_h_m": 5.6,
+          "median_d_over_h": 1.73,
+          "frontage_coverage_pct": 52.9,
+          "two_sided_enclosure_pct": 0.0,
           "waterfront": false,
           "exempt_connector": true,
           "status": "OK",
@@ -218,28 +183,13 @@
         {
           "id": "S11a",
           "kind": "lane",
-          "length_m": 16.7,
+          "length_m": 26.0,
           "width_m": 2.2,
-          "median_d_m": 12.1,
-          "median_h_m": 5.7,
-          "median_d_over_h": 2.12,
-          "frontage_coverage_pct": 69.2,
-          "two_sided_enclosure_pct": 100.0,
-          "waterfront": false,
-          "exempt_connector": false,
-          "status": "OK",
-          "reasons": []
-        },
-        {
-          "id": "S11",
-          "kind": "lane",
-          "length_m": 9.0,
-          "width_m": 2.2,
-          "median_d_m": 24.65,
-          "median_h_m": 5.55,
-          "median_d_over_h": 4.44,
-          "frontage_coverage_pct": 0.0,
-          "two_sided_enclosure_pct": 71.4,
+          "median_d_m": 19.09,
+          "median_h_m": 5.6,
+          "median_d_over_h": 3.41,
+          "frontage_coverage_pct": 47.4,
+          "two_sided_enclosure_pct": 47.4,
           "waterfront": false,
           "exempt_connector": false,
           "status": "OK",
@@ -248,15 +198,45 @@
         {
           "id": "S11b",
           "kind": "stair",
-          "length_m": 13.3,
-          "width_m": 2.4,
-          "median_d_m": 15.78,
-          "median_h_m": 14.8,
-          "median_d_over_h": 1.52,
-          "frontage_coverage_pct": 50.0,
-          "two_sided_enclosure_pct": 30.0,
+          "length_m": 15.1,
+          "width_m": 2.1,
+          "median_d_m": 18.06,
+          "median_h_m": 14.6,
+          "median_d_over_h": 1.41,
+          "frontage_coverage_pct": 33.3,
+          "two_sided_enclosure_pct": 0.0,
           "waterfront": false,
           "exempt_connector": true,
+          "status": "OK",
+          "reasons": []
+        },
+        {
+          "id": "S8",
+          "kind": "stair",
+          "length_m": 14.9,
+          "width_m": 2.3,
+          "median_d_m": 2.3,
+          "median_h_m": 8.6,
+          "median_d_over_h": 0.27,
+          "frontage_coverage_pct": 72.7,
+          "two_sided_enclosure_pct": 63.6,
+          "waterfront": false,
+          "exempt_connector": true,
+          "status": "OK",
+          "reasons": []
+        },
+        {
+          "id": "S9",
+          "kind": "street",
+          "length_m": 28.0,
+          "width_m": 3.6,
+          "median_d_m": 12.61,
+          "median_h_m": 8.6,
+          "median_d_over_h": 1.29,
+          "frontage_coverage_pct": 60.0,
+          "two_sided_enclosure_pct": 40.0,
+          "waterfront": false,
+          "exempt_connector": false,
           "status": "OK",
           "reasons": []
         }
@@ -267,79 +247,79 @@
       "terraces": [
         {
           "id": "T0",
-          "label": "坡脚果园与浅土石坡（0.0m）",
+          "label": "坡脚果园与右下亚麻草石自然斜坡（0.0m）",
           "elevation_m": 0.0,
-          "net_area_m2": 1644.0,
-          "building_pct": 2.6,
-          "street_pct": 8.0,
-          "built_plus_street_pct": 10.6,
-          "bare_open_pct": 89.4,
-          "designated_open_pct": 47.0,
+          "net_area_m2": 3884.0,
+          "building_pct": 1.1,
+          "street_pct": 2.0,
+          "built_plus_street_pct": 3.1,
+          "bare_open_pct": 96.9,
+          "designated_open_pct": 70.6,
           "exempt_orchard_or_plaza": true,
           "status": "OK"
         },
         {
           "id": "T1",
-          "label": "下城：弧形石砌台地（+4.5m）",
+          "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）",
           "elevation_m": 4.5,
-          "net_area_m2": 1956.0,
-          "building_pct": 21.0,
-          "street_pct": 10.5,
-          "built_plus_street_pct": 31.5,
-          "bare_open_pct": 68.5,
-          "designated_open_pct": 46.8,
+          "net_area_m2": 1193.0,
+          "building_pct": 38.4,
+          "street_pct": 19.6,
+          "built_plus_street_pct": 58.0,
+          "bare_open_pct": 42.0,
+          "designated_open_pct": 3.9,
           "exempt_orchard_or_plaza": true,
           "status": "OK"
         },
         {
           "id": "T2",
-          "label": "中台：黄赭联排与丝柏台地（+9.5m）",
+          "label": "中坡：丝柏林与错动民居折曲缓坡（+9.5m）",
           "elevation_m": 9.5,
-          "net_area_m2": 2270.0,
-          "building_pct": 23.0,
-          "street_pct": 11.5,
-          "built_plus_street_pct": 34.5,
-          "bare_open_pct": 65.5,
-          "designated_open_pct": 17.4,
+          "net_area_m2": 1520.0,
+          "building_pct": 34.7,
+          "street_pct": 17.4,
+          "built_plus_street_pct": 52.1,
+          "bare_open_pct": 47.9,
+          "designated_open_pct": 13.4,
           "exempt_orchard_or_plaza": false,
           "status": "OK"
         },
         {
           "id": "T3",
-          "label": "上城：主街与东侧大宅台地（+16.0m）",
+          "label": "上城：折曲横街、教堂西下草坡与东侧大宅台地（+16.0m）",
           "elevation_m": 16.0,
-          "net_area_m2": 3274.0,
-          "building_pct": 43.3,
-          "street_pct": 13.4,
-          "built_plus_street_pct": 56.7,
-          "bare_open_pct": 43.3,
-          "designated_open_pct": 0.2,
+          "net_area_m2": 3554.0,
+          "building_pct": 32.9,
+          "street_pct": 15.9,
+          "built_plus_street_pct": 48.8,
+          "bare_open_pct": 51.2,
+          "designated_open_pct": 8.3,
           "exempt_orchard_or_plaza": false,
           "status": "OK"
         },
         {
           "id": "T5",
-          "label": "西上台：左上草坡房组（+21.5m）",
+          "label": "西上台：左上不规则草坡房组（+21.5m）",
           "elevation_m": 21.5,
-          "net_area_m2": 1028.0,
-          "building_pct": 22.0,
-          "street_pct": 14.6,
-          "built_plus_street_pct": 36.6,
-          "bare_open_pct": 63.4,
-          "designated_open_pct": 0.0,
+          "net_area_m2": 1005.0,
+          "building_pct": 20.4,
+          "street_pct": 14.7,
+          "built_plus_street_pct": 35.1,
+          "bare_open_pct": 64.9,
+          "designated_open_pct": 10.0,
           "exempt_orchard_or_plaza": false,
           "status": "OK"
         },
         {
           "id": "T4",
-          "label": "山顶卫城：教堂与偏心广场（+23.5m）",
-          "elevation_m": 23.5,
-          "net_area_m2": 1105.0,
-          "building_pct": 32.8,
-          "street_pct": 11.0,
-          "built_plus_street_pct": 43.8,
-          "bare_open_pct": 56.2,
-          "designated_open_pct": 9.4,
+          "label": "山顶卫城：教堂与东南观景前广场（+24.0m）",
+          "elevation_m": 24.0,
+          "net_area_m2": 1028.0,
+          "building_pct": 35.9,
+          "street_pct": 14.4,
+          "built_plus_street_pct": 50.3,
+          "bare_open_pct": 49.7,
+          "designated_open_pct": 6.9,
           "exempt_orchard_or_plaza": true,
           "status": "OK"
         }
@@ -347,154 +327,152 @@
     },
     "3_ashihara_landmark_elevation": {
       "primary_landmark_id": "church",
-      "apex_y_m": 54.05,
-      "base_y_m": 23.5,
-      "monument_height_m": 30.55,
+      "apex_y_m": 54.75,
+      "base_y_m": 24.0,
+      "monument_height_m": 30.75,
       "part_count": 5,
-      "median_house_eave_h_m": 5.8,
-      "height_dominance_ratio": 5.27,
-      "painter_camera_elevation_deg": 18.6,
-      "painter_camera_d_over_h": 2.97,
+      "median_house_eave_h_m": 5.7,
+      "height_dominance_ratio": 5.39,
+      "painter_camera_elevation_deg": 20.7,
+      "painter_camera_d_over_h": 2.65,
       "walk_elevation_profile": [
         {
           "node": "walk_0_start",
           "street": "S1",
-          "horiz_dist_m": 96.1,
-          "elevation_deg": 28.6,
-          "effective_d_over_h": 1.83
+          "horiz_dist_m": 100.9,
+          "elevation_deg": 27.8,
+          "effective_d_over_h": 1.9
         },
         {
           "node": "walk_1_approach",
           "street": "S4",
-          "horiz_dist_m": 69.8,
-          "elevation_deg": 33.6,
-          "effective_d_over_h": 1.51
+          "horiz_dist_m": 62.5,
+          "elevation_deg": 35.0,
+          "effective_d_over_h": 1.43
         },
         {
           "node": "walk_2_mid",
-          "street": "S10",
-          "horiz_dist_m": 42.8,
-          "elevation_deg": 40.5,
-          "effective_d_over_h": 1.17
+          "street": "S7",
+          "horiz_dist_m": 29.4,
+          "elevation_deg": 51.6,
+          "effective_d_over_h": 0.79
         },
         {
           "node": "walk_3_parvis",
           "street": "S9",
-          "horiz_dist_m": 16.8,
-          "elevation_deg": 60.0,
-          "effective_d_over_h": 0.58
+          "horiz_dist_m": 15.6,
+          "elevation_deg": 61.9,
+          "effective_d_over_h": 0.53
         }
       ]
     },
     "4_ashihara_jacobs_wd_party_wall": {
-      "total_buildings": 71,
-      "row_building_share_pct": 84.5,
-      "mean_bay_w_m": 5.24,
-      "median_party_wall_gap_m": 0.08,
-      "party_wall_continuity_pct": 100.0,
-      "max_adjacent_eave_step_m": 2.95,
+      "total_buildings": 60,
+      "row_building_share_pct": 88.3,
+      "mean_bay_w_m": 5.81,
+      "median_party_wall_gap_m": 0.11,
+      "party_wall_continuity_pct": 92.1,
+      "max_adjacent_eave_step_m": 2.9,
       "row_rules": [
         {
           "rule_id": "R1",
           "along_street": "S3",
-          "building_count": 7,
-          "mean_bay_w_m": 4.84,
-          "effective_street_d_m": 2.7,
-          "w_over_d": 1.79,
-          "median_gap_m": 0.02,
-          "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 20.6
+          "building_count": 6,
+          "mean_bay_w_m": 5.72,
+          "effective_street_d_m": 2.66,
+          "w_over_d": 2.15,
+          "median_gap_m": 0.11,
+          "party_wall_continuity_pct": 75.0,
+          "est_doorways_per_100m_side": 17.2
         },
         {
           "rule_id": "R1b",
           "along_street": "S3",
-          "building_count": 6,
-          "mean_bay_w_m": 5.0,
+          "building_count": 7,
+          "mean_bay_w_m": 5.47,
           "effective_street_d_m": 2.7,
-          "w_over_d": 1.85,
-          "median_gap_m": 0.09,
+          "w_over_d": 2.03,
+          "median_gap_m": 0.16,
           "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 19.6
+          "est_doorways_per_100m_side": 17.7
         },
         {
           "rule_id": "R2",
           "along_street": "S5",
-          "building_count": 12,
-          "mean_bay_w_m": 5.32,
-          "effective_street_d_m": 2.7,
-          "w_over_d": 1.97,
-          "median_gap_m": 0.05,
-          "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 18.6
+          "building_count": 11,
+          "mean_bay_w_m": 5.68,
+          "effective_street_d_m": 2.66,
+          "w_over_d": 2.14,
+          "median_gap_m": 0.11,
+          "party_wall_continuity_pct": 88.9,
+          "est_doorways_per_100m_side": 17.3
         },
         {
           "rule_id": "R2b",
           "along_street": "S5b",
           "building_count": 3,
-          "mean_bay_w_m": 5.21,
+          "mean_bay_w_m": 5.59,
           "effective_street_d_m": 2.5,
-          "w_over_d": 2.08,
-          "median_gap_m": 0.1,
+          "w_over_d": 2.24,
+          "median_gap_m": 0.15,
           "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 18.8
+          "est_doorways_per_100m_side": 17.4
         },
         {
           "rule_id": "R3",
           "along_street": "S7",
           "building_count": 9,
-          "mean_bay_w_m": 5.14,
-          "effective_street_d_m": 2.9,
-          "w_over_d": 1.77,
-          "median_gap_m": 0.09,
-          "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 19.1
-        },
-        {
-          "rule_id": "R3b",
-          "along_street": "S7",
-          "building_count": 7,
-          "mean_bay_w_m": 5.19,
-          "effective_street_d_m": 2.9,
-          "w_over_d": 1.79,
+          "mean_bay_w_m": 6.09,
+          "effective_street_d_m": 2.96,
+          "w_over_d": 2.06,
           "median_gap_m": 0.06,
           "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 19.0
+          "est_doorways_per_100m_side": 16.3
         },
         {
           "rule_id": "R4",
           "along_street": "S7b",
-          "building_count": 14,
-          "mean_bay_w_m": 5.43,
+          "building_count": 15,
+          "mean_bay_w_m": 6.01,
           "effective_street_d_m": 2.7,
-          "w_over_d": 2.01,
-          "median_gap_m": 0.09,
-          "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 18.1
+          "w_over_d": 2.23,
+          "median_gap_m": 0.02,
+          "party_wall_continuity_pct": 90.9,
+          "est_doorways_per_100m_side": 16.6
         },
         {
           "rule_id": "R5",
           "along_street": "S11a",
           "building_count": 2,
-          "mean_bay_w_m": 4.92,
-          "effective_street_d_m": 2.5,
-          "w_over_d": 1.97,
-          "median_gap_m": 0.02,
+          "mean_bay_w_m": 5.43,
+          "effective_street_d_m": 2.6,
+          "w_over_d": 2.09,
+          "median_gap_m": 0.11,
           "party_wall_continuity_pct": 100.0,
-          "est_doorways_per_100m_side": 20.2
+          "est_doorways_per_100m_side": 18.1
         }
       ]
     },
     "5_cullen_serial_vision_deflection": {
       "connected_components": 1,
-      "total_dead_end_endpoints": 7,
-      "unexcused_dead_end_count": 5,
+      "total_dead_end_endpoints": 8,
+      "unexcused_dead_end_count": 6,
       "unexcused_dead_ends": [
+        {
+          "street_id": "S3",
+          "end": "start",
+          "xz": [
+            0.0,
+            32.6
+          ],
+          "exempt_portal_or_goal": false
+        },
         {
           "street_id": "S3",
           "end": "end",
           "xz": [
-            -48.6,
-            36.2
+            -51.2,
+            35.1
           ],
           "exempt_portal_or_goal": false
         },
@@ -502,8 +480,8 @@
           "street_id": "S5",
           "end": "end",
           "xz": [
-            -49.9,
-            14.5
+            -52.5,
+            13.3
           ],
           "exempt_portal_or_goal": false
         },
@@ -511,8 +489,8 @@
           "street_id": "S5b",
           "end": "end",
           "xz": [
-            20.5,
-            11.6
+            10.9,
+            8.0
           ],
           "exempt_portal_or_goal": false
         },
@@ -520,8 +498,8 @@
           "street_id": "S7",
           "end": "start",
           "xz": [
-            -51.2,
-            -7.2
+            -53.8,
+            -9.4
           ],
           "exempt_portal_or_goal": false
         },
@@ -529,37 +507,20 @@
           "street_id": "S11a",
           "end": "start",
           "xz": [
-            -49.9,
+            -53.8,
             -31.2
           ],
           "exempt_portal_or_goal": false
         }
       ],
-      "max_single_street_straight_m": 61.6,
-      "max_walk_collinear_straight_m": 16.2,
-      "streets_over_60m_straight": [
-        {
-          "id": "S7",
-          "kind": "street",
-          "straight_m": 61.6
-        }
-      ],
-      "streets_45_to_60m_straight": [
-        {
-          "id": "S3",
-          "kind": "lane",
-          "straight_m": 48.7
-        },
-        {
-          "id": "S5",
-          "kind": "lane",
-          "straight_m": 50.0
-        }
-      ],
-      "walk_length_m": 173.8,
-      "walk_serial_turn_events": 13,
-      "walk_mean_turn_deg": 31.6,
-      "walk_deflection_deg_per_25m": 90.8
+      "max_single_street_straight_m": 35.3,
+      "max_walk_collinear_straight_m": 23.1,
+      "streets_over_60m_straight": [],
+      "streets_45_to_60m_straight": [],
+      "walk_length_m": 140.0,
+      "walk_serial_turn_events": 10,
+      "walk_mean_turn_deg": 28.2,
+      "walk_deflection_deg_per_25m": 80.4
     }
   }
 }

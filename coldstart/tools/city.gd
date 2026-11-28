@@ -98,14 +98,14 @@ func col(key: String, fallback: String, fallback_key := "") -> Color:
 	return Color(fallback)
 
 func vcol(c: Color, kind: int) -> Color:
-	var lc := c.srgb_to_linear()
+	var lc := c
 	lc.a = clampf(float(kind) / 10.0, 0.0, 1.0)
 	return lc
 
 func _init_material() -> void:
 	painterly_mat = ShaderMaterial.new()
 	painterly_mat.shader = PainterlyShader
-	var st_col := col("shadow_tint", "#68788E")
+	var st_col := col("shadow_tint", "#768092")
 	painterly_mat.set_shader_parameter("shadow_tint", st_col)
 
 func _environment() -> void:
@@ -114,14 +114,14 @@ func _environment() -> void:
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = col("sky_horizon", "#e8e0c8", "sky")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.ambient_light_color = Color(0.93, 0.90, 0.85)
-	env.ambient_light_energy = 0.30
+	env.ambient_light_color = Color(0.94, 0.92, 0.88)
+	env.ambient_light_energy = 0.0
 	env.fog_enabled = true
 	env.fog_light_color = col("sky_horizon", "#e8e0c8", "sky")
-	env.fog_density = 0.00012
-	env.fog_aerial_perspective = 0.14
-	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	env.tonemap_exposure = 0.84
+	env.fog_density = 0.00010
+	env.fog_aerial_perspective = 0.12
+	env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+	env.tonemap_exposure = 1.0
 	env.tonemap_white = 2.4
 	world_env = WorldEnvironment.new()
 	world_env.environment = env
@@ -133,8 +133,8 @@ func _environment() -> void:
 	var alt := deg_to_rad(sun_alt_deg)
 	var sun_pos := Vector3(cos(alt) * sin(az), sin(alt), -cos(alt) * cos(az)) * 100.0
 	var sun := DirectionalLight3D.new()
-	sun.light_color = Color(1.0, 0.975, 0.93)
-	sun.light_energy = 0.72
+	sun.light_color = Color(1.0, 0.985, 0.955)
+	sun.light_energy = 1.0
 	sun.shadow_bias = 0.08
 	sun.shadow_normal_bias = 1.5
 	sun.shadow_enabled = true
@@ -209,7 +209,13 @@ func quad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, color
 	tri(st, a, c, d, color)
 
 func jitter(c: Color, amount := 0.04) -> Color:
-	return Color(clampf(c.r + randf_range(-amount, amount), 0, 1), clampf(c.g + randf_range(-amount, amount), 0, 1), clampf(c.b + randf_range(-amount, amount), 0, 1))
+	var dv := randf_range(-amount, amount)
+	var micro := amount * 0.16
+	return Color(
+		clampf(c.r + dv + randf_range(-micro, micro), 0.0, 1.0),
+		clampf(c.g + dv + randf_range(-micro, micro), 0.0, 1.0),
+		clampf(c.b + dv + randf_range(-micro, micro), 0.0, 1.0)
+	)
 
 # ---------------- terrain / natural hillside skirts / water / ridges ----------------
 func _dist_to_poly_2d(pt: Vector2, poly: PackedVector2Array) -> float:
@@ -291,9 +297,9 @@ func _build_terraces() -> void:
 		if has_block:
 			var rp := PackedVector2Array([block.position, Vector2(block.end.x, block.position.y), block.end, Vector2(block.position.x, block.end.y)])
 			pieces = Geometry2D.intersect_polygons(poly, rp)
-		var top_c := vcol(jitter(ground.lightened(0.025 * y / 10.0), 0.018), 0)
+		var top_c := vcol(jitter(ground.lightened(0.02 * y / 10.0), 0.015), 0)
 		var is_slope := str(t.edge) != "retaining_wall"
-		var side_c := vcol(wall if not is_slope else ground.darkened(0.11), 0)
+		var side_c := vcol(wall, 5) if not is_slope else vcol(ground.darkened(0.07), 0)
 
 		for piece in pieces:
 			var pc: PackedVector2Array = piece
@@ -403,19 +409,29 @@ func _build_water() -> void:
 		for p in w.poly: poly.append(Vector2(p[0], p[1]))
 		if Geometry2D.is_polygon_clockwise(poly): poly.reverse()
 
-		# Base shallow water across full polygon + deeper channel inset for shoreline transition
+		# Multi-band woodblock/watercolor shoreline gradient (near-bank pale wash -> mid shallow -> deep channel)
+		var bank_c := shallow_c.lerp(Color(0.90, 0.89, 0.84), 0.36)
 		var idx := Geometry2D.triangulate_polygon(poly)
 		for i in range(0, idx.size(), 3):
-			tri(st, Vector3(poly[idx[i]].x, y, poly[idx[i]].y), Vector3(poly[idx[i + 1]].x, y, poly[idx[i + 1]].y), Vector3(poly[idx[i + 2]].x, y, poly[idx[i + 2]].y), vcol(shallow_c, 4))
+			tri(st, Vector3(poly[idx[i]].x, y, poly[idx[i]].y), Vector3(poly[idx[i + 1]].x, y, poly[idx[i + 1]].y), Vector3(poly[idx[i + 2]].x, y, poly[idx[i + 2]].y), vcol(bank_c, 4))
 
-		var inners := Geometry2D.offset_polygon(poly, -2.6)
+		var mid_rings := Geometry2D.offset_polygon(poly, -1.8)
+		for m_poly in mid_rings:
+			var mp2: PackedVector2Array = m_poly
+			if mp2.size() < 3: continue
+			if Geometry2D.is_polygon_clockwise(mp2): mp2.reverse()
+			var idx_m := Geometry2D.triangulate_polygon(mp2)
+			for i in range(0, idx_m.size(), 3):
+				tri(st, Vector3(mp2[idx_m[i]].x, y + 0.008, mp2[idx_m[i]].y), Vector3(mp2[idx_m[i + 1]].x, y + 0.008, mp2[idx_m[i + 1]].y), Vector3(mp2[idx_m[i + 2]].x, y + 0.008, mp2[idx_m[i + 2]].y), vcol(shallow_c, 4))
+
+		var inners := Geometry2D.offset_polygon(poly, -4.6)
 		for in_poly in inners:
 			var ip: PackedVector2Array = in_poly
 			if ip.size() < 3: continue
 			if Geometry2D.is_polygon_clockwise(ip): ip.reverse()
 			var idx2 := Geometry2D.triangulate_polygon(ip)
 			for i in range(0, idx2.size(), 3):
-				tri(st, Vector3(ip[idx2[i]].x, y + 0.012, ip[idx2[i]].y), Vector3(ip[idx2[i + 1]].x, y + 0.012, ip[idx2[i + 1]].y), Vector3(ip[idx2[i + 2]].x, y + 0.012, ip[idx2[i + 2]].y), vcol(deep_c, 4))
+				tri(st, Vector3(ip[idx2[i]].x, y + 0.016, ip[idx2[i]].y), Vector3(ip[idx2[i + 1]].x, y + 0.016, ip[idx2[i + 1]].y), Vector3(ip[idx2[i + 2]].x, y + 0.016, ip[idx2[i + 2]].y), vcol(deep_c, 4))
 
 		for b in w.get("boats", []):
 			has_boats = true
@@ -690,7 +706,7 @@ func _build_streets() -> void:
 							quad(st, pt_b + Vector3(-r_pile, 0, 0), pt_b + Vector3(r_pile, 0, 0), pt_t + Vector3(r_pile, 0, 0), pt_t + Vector3(-r_pile, 0, 0), rc_dark)
 							quad(st, pt_b + Vector3(0, 0, -r_pile), pt_b + Vector3(0, 0, r_pile), pt_t + Vector3(0, 0, r_pile), pt_t + Vector3(0, 0, -r_pile), rc_v)
 					else:
-						_emit_prism(st, P_b, 0.0, 0.0, 0.48, hw + 0.22, y_bed, y_cap, vcol(rw_col.darkened(0.10), 0))
+						_emit_prism(st, P_b, 0.0, 0.0, 0.48, hw + 0.22, y_bed, y_cap, vcol(rw_col.darkened(0.06), 5))
 				cum_l += seg_d
 			continue
 
@@ -738,7 +754,7 @@ func _build_streets() -> void:
 			if is_elevated:
 				var ga := minf(g_a, float(ys[i])) - 0.75
 				var gb := minf(g_b, float(ys[i + 1])) - 0.75
-				var sk := vcol(rw_col.darkened(0.06), 0)
+				var sk := vcol(rw_col.darkened(0.04), 5)
 				quad(st, la, lb, Vector3(lb.x, gb, lb.z), Vector3(la.x, ga, la.z), sk)
 				quad(st, rb, ra, Vector3(ra.x, ga, ra.z), Vector3(rb.x, gb, rb.z), sk)
 
@@ -806,9 +822,10 @@ func _build_part(st: SurfaceTool, p: Dictionary, lm_id: String) -> void:
 	var wall_col := Color(str(p.wall))
 	var roof_col := Color(str(p.roof_color))
 	var plinth_col := Color(str(p.get("plinth_color", col("retaining_wall", "#9e8d68").to_html(false))))
+	var op_col := vcol(Color("#4a4138").lerp(wall_col.darkened(0.32), 0.35), 1)
 
 	if shape == "cylinder":
-		var n := 12
+		var n := 16
 		var r := minf(w, d)
 		for k in n:
 			var a0 := TAU * k / n
@@ -816,7 +833,13 @@ func _build_part(st: SurfaceTool, p: Dictionary, lm_id: String) -> void:
 			var p0: Vector3 = P.call(cos(a0) * r, y_base, sin(a0) * r)
 			var p1: Vector3 = P.call(cos(a1) * r, y_base, sin(a1) * r)
 			quad(st, p0, p1, p1 + Vector3(0, float(p.h), 0), p0 + Vector3(0, float(p.h), 0), vcol(wall_col, 1))
-			if str(p.roof) != "flat":
+			if str(p.roof) == "flat":
+				var r_cap := r * 1.16
+				var c0: Vector3 = P.call(cos(a0) * r_cap, y1, sin(a0) * r_cap)
+				var c1: Vector3 = P.call(cos(a1) * r_cap, y1, sin(a1) * r_cap)
+				quad(st, c0, c1, c1 + Vector3(0, 0.22, 0), c0 + Vector3(0, 0.22, 0), vcol(roof_col, 2))
+				tri(st, c0 + Vector3(0, 0.22, 0), c1 + Vector3(0, 0.22, 0), P.call(0, y1 + 0.22, 0), vcol(roof_col.darkened(0.08), 2))
+			else:
 				var apex: Vector3 = P.call(0, y1 + r * tan(deg_to_rad(float(p.pitch))), 0)
 				tri(st, p0 + Vector3(0, float(p.h), 0), p1 + Vector3(0, float(p.h), 0), apex, vcol(roof_col, 2))
 		_add_box_collider(c, basis, float(p.w), float(p.h), float(p.d), y_base, lm_id)
@@ -836,8 +859,8 @@ func _build_part(st: SurfaceTool, p: Dictionary, lm_id: String) -> void:
 				var px: float = float(sx) * (w - pw)
 				var pz: float = float(sz) * (d - pd)
 				_emit_prism(st, P, px, pz, pw, pd, y_base, y_open_top, vcol(wall_col, 1))
-		_emit_prism(st, P, 0.0, 0.0, w * 0.34, d * 0.34, y_base + float(p.h) * 0.14, y_open_top - 0.18, vcol(wall_col.darkened(0.62), 1))
-		_emit_prism(st, P, 0.0, 0.0, w * 1.08, d * 1.08, y_open_top, y1, vcol(wall_col.darkened(0.08), 1))
+		_emit_prism(st, P, 0.0, 0.0, w * 0.32, d * 0.32, y_base + float(p.h) * 0.16, y_open_top - 0.18, op_col)
+		_emit_prism(st, P, 0.0, 0.0, w * 1.08, d * 1.08, y_open_top, y1, vcol(wall_col.darkened(0.06), 1))
 		var cap_h := w * 1.25
 		if str(p.roof) == "lantern":
 			_emit_prism(st, P, 0.0, 0.0, w * 0.44, d * 0.44, y1, y1 + cap_h * 0.42, vcol(wall_col.lightened(0.04), 1))
@@ -845,7 +868,7 @@ func _build_part(st: SurfaceTool, p: Dictionary, lm_id: String) -> void:
 			var lc := [P.call(-w * 0.58, y1 + cap_h * 0.42, -d * 0.58), P.call(w * 0.58, y1 + cap_h * 0.42, -d * 0.58),
 				P.call(w * 0.58, y1 + cap_h * 0.42, d * 0.58), P.call(-w * 0.58, y1 + cap_h * 0.42, d * 0.58)]
 			for i in 4:
-				tri(st, lc[i], lc[(i + 1) % 4], apex, vcol(roof_col.darkened(0.08 * (i % 2)), 2))
+				tri(st, lc[i], lc[(i + 1) % 4], apex, vcol(roof_col.darkened(0.06 * (i % 2)), 2))
 		else:
 			var apex: Vector3 = P.call(0, y1 + cap_h, 0)
 			var lc := [P.call(-w * 1.10, y1, -d * 1.10), P.call(w * 1.10, y1, -d * 1.10), P.call(w * 1.10, y1, d * 1.10), P.call(-w * 1.10, y1, d * 1.10)]
@@ -855,7 +878,7 @@ func _build_part(st: SurfaceTool, p: Dictionary, lm_id: String) -> void:
 		return
 
 	if shape == "arcade":
-		_emit_prism(st, P, 0.0, -d * 0.25, w, d * 0.72, y_base, y1, vcol(wall_col.darkened(0.45), 1))
+		_emit_prism(st, P, 0.0, -d * 0.25, w, d * 0.72, y_base, y1, op_col)
 		var bays := maxi(3, int(float(p.w) / 3.2))
 		var pier_w := 0.35
 		for bi in bays + 1:
@@ -874,28 +897,28 @@ func _build_part(st: SurfaceTool, p: Dictionary, lm_id: String) -> void:
 	var n_but := int(p.get("buttresses", 0))
 	if n_but > 0:
 		for bi in n_but + 1:
-			var bx := -w + 0.4 + (2.0 * w - 0.8) * (float(bi) / float(n_but))
-			_emit_prism(st, P, bx, d + 0.26, 0.38, 0.30, y_base, y1 - 0.2, vcol(wall_col.lightened(0.04), 1))
+			var bx := -w + 0.38 + (2.0 * w - 0.76) * (float(bi) / float(n_but))
+			_emit_prism(st, P, bx, d + 0.32, 0.36, 0.34, y_base - 0.4, y1 - 0.15, vcol(wall_col.lightened(0.03), 1))
 			if bi < n_but:
-				var nx0 := bx + 0.65
-				var nx1 := -w + 0.4 + (2.0 * w - 0.8) * (float(bi + 1) / float(n_but)) - 0.65
-				if nx1 > nx0:
-					var wy0 := y_base + float(p.h) * 0.36
-					var wy1 := y1 - 0.85
-					quad(st, P.call(nx1, wy0, d + 0.04), P.call(nx0, wy0, d + 0.04), P.call(nx0, wy1, d + 0.04), P.call(nx1, wy1, d + 0.04), vcol(wall_col.darkened(0.36), 1))
+				var mid_x := (bx + (-w + 0.38 + (2.0 * w - 0.76) * (float(bi + 1) / float(n_but)))) * 0.5
+				var hw_w := minf(0.42, (w / float(n_but)) * 0.32)
+				var wy0 := y_base + float(p.h) * 0.44
+				var wy1 := wy0 + minf(1.45, float(p.h) * 0.28)
+				if wy1 < y1 - 0.45:
+					quad(st, P.call(mid_x + hw_w, wy0, d + 0.04), P.call(mid_x - hw_w, wy0, d + 0.04), P.call(mid_x - hw_w, wy1, d + 0.04), P.call(mid_x + hw_w, wy1, d + 0.04), op_col)
 
 	if bool(p.get("arch_door", false)):
-		var dw := minf(1.1, w * 0.28)
-		var dh := minf(2.9, float(p.h) * 0.38)
-		var dx := -w * 0.35
-		quad(st, P.call(dx + dw, y_base, d + 0.04), P.call(dx - dw, y_base, d + 0.04), P.call(dx - dw, y_base + dh, d + 0.04), P.call(dx + dw, y_base + dh, d + 0.04), vcol(wall_col.darkened(0.42), 1))
+		var dw := minf(1.05, w * 0.26)
+		var dh := minf(2.75, float(p.h) * 0.40)
+		var dx := -w * 0.28
+		quad(st, P.call(dx + dw, y_base, d + 0.04), P.call(dx - dw, y_base, d + 0.04), P.call(dx - dw, y_base + dh, d + 0.04), P.call(dx + dw, y_base + dh, d + 0.04), op_col)
 
 	var n_win := int(p.get("windows", 0))
-	if n_win > 0:
+	if n_win > 0 and n_but == 0:
 		for wi in n_win:
 			var wx := -w + (2.0 * w) * ((float(wi) + 0.5) / float(n_win))
-			var wy0 := y_base + float(p.h) * 0.54
-			quad(st, P.call(wx + 0.42, wy0, d + 0.04), P.call(wx - 0.42, wy0, d + 0.04), P.call(wx - 0.42, wy0 + 1.25, d + 0.04), P.call(wx + 0.42, wy0 + 1.25, d + 0.04), vcol(wall_col.darkened(0.38), 1))
+			var wy0 := y_base + float(p.h) * 0.52
+			quad(st, P.call(wx + 0.38, wy0, d + 0.04), P.call(wx - 0.38, wy0, d + 0.04), P.call(wx - 0.38, wy0 + 1.18, d + 0.04), P.call(wx + 0.38, wy0 + 1.18, d + 0.04), op_col)
 
 func _emit_prism(st: SurfaceTool, P: Callable, cx: float, cz: float, hw: float, hd: float, y0: float, y1: float, col_v: Color) -> void:
 	var cs := [P.call(cx - hw, 0, cz - hd), P.call(cx + hw, 0, cz - hd), P.call(cx + hw, 0, cz + hd), P.call(cx - hw, 0, cz + hd)]
@@ -924,9 +947,12 @@ func _house(st: SurfaceTool, b: Dictionary, landmark: bool, tag: String) -> void
 	var y1 := y_base + float(b.h)
 	var basis := Basis(Vector3.UP, -yaw)
 	var P := func(x: float, y: float, z: float) -> Vector3: return c + basis * Vector3(x, 0, z) + Vector3(0, y, 0)
-	var wall := jitter(Color(str(b.wall)), 0.03 if not landmark else 0.0)
-	var roofc := jitter(Color(str(b.roof_color)), 0.03 if not landmark else 0.0)
+	var wall := jitter(Color(str(b.wall)), 0.024 if not landmark else 0.0)
+	var roofc := jitter(Color(str(b.roof_color)), 0.022 if not landmark else 0.0)
 	var plinth_c := Color(str(b.get("plinth_color", col("retaining_wall", "#9e8d68").to_html(false))))
+	var open_base := Color("#4a4138").lerp(wall.darkened(0.30), 0.32)
+	var win_col := vcol(open_base, 1)
+	var door_col := vcol(open_base.darkened(0.06), 1)
 	var front_face := int(b.get("front_face", 0))
 	var g_iface := str(b.get("ground_interface", "wall"))
 	var has_plinth := (y_base - y0) > 0.4
@@ -935,96 +961,175 @@ func _house(st: SurfaceTool, b: Dictionary, landmark: bool, tag: String) -> void
 	for i in 4:
 		var a: Vector3 = corners[i]
 		var e: Vector3 = corners[(i + 1) % 4]
-		var shade := wall.darkened(0.06 * (i % 2))
+		var shade := wall.darkened(0.045 * (i % 2))
 		if has_plinth:
-			var pc := vcol(plinth_c.darkened(0.05 * (i % 2)), 0)
+			var pc := vcol(plinth_c.darkened(0.04 * (i % 2)), 5)
 			quad(st, Vector3(a.x, y0, a.z), Vector3(e.x, y0, e.z), Vector3(e.x, y_base, e.z), Vector3(a.x, y_base, a.z), pc)
 		quad(st, Vector3(a.x, wall_bot, a.z), Vector3(e.x, wall_bot, e.z), Vector3(e.x, y1, e.z), Vector3(a.x, y1, a.z), vcol(shade, 1))
-		if not landmark and float(b.h) >= 4.2:
-			var length := Vector3(e.x - a.x, 0, e.z - a.z).length()
-			var nwin := maxi(1, int(length / 2.7))
-			var out_n := (Vector3(e.x - a.x, 0, e.z - a.z).normalized()).cross(Vector3.UP) * -1.0
+		if not landmark and float(b.h) >= 2.3:
+			var seg_v := Vector3(e.x - a.x, 0, e.z - a.z)
+			var length := seg_v.length()
+			var seg_dir := seg_v / maxf(length, 0.01)
+			var nwin := clampi(int(length / 2.65), 1, 4)
+			var out_n := seg_dir.cross(Vector3.UP) * -1.0
 			var out := out_n * 0.035
-			var win_col := vcol(wall.darkened(0.35), 1)
 			if i == front_face:
 				if g_iface == "arcade":
 					var na := maxi(2, int(length / 2.6))
+					var ah := minf(2.5, float(b.h) * 0.84)
 					for ai in na:
-						var at0 := (float(ai) + 0.16) / float(na)
-						var at1 := (float(ai) + 0.84) / float(na)
+						var at0 := (float(ai) + 0.18) / float(na)
+						var at1 := (float(ai) + 0.82) / float(na)
 						var ap0 := a.lerp(e, at0) + out
 						var ap1 := a.lerp(e, at1) + out
-						quad(st, Vector3(ap0.x, y_base, ap0.z), Vector3(ap1.x, y_base, ap1.z), Vector3(ap1.x, y_base + 2.5, ap1.z), Vector3(ap0.x, y_base + 2.5, ap0.z), vcol(wall.darkened(0.44), 1))
+						quad(st, Vector3(ap0.x, y_base, ap0.z), Vector3(ap1.x, y_base, ap1.z), Vector3(ap1.x, y_base + ah, ap1.z), Vector3(ap0.x, y_base + ah, ap0.z), door_col)
 				else:
-					var dp0 := a.lerp(e, 0.5 - 0.55 / maxf(length, 1.5)) + out
-					var dp1 := a.lerp(e, 0.5 + 0.55 / maxf(length, 1.5)) + out
-					quad(st, Vector3(dp0.x, y_base, dp0.z), Vector3(dp1.x, y_base, dp1.z), Vector3(dp1.x, y_base + 2.1, dp1.z), Vector3(dp0.x, y_base + 2.1, dp0.z), vcol(wall.darkened(0.42), 1))
+					var mid_d := a.lerp(e, 0.5) + out
+					var dp0 := mid_d - seg_dir * 0.48
+					var dp1 := mid_d + seg_dir * 0.48
+					var dh_d := minf(2.05, float(b.h) * 0.75)
+					quad(st, Vector3(dp0.x, y_base, dp0.z), Vector3(dp1.x, y_base, dp1.z), Vector3(dp1.x, y_base + dh_d, dp1.z), Vector3(dp0.x, y_base + dh_d, dp0.z), door_col)
 					if g_iface == "eave":
-						var ev0 := a + out_n * 0.95
-						var ev1 := e + out_n * 0.95
-						quad(st, Vector3(a.x, y_base + 2.65, a.z), Vector3(e.x, y_base + 2.65, e.z), Vector3(ev1.x, y_base + 2.25, ev1.z), Vector3(ev0.x, y_base + 2.25, ev0.z), vcol(roofc.darkened(0.06), 2))
+						var eh0 := minf(2.58, float(b.h) * 0.90)
+						var ev0 := a + out_n * 0.92
+						var ev1 := e + out_n * 0.92
+						quad(st, Vector3(a.x, y_base + eh0, a.z), Vector3(e.x, y_base + eh0, e.z), Vector3(ev1.x, y_base + eh0 - 0.34, ev1.z), Vector3(ev0.x, y_base + eh0 - 0.34, ev0.z), vcol(roofc.darkened(0.05), 2))
+						if length >= 3.8:
+							for s_lat in [-1.0, 1.0]:
+								var lc_w := a.lerp(e, 0.5 + float(s_lat) * 0.28) + out
+								var lw0 := lc_w - seg_dir * 0.42
+								var lw1 := lc_w + seg_dir * 0.42
+								quad(st, Vector3(lw0.x, y_base + 0.72, lw0.z), Vector3(lw1.x, y_base + 0.72, lw1.z), Vector3(lw1.x, y_base + 1.82, lw1.z), Vector3(lw0.x, y_base + 1.82, lw0.z), win_col)
+			# Vertical 1.5:1 proportion upper windows (0.72m wide x 1.10m tall)
+			var win_hw := minf(0.36, length * 0.16)
+			var win_h := win_hw * 3.0
 			for k in nwin:
-				var t0 := (k + 0.35) / float(nwin)
-				var t1 := (k + 0.65) / float(nwin)
-				var p0 := a.lerp(e, t0) + out
-				var p1 := a.lerp(e, t1) + out
-				var fl := y_base + (3.5 if i == front_face else 1.5)
-				while fl + 1.15 < y1 - 0.35:
-					quad(st, Vector3(p0.x, fl, p0.z), Vector3(p1.x, fl, p1.z), Vector3(p1.x, fl + 1.10, p1.z), Vector3(p0.x, fl + 1.10, p0.z), win_col)
-					fl += 2.9
+				var tc := (float(k) + 0.5) / float(nwin)
+				var wc_pt := a.lerp(e, tc) + out
+				var p0 := wc_pt - seg_dir * win_hw
+				var p1 := wc_pt + seg_dir * win_hw
+				var fl := y_base + (3.35 if i == front_face else 1.55)
+				while fl + win_h < y1 - 0.32:
+					quad(st, Vector3(p0.x, fl, p0.z), Vector3(p1.x, fl, p1.z), Vector3(p1.x, fl + win_h, p1.z), Vector3(p0.x, fl + win_h, p0.z), win_col)
+					fl += 2.85
 	_add_box_collider(c, basis, float(b.w), y1 - y0, float(b.d), y0, tag)
 
-	var pitch := deg_to_rad(float(b.pitch))
+	var pitch_deg := float(b.pitch)
+	var pitch := deg_to_rad(pitch_deg)
 	var roof := str(b.roof)
+	var roof_thick := clampf(float(b.h) * (0.11 if pitch_deg >= 42.0 else 0.08), 0.18, 0.34)
+	var fascia_c := vcol(roofc.darkened(0.11), 2)
+	var soffit_c := vcol(roofc.darkened(0.16), 2)
 	if roof == "flat":
 		quad(st, corners[0] + Vector3(0, y1, 0), corners[1] + Vector3(0, y1, 0), corners[2] + Vector3(0, y1, 0), corners[3] + Vector3(0, y1, 0), vcol(roofc, 2))
 		return
 	var ov := float(b.get("eave_m", 0.45))
 	if roof == "pyramid":
-		var apex: Vector3 = P.call(0, y1 + w * tan(pitch), 0)
+		var apex: Vector3 = P.call(0, y1 + w * tan(pitch) + roof_thick, 0)
+		var ec := [P.call(-w - ov, y1, -d - ov), P.call(w + ov, y1, -d - ov), P.call(w + ov, y1, d + ov), P.call(-w - ov, y1, d + ov)]
 		for i in 4:
-			var a: Vector3 = corners[i] + Vector3(0, y1, 0)
-			var e: Vector3 = corners[(i + 1) % 4] + Vector3(0, y1, 0)
-			tri(st, a, e, apex, vcol(roofc.darkened(0.08 * (i % 2)), 2))
+			var a_b: Vector3 = ec[i]
+			var e_b: Vector3 = ec[(i + 1) % 4]
+			var a_t := a_b + Vector3(0, roof_thick, 0)
+			var e_t := e_b + Vector3(0, roof_thick, 0)
+			tri(st, a_t, e_t, apex, vcol(roofc.darkened(0.06 * (i % 2)), 2))
+			quad(st, a_b, e_b, e_t, a_t, fascia_c)
+		quad(st, ec[3], ec[2], ec[1], ec[0], soffit_c)
 		return
 	var along_w := bool(b.ridge_along_w)
 	var half_span := d if along_w else w
 	var rise := half_span * tan(pitch)
 
 	if not landmark and bool(b.get("chimney", false)):
-		_emit_prism(st, P, w * 0.42, -d * 0.22, 0.28, 0.28, y1, y1 + rise + 0.85, vcol(wall.darkened(0.06), 1))
+		_emit_prism(st, P, w * 0.42, -d * 0.22, 0.28, 0.28, y1, y1 + rise + 0.85, vcol(wall.darkened(0.05), 1))
 
 	if roof == "mono":
 		var hi := y1 + rise * 2.0
-		var m_ov := maxf(ov, 0.48)
+		var m_ov := maxf(ov, 0.45)
 		if along_w:
-			quad(st, P.call(-w - m_ov, y1 - 0.15, d + m_ov), P.call(w + m_ov, y1 - 0.15, d + m_ov), P.call(w + m_ov, hi, -d - m_ov), P.call(-w - m_ov, hi, -d - m_ov), vcol(roofc, 2))
+			var b0: Vector3 = P.call(-w - m_ov, y1 - 0.14, d + m_ov)
+			var b1: Vector3 = P.call(w + m_ov, y1 - 0.14, d + m_ov)
+			var b2: Vector3 = P.call(w + m_ov, hi, -d - m_ov * 0.35)
+			var b3: Vector3 = P.call(-w - m_ov, hi, -d - m_ov * 0.35)
+			var up_t := Vector3(0, roof_thick, 0)
+			quad(st, b0 + up_t, b1 + up_t, b2 + up_t, b3 + up_t, vcol(roofc, 2))
+			quad(st, b3, b2, b1, b0, soffit_c)
+			for seg in [[b0, b1], [b1, b2], [b2, b3], [b3, b0]]:
+				quad(st, seg[0], seg[1], seg[1] + up_t, seg[0] + up_t, fascia_c)
 			tri(st, P.call(-w, y1, d), P.call(-w, y1, -d), P.call(-w, hi, -d), vcol(wall, 1))
 			tri(st, P.call(w, y1, -d), P.call(w, y1, d), P.call(w, hi, -d), vcol(wall, 1))
-			quad(st, P.call(-w, y1, -d), P.call(w, y1, -d), P.call(w, hi, -d), P.call(-w, hi, -d), vcol(wall.darkened(0.08), 1))
+			quad(st, P.call(-w, y1, -d), P.call(w, y1, -d), P.call(w, hi, -d), P.call(-w, hi, -d), vcol(wall.darkened(0.06), 1))
 		else:
-			quad(st, P.call(-w - m_ov, y1 - 0.15, -d - m_ov), P.call(-w - m_ov, y1 - 0.15, d + m_ov), P.call(w + m_ov, hi, d + m_ov), P.call(w + m_ov, hi, -d - m_ov), vcol(roofc, 2))
+			var b0: Vector3 = P.call(-w - m_ov, y1 - 0.14, -d - m_ov)
+			var b1: Vector3 = P.call(-w - m_ov, y1 - 0.14, d + m_ov)
+			var b2: Vector3 = P.call(w + m_ov * 0.35, hi, d + m_ov)
+			var b3: Vector3 = P.call(w + m_ov * 0.35, hi, -d - m_ov)
+			var up_t := Vector3(0, roof_thick, 0)
+			quad(st, b0 + up_t, b1 + up_t, b2 + up_t, b3 + up_t, vcol(roofc, 2))
+			quad(st, b3, b2, b1, b0, soffit_c)
+			for seg in [[b0, b1], [b1, b2], [b2, b3], [b3, b0]]:
+				quad(st, seg[0], seg[1], seg[1] + up_t, seg[0] + up_t, fascia_c)
 			tri(st, P.call(-w, y1, -d), P.call(w, y1, -d), P.call(w, hi, -d), vcol(wall, 1))
 			tri(st, P.call(w, y1, d), P.call(-w, y1, d), P.call(w, hi, d), vcol(wall, 1))
-			quad(st, P.call(w, y1, -d), P.call(w, y1, d), P.call(w, hi, d), P.call(w, hi, -d), vcol(wall.darkened(0.08), 1))
+			quad(st, P.call(w, y1, -d), P.call(w, y1, d), P.call(w, hi, d), P.call(w, hi, -d), vcol(wall.darkened(0.06), 1))
 		return
-	var hip := 0.0 if roof == "gable" else half_span
+
+	var hip := 0.0 if roof == "gable" else minf(half_span, (w if along_w else d) * 0.82)
+	var up_rt := Vector3(0, roof_thick, 0)
+	var y_eave := y1 - 0.18
 	if along_w:
-		var r0: Vector3 = P.call(-w + hip, y1 + rise, 0)
-		var r1: Vector3 = P.call(w - hip, y1 + rise, 0)
-		quad(st, P.call(-w - ov, y1 - 0.2, -d - ov), P.call(w + ov, y1 - 0.2, -d - ov), r1, r0, vcol(roofc.darkened(0.06), 2))
-		quad(st, P.call(w + ov, y1 - 0.2, d + ov), P.call(-w - ov, y1 - 0.2, d + ov), r0, r1, vcol(roofc, 2))
-		var gcol := vcol(roofc.darkened(0.05) if hip > 0 else wall, 2 if hip > 0 else 1)
-		tri(st, P.call(-w - ov, y1 - 0.2, d + ov), P.call(-w - ov, y1 - 0.2, -d - ov), r0, gcol)
-		tri(st, P.call(w + ov, y1 - 0.2, -d - ov), P.call(w + ov, y1 - 0.2, d + ov), r1, gcol)
+		var r_end := (w + ov * 0.72) if roof == "gable" else maxf(0.25, w - hip)
+		var r0_b: Vector3 = P.call(-r_end, y1 + rise, 0)
+		var r1_b: Vector3 = P.call(r_end, y1 + rise, 0)
+		var e_nw: Vector3 = P.call(-w - ov, y_eave, -d - ov)
+		var e_ne: Vector3 = P.call(w + ov, y_eave, -d - ov)
+		var e_se: Vector3 = P.call(w + ov, y_eave, d + ov)
+		var e_sw: Vector3 = P.call(-w - ov, y_eave, d + ov)
+		# Upper pitched roof surfaces + underside soffits + thickened eave/verge fascia
+		quad(st, e_nw + up_rt, e_ne + up_rt, r1_b + up_rt, r0_b + up_rt, vcol(roofc.darkened(0.05), 2))
+		quad(st, e_se + up_rt, e_sw + up_rt, r0_b + up_rt, r1_b + up_rt, vcol(roofc, 2))
+		quad(st, r0_b, r1_b, e_ne, e_nw, soffit_c)
+		quad(st, r1_b, r0_b, e_sw, e_se, soffit_c)
+		quad(st, e_nw, e_ne, e_ne + up_rt, e_nw + up_rt, fascia_c)
+		quad(st, e_se, e_sw, e_sw + up_rt, e_se + up_rt, fascia_c)
+		if roof == "gable":
+			tri(st, P.call(-w, y_eave, d), P.call(-w, y_eave, -d), P.call(-w, y1 + rise, 0), vcol(wall, 1))
+			tri(st, P.call(w, y_eave, -d), P.call(w, y_eave, d), P.call(w, y1 + rise, 0), vcol(wall, 1))
+			for seg in [[e_sw, r0_b], [r0_b, e_nw], [e_ne, r1_b], [r1_b, e_se]]:
+				quad(st, seg[0], seg[1], seg[1] + up_rt, seg[0] + up_rt, fascia_c)
+		else:
+			tri(st, e_sw + up_rt, e_nw + up_rt, r0_b + up_rt, vcol(roofc.darkened(0.04), 2))
+			tri(st, e_ne + up_rt, e_se + up_rt, r1_b + up_rt, vcol(roofc.darkened(0.04), 2))
+			tri(st, r0_b, e_nw, e_sw, soffit_c)
+			tri(st, r1_b, e_se, e_ne, soffit_c)
+			quad(st, e_sw, e_nw, e_nw + up_rt, e_sw + up_rt, fascia_c)
+			quad(st, e_ne, e_se, e_se + up_rt, e_ne + up_rt, fascia_c)
 	else:
-		var r0: Vector3 = P.call(0, y1 + rise, -d + hip)
-		var r1: Vector3 = P.call(0, y1 + rise, d - hip)
-		quad(st, P.call(-w - ov, y1 - 0.2, d + ov), P.call(-w - ov, y1 - 0.2, -d - ov), r0, r1, vcol(roofc, 2))
-		quad(st, P.call(w + ov, y1 - 0.2, -d - ov), P.call(w + ov, y1 - 0.2, d + ov), r1, r0, vcol(roofc.darkened(0.08), 2))
-		var gcol := vcol(roofc.darkened(0.05) if hip > 0 else wall, 2 if hip > 0 else 1)
-		tri(st, P.call(-w - ov, y1 - 0.2, -d - ov), P.call(w + ov, y1 - 0.2, -d - ov), r0, gcol)
-		tri(st, P.call(w + ov, y1 - 0.2, d + ov), P.call(-w - ov, y1 - 0.2, d + ov), r1, gcol)
+		var r_end := (d + ov * 0.72) if roof == "gable" else maxf(0.25, d - hip)
+		var r0_b: Vector3 = P.call(0, y1 + rise, -r_end)
+		var r1_b: Vector3 = P.call(0, y1 + rise, r_end)
+		var e_nw: Vector3 = P.call(-w - ov, y_eave, -d - ov)
+		var e_ne: Vector3 = P.call(w + ov, y_eave, -d - ov)
+		var e_se: Vector3 = P.call(w + ov, y_eave, d + ov)
+		var e_sw: Vector3 = P.call(-w - ov, y_eave, d + ov)
+		quad(st, e_sw + up_rt, e_nw + up_rt, r0_b + up_rt, r1_b + up_rt, vcol(roofc, 2))
+		quad(st, e_ne + up_rt, e_se + up_rt, r1_b + up_rt, r0_b + up_rt, vcol(roofc.darkened(0.06), 2))
+		quad(st, r1_b, r0_b, e_nw, e_sw, soffit_c)
+		quad(st, r0_b, r1_b, e_se, e_ne, soffit_c)
+		quad(st, e_sw, e_nw, e_nw + up_rt, e_sw + up_rt, fascia_c)
+		quad(st, e_ne, e_se, e_se + up_rt, e_ne + up_rt, fascia_c)
+		if roof == "gable":
+			tri(st, P.call(-w, y_eave, -d), P.call(w, y_eave, -d), P.call(0, y1 + rise, -d), vcol(wall, 1))
+			tri(st, P.call(w, y_eave, d), P.call(-w, y_eave, d), P.call(0, y1 + rise, d), vcol(wall, 1))
+			for seg in [[e_nw, r0_b], [r0_b, e_ne], [e_se, r1_b], [r1_b, e_sw]]:
+				quad(st, seg[0], seg[1], seg[1] + up_rt, seg[0] + up_rt, fascia_c)
+		else:
+			tri(st, e_nw + up_rt, e_ne + up_rt, r0_b + up_rt, vcol(roofc.darkened(0.04), 2))
+			tri(st, e_se + up_rt, e_sw + up_rt, r1_b + up_rt, vcol(roofc.darkened(0.04), 2))
+			tri(st, r0_b, e_ne, e_nw, soffit_c)
+			tri(st, r1_b, e_sw, e_se, soffit_c)
+			quad(st, e_nw, e_ne, e_ne + up_rt, e_nw + up_rt, fascia_c)
+			quad(st, e_se, e_sw, e_sw + up_rt, e_se + up_rt, fascia_c)
 
 # ---------------- painterly spherical-normal trees ----------------
 func _add_sph_clump(st: SurfaceTool, center: Vector3, rx: float, ry: float, rz: float, base_col: Color) -> void:
@@ -1058,73 +1163,135 @@ func _add_sph_clump(st: SurfaceTool, center: Vector3, rx: float, ry: float, rz: 
 			st.set_normal(n[2]); st.set_color(c[2]); st.add_vertex(v[2])
 			st.set_normal(n[3]); st.set_color(c[3]); st.add_vertex(v[3])
 
+func _emit_limb(st: SurfaceTool, p0: Vector3, p1: Vector3, r0: float, r1: float, bark_col: Color) -> void:
+	var axis := (p1 - p0)
+	if axis.length() < 0.05:
+		return
+	var u := axis.normalized()
+	var ref := Vector3.FORWARD if absf(u.y) > 0.92 else Vector3.UP
+	var s1 := u.cross(ref).normalized()
+	var s2 := u.cross(s1).normalized()
+	for basis_dir in [[s1, s2], [s2, -s1]]:
+		var d_v: Vector3 = basis_dir[0]
+		var n_v: Vector3 = basis_dir[1]
+		for tri_pts in [
+			[p0 - d_v * r0, p0 + d_v * r0, p1 + d_v * r1],
+			[p0 - d_v * r0, p1 + d_v * r1, p1 - d_v * r1],
+		]:
+			for vp in tri_pts:
+				st.set_normal(n_v); st.set_color(bark_col); st.add_vertex(vp)
+
 func _build_trees() -> void:
 	seed(31)
 	tree_spheres.clear()
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var bark_base := Color("#6e6355")
 	for t in L.trees:
 		if not inb(t.c[0], t.c[1]): continue
 		var base := Vector3(t.c[0], float(t.y), t.c[1])
 		var h := float(t.h)
-		var c := jitter(Color(str(t.color)), 0.04)
-		var cypress := str(t.type) == "cypress"
-		if cypress:
-			var r := h * 0.12
-			var y0 := h * 0.07
-			var segs := 8
-			var rings := 5
-			var center_c := base + Vector3(0, h * 0.52, 0)
-			for i in rings:
-				var t0 := float(i) / rings
-				var t1 := float(i + 1) / rings
-				var yy0 := lerpf(y0, h, t0)
-				var yy1 := lerpf(y0, h, t1)
-				var r0 := r * sin(PI * (0.12 + 0.88 * (1.0 - t0))) * (1.0 - 0.15 * t0)
-				var r1 := r * sin(PI * (0.12 + 0.88 * (1.0 - t1))) * (1.0 - 0.15 * t1)
-				if i == rings - 1: r1 = 0.08
-				for j in segs:
-					var a0 := TAU * j / segs
-					var a1 := TAU * (j + 1) / segs
-					var v0 := base + Vector3(cos(a0) * r0, yy0, sin(a0) * r0)
-					var v1 := base + Vector3(cos(a1) * r0, yy0, sin(a1) * r0)
-					var v2 := base + Vector3(cos(a1) * r1, yy1, sin(a1) * r1)
-					var v3 := base + Vector3(cos(a0) * r1, yy1, sin(a0) * r1)
-					var n0 := Vector3(cos(a0), 0.22 + 0.45 * t0, sin(a0)).normalized()
-					var n1 := Vector3(cos(a1), 0.22 + 0.45 * t0, sin(a1)).normalized()
-					var n2 := Vector3(cos(a1), 0.22 + 0.45 * t1, sin(a1)).normalized()
-					var n3 := Vector3(cos(a0), 0.22 + 0.45 * t1, sin(a0)).normalized()
-					var col_bot := vcol(c.darkened(0.04 * (1.0 - t0)), 3)
-					var col_top := vcol(c.lightened(0.08 * t1), 3)
-					st.set_normal(n0); st.set_color(col_bot); st.add_vertex(v0)
-					st.set_normal(n1); st.set_color(col_bot); st.add_vertex(v1)
-					st.set_normal(n2); st.set_color(col_top); st.add_vertex(v2)
-					st.set_normal(n0); st.set_color(col_bot); st.add_vertex(v0)
-					st.set_normal(n2); st.set_color(col_top); st.add_vertex(v2)
-					st.set_normal(n3); st.set_color(col_top); st.add_vertex(v3)
-			tree_spheres.append({"c": base + Vector3(0, h * 0.30, 0), "r": r * 1.35 + 0.25})
-			tree_spheres.append({"c": base + Vector3(0, h * 0.66, 0), "r": r * 1.25 + 0.20})
+		var c := jitter(Color(str(t.color)), 0.032)
+		var bark := vcol(jitter(bark_base, 0.025), 1)
+		var ttype := str(t.type)
+		if ttype == "cypress":
+			var r := h * 0.125
+			_emit_limb(st, base, base + Vector3(0.0, h * 0.14, 0.0), 0.16, 0.11, bark)
+			# 3 softly overlapping tapered tiers with gentle warm-cool sage shift
+			var tiers := [
+				{"y0": h * 0.09, "y1": h * 0.50, "rm": 1.02, "dx": 0.0, "dz": 0.0, "col": c.darkened(0.03)},
+				{"y0": h * 0.36, "y1": h * 0.76, "rm": 0.86, "dx": randf_range(-0.08, 0.08), "dz": randf_range(-0.08, 0.08), "col": c.lightened(0.02)},
+				{"y0": h * 0.62, "y1": h * 1.00, "rm": 0.62, "dx": randf_range(-0.06, 0.06), "dz": randf_range(-0.06, 0.06), "col": c.lightened(0.06)},
+			]
+			var segs := 9
+			var rings := 4
+			for ti in tiers.size():
+				var tr_d: Dictionary = tiers[ti]
+				var ty0: float = tr_d.y0
+				var ty1: float = tr_d.y1
+				var tc_col: Color = tr_d.col
+				var off_xz := Vector3(tr_d.dx, 0.0, tr_d.dz)
+				for i in rings:
+					var t0 := float(i) / rings
+					var t1 := float(i + 1) / rings
+					var yy0 := lerpf(ty0, ty1, t0)
+					var yy1 := lerpf(ty0, ty1, t1)
+					var env0 := sin(PI * (0.16 + 0.78 * (1.0 - t0))) * (1.0 - 0.22 * t0)
+					var env1 := sin(PI * (0.16 + 0.78 * (1.0 - t1))) * (1.0 - 0.22 * t1)
+					var r0 := r * float(tr_d.rm) * env0
+					var r1 := r * float(tr_d.rm) * env1
+					if ti == 2 and i == rings - 1:
+						r1 = 0.06
+					for j in segs:
+						var a0 := TAU * j / segs
+						var a1 := TAU * (j + 1) / segs
+						var v0 := base + off_xz + Vector3(cos(a0) * r0, yy0, sin(a0) * r0)
+						var v1 := base + off_xz + Vector3(cos(a1) * r0, yy0, sin(a1) * r0)
+						var v2 := base + off_xz + Vector3(cos(a1) * r1, yy1, sin(a1) * r1)
+						var v3 := base + off_xz + Vector3(cos(a0) * r1, yy1, sin(a0) * r1)
+						var n0 := Vector3(cos(a0), 0.28 + 0.35 * t0, sin(a0)).normalized()
+						var n1 := Vector3(cos(a1), 0.28 + 0.35 * t0, sin(a1)).normalized()
+						var n2 := Vector3(cos(a1), 0.28 + 0.35 * t1, sin(a1)).normalized()
+						var n3 := Vector3(cos(a0), 0.28 + 0.35 * t1, sin(a0)).normalized()
+						var col_bot := vcol(tc_col.darkened(0.03 * (1.0 - t0)), 3)
+						var col_top := vcol(tc_col.lightened(0.05 * t1), 3)
+						st.set_normal(n0); st.set_color(col_bot); st.add_vertex(v0)
+						st.set_normal(n1); st.set_color(col_bot); st.add_vertex(v1)
+						st.set_normal(n2); st.set_color(col_top); st.add_vertex(v2)
+						st.set_normal(n0); st.set_color(col_bot); st.add_vertex(v0)
+						st.set_normal(n2); st.set_color(col_top); st.add_vertex(v2)
+						st.set_normal(n3); st.set_color(col_top); st.add_vertex(v3)
+			tree_spheres.append({"c": base + Vector3(0, h * 0.32, 0), "r": r * 1.25 + 0.20})
+			tree_spheres.append({"c": base + Vector3(0, h * 0.68, 0), "r": r * 1.10 + 0.18})
+		elif ttype == "tall_deciduous" or ttype == "cedar":
+			# Tall exposed warm-bark trunk + spreading boughs + flat cloud-like canopy clusters (width >= 1.35x height)
+			var upright := ttype == "cedar"
+			var fork_y := h * (0.48 if upright else 0.52)
+			var lean := Vector2(randf_range(-0.045, 0.045), randf_range(-0.035, 0.035)) * h
+			var mid_pt := base + Vector3(lean.x * 0.45, fork_y * 0.52, lean.y * 0.45)
+			var fork_pt := base + Vector3(lean.x, fork_y, lean.y)
+			var r_trunk := 0.21 if not upright else 0.18
+			_emit_limb(st, base, mid_pt, r_trunk, r_trunk * 0.80, bark)
+			_emit_limb(st, mid_pt, fork_pt, r_trunk * 0.80, r_trunk * 0.58, bark)
+			var spread := h * (0.20 if upright else 0.27)
+			var ry_c := h * (0.095 if upright else 0.088)
+			var rx_c := ry_c * (1.42 if upright else 1.56)
+			var offsets := [
+				Vector3(-spread * 0.76, h * 0.64, spread * 0.20),
+				Vector3(spread * 0.74, h * 0.68, -spread * 0.18),
+				Vector3(-spread * 0.34, h * 0.79, -spread * 0.28),
+				Vector3(spread * 0.38, h * 0.83, spread * 0.24),
+				Vector3(0.0, h * 0.91, 0.0),
+			]
+			var tint_shifts := [-0.045, 0.025, -0.015, 0.045, 0.06]
+			for bi in offsets.size():
+				var tip: Vector3 = base + Vector3(lean.x, 0.0, lean.y) + offsets[bi]
+				_emit_limb(st, fork_pt, tip - Vector3(0, ry_c * 0.35, 0), r_trunk * 0.44, 0.05, bark)
+				var d_sh: float = tint_shifts[bi]
+				var cl_col := c.lightened(d_sh) if d_sh >= 0.0 else c.darkened(-d_sh)
+				_add_sph_clump(st, tip, rx_c * (1.06 - 0.05 * bi), ry_c, rx_c * (0.98 - 0.04 * bi), cl_col)
+			tree_spheres.append({"c": base + Vector3(lean.x, h * 0.77, lean.y), "r": spread + rx_c * 0.65})
 		else:
-			var cr := h * 0.255
-			var cy := h * 0.58
-			var center_main := base + Vector3(0, cy, 0)
-			_add_sph_clump(st, center_main, cr * 1.16, cr * 0.84, cr * 1.12, c)
-			_add_sph_clump(st, center_main + Vector3(cr * 0.48, -cr * 0.10, cr * 0.22), cr * 0.74, cr * 0.64, cr * 0.74, c.darkened(0.03))
-			_add_sph_clump(st, center_main + Vector3(-cr * 0.46, -cr * 0.06, -cr * 0.22), cr * 0.76, cr * 0.66, cr * 0.72, c.lightened(0.05))
-			_add_sph_clump(st, center_main + Vector3(0.0, cr * 0.38, -cr * 0.08), cr * 0.70, cr * 0.56, cr * 0.68, c.lightened(0.09))
-			var tc := vcol(Color(0.36, 0.29, 0.21), 0)
-			var th := cy
-			for ang in [0.0, PI * 0.5]:
-				var dx := cos(ang) * 0.18
-				var dz := sin(ang) * 0.18
-				var nrm := Vector3(-sin(ang), 0.0, cos(ang))
-				for pt_arr in [
-					[base + Vector3(-dx, 0, -dz), base + Vector3(dx, 0, dz), base + Vector3(dx * 0.6, th, dz * 0.6)],
-					[base + Vector3(-dx, 0, -dz), base + Vector3(dx * 0.6, th, dz * 0.6), base + Vector3(-dx * 0.6, th, -dz * 0.6)],
-				]:
-					for vp in pt_arr:
-						st.set_normal(nrm); st.set_color(tc); st.add_vertex(vp)
-			tree_spheres.append({"c": center_main, "r": cr * 1.32})
+			# Olive / broadleaf: warm grey-brown forked trunk + 4 eccentric oblate leaf clusters (±5% sage micro-shift)
+			var cr := h * 0.24
+			var fork_h := h * 0.40
+			var lean_b := Vector2(randf_range(-0.05, 0.05), randf_range(-0.05, 0.05)) * h
+			var fork_b := base + Vector3(lean_b.x, fork_h, lean_b.y)
+			_emit_limb(st, base, fork_b, 0.17, 0.11, bark)
+			var sub_clusters := [
+				{"off": Vector3(-cr * 0.56, h * 0.57, cr * 0.26), "rx": cr * 0.92, "ry": cr * 0.58, "rz": cr * 0.86, "sh": -0.045},
+				{"off": Vector3(cr * 0.58, h * 0.60, -cr * 0.24), "rx": cr * 0.88, "ry": cr * 0.56, "rz": cr * 0.84, "sh": 0.035},
+				{"off": Vector3(-cr * 0.14, h * 0.68, -cr * 0.48), "rx": cr * 0.84, "ry": cr * 0.54, "rz": cr * 0.80, "sh": -0.015},
+				{"off": Vector3(cr * 0.12, h * 0.76, cr * 0.16), "rx": cr * 0.90, "ry": cr * 0.55, "rz": cr * 0.86, "sh": 0.055},
+			]
+			for sc in sub_clusters:
+				var tip_c: Vector3 = base + Vector3(lean_b.x, 0.0, lean_b.y) + sc.off
+				_emit_limb(st, fork_b, tip_c - Vector3(0, float(sc.ry) * 0.35, 0), 0.085, 0.045, bark)
+				var sh_v: float = sc.sh
+				var leaf_c := c.lightened(sh_v) if sh_v >= 0.0 else c.darkened(-sh_v)
+				leaf_c = Color(clampf(leaf_c.r + sh_v * 0.18, 0.0, 1.0), clampf(leaf_c.g + sh_v * 0.12, 0.0, 1.0), clampf(leaf_c.b - sh_v * 0.10, 0.0, 1.0))
+				_add_sph_clump(st, tip_c, float(sc.rx), float(sc.ry), float(sc.rz), leaf_c)
+			tree_spheres.append({"c": base + Vector3(lean_b.x, h * 0.65, lean_b.y), "r": cr * 1.25})
 	commit(st, false, "trees", "Trees", false)
 
 # ---------------- cameras ----------------
@@ -1380,84 +1547,196 @@ func _in_frame_well(eye: Vector3, look_tgt: Vector3, world_pt: Vector3) -> bool:
 	var yn := (rel.dot(up) / zc) / tan_half_v
 	return absf(xn) <= 0.68 and yn >= -0.65 and yn <= 0.80
 
-func _pick_clear_walk_cam(wps: Array, base_idx: int, look_ahead_steps: int, pitch_deg: float) -> Dictionary:
-	var best := {"eye": Vector3.ZERO, "tgt": Vector3.FORWARD, "blocked": 1.0, "score": 999.0, "lm_vis": false, "idx": base_idx}
+func _pick_clear_walk_cam(wps: Array, base_idx: int, look_ahead_steps: int, pitch_deg: float, min_idx := 0, is_final_stop := false) -> Dictionary:
+	var max_idx := (wps.size() - 1) if is_final_stop else maxi(0, wps.size() - 2)
+	var eff_min := mini(min_idx, max_idx)
+	var center_idx := clampi(maxi(base_idx, eff_min), 0, max_idx)
+	var best := {"eye": Vector3.ZERO, "tgt": Vector3.FORWARD, "blocked": 1.0, "score": 999.0, "lm_vis": false, "idx": center_idx}
 	var lm_pt := _primary_landmark_target()
-	for di in [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7]:
-		var idx := clampi(base_idx + di, 0, wps.size() - 2)
+	var space := get_world_3d().direct_space_state
+	var di_list := [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7, -7, 8, -8, 9, -9]
+	for di in di_list:
+		var raw_idx: int = center_idx + int(di)
+		if raw_idx < eff_min or raw_idx > max_idx:
+			continue
+		var idx: int = raw_idx
 		var a: Dictionary = wps[idx]
 		var b_idx := clampi(idx + look_ahead_steps, 0, wps.size() - 1)
+		if b_idx == idx and idx > 0:
+			b_idx = idx - 1
 		var b: Dictionary = wps[b_idx]
+		var step_next: Dictionary = wps[mini(idx + 1, wps.size() - 1)]
+		# Penalize steep stair waypoints so walk shots prefer flat streets, landings, and plazas
+		var stair_pen := 0.0
+		if absf(float(b.y) - float(a.y)) > 0.7 or absf(float(step_next.y) - float(a.y)) > 0.45:
+			stair_pen = 2.5
 		var dir2 := Vector2(b.x - a.x, b.z - a.z)
+		if idx == max_idx and is_final_stop:
+			dir2 = Vector2(lm_pt.x - a.x, lm_pt.z - a.z)
 		if dir2.length() < 0.2: continue
 		dir2 = dir2.normalized()
 		var lat := Vector2(-dir2.y, dir2.x)
-		for loff in [0.0, 0.75, -0.75, 1.35, -1.35]:
-			var eye := Vector3(a.x + lat.x * loff, float(a.y) + 1.62, a.z + lat.y * loff)
+		var lat_offs := [0.0, 0.85, -0.85, 1.65, -1.65, 2.8, -2.8] if is_final_stop else [0.0, 0.75, -0.75, 1.45, -1.45]
+		for loff in lat_offs:
+			var eye := Vector3(a.x + lat.x * float(loff), float(a.y) + 1.62, a.z + lat.y * float(loff))
 			if not _has_solid_floor(eye):
 				continue
 			var wall_d := _min_wall_dist(eye)
-			if wall_d < 1.35:
+			if wall_d < 1.80:
 				continue
 			var flat_d := maxf(Vector2(b.x - eye.x, b.z - eye.z).length(), 8.0)
 			var dy := tan(deg_to_rad(pitch_deg)) * flat_d
 			var street_tgt := Vector3(b.x, maxf(float(b.y) + 1.6, eye.y + dy), b.z)
-			var cand_tgts := [street_tgt]
+			var cand_tgts := [] if is_final_stop else [street_tgt]
 			var to_lm_dir := (lm_pt - eye).normalized()
 			var street_dir := (street_tgt - eye).normalized()
-			if Vector2(street_dir.x, street_dir.z).normalized().dot(Vector2(to_lm_dir.x, to_lm_dir.z).normalized()) > -0.15:
-				var framed_dir := street_dir.lerp(to_lm_dir, 0.68).normalized()
-				# Ensure pitch stays comfortable (-8..+24 deg) while framing landmark crown cleanly
-				var horiz_l := maxf(Vector2(framed_dir.x, framed_dir.z).length(), 0.2)
-				var p_ang := clampf(rad_to_deg(atan2(framed_dir.y, horiz_l)), 4.0, 23.0)
-				var h_unit := Vector2(framed_dir.x, framed_dir.z).normalized()
-				var nice_dir := Vector3(h_unit.x * cos(deg_to_rad(p_ang)), sin(deg_to_rad(p_ang)), h_unit.y * cos(deg_to_rad(p_ang)))
-				cand_tgts.append(eye + nice_dir * 20.0)
+			if is_final_stop or Vector2(street_dir.x, street_dir.z).normalized().dot(Vector2(to_lm_dir.x, to_lm_dir.z).normalized()) > -0.15:
+				if not is_final_stop:
+					var framed_dir := street_dir.lerp(to_lm_dir, 0.68).normalized()
+					var horiz_l := maxf(Vector2(framed_dir.x, framed_dir.z).length(), 0.2)
+					var p_ang := clampf(rad_to_deg(atan2(framed_dir.y, horiz_l)), 4.0, 23.0)
+					var h_unit := Vector2(framed_dir.x, framed_dir.z).normalized()
+					var nice_dir := Vector3(h_unit.x * cos(deg_to_rad(p_ang)), sin(deg_to_rad(p_ang)), h_unit.y * cos(deg_to_rad(p_ang)))
+					cand_tgts.append(eye + nice_dir * 20.0)
 				var direct_h := Vector2(to_lm_dir.x, to_lm_dir.z).normalized()
-				var lm_p_ang := clampf(rad_to_deg(atan2(to_lm_dir.y, maxf(Vector2(to_lm_dir.x, to_lm_dir.z).length(), 0.2))) - 4.0, 4.0, 24.0)
+				var lm_p_ang := clampf(rad_to_deg(atan2(to_lm_dir.y, maxf(Vector2(to_lm_dir.x, to_lm_dir.z).length(), 0.2))) - 3.5, 5.0, 24.0)
 				var direct_dir := Vector3(direct_h.x * cos(deg_to_rad(lm_p_ang)), sin(deg_to_rad(lm_p_ang)), direct_h.y * cos(deg_to_rad(lm_p_ang)))
 				cand_tgts.append(eye + direct_dir * 20.0)
+				if is_final_stop:
+					for yaw_nudge in [-10.0, 10.0]:
+						var nh := direct_h.rotated(deg_to_rad(float(yaw_nudge)))
+						var ndir := Vector3(nh.x * cos(deg_to_rad(lm_p_ang)), sin(deg_to_rad(lm_p_ang)), nh.y * cos(deg_to_rad(lm_p_ang)))
+						cand_tgts.append(eye + ndir * 20.0)
 
 			for tgt_v in cand_tgts:
 				var tgt: Vector3 = tgt_v
 				var blk := _ray_fan_blocked(eye, tgt)
+				var side_pen := 0.0
+				var front_close_pen := 0.0
+				if space != null:
+					var fwd_full := (tgt - eye).normalized()
+					var fwd_h := Vector3(tgt.x - eye.x, 0.0, tgt.z - eye.z).normalized()
+					var right_h := fwd_h.cross(Vector3.UP).normalized()
+					if right_h == Vector3.ZERO: right_h = Vector3.RIGHT
+					# Check 0° and -6° downward rays within 4.8m ahead + ±35° close blind walls (< 3.2m)
+					for f_yaw in [-35.0, -18.0, 0.0, 18.0, 35.0]:
+						for f_pit in [-6.0, 0.0]:
+							var fd: Vector3 = (fwd_h.rotated(Vector3.UP, deg_to_rad(float(f_yaw)))).rotated(right_h, deg_to_rad(float(f_pit))).normalized()
+							var max_r := 4.8 if absf(float(f_yaw)) <= 18.0 else 3.4
+							var fq := PhysicsRayQueryParameters3D.create(eye, eye + fd * max_r)
+							fq.hit_from_inside = true
+							fq.hit_back_faces = true
+							var fres: Dictionary = space.intersect_ray(fq)
+							if not fres.is_empty():
+								var fnrm: Vector3 = fres.normal
+								var fdist := eye.distance_to(fres.position)
+								var fsh = fres.collider.shape_owner_get_owner(fres.collider.shape_find_owner(fres.shape)) if fres.has("collider") else null
+								var ftag := str(fsh.get_meta("tag", "")) if fsh else ""
+								# Reject stairs, retaining walls, or blind building walls right in front of camera
+								if absf(fnrm.y) < 0.88 or ftag == "streets" and (fres.position.y > eye.y - 1.15):
+									if fdist < 3.2:
+										front_close_pen += 5.5
+									else:
+										front_close_pen += (4.8 - fdist) * 1.6
+					# Also check if center gaze hits any building/landmark or stands too close (< 13m) on walk_3
+					if is_final_stop:
+						var cq := PhysicsRayQueryParameters3D.create(eye, eye + fwd_full * 12.5)
+						cq.hit_from_inside = true
+						var cres: Dictionary = space.intersect_ray(cq)
+						if not cres.is_empty():
+							front_close_pen += 5.5
+						# Check horizontal roof-overhang distance to landmark parts so steep roofs never fill walk_3
+						var lms_arr: Array = L.get("landmarks", [])
+						if not lms_arr.is_empty():
+							var lm0: Dictionary = lms_arr[0]
+							var parts_chk: Array = lm0.get("parts", [lm0])
+							for pr_c in parts_chk:
+								var pc2 := Vector2(pr_c.c[0], pr_c.c[1])
+								var pr_rad := maxf(float(pr_c.w), float(pr_c.d)) * 0.5
+								var d_edge := Vector2(eye.x, eye.z).distance_to(pc2) - pr_rad
+								if d_edge < 8.5:
+									front_close_pen += (8.5 - d_edge) * 1.4
+							if float(eye.y) < float(lm0.base) - 1.5:
+								front_close_pen += 2.2
+					for sdeg in [-62.0, -40.0, -22.0, 22.0, 40.0, 62.0]:
+						var sd: Vector3 = fwd_h.rotated(Vector3.UP, deg_to_rad(float(sdeg)))
+						var sq := PhysicsRayQueryParameters3D.create(eye, eye + sd * 5.2)
+						sq.hit_from_inside = true
+						sq.hit_back_faces = true
+						var sres: Dictionary = space.intersect_ray(sq)
+						if not sres.is_empty():
+							var snrm: Vector3 = sres.normal
+							if absf(snrm.y) < 0.45:
+								side_pen += (5.2 - eye.distance_to(sres.position)) * 0.65
 				var lm_horiz_d := Vector2(lm_pt.x - eye.x, lm_pt.z - eye.z).length()
-				var lm_vis := (lm_horiz_d >= 16.0) and _landmark_visible(eye, lm_pt) and _in_frame_well(eye, tgt, lm_pt)
-				var wall_bonus := -0.45 if wall_d >= 2.8 else (0.55 * (2.8 - wall_d))
+				var min_lm_d := 14.5 if is_final_stop else 15.0
+				var lm_vis := (lm_horiz_d >= min_lm_d) and _landmark_visible(eye, lm_pt) and _in_frame_well(eye, tgt, lm_pt)
+				var wall_bonus := -0.45 if wall_d >= 2.8 else (0.75 * (2.8 - wall_d))
 				var lm_bonus := -0.65 if lm_vis else (0.25 if lm_horiz_d < 12.0 else 0.0)
+				if is_final_stop:
+					lm_bonus = -1.65 if lm_vis else 3.20
 				var dist_pen := float(absi(di)) * 0.022
-				var score := blk * 8.0 + wall_bonus + lm_bonus + dist_pen
+				var score := blk * 8.0 + stair_pen + front_close_pen + wall_bonus + side_pen + lm_bonus + dist_pen
 				if score < best.score:
 					best = {"eye": eye, "tgt": tgt, "blocked": blk, "score": score, "lm_vis": lm_vis, "idx": idx}
 	if best.eye == Vector3.ZERO and wps.size() > 0:
-		var w0: Dictionary = wps[base_idx]
+		var w0: Dictionary = wps[center_idx]
 		best.eye = Vector3(w0.x, float(w0.y) + 1.62, w0.z)
 		best.tgt = best.eye + Vector3(0, 0, -10)
 		best.blocked = 0.0
 	return best
 
-func _count_downhill_roof_hits(eye: Vector3, look_tgt: Vector3) -> int:
+func _count_downhill_vista(eye: Vector3, look_tgt: Vector3) -> Dictionary:
 	var space := get_world_3d().direct_space_state
 	if space == null:
-		return 0
+		return {"roofs": 0, "water_hits": 0}
 	var fwd := (look_tgt - eye).normalized()
 	var right := fwd.cross(Vector3.UP).normalized()
 	if right == Vector3.ZERO: right = Vector3.RIGHT
 	var up := right.cross(fwd).normalized()
 	var seen := {}
+	var water_hits := 0
 	for ydeg in [-32.0, -16.0, 0.0, 16.0, 32.0]:
-		for pdeg in [-14.0, -5.0, 3.0]:
+		for pdeg in [-16.0, -8.0, -1.0]:
 			var d := (fwd.rotated(up, deg_to_rad(ydeg))).rotated(right, deg_to_rad(pdeg)).normalized()
-			var res := space.intersect_ray(PhysicsRayQueryParameters3D.create(eye, eye + d * 165.0))
+			var res := space.intersect_ray(PhysicsRayQueryParameters3D.create(eye, eye + d * 185.0))
 			if not res.is_empty():
 				var dist := eye.distance_to(res.position)
-				if dist < 7.5:
+				if dist < 10.0:
 					continue
 				var sh = res.collider.shape_owner_get_owner(res.collider.shape_find_owner(res.shape)) if res.has("collider") else null
 				var tag := str(sh.get_meta("tag", "")) if sh else ""
 				if tag.begins_with("B_"):
 					seen[tag] = true
-	return seen.size()
+				elif tag == "water" or tag == "bridge_railing":
+					water_hits += 1
+	return {"roofs": seen.size(), "water_hits": water_hits}
+
+func _center_cone_min_dist(eye: Vector3, look_tgt: Vector3) -> float:
+	var space := get_world_3d().direct_space_state
+	var fwd := (look_tgt - eye).normalized()
+	var right := fwd.cross(Vector3.UP).normalized()
+	if right == Vector3.ZERO: right = Vector3.RIGHT
+	var up := right.cross(fwd).normalized()
+	var min_d := 50.0
+	for ydeg in [-18.0, -9.0, 0.0, 9.0, 18.0]:
+		for pdeg in [-6.0, 0.0, 6.0]:
+			var d := (fwd.rotated(up, deg_to_rad(ydeg))).rotated(right, deg_to_rad(pdeg)).normalized()
+			if space != null:
+				var q := PhysicsRayQueryParameters3D.create(eye, eye + d * 18.0)
+				q.hit_from_inside = true
+				q.hit_back_faces = true
+				var res := space.intersect_ray(q)
+				if not res.is_empty():
+					min_d = minf(min_d, eye.distance_to(res.position))
+			for ts in tree_spheres:
+				var tc_v: Vector3 = ts.c - eye
+				var prj := tc_v.dot(d)
+				var tr := float(ts.r)
+				if prj > -tr and (prj - tr) < min_d:
+					if (tc_v - d * prj).length() < tr + 0.55:
+						min_d = minf(min_d, maxf(0.0, prj - tr))
+	return min_d
 
 func _pick_lookback_cam(wps: Array) -> Dictionary:
 	var max_ty := 0.0
@@ -1466,7 +1745,7 @@ func _pick_lookback_cam(wps: Array) -> Dictionary:
 	var b_cent := Vector3.ZERO
 	var b_cnt := 0
 	for b in L.buildings:
-		if float(b.base) <= max_ty * 0.68 + 2.0:
+		if float(b.base) <= max_ty * 0.72 + 2.0:
 			b_cent += Vector3(b.c[0], float(b.base) + float(b.h), b.c[1])
 			b_cnt += 1
 	if b_cnt > 0:
@@ -1474,19 +1753,24 @@ func _pick_lookback_cam(wps: Array) -> Dictionary:
 	elif wps.size() > 0:
 		b_cent = Vector3(wps[0].x, float(wps[0].y), wps[0].z)
 
+	var water_focus := b_cent
+	var waters: Array = L.get("water", [])
+	if not waters.is_empty() and wps.size() > 0:
+		water_focus = Vector3(wps[0].x, float(waters[0].get("level_m", -1.0)), wps[0].z)
+
 	var cand_eyes: Array = []
-	# 1. Upper walk waypoints + plaza offsets
-	var lb_start := clampi(int(wps.size() * 0.96), 1, wps.size() - 1)
+	# 1. Upper walk waypoints + forward/lateral plaza offsets
+	var lb_start := clampi(int(wps.size() * 0.98), 1, wps.size() - 1)
 	var lb_end := clampi(int(wps.size() * 0.55), 1, lb_start)
 	for idx in range(lb_start, lb_end - 1, -1):
 		var wp: Dictionary = wps[idx]
 		var to_b := Vector2(b_cent.x - wp.x, b_cent.z - wp.z).normalized()
 		var lat := Vector2(-to_b.y, to_b.x)
-		for f_off in [0.0, 2.2, 4.2]:
-			for l_off in [0.0, -2.2, 2.2]:
-				cand_eyes.append(Vector3(wp.x + to_b.x * f_off + lat.x * l_off, float(wp.y) + 2.0, wp.z + to_b.y * f_off + lat.y * l_off))
+		for f_off in [0.0, 2.0, 4.0, 6.0]:
+			for l_off in [0.0, -2.4, 2.4]:
+				cand_eyes.append(Vector3(wp.x + to_b.x * f_off + lat.x * l_off, float(wp.y) + 1.95, wp.z + to_b.y * f_off + lat.y * l_off))
 
-	# 2. High terrace southern/front rim viewpoints overlooking lower roofs
+	# 2. High terrace downhill outer rim safe standing points (inset 0.9m..2.0m from front edge)
 	for t in L.terraces:
 		var ty := float(t.y)
 		if ty < max_ty * 0.55 - 0.5:
@@ -1504,55 +1788,51 @@ func _pick_lookback_cam(wps: Array) -> Dictionary:
 			var mid := (a + b) * 0.5
 			if not Geometry2D.is_point_in_polygon(mid + in_n * 0.5, poly):
 				in_n = -in_n
-			# Rim facing toward lower town
-			if (-in_n).dot(Vector2(b_cent.x - mid.x, b_cent.z - mid.y).normalized()) > 0.25:
-				for frac in [0.25, 0.5, 0.75]:
-					var rp := a.lerp(b, frac) + in_n * 1.8
-					cand_eyes.append(Vector3(rp.x, ty + 1.95, rp.y))
+			if (-in_n).dot(Vector2(b_cent.x - mid.x, b_cent.z - mid.y).normalized()) > 0.15:
+				for frac in [0.18, 0.38, 0.58, 0.78]:
+					for inset in [0.95, 1.85]:
+						var rp := a.lerp(b, frac) + in_n * float(inset)
+						cand_eyes.append(Vector3(rp.x, ty + 1.92, rp.y))
 
 	var best_lb := {"eye": Vector3.ZERO, "tgt": Vector3.FORWARD, "score": -999.0, "blocked": 1.0, "roofs": 0}
-	var space := get_world_3d().direct_space_state
-	for e2_v in cand_eyes:
-		var e2: Vector3 = e2_v
-		if not _has_solid_floor(e2):
-			continue
-		var wall_d := _min_wall_dist(e2)
-		if wall_d < 2.2:
-			continue
-		var base_flat := Vector2(b_cent.x - e2.x, b_cent.z - e2.z)
-		if base_flat.length() < 8.0:
-			continue
-		var base_yaw := atan2(base_flat.y, base_flat.x)
-		for y_off_deg in [0.0, -15.0, 15.0, -28.0, 28.0]:
-			var yaw_c := base_yaw + deg_to_rad(float(y_off_deg))
-			var h_dir := Vector2(cos(yaw_c), sin(yaw_c))
-			for p_deg in [-14.0, -16.5, -19.0]:
-				var tgt: Vector3 = e2 + Vector3(h_dir.x * 40.0, tan(deg_to_rad(float(p_deg))) * 40.0, h_dir.y * 40.0)
-				var blk := _ray_fan_blocked(e2, tgt)
-				if blk > 0.08:
-					continue
-				# Reject if near-center ray hits bare ground or immediate roof within 17 m
-				var center_dir: Vector3 = (tgt - e2).normalized()
-				var c_q := PhysicsRayQueryParameters3D.create(e2, e2 + center_dir * 17.5)
-				c_q.hit_from_inside = true
-				c_q.hit_back_faces = true
-				if space != null and not space.intersect_ray(c_q).is_empty():
-					continue
-				# Also ensure no tree sphere sits within 6.5 m in front 80-deg cone
-				var near_tree := false
-				for ts in tree_spheres:
-					var tc_v: Vector3 = ts.c - e2
-					var prj := tc_v.dot(center_dir)
-					var tr := float(ts.r)
-					if prj > -tr and (prj - tr) < 6.5 and (tc_v - center_dir * prj).length() < tr + 1.2:
-						near_tree = true
-						break
-				if near_tree:
-					continue
-				var roofs := _count_downhill_roof_hits(e2, tgt)
-				var score: float = float(roofs) * 2.2 + e2.y * 0.12 + minf(wall_d, 5.0) * 0.25 - blk * 15.0
-				if score > best_lb.score:
-					best_lb = {"eye": e2, "tgt": tgt, "score": score, "blocked": blk, "roofs": roofs}
+	for req_clear_m in [10.2, 7.5]:
+		for e2_v in cand_eyes:
+			var e2: Vector3 = e2_v
+			if not _has_solid_floor(e2):
+				continue
+			var wall_d := _min_wall_dist(e2)
+			if wall_d < 2.2:
+				continue
+			var base_flat := Vector2(b_cent.x - e2.x, b_cent.z - e2.z)
+			if base_flat.length() < 8.0:
+				continue
+			var base_yaws := [atan2(base_flat.y, base_flat.x)]
+			if not waters.is_empty():
+				var wf := Vector2(water_focus.x - e2.x, water_focus.z - e2.z)
+				if wf.length() > 8.0:
+					base_yaws.append(atan2(wf.y, wf.x))
+			var p_degs := [-9.5, -12.5, -15.5] if max_ty < 8.0 else [-13.5, -16.0, -18.5]
+			for byaw in base_yaws:
+				for y_off_deg in [0.0, -14.0, 14.0, -28.0, 28.0]:
+					var yaw_c := float(byaw) + deg_to_rad(float(y_off_deg))
+					var h_dir := Vector2(cos(yaw_c), sin(yaw_c))
+					for p_deg in p_degs:
+						var tgt: Vector3 = e2 + Vector3(h_dir.x * 40.0, tan(deg_to_rad(float(p_deg))) * 40.0, h_dir.y * 40.0)
+						var blk := _ray_fan_blocked(e2, tgt)
+						if blk > 0.06:
+							continue
+						# Enforce > 10.0m clear cone across center ±18° fan so no roof back or trunk blocks view
+						var min_c_d := _center_cone_min_dist(e2, tgt)
+						if min_c_d < float(req_clear_m):
+							continue
+						var vista := _count_downhill_vista(e2, tgt)
+						var roofs: int = vista.roofs
+						var w_hits: int = vista.water_hits
+						var score: float = float(roofs) * 2.4 + float(w_hits) * 3.2 + minf(min_c_d, 28.0) * 0.25 + e2.y * 0.14 + minf(wall_d, 5.0) * 0.25 - blk * 15.0
+						if score > best_lb.score:
+							best_lb = {"eye": e2, "tgt": tgt, "score": score, "blocked": blk, "roofs": roofs}
+		if best_lb.eye != Vector3.ZERO:
+			break
 
 	if best_lb.eye == Vector3.ZERO and wps.size() > 2:
 		var top_wp: Dictionary = wps[wps.size() - 1]
@@ -1586,9 +1866,9 @@ func _capture() -> void:
 		var ren_img := Image.new()
 		if ren_img.load(p_shot) == OK:
 			med_ren = _median_luma(ren_img)
-			if absf(med_ren - med_ref) > 0.08:
+			if absf(med_ren - med_ref) > 0.06:
 				var cur_exp := world_env.environment.tonemap_exposure
-				world_env.environment.tonemap_exposure = clampf(cur_exp * pow(med_ref / maxf(med_ren, 0.05), 0.65), 0.68, 1.06)
+				world_env.environment.tonemap_exposure = clampf(cur_exp * pow(med_ref / maxf(med_ren, 0.05), 0.72), 0.78, 1.12)
 				await _frames(6)
 				await _shot(p_shot)
 				if ren_img.load(p_shot) == OK:
@@ -1599,13 +1879,16 @@ func _capture() -> void:
 	var wps: Array = L.walk.get("waypoints", [])
 	player.set_physics_process(false)
 	var shot_reports := []
-	var stops := [0.08, 0.34, 0.60, 0.80]
+	var stops := [0.08, 0.30, 0.56, 0.94]
+	var next_min_idx := 0
 	cam.projection = Camera3D.PROJECTION_PERSPECTIVE
 	cam.fov = 62.0
 	for k in stops.size():
 		if wps.size() < 3: break
-		var base_idx := clampi(int(stops[k] * (wps.size() - 1)), 0, wps.size() - 2)
-		var pick := _pick_clear_walk_cam(wps, base_idx, 3, 6.0)
+		var is_last := (k == stops.size() - 1)
+		var base_idx := clampi(int(stops[k] * (wps.size() - 1)), 0, (wps.size() - 1) if is_last else (wps.size() - 2))
+		var pick := _pick_clear_walk_cam(wps, base_idx, 3, 6.0, next_min_idx, is_last)
+		next_min_idx = int(pick.idx) + maxi(2, wps.size() / 10)
 		cam.global_position = pick.eye
 		cam.look_at(pick.tgt, Vector3.UP)
 		cam.make_current()

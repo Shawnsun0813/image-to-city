@@ -7,6 +7,15 @@ description: Teach reading, building, and reviewing agents to analyze city paint
 
 Follow these rules in order before writing coordinates or judging screenshots. Use **ASD-STE100** clarity: one spatial rule per item, active voice, concrete thresholds.
 
+## 0. Painting Element Visual Inventory (`看画识形` — Mandatory Before Any Book Template)
+Inspect `<city>/painting.*` directly and record a quantitative visual inventory in `reading.md` **before** choosing any regional typology or `building_rules`:
+1. **Roof-to-Wall Height Ratio (`H_roof : H_wall`) & Roof Pitch**: Measure pixel heights of visible walls vs. roofs on 3–5 representative buildings. Distinguish steep thatched/gabled roofs (`H_roof : H_wall = 1.4–2.0`, `pitch = 45°–55°`, 1-story low eaves `2.5–3.2 m`) from Mediterranean/canal masonry houses (`H_roof : H_wall = 0.25–0.45`, `pitch = 20°–30°`, 2–4 stories `6–11 m`). Never paste a generic 2-story boxy template onto a 1-story steep-roof village.
+2. **Gable & Ridge Orientation Angle (`yaw` & Echelon Overlap)**: Read which face of the row faces the painter:
+   - Parallel eave wall (`平入` facing viewer) vs. diagonal echelon (`雁行` where triangular gables `妻面` face front-left and broad roof slopes face front-right, stepping back along an oblique street). Match `streets` angle and `ridge_along_w` / `yaw` so the rendered roof planes and gable triangles face the exact direction painted.
+3. **Foreground Ground-to-Water / Void Split**: Measure the exact pixel boundary between water, bridge, road, and land in the lower third of the frame. Never fill a water foreground with an oversized land terrace polygon.
+4. **Tree Trunk-to-Crown Ratio & Silhouette**: Distinguish ground-hugging columnar conifers (`cypress`), compact orchard spheres (`olive`), and tall bare-trunk branching trees (`tall_deciduous` / `pine`, trunk `40%–55%` of total height).
+5. **Background Ridge Slope & Aspect Ratio**: Measure horizontal width vs. vertical rise of background hills in pixels; distinguish broad gentle foothills (`rise : span < 1 : 5`) from steep crags instead of placing high-amplitude parabolic cones.
+
 ## 1. Analytical Diagramming Before 3D (Paul Laseau & Mark Garcia)
 Draw 5 separate 2D layers directly on the painting (`diagram` in `spec.json` → `diagram_on_painting.png`) before estimating `[u, v]` coordinates:
 1. **Contours & Datum (`contours[]`)**: Trace `terrace_edge` (retaining wall lips), `water_edge` (shorelines), `ridge` (background crests), and `foreground` ground limits.

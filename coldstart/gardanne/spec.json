@@ -1,492 +1,528 @@
 {
- "schema": "coldstart-spec-1",
- "painting": {
-  "file": "painting.jpg",
-  "size_px": [614, 768],
-  "title": "Paul Cézanne, The Village of Gardanne (1885–86)",
-  "reading_summary": "立意：普罗旺斯山城沿紧凑陡峭的弧形等高线山坡（128×145 m）层叠攀升，窄开间暖赭石墙红陶瓦民居顺街道切线山墙相接，形成四层相压的立面屋群，山顶四柱开敞钟室教堂统领天际线。剖面：果园坡脚(T0, 0m)→下城挡土石坎(T1, +4.5m)→丝柏中台(T2, +9.5m)→上城横街与东侧拱门大宅(T3, +16.0m)→西上台草坡(T5, +21.5m)→山顶教堂台地(T4, +23.5m，钟室尖顶 +54.0m)。序列：果园浓荫仰望→穿丝柏林石阶框景→顺等高线石巷折转→偏心入山顶前广场仰视钟塔→南缘俯瞰层叠红瓦与远谷。"
- },
- "site": {
-  "extent_m": [128, 145],
-  "scale_evidence": "教堂西山墙檐高 14.8 m、脊高 18.0 m，东侧钟塔与四柱开敞钟室总高 30.5 m（px y=62..260）；东侧大宅两层檐高 8.5 m、拱门高 2.8 m；6 级紧凑台地进深 15–22 m、级差 4.5–7.5 m，总场地 128×145 m。"
- },
- "diagram": {
-  "contours": [
-   {"id": "C_T0", "terrace": "T0", "kind": "foreground", "points_px": [[35, 732], [220, 722], [410, 725], [580, 734]], "label": "T0 果园坡脚前缘", "provenance": "原画可见"},
-   {"id": "C_T1", "terrace": "T1", "kind": "terrace_edge", "points_px": [[25, 608], [185, 598], [380, 606], [565, 618]], "label": "T1 下城挡土墙前缘", "provenance": "根据原画推断"},
-   {"id": "C_T2", "terrace": "T2", "kind": "terrace_edge", "points_px": [[20, 428], [165, 412], [315, 404], [460, 408], [555, 418]], "label": "T2 弧形中台丝柏脚线", "provenance": "根据原画推断"},
-   {"id": "C_T3", "terrace": "T3", "kind": "terrace_edge", "points_px": [[18, 332], [175, 320], [320, 314], [460, 308], [595, 312]], "label": "T3 上城主街基准线", "provenance": "根据原画推断"},
-   {"id": "C_T4", "terrace": "T4", "kind": "terrace_edge", "points_px": [[222, 268], [310, 260], [398, 258]], "label": "T4 教堂基座台地", "provenance": "原画可见"},
-   {"id": "C_T5", "terrace": "T5", "kind": "terrace_edge", "points_px": [[50, 266], [140, 272], [218, 282]], "label": "T5 西上台草坡前缘", "provenance": "原画可见"},
-   {"id": "C_NW_RIDGE", "ridge": "nw_green_hill", "kind": "ridge", "points_px": [[10, 126], [145, 92], [285, 130]], "label": "西北深松绿冠岩丘", "provenance": "原画可见"},
-   {"id": "C_NE_RIDGE", "ridge": "ne_blue_ridge", "kind": "ridge", "points_px": [[400, 146], [515, 124], [610, 118]], "label": "东北蓝紫远山脊", "provenance": "原画可见"}
-  ],
-  "sightlines": [
-   {"id": "SL_MAIN", "from_px": [307, 745], "to_px": [373, 65], "label": "坡脚至钟楼三维视线包络"},
-   {"id": "SL_ALLEY", "from_px": [315, 480], "to_px": [365, 165], "label": "丝柏林间石阶仰望轴"}
-  ],
-  "fabric_zones": [
-   {"id": "FZ_LEFT_SLOPE", "kind": "buildings", "polygon_px": [[15, 305], [345, 315], [345, 585], [15, 595]], "ridge_dir_deg": 10, "label": "左中坡密集叠瓦屋群"},
-   {"id": "FZ_UPPER_WEST", "kind": "buildings", "polygon_px": [[42, 198], [185, 206], [185, 265], [42, 256]], "ridge_dir_deg": 8, "label": "左上草坡房组"},
-   {"id": "FZ_EAST_GROUP", "kind": "buildings", "polygon_px": [[385, 198], [605, 198], [605, 375], [385, 375]], "ridge_dir_deg": -6, "label": "东侧大宅与中右屋群"},
-   {"id": "FZ_ORCHARD", "kind": "foliage", "polygon_px": [[12, 405], [465, 365], [410, 748], [12, 752]], "label": "前景橄榄浓荫与丝柏群"},
-   {"id": "FZ_RIGHT_VOID", "kind": "void", "polygon_px": [[420, 425], [608, 425], [608, 735], [420, 735]], "label": "右下浅亚麻土石留白花园"}
-  ],
-  "landmark_markers": [
-   {"id": "church", "base_px": [305, 262], "top_px": [373, 62], "label": "山顶教堂+四柱钟室"},
-   {"id": "east_house", "base_px": [450, 304], "top_px": [450, 228], "label": "东侧拱门烟囱大宅"},
-   {"id": "front_house", "base_px": [105, 675], "top_px": [105, 625], "label": "左下前景红瓦房"}
-  ]
- },
- "terraces": [
-  {
-   "id": "T0",
-   "label": "坡脚果园与浅土石坡（0.0m）",
-   "polygon_uv": [[0.10, 0.815], [0.32, 0.805], [0.50, 0.802], [0.68, 0.810], [0.90, 0.822], [0.90, 0.925], [0.68, 0.920], [0.50, 0.918], [0.32, 0.920], [0.10, 0.925]],
-   "level": {"of": "ground", "rise_m": 0.0},
-   "edge": "slope",
-   "provenance": "原画可见",
-   "evidence": [{"px": [310, 728], "note": "前景果园与橄榄林坡脚基准"}]
+  "schema": "coldstart-spec-1",
+  "painting": {
+    "file": "painting.jpg",
+    "size_px": [614, 768],
+    "title": "Paul Cézanne, The Village of Gardanne (1885–86)",
+    "reading_summary": "立意：普罗旺斯山城沿不规则折曲的弧形等高线山脊（128×145 m）层叠攀升，窄开间粉质石灰赭黄墙、柔和灰赤陶瓦民居带随坡偏转与进深错动叠压成块，右下半幅保留塞尚原画标志性的亚麻米灰混灰绿果园自然斜坡留白与疏朗橄榄树，东侧拱门配高耸圆柱烟囱塔的大宅构成次地标，山顶微偏受光的厚重双坡西山墙、南侧廊竖向扶壁与四柱开敞钟室教堂统领天际线，东北极远处横亘辽阔淡灰紫蓝远山。剖面：果园与留白草石斜坡(T0, 0m)→下城西侧不规则缓坡(T1, +4.5m)→中坡丝柏折曲台地(T2, +9.5m)→上城横街与东侧圆烟囱大宅(T3, +16.0m)→左上草坡房组(T5, +21.5m)→山顶教堂与东南观景前广场(T4, +24.0m)。序列：左下果园浓荫仰望→穿中左丝柏缝隙窄石阶框景→顺错动石巷拾级而上→抵教堂东南开敞前广场斜向仰视中殿+南扶壁+四柱钟室→立于南缘无遮挡俯瞰四层灰赤陶屋浪、果园绿冠与南谷远丘。"
   },
-  {
-   "id": "T1",
-   "label": "下城：弧形石砌台地（+4.5m）",
-   "polygon_uv": [[0.10, 0.69], [0.30, 0.67], [0.50, 0.665], [0.70, 0.675], [0.89, 0.70], [0.90, 0.822], [0.68, 0.810], [0.50, 0.802], [0.32, 0.805], [0.10, 0.815]],
-   "level": {"of": "T0", "rise_m": 4.5},
-   "edge": "retaining_wall",
-   "provenance": "根据原画推断",
-   "evidence": [{"px": [185, 605], "note": "下城石砌挡土墙与前排民居台地"}]
+  "site": {
+    "extent_m": [128, 145],
+    "scale_evidence": "教堂厚重双坡西山墙檐高 14.6 m、脊高 18.2 m，东侧钟塔与四柱开敞钟室总高 30.8 m（px y=62..262）；东侧大宅两层檐高 8.6 m、拱门高 2.7 m、圆柱烟囱塔高 5.2 m；不规则折曲台地级差 4.5–8.0 m，总场地 128×145 m。"
   },
-  {
-   "id": "T2",
-   "label": "中台：黄赭联排与丝柏台地（+9.5m）",
-   "polygon_uv": [[0.09, 0.54], [0.30, 0.515], [0.50, 0.51], [0.70, 0.525], [0.90, 0.55], [0.89, 0.70], [0.70, 0.675], [0.50, 0.665], [0.30, 0.67], [0.10, 0.69]],
-   "level": {"of": "T1", "rise_m": 5.0},
-   "edge": "retaining_wall",
-   "provenance": "根据原画推断",
-   "evidence": [{"px": [195, 412], "note": "中台黄墙两窗房与丝柏带基部"}]
+  "diagram": {
+    "contours": [
+      {"id": "C_T0", "terrace": "T0", "kind": "foreground", "points_px": [[35, 732], [220, 722], [410, 725], [580, 734]], "label": "T0 果园与右下亚麻草石斜坡基准", "provenance": "原画可见"},
+      {"id": "C_T1", "terrace": "T1", "kind": "terrace_edge", "points_px": [[25, 608], [165, 596], [315, 606]], "label": "T1 左下城不规则缓坡前缘", "provenance": "根据原画推断"},
+      {"id": "C_T2", "terrace": "T2", "kind": "terrace_edge", "points_px": [[20, 428], [165, 412], [315, 404], [415, 412]], "label": "T2 中坡丝柏折曲台地脚线", "provenance": "根据原画推断"},
+      {"id": "C_T3", "terrace": "T3", "kind": "terrace_edge", "points_px": [[18, 332], [175, 320], [320, 314], [460, 308], [595, 316]], "label": "T3 上城不规则等高线基准", "provenance": "根据原画推断"},
+      {"id": "C_T4", "terrace": "T4", "kind": "terrace_edge", "points_px": [[222, 268], [310, 260], [398, 258]], "label": "T4 山顶教堂基座与东南前广场", "provenance": "原画可见"},
+      {"id": "C_T5", "terrace": "T5", "kind": "terrace_edge", "points_px": [[50, 266], [140, 272], [218, 282]], "label": "T5 西上台草坡前缘", "provenance": "原画可见"},
+      {"id": "C_NW_RIDGE", "ridge": "nw_green_hill", "kind": "ridge", "points_px": [[10, 126], [145, 96], [285, 132]], "label": "西北松绿山脊", "provenance": "原画可见"},
+      {"id": "C_NE_RIDGE", "ridge": "ne_blue_ridge", "kind": "ridge", "points_px": [[400, 146], [515, 124], [610, 118]], "label": "东北极远辽阔淡灰紫蓝山脉", "provenance": "原画可见"}
+    ],
+    "sightlines": [
+      {"id": "SL_MAIN", "from_px": [307, 745], "to_px": [373, 65], "label": "果园坡脚至四柱钟室三维视线包络"},
+      {"id": "SL_ALLEY", "from_px": [255, 515], "to_px": [365, 165], "label": "丝柏林缝隙窄石阶仰望轴"}
+    ],
+    "fabric_zones": [
+      {"id": "FZ_LEFT_SLOPE", "kind": "buildings", "polygon_px": [[15, 305], [345, 315], [345, 585], [15, 595]], "ridge_dir_deg": 10, "label": "左中坡窄开间错动叠瓦屋群"},
+      {"id": "FZ_UPPER_WEST", "kind": "buildings", "polygon_px": [[42, 198], [185, 206], [185, 265], [42, 256]], "ridge_dir_deg": 8, "label": "左上草坡房组"},
+      {"id": "FZ_EAST_GROUP", "kind": "buildings", "polygon_px": [[385, 198], [605, 198], [605, 375], [385, 375]], "ridge_dir_deg": -8, "label": "东侧圆烟囱大宅与错动屋群"},
+      {"id": "FZ_ORCHARD", "kind": "foliage", "polygon_px": [[12, 405], [445, 375], [385, 748], [12, 752]], "label": "前景粉绿橄榄簇冠与灰橄榄丝柏群"},
+      {"id": "FZ_RIGHT_VOID", "kind": "void", "polygon_px": [[400, 415], [608, 415], [608, 745], [400, 745]], "label": "右下亚麻米灰自然果园斜坡留白"}
+    ],
+    "landmark_markers": [
+      {"id": "church", "base_px": [305, 262], "top_px": [373, 62], "label": "山顶双坡西山墙+南扶壁+四柱钟室教堂"},
+      {"id": "east_house", "base_px": [450, 304], "top_px": [450, 226], "label": "东侧拱门与高圆烟囱塔大宅"},
+      {"id": "front_house", "base_px": [105, 675], "top_px": [105, 625], "label": "左下前景灰赤陶瓦民居"}
+    ]
   },
-  {
-   "id": "T3",
-   "label": "上城：主街与东侧大宅台地（+16.0m）",
-   "polygon_uv": [[0.08, 0.39], [0.35, 0.365], [0.50, 0.365], [0.62, 0.355], [0.63, 0.18], [0.91, 0.20], [0.90, 0.55], [0.70, 0.525], [0.50, 0.51], [0.30, 0.515], [0.09, 0.54]],
-   "level": {"of": "T2", "rise_m": 6.5},
-   "edge": "retaining_wall",
-   "provenance": "根据原画推断",
-   "evidence": [{"px": [150, 322], "note": "左坡长排红瓦屋脊"}, {"px": [450, 304], "note": "东侧拱门大宅基部"}]
-  },
-  {
-   "id": "T5",
-   "label": "西上台：左上草坡房组（+21.5m）",
-   "polygon_uv": [[0.08, 0.19], [0.22, 0.17], [0.36, 0.18], [0.35, 0.365], [0.21, 0.38], [0.08, 0.39]],
-   "level": {"of": "T3", "rise_m": 5.5},
-   "edge": "slope",
-   "provenance": "原画可见",
-   "evidence": [{"px": [110, 225], "note": "左上草坡民居组团"}]
-  },
-  {
-   "id": "T4",
-   "label": "山顶卫城：教堂与偏心广场（+23.5m）",
-   "polygon_uv": [[0.36, 0.15], [0.50, 0.13], [0.63, 0.16], [0.62, 0.355], [0.50, 0.365], [0.35, 0.365]],
-   "level": {"of": "T3", "rise_m": 7.5},
-   "edge": "retaining_wall",
-   "provenance": "原画可见",
-   "evidence": [{"px": [235, 262], "note": "教堂西山墙基座"}, {"px": [373, 62], "note": "钟室顶尖"}]
-  }
- ],
- "ridges": [
-  {
-   "id": "nw_green_hill",
-   "points_uv": [[-0.12, 0.02], [0.14, -0.06], [0.31, -0.05], [0.47, 0.03]],
-   "peak_y_m": 64.5,
-   "width_m": 46.0,
-   "end_ratio": 0.66,
-   "color": "#9ca270",
-   "crest_color": "#4e6242",
-   "provenance": "原画可见"
-  },
-  {
-   "id": "ne_valley_fold",
-   "points_uv": [[0.58, 0.08], [0.76, 0.06], [1.04, 0.10]],
-   "peak_y_m": 25.5,
-   "width_m": 30.0,
-   "end_ratio": 0.38,
-   "color": "#9da579",
-   "provenance": "原画可见"
-  },
-  {
-   "id": "ne_blue_ridge",
-   "points_uv": [[0.62, -0.35], [0.92, -0.44], [1.34, -0.38]],
-   "peak_y_m": 72.5,
-   "width_m": 54.0,
-   "end_ratio": 0.76,
-   "color": "#919ac0",
-   "crest_color": "#7b85af",
-   "provenance": "原画可见"
-  }
- ],
- "no_build_zones": [
-  {
-   "id": "NB_church_sightline",
-   "kind": "sightline_cone",
-   "polygon_uv": [[0.36, 0.34], [0.63, 0.34], [0.66, 0.94], [0.34, 0.94]],
-   "to_landmark": "church",
-   "visible_top_ratio": 0.68,
-   "margin_m": 2.4,
-   "note": "三维剖面视锥：允许中轴下坡生长浓密橄榄林、丝柏与顺坡民居，仅限制屋脊/树顶低于视线包络"
-  },
-  {
-   "id": "NB_church_plaza",
-   "kind": "plaza",
-   "polygon_uv": [[0.39, 0.295], [0.58, 0.295], [0.58, 0.365], [0.39, 0.365]],
-   "note": "教堂南缘偏心观景前广场（Sitte 斜向仰视节点与回望观景台）"
-  },
-  {
-   "id": "NB_right_garden",
-   "kind": "garden",
-   "polygon_uv": [[0.53, 0.62], [0.92, 0.62], [0.92, 0.94], [0.51, 0.94]],
-   "note": "右下浅亚麻土石留白果园坡地（对应原画右下未涂满亚麻画布与铅笔树枝）"
-  }
- ],
- "streets": [
-  {"id": "S1", "kind": "street", "points_uv": [[0.50, 0.895], [0.35, 0.895]], "width_m": 2.8, "provenance": "根据原画推断", "evidence": [{"px": [260, 730], "note": "坡脚果园浓荫下石径"}]},
-  {"id": "S2", "kind": "stair", "points_uv": [[0.35, 0.895], [0.35, 0.74]], "width_m": 2.4, "provenance": "新增设计", "evidence": [{"px": [210, 620], "note": "果园隐于橄榄树下登 T1 的直跑石阶"}]},
-  {"id": "S3", "kind": "lane", "points_uv": [[0.50, 0.74], [0.35, 0.74], [0.12, 0.75]], "width_m": 2.4, "provenance": "根据原画推断", "evidence": [{"px": [180, 540], "note": "T1 下城顺等高线街巷"}]},
-  {"id": "S4", "kind": "stair", "points_uv": [[0.50, 0.74], [0.50, 0.59]], "width_m": 2.5, "provenance": "根据原画推断", "evidence": [{"px": [315, 455], "note": "穿丝柏林中轴仰望钟楼的直跑石阶"}]},
-  {"id": "S5", "kind": "lane", "points_uv": [[0.50, 0.59], [0.34, 0.585], [0.11, 0.60]], "width_m": 2.4, "provenance": "根据原画推断", "evidence": [{"px": [175, 415], "note": "T2 中台顺等高线石巷"}]},
-  {"id": "S5b", "kind": "lane", "points_uv": [[0.50, 0.59], [0.66, 0.58]], "width_m": 2.2, "provenance": "根据原画推断", "evidence": [{"px": [430, 410], "note": "T2 中右丝柏后巷"}]},
-  {"id": "S6", "kind": "stair", "points_uv": [[0.34, 0.585], [0.34, 0.44]], "width_m": 2.5, "provenance": "根据原画推断", "evidence": [{"px": [205, 355], "note": "中台至上城直跑石阶"}]},
-  {"id": "S7", "kind": "street", "points_uv": [[0.10, 0.45], [0.34, 0.44], [0.58, 0.425]], "width_m": 2.6, "provenance": "根据原画推断", "evidence": [{"px": [210, 315], "note": "T3 上城连续横街"}]},
-  {"id": "S7b", "kind": "lane", "points_uv": [[0.58, 0.425], [0.76, 0.425], [0.83, 0.27], [0.67, 0.26]], "width_m": 2.4, "provenance": "根据原画推断", "evidence": [{"px": [485, 305], "note": "东侧大宅环巷"}]},
-  {"id": "S8", "kind": "stair", "points_uv": [[0.58, 0.425], [0.55, 0.32]], "width_m": 2.7, "provenance": "根据原画推断", "evidence": [{"px": [388, 258], "note": "钟塔东南角登顶偏心直跑石阶"}]},
-  {"id": "S9", "kind": "street", "points_uv": [[0.55, 0.32], [0.49, 0.315], [0.41, 0.32]], "width_m": 3.8, "provenance": "原画可见", "evidence": [{"px": [305, 266], "note": "教堂南缘观景前广场"}]},
-  {"id": "S10", "kind": "stair", "points_uv": [[0.34, 0.44], [0.24, 0.29]], "width_m": 2.4, "provenance": "根据原画推断", "evidence": [{"px": [155, 272], "note": "西上台草坡直跑石阶"}]},
-  {"id": "S11a", "kind": "lane", "points_uv": [[0.11, 0.285], [0.24, 0.29]], "width_m": 2.2, "provenance": "新增设计", "evidence": [{"px": [95, 245], "note": "西上台西段横巷"}]},
-  {"id": "S11", "kind": "lane", "points_uv": [[0.24, 0.29], [0.31, 0.295]], "width_m": 2.2, "provenance": "新增设计", "evidence": [{"px": [150, 250], "note": "西上台中段横巷"}]},
-  {"id": "S11b", "kind": "stair", "points_uv": [[0.31, 0.295], [0.41, 0.32]], "width_m": 2.4, "provenance": "新增设计", "evidence": [{"px": [218, 268], "note": "西上台登教堂前广场石阶"}]}
- ],
- "building_rules": [
-  {
-   "id": "R1", "rule": "row", "along": "S3", "side": "right",
-   "setback_m": 0.15, "gap_m": [0.0, 0.15], "gap_prob": 0.0,
-   "bay_m": [4.4, 5.6], "depth_m": [5.4, 6.6], "storeys": [2, 2], "storey_h_m": 2.75,
-   "roof": "gable", "roof_pitch_deg": 26, "ridge": "parallel",
-   "wall_colors": ["#d4bc84", "#cab076", "#c09e68", "#dcc794"],
-   "roof_colors": ["#bf683e", "#b46039", "#c87346"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [135, 495], "note": "T1 下城顺等高线紧密相连的赭石红瓦联排"}]
-  },
-  {
-   "id": "R1b", "rule": "row", "along": "S3", "side": "left",
-   "setback_m": 0.15, "gap_m": [0.0, 0.20], "gap_prob": 0.12,
-   "bay_m": [4.4, 5.6], "depth_m": [5.0, 6.2], "storeys": [1, 2], "storey_h_m": 2.6,
-   "roof": "gable", "roof_pitch_deg": 25, "ridge": "parallel",
-   "wall_colors": ["#ceb47c", "#c3a36c", "#ba9460"],
-   "roof_colors": ["#ba643b", "#ad5c36"],
-   "provenance": "根据原画推断",
-   "evidence": [{"px": [95, 545], "note": "T1 前缘低矮顺坡红瓦屋群（不遮挡后排）"}]
-  },
-  {
-   "id": "R2", "rule": "row", "along": "S5", "side": "both",
-   "setback_m": 0.15, "gap_m": [0.0, 0.15], "gap_prob": 0.0,
-   "bay_m": [4.6, 6.0], "depth_m": [5.6, 6.8], "storeys": [2, 3], "storey_h_m": 2.9,
-   "roof": "gable", "roof_pitch_deg": 26, "ridge": "parallel",
-   "wall_colors": ["#d6be86", "#cbb076", "#c09e66", "#ded09c"],
-   "roof_colors": ["#c0693f", "#b06039", "#c97447"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [195, 402], "note": "T2 中坡黄墙两窗房与连续叠瓦街墙"}]
-  },
-  {
-   "id": "R2b", "rule": "row", "along": "S5b", "side": "right",
-   "setback_m": 0.15, "gap_m": [0.0, 0.16], "gap_prob": 0.0,
-   "bay_m": [4.6, 5.8], "depth_m": [5.4, 6.6], "storeys": [2, 2], "storey_h_m": 2.85,
-   "roof": "gable", "roof_pitch_deg": 25, "ridge": "parallel",
-   "wall_colors": ["#d2b982", "#c7a972", "#dac490"],
-   "roof_colors": ["#be6a40", "#b1623b"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [425, 385], "note": "中右丝柏后方叠压红瓦民居"}]
-  },
-  {
-   "id": "R3", "rule": "row", "along": "S7", "side": "left",
-   "setback_m": 0.15, "gap_m": [0.0, 0.15], "gap_prob": 0.0,
-   "bay_m": [4.6, 6.0], "depth_m": [5.6, 6.8], "storeys": [2, 3], "storey_h_m": 2.9,
-   "roof": "gable", "roof_pitch_deg": 26, "ridge": "parallel",
-   "wall_colors": ["#d4ba82", "#c6a66c", "#ba9660", "#dcc592"],
-   "roof_colors": ["#bc673e", "#ae5e38", "#c57144"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [130, 312], "note": "T3 上城横贯左中坡的连续红瓦屋脊"}]
-  },
-  {
-   "id": "R3b", "rule": "row", "along": "S7", "side": "right",
-   "setback_m": 0.15, "gap_m": [0.0, 0.16], "gap_prob": 0.0,
-   "bay_m": [4.6, 5.8], "depth_m": [5.2, 6.2], "storeys": [2, 2], "storey_h_m": 2.7,
-   "roof": "gable", "roof_pitch_deg": 25, "ridge": "parallel",
-   "wall_colors": ["#d6be86", "#cab076", "#dcc694"],
-   "roof_colors": ["#be683e", "#b06039"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [250, 295], "note": "教堂基座下方顺坡两层红瓦屋（不挡 T4 广场回望视线）"}]
-  },
-  {
-   "id": "R4", "rule": "row", "along": "S7b", "side": "both",
-   "setback_m": 0.15, "gap_m": [0.0, 0.18], "gap_prob": 0.0,
-   "bay_m": [4.8, 6.2], "depth_m": [5.6, 7.0], "storeys": [2, 3], "storey_h_m": 2.95,
-   "roof": "hip", "roof_pitch_deg": 24, "ridge": "parallel",
-   "wall_colors": ["#d0b67e", "#d8c08c", "#c2a56e"],
-   "roof_colors": ["#bd6b41", "#af633b"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [545, 255], "note": "东侧大宅周边暖黄瓦房组"}]
-  },
-  {
-   "id": "R5", "rule": "row", "along": "S11a", "side": "left",
-   "setback_m": 0.15, "gap_m": [0.0, 0.16], "gap_prob": 0.0,
-   "bay_m": [4.6, 6.0], "depth_m": [5.6, 6.8], "storeys": [2, 2], "storey_h_m": 2.85,
-   "roof": "gable", "roof_pitch_deg": 25, "ridge": "parallel",
-   "wall_colors": ["#d4ba82", "#c8aa72", "#dcc594"],
-   "roof_colors": ["#ba683f", "#ac6039"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [110, 222], "note": "T5 西上台顺坡联排民居"}]
-  },
-  {
-   "id": "R6", "rule": "cluster", "on_terrace": "T5",
-   "zone_uv": [[0.09, 0.18], [0.35, 0.18], [0.35, 0.27], [0.09, 0.27]],
-   "count": 5, "ridge_dir_deg": 6, "gap_m": [0.15, 0.4],
-   "bay_m": [4.8, 6.0], "depth_m": [5.4, 6.6], "storeys": [2, 2], "storey_h_m": 2.85,
-   "roof": "gable", "roof_pitch_deg": 25,
-   "wall_colors": ["#ceb37a", "#c2a068", "#d8c08a"],
-   "roof_colors": ["#bd673e", "#af5e38"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [105, 212], "note": "左上草坡后排民居组团"}]
-  },
-  {
-   "id": "R7", "rule": "cluster", "on_terrace": "T3",
-   "zone_uv": [[0.64, 0.19], [0.90, 0.19], [0.90, 0.53], [0.64, 0.53]],
-   "count": 6, "ridge_dir_deg": -6, "gap_m": [0.15, 0.4],
-   "bay_m": [5.0, 6.4], "depth_m": [5.6, 7.0], "storeys": [2, 3], "storey_h_m": 2.9,
-   "roof": "hip", "roof_pitch_deg": 24,
-   "wall_colors": ["#d0b67e", "#d8c28e", "#c2a670"],
-   "roof_colors": ["#bd6c41", "#af643c"],
-   "provenance": "原画可见",
-   "evidence": [{"px": [560, 290], "note": "东侧坡顶密集屋群"}]
-  }
- ],
- "landmarks": [
-  {
-   "id": "church",
-   "type": "church",
-   "at_uv": [0.495, 0.24],
-   "on": "T4",
-   "footprint_m": [27, 15],
-   "height_m": 14.5,
-   "rotation_deg": 0,
-   "roof": "gable",
-   "wall_color": "#d4ba7c",
-   "roof_color": "#be6c40",
-   "parts": [
+  "terraces": [
     {
-     "id": "nave", "shape": "gable", "size_m": [16.5, 10.6, 13.8],
-     "attach_to": null, "on_face": "center", "align": "flush_bottom",
-     "roof_pitch_deg": 28, "ridge_along_w": true,
-     "wall_color": "#d4ba7c", "roof_color": "#be6c40"
+      "id": "T0",
+      "label": "坡脚果园与右下亚麻草石自然斜坡（0.0m）",
+      "polygon_uv": [
+        [0.06, 0.805], [0.22, 0.785], [0.38, 0.808], [0.54, 0.765], [0.64, 0.565],
+        [0.82, 0.525], [0.95, 0.585], [0.94, 0.835], [0.84, 0.935], [0.62, 0.955],
+        [0.40, 0.925], [0.18, 0.945], [0.05, 0.895]
+      ],
+      "level": {"of": "ground", "rise_m": 0.0},
+      "edge": "slope",
+      "provenance": "原画可见",
+      "evidence": [{"px": [310, 728], "note": "前景果园与右下半幅无台阶自然亚麻草石斜坡基准"}]
     },
     {
-     "id": "west_facade", "shape": "gable", "size_m": [4.8, 11.4, 14.8],
-     "attach_to": "nave", "on_face": "west", "align": "flush_bottom",
-     "roof_pitch_deg": 28, "ridge_along_w": false,
-     "wall_color": "#dec488", "roof_color": "#b8673c"
+      "id": "T1",
+      "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）",
+      "polygon_uv": [
+        [0.07, 0.675], [0.21, 0.648], [0.36, 0.662], [0.49, 0.652], [0.56, 0.688],
+        [0.53, 0.772], [0.38, 0.808], [0.22, 0.785], [0.06, 0.805]
+      ],
+      "level": {"of": "T0", "rise_m": 4.5},
+      "edge": "slope",
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [185, 605], "note": "下城左中坡民居缓坡台地，右半部（u>0.56）完全退让给自然果园斜坡"}]
     },
     {
-     "id": "south_aisle", "shape": "mono", "size_m": [13.8, 4.8, 8.4],
-     "attach_to": "nave", "on_face": "south", "align": "flush_bottom",
-     "roof_pitch_deg": 26, "ridge_along_w": true, "buttresses": 3,
-     "wall_color": "#caae70", "roof_color": "#c47244"
+      "id": "T2",
+      "label": "中坡：丝柏林与错动民居折曲缓坡（+9.5m）",
+      "polygon_uv": [
+        [0.06, 0.535], [0.20, 0.502], [0.35, 0.515], [0.48, 0.498], [0.60, 0.522],
+        [0.64, 0.565], [0.56, 0.688], [0.49, 0.652], [0.36, 0.662], [0.21, 0.648], [0.07, 0.675]
+      ],
+      "level": {"of": "T1", "rise_m": 5.0},
+      "edge": "slope",
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [195, 412], "note": "中台丝柏与错动瓦房缓坡，右端自然收束入果园斜坡"}]
     },
     {
-     "id": "bell_tower_shaft", "shape": "box", "size_m": [5.6, 5.6, 21.5],
-     "attach_to": "nave", "on_face": "east", "align": "flush_bottom",
-     "offset_m": [0.0, 0.0, -0.6], "roof": "flat",
-     "wall_color": "#d0b678", "roof_color": "#a2673e"
+      "id": "T3",
+      "label": "上城：折曲横街、教堂西下草坡与东侧大宅台地（+16.0m）",
+      "polygon_uv": [
+        [0.05, 0.385], [0.20, 0.362], [0.33, 0.332], [0.48, 0.342], [0.61, 0.335],
+        [0.64, 0.175], [0.78, 0.158], [0.92, 0.225], [0.94, 0.415], [0.85, 0.535],
+        [0.72, 0.515], [0.60, 0.522], [0.48, 0.498], [0.35, 0.515], [0.20, 0.502], [0.06, 0.535]
+      ],
+      "level": {"of": "T2", "rise_m": 6.5},
+      "edge": "retaining_wall",
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [150, 322], "note": "左坡错动灰赤陶屋脊"}, {"px": [450, 304], "note": "东侧圆烟囱大宅基座"}]
     },
     {
-     "id": "bell_chamber", "shape": "open_belfry", "size_m": [5.2, 5.2, 5.8],
-     "attach_to": "bell_tower_shaft", "on_face": "top", "align": "flush_bottom",
-     "roof": "lantern", "wall_color": "#dcc286", "roof_color": "#786f64"
+      "id": "T5",
+      "label": "西上台：左上不规则草坡房组（+21.5m）",
+      "polygon_uv": [
+        [0.05, 0.205], [0.16, 0.155], [0.29, 0.168], [0.35, 0.215],
+        [0.33, 0.332], [0.20, 0.362], [0.05, 0.385]
+      ],
+      "level": {"of": "T3", "rise_m": 5.5},
+      "edge": "slope",
+      "provenance": "原画可见",
+      "evidence": [{"px": [110, 225], "note": "左上草坡民居组团与教堂西下留白斜坡"}]
+    },
+    {
+      "id": "T4",
+      "label": "山顶卫城：教堂与东南观景前广场（+24.0m）",
+      "polygon_uv": [
+        [0.35, 0.165], [0.48, 0.125], [0.61, 0.155], [0.635, 0.265],
+        [0.625, 0.348], [0.50, 0.345], [0.38, 0.335], [0.33, 0.265]
+      ],
+      "level": {"of": "T3", "rise_m": 8.0},
+      "edge": "retaining_wall",
+      "provenance": "原画可见",
+      "evidence": [{"px": [235, 262], "note": "教堂厚重双坡西山墙基座"}, {"px": [373, 62], "note": "四柱钟室顶尖"}]
     }
-   ],
-   "anchors": [
-    {"part": "bell_chamber.top", "px": [373, 62]},
-    {"part": "west_facade.base", "px": [235, 262]},
-    {"part": "west_facade.eave", "px": [235, 152]},
-    {"part": "nave.roof_ridge", "px": [305, 132]}
-   ],
-   "provenance": "原画可见",
-   "evidence": [
-    {"px": [373, 62], "note": "四柱开敞钟室与灯笼尖顶"},
-    {"px": [235, 152], "note": "窄高西山墙"},
-    {"px": [305, 205], "note": "南侧廊 26° 红陶坡顶与三道竖向扶壁窗洞"}
-   ]
-  },
-  {
-   "id": "east_house",
-   "type": "house",
-   "at_uv": [0.625, 0.37],
-   "on": "T3",
-   "footprint_m": [17, 9.5],
-   "height_m": 8.5,
-   "rotation_deg": 0,
-   "roof": "gable",
-   "wall_color": "#d1b77c",
-   "roof_color": "#ba6e41",
-   "parts": [
+  ],
+  "ridges": [
     {
-     "id": "main_body", "shape": "gable", "size_m": [10.8, 8.4, 8.4],
-     "attach_to": null, "on_face": "center", "align": "flush_bottom",
-     "roof_pitch_deg": 24, "ridge_along_w": true, "arch_door": true, "windows": 2,
-     "wall_color": "#d1b77c", "roof_color": "#ba6e41"
+      "id": "nw_green_hill",
+      "points_uv": [[-0.18, 0.02], [0.08, -0.09], [0.28, -0.08], [0.46, 0.01]],
+      "peak_y_m": 62.0,
+      "width_m": 68.0,
+      "end_ratio": 0.72,
+      "color": "#96a078",
+      "crest_color": "#647858",
+      "provenance": "原画可见"
     },
     {
-     "id": "chimney", "shape": "chimney", "size_m": [1.3, 1.3, 4.0],
-     "attach_to": "main_body", "on_face": "top", "align": "flush_bottom",
-     "offset_m": [3.5, 0.0, -0.6],
-     "wall_color": "#ccb076", "roof_color": "#a25d39"
+      "id": "ne_valley_fold",
+      "points_uv": [[0.56, 0.06], [0.80, 0.04], [1.12, 0.09]],
+      "peak_y_m": 24.0,
+      "width_m": 44.0,
+      "end_ratio": 0.52,
+      "color": "#a8af8c",
+      "provenance": "原画可见"
     },
     {
-     "id": "east_wing", "shape": "hip", "size_m": [7.5, 7.4, 7.2],
-     "attach_to": "main_body", "on_face": "east", "align": "flush_bottom",
-     "offset_m": [0.6, 0.0, -1.2], "roof_pitch_deg": 22,
-     "wall_color": "#d8c08c", "roof_color": "#b4683e"
+      "id": "ne_blue_ridge",
+      "points_uv": [[0.25, -0.85], [0.68, -0.92], [1.12, -0.95], [1.55, -0.86]],
+      "peak_y_m": 82.0,
+      "width_m": 140.0,
+      "end_ratio": 0.88,
+      "color": "#9ba3c0",
+      "crest_color": "#8d96b4",
+      "provenance": "原画可见"
+    },
+    {
+      "id": "south_valley_hills",
+      "points_uv": [[-0.35, 1.44], [0.18, 1.50], [0.72, 1.47], [1.28, 1.40]],
+      "peak_y_m": 19.5,
+      "width_m": 88.0,
+      "end_ratio": 0.70,
+      "color": "#b7be9f",
+      "crest_color": "#9ca688",
+      "provenance": "新增设计"
     }
-   ],
-   "anchors": [
-    {"part": "main_body.eave", "px": [450, 232]},
-    {"part": "main_body.base", "px": [450, 304]}
-   ],
-   "provenance": "原画可见",
-   "evidence": [{"px": [450, 232], "note": "东侧大宅红瓦檐口与高耸烟囱"}, {"px": [423, 287], "note": "南墙深色拱门"}]
-  },
-  {
-   "id": "front_house",
-   "type": "house",
-   "at_uv": [0.405, 0.84],
-   "on": "T0",
-   "footprint_m": [6.4, 5.0],
-   "height_m": 3.8,
-   "rotation_deg": 0,
-   "roof": "hip",
-   "wall_color": "#c69674",
-   "roof_color": "#c2693f",
-   "parts": [
+  ],
+  "no_build_zones": [
     {
-     "id": "main_body", "shape": "hip", "size_m": [6.0, 4.6, 3.5],
-     "attach_to": null, "on_face": "center", "align": "flush_bottom",
-     "roof_pitch_deg": 23, "ridge_along_w": true, "windows": 1,
-     "wall_color": "#c69674", "roof_color": "#c2693f"
+      "id": "NB_church_sightline",
+      "kind": "sightline_cone",
+      "polygon_uv": [[0.34, 0.33], [0.62, 0.33], [0.64, 0.94], [0.32, 0.94]],
+      "to_landmark": "church",
+      "visible_top_ratio": 0.68,
+      "margin_m": 2.4,
+      "note": "三维剖面视锥：保护山顶教堂与四柱钟室统领天际线"
     },
     {
-     "id": "side_shed", "shape": "mono", "size_m": [2.6, 3.8, 2.6],
-     "attach_to": "main_body", "on_face": "east", "align": "flush_bottom",
-     "roof_pitch_deg": 18, "ridge_along_w": true,
-     "wall_color": "#b98d6a", "roof_color": "#b46039"
+      "id": "NB_church_plaza",
+      "kind": "plaza",
+      "polygon_uv": [[0.42, 0.295], [0.628, 0.295], [0.628, 0.350], [0.42, 0.348]],
+      "note": "教堂东南开敞观景前广场：既供 walk_3 斜向仰拍中殿+南扶壁+四柱钟室完整同框，又供 lookback 于南缘无遮挡俯瞰全村红陶瓦浪"
+    },
+    {
+      "id": "NB_west_church_meadow",
+      "kind": "garden",
+      "polygon_uv": [[0.22, 0.285], [0.39, 0.285], [0.39, 0.405], [0.22, 0.405]],
+      "note": "教堂西山墙下方开敞斜坡绿地留白（对应原画 y30%–42% 教堂左下方草坡）"
+    },
+    {
+      "id": "NB_right_garden",
+      "kind": "garden",
+      "polygon_uv": [[0.54, 0.51], [0.95, 0.51], [0.95, 0.95], [0.50, 0.95]],
+      "note": "右下半幅柔和亚麻米灰混灰绿果园自然斜坡留白（彻底取消宽直大楼梯与亮黄平台）"
     }
-   ],
-   "anchors": [{"part": "main_body.roof_ridge", "px": [105, 625]}],
-   "provenance": "原画可见",
-   "evidence": [{"px": [105, 625], "note": "左下前景暖粉赭石墙与红陶坡顶民居"}]
+  ],
+  "streets": [
+    {"id": "S1", "kind": "street", "points_uv": [[0.29, 0.895], [0.385, 0.878]], "width_m": 2.3, "provenance": "根据原画推断", "evidence": [{"px": [220, 730], "note": "左下果园橄榄树荫石径"}]},
+    {"id": "S2", "kind": "stair", "points_uv": [[0.385, 0.878], [0.415, 0.805], [0.388, 0.732]], "width_m": 2.0, "provenance": "新增设计", "evidence": [{"px": [245, 620], "note": "左移藏入橄榄与前景民居缝隙的 2.0m 窄曲折石阶（消除右下宽直大楼梯）"}]},
+    {"id": "S3", "kind": "lane", "points_uv": [[0.50, 0.725], [0.388, 0.732], [0.24, 0.718], [0.10, 0.742]], "width_m": 2.3, "provenance": "根据原画推断", "evidence": [{"px": [180, 540], "note": "T1 下城随坡折曲小巷"}]},
+    {"id": "S4", "kind": "stair", "points_uv": [[0.388, 0.732], [0.422, 0.655], [0.395, 0.582]], "width_m": 2.0, "provenance": "根据原画推断", "evidence": [{"px": [265, 455], "note": "藏于中左丝柏与民居缝隙的 2.0m 登山窄石阶"}]},
+    {"id": "S5", "kind": "lane", "points_uv": [[0.395, 0.582], [0.25, 0.568], [0.09, 0.592]], "width_m": 2.3, "provenance": "根据原画推断", "evidence": [{"px": [175, 415], "note": "T2 中台折曲石巷"}]},
+    {"id": "S5b", "kind": "lane", "points_uv": [[0.395, 0.582], [0.52, 0.568], [0.585, 0.555]], "width_m": 2.1, "provenance": "根据原画推断", "evidence": [{"px": [385, 410], "note": "T2 中右丝柏林后窄巷"}]},
+    {"id": "S6", "kind": "stair", "points_uv": [[0.395, 0.582], [0.355, 0.452]], "width_m": 2.1, "provenance": "根据原画推断", "evidence": [{"px": [215, 355], "note": "中台至上城随坡石阶"}]},
+    {"id": "S7", "kind": "street", "points_uv": [[0.08, 0.435], [0.22, 0.448], [0.355, 0.452], [0.49, 0.432], [0.605, 0.438]], "width_m": 2.6, "provenance": "根据原画推断", "evidence": [{"px": [210, 315], "note": "T3 上城不规则折曲横街"}]},
+    {"id": "S7b", "kind": "lane", "points_uv": [[0.605, 0.438], [0.76, 0.425], [0.85, 0.305], [0.74, 0.225], [0.645, 0.255]], "width_m": 2.3, "provenance": "根据原画推断", "evidence": [{"px": [485, 305], "note": "东侧圆烟囱大宅环巷"}]},
+    {"id": "S10", "kind": "stair", "points_uv": [[0.22, 0.448], [0.19, 0.295]], "width_m": 2.1, "provenance": "根据原画推断", "evidence": [{"px": [145, 272], "note": "西上台草坡石阶"}]},
+    {"id": "S11a", "kind": "lane", "points_uv": [[0.08, 0.285], [0.19, 0.295], [0.28, 0.275]], "width_m": 2.2, "provenance": "新增设计", "evidence": [{"px": [95, 245], "note": "西上台草坡折曲横巷"}]},
+    {"id": "S11b", "kind": "stair", "points_uv": [[0.28, 0.275], [0.385, 0.322]], "width_m": 2.1, "provenance": "新增设计", "evidence": [{"px": [218, 268], "note": "西上台接教堂前广场西口石阶"}]},
+    {"id": "S8", "kind": "stair", "points_uv": [[0.605, 0.438], [0.602, 0.335]], "width_m": 2.3, "provenance": "根据原画推断", "evidence": [{"px": [392, 265], "note": "东侧大宅旁登教堂东南开敞前广场石阶"}]},
+    {"id": "S9", "kind": "street", "points_uv": [[0.602, 0.335], [0.535, 0.328], [0.465, 0.318], [0.385, 0.322]], "width_m": 3.6, "provenance": "原画可见", "evidence": [{"px": [355, 264], "note": "由东南前广场开阔处（walk_3 斜向完整仰拍中殿+南扶壁+四柱钟室）沿南缘延伸的观景步道"}]}
+  ],
+  "building_rules": [
+    {
+      "id": "R1", "rule": "row", "along": "S3", "side": "right",
+      "setback_m": 0.18, "setback_jitter_m": 1.3, "yaw_jitter_deg": 9.0,
+      "gap_m": [0.0, 0.18], "gap_prob": 0.0,
+      "bay_m": [5.0, 6.4], "depth_m": [5.4, 6.8], "storeys": [2, 2], "storey_h_m": 2.8,
+      "roof": "gable", "roof_pitch_deg": 26, "ridge": "parallel",
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [135, 495], "note": "T1 下城窄开间随坡偏转错动的粉质赭黄灰赤陶民居"}]
+    },
+    {
+      "id": "R1b", "rule": "row", "along": "S3", "side": "left",
+      "setback_m": 0.20, "setback_jitter_m": 1.3, "yaw_jitter_deg": 9.0,
+      "gap_m": [0.05, 0.22], "gap_prob": 0.0,
+      "bay_m": [5.0, 6.2], "depth_m": [5.0, 6.2], "storeys": [1, 2], "storey_h_m": 2.65,
+      "roof": "gable", "roof_pitch_deg": 25, "ridge": "parallel",
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "根据原画推断",
+      "evidence": [{"px": [95, 545], "note": "T1 前缘错落低矮灰赤陶瓦屋群"}]
+    },
+    {
+      "id": "R2", "rule": "row", "along": "S5", "side": "both",
+      "setback_m": 0.18, "setback_jitter_m": 1.3, "yaw_jitter_deg": 9.0,
+      "gap_m": [0.0, 0.18], "gap_prob": 0.0,
+      "bay_m": [5.0, 6.6], "depth_m": [5.4, 6.8], "storeys": [2, 3], "storey_h_m": 2.85,
+      "roof": "gable", "roof_pitch_deg": 26, "ridge": "parallel",
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [195, 402], "note": "T2 中坡错动叠压的两窗粉质赭黄民居"}]
+    },
+    {
+      "id": "R2b", "rule": "row", "along": "S5b", "side": "both",
+      "setback_m": 0.20, "setback_jitter_m": 1.2, "yaw_jitter_deg": 9.0,
+      "gap_m": [0.0, 0.20], "gap_prob": 0.0,
+      "bay_m": [5.0, 6.4], "depth_m": [5.2, 6.4], "storeys": [2, 2], "storey_h_m": 2.8,
+      "roof": "hip", "roof_pitch_deg": 25, "ridge": "parallel",
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [405, 385], "note": "中右丝柏后方错动灰赤陶民居"}]
+    },
+    {
+      "id": "R3", "rule": "row", "along": "S7", "side": "left",
+      "setback_m": 0.18, "setback_jitter_m": 1.3, "yaw_jitter_deg": 9.0,
+      "gap_m": [0.0, 0.18], "gap_prob": 0.0,
+      "bay_m": [5.0, 6.8], "depth_m": [5.4, 6.8], "storeys": [2, 3], "storey_h_m": 2.85,
+      "roof": "gable", "roof_pitch_deg": 26, "ridge": "parallel",
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [130, 312], "note": "T3 上城南侧随坡偏转叠瓦屋群（南向退让使山顶 lookback 无遮挡俯瞰层叠红瓦）"}]
+    },
+    {
+      "id": "R4", "rule": "row", "along": "S7b", "side": "both",
+      "setback_m": 0.20, "setback_jitter_m": 1.3, "yaw_jitter_deg": 9.0,
+      "gap_m": [0.0, 0.20], "gap_prob": 0.0,
+      "bay_m": [5.2, 6.8], "depth_m": [5.6, 6.8], "storeys": [2, 3], "storey_h_m": 2.9,
+      "roof": "hip", "roof_pitch_deg": 24, "ridge": "parallel",
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [545, 255], "note": "东侧圆烟囱大宅周边错动瓦房群"}]
+    },
+    {
+      "id": "R5", "rule": "row", "along": "S11a", "side": "left",
+      "setback_m": 0.20, "setback_jitter_m": 1.2, "yaw_jitter_deg": 9.0,
+      "gap_m": [0.0, 0.20], "gap_prob": 0.0,
+      "bay_m": [5.0, 6.4], "depth_m": [5.4, 6.6], "storeys": [2, 2], "storey_h_m": 2.8,
+      "roof": "gable", "roof_pitch_deg": 25, "ridge": "parallel",
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [110, 222], "note": "T5 西上台错动民居组团"}]
+    },
+    {
+      "id": "R6", "rule": "cluster", "on_terrace": "T5",
+      "zone_uv": [[0.06, 0.16], [0.33, 0.17], [0.33, 0.26], [0.06, 0.26]],
+      "count": 5, "ridge_dir_deg": 8, "gap_m": [0.2, 0.5],
+      "bay_m": [5.0, 6.4], "depth_m": [5.4, 6.6], "storeys": [2, 2], "storey_h_m": 2.8,
+      "roof": "gable", "roof_pitch_deg": 25,
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [105, 212], "note": "左上草坡后排错落民居"}]
+    },
+    {
+      "id": "R7", "rule": "cluster", "on_terrace": "T3",
+      "zone_uv": [[0.65, 0.17], [0.92, 0.21], [0.91, 0.51], [0.65, 0.50]],
+      "count": 6, "ridge_dir_deg": -9, "gap_m": [0.2, 0.5],
+      "bay_m": [5.2, 6.8], "depth_m": [5.6, 7.0], "storeys": [2, 3], "storey_h_m": 2.85,
+      "roof": "hip", "roof_pitch_deg": 24,
+      "wall_colors": ["#dfd1b0", "#d6c49e", "#ceb88e"],
+      "roof_colors": ["#c68568", "#bd7c60", "#cc8f73"],
+      "provenance": "原画可见",
+      "evidence": [{"px": [560, 290], "note": "东侧坡顶错动屋群"}]
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "church",
+      "type": "church",
+      "at_uv": [0.475, 0.228],
+      "on": "T4",
+      "footprint_m": [27, 15],
+      "height_m": 14.6,
+      "rotation_deg": 12,
+      "roof": "gable",
+      "wall_color": "#dfd1b0",
+      "roof_color": "#c68568",
+      "plinth_color": "#c7bea4",
+      "parts": [
+        {
+          "id": "nave", "shape": "gable", "size_m": [16.2, 10.6, 14.0],
+          "attach_to": null, "on_face": "center", "align": "flush_bottom",
+          "roof_pitch_deg": 28, "ridge_along_w": true, "buttresses": 3,
+          "wall_color": "#dfd1b0", "roof_color": "#c68568"
+        },
+        {
+          "id": "west_facade", "shape": "gable", "size_m": [6.6, 11.0, 14.6],
+          "attach_to": "nave", "on_face": "west", "align": "flush_bottom",
+          "roof_pitch_deg": 29, "ridge_along_w": true, "arch_door": true, "windows": 1,
+          "wall_color": "#e5d8b9", "roof_color": "#bd7c60"
+        },
+        {
+          "id": "south_aisle", "shape": "mono", "size_m": [14.4, 4.6, 8.6],
+          "attach_to": "nave", "on_face": "south", "align": "flush_bottom",
+          "roof_pitch_deg": 25, "ridge_along_w": true, "buttresses": 4, "windows": 3,
+          "wall_color": "#d6c49e", "roof_color": "#cc8f73"
+        },
+        {
+          "id": "bell_tower_shaft", "shape": "box", "size_m": [5.6, 5.6, 21.6],
+          "attach_to": "nave", "on_face": "east", "align": "flush_bottom",
+          "offset_m": [0.0, 0.0, -0.4], "roof": "flat",
+          "wall_color": "#d6c49e", "roof_color": "#bd7c60"
+        },
+        {
+          "id": "bell_chamber", "shape": "open_belfry", "size_m": [5.2, 5.2, 5.9],
+          "attach_to": "bell_tower_shaft", "on_face": "top", "align": "flush_bottom",
+          "roof": "lantern", "wall_color": "#dfd1b0", "roof_color": "#8b8579"
+        }
+      ],
+      "anchors": [
+        {"part": "bell_chamber.top", "px": [373, 62]},
+        {"part": "west_facade.base", "px": [235, 262]},
+        {"part": "west_facade.eave", "px": [235, 152]},
+        {"part": "nave.roof_ridge", "px": [305, 132]}
+      ],
+      "provenance": "原画可见",
+      "evidence": [
+        {"px": [373, 62], "note": "四柱开敞钟室与灯笼尖顶"},
+        {"px": [235, 152], "note": "微偏 12° 展露受光面的厚重双坡西山墙（消除窄圆筒感）"},
+        {"px": [305, 205], "note": "南侧廊 4 道贯通竖向石扶壁与灰赤陶单坡顶"}
+      ]
+    },
+    {
+      "id": "east_house",
+      "type": "house",
+      "at_uv": [0.642, 0.365],
+      "on": "T3",
+      "footprint_m": [18, 9.5],
+      "height_m": 8.6,
+      "rotation_deg": -6,
+      "roof": "gable",
+      "wall_color": "#dfd1b0",
+      "roof_color": "#c68568",
+      "plinth_color": "#c7bea4",
+      "parts": [
+        {
+          "id": "main_body", "shape": "gable", "size_m": [11.2, 8.6, 8.6],
+          "attach_to": null, "on_face": "center", "align": "flush_bottom",
+          "roof_pitch_deg": 25, "ridge_along_w": true, "arch_door": true, "windows": 2,
+          "wall_color": "#dfd1b0", "roof_color": "#c68568"
+        },
+        {
+          "id": "chimney_tower", "shape": "cylinder", "size_m": [2.0, 2.0, 5.2],
+          "attach_to": "main_body", "on_face": "top", "align": "flush_bottom",
+          "offset_m": [3.2, -0.3, 0.8], "roof": "flat",
+          "wall_color": "#dfd1b0", "roof_color": "#bd7c60"
+        },
+        {
+          "id": "east_wing", "shape": "hip", "size_m": [7.6, 7.2, 7.2],
+          "attach_to": "main_body", "on_face": "east", "align": "flush_bottom",
+          "offset_m": [0.5, 0.0, -1.0], "roof_pitch_deg": 23,
+          "wall_color": "#d6c49e", "roof_color": "#bd7c60"
+        }
+      ],
+      "anchors": [
+        {"part": "main_body.eave", "px": [450, 232]},
+        {"part": "main_body.base", "px": [450, 304]}
+      ],
+      "provenance": "原画可见",
+      "evidence": [
+        {"px": [450, 232], "note": "东侧次地标大宅灰赤陶屋檐与醒目的高耸圆柱烟囱塔"},
+        {"px": [423, 287], "note": "南立面底层深灰褐拱门"}
+      ]
+    },
+    {
+      "id": "front_house",
+      "type": "house",
+      "at_uv": [0.345, 0.845],
+      "on": "T0",
+      "footprint_m": [6.6, 5.2],
+      "height_m": 4.0,
+      "rotation_deg": 6,
+      "roof": "hip",
+      "wall_color": "#d6c49e",
+      "roof_color": "#c68568",
+      "plinth_color": "#c7bea4",
+      "parts": [
+        {
+          "id": "main_body", "shape": "hip", "size_m": [6.2, 4.8, 3.9],
+          "attach_to": null, "on_face": "center", "align": "flush_bottom",
+          "roof_pitch_deg": 24, "ridge_along_w": true, "windows": 1,
+          "wall_color": "#d6c49e", "roof_color": "#c68568"
+        },
+        {
+          "id": "side_shed", "shape": "mono", "size_m": [2.8, 3.8, 2.6],
+          "attach_to": "main_body", "on_face": "east", "align": "flush_bottom",
+          "roof_pitch_deg": 18, "ridge_along_w": true,
+          "wall_color": "#ceb88e", "roof_color": "#bd7c60"
+        }
+      ],
+      "anchors": [{"part": "main_body.roof_ridge", "px": [105, 625]}],
+      "provenance": "原画可见",
+      "evidence": [{"px": [105, 625], "note": "左下前景粉质灰赭石墙与灰赤陶坡顶民居"}]
+    }
+  ],
+  "vegetation": [
+    {
+      "type": "cypress",
+      "points_uv": [
+        [0.375, 0.625], [0.405, 0.648], [0.435, 0.608], [0.465, 0.635],
+        [0.495, 0.612], [0.525, 0.635], [0.555, 0.615], [0.580, 0.642],
+        [0.205, 0.345], [0.235, 0.365],
+        [0.325, 0.775], [0.365, 0.795], [0.425, 0.805]
+      ],
+      "height_m": [11.5, 15.2],
+      "colors": ["#4b6650", "#56725b", "#46604b"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "olive",
+      "polygon_uv": [[0.18, 0.80], [0.48, 0.80], [0.47, 0.91], [0.18, 0.91]],
+      "count": 28,
+      "min_sep_m": 2.7,
+      "height_m": [5.2, 7.4],
+      "colors": ["#758f64", "#88a076", "#688259"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "broadleaf",
+      "polygon_uv": [[0.14, 0.65], [0.49, 0.65], [0.48, 0.80], [0.14, 0.80]],
+      "count": 36,
+      "min_sep_m": 2.7,
+      "height_m": [5.8, 8.2],
+      "colors": ["#758f64", "#88a076", "#688259"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "broadleaf",
+      "polygon_uv": [[0.18, 0.42], [0.52, 0.42], [0.52, 0.64], [0.18, 0.64]],
+      "count": 26,
+      "min_sep_m": 3.0,
+      "height_m": [6.0, 8.4],
+      "colors": ["#758f64", "#88a076", "#688259"],
+      "provenance": "原画可见"
+    },
+    {
+      "type": "olive",
+      "polygon_uv": [[0.56, 0.53], [0.92, 0.53], [0.92, 0.92], [0.54, 0.92]],
+      "count": 18,
+      "min_sep_m": 4.2,
+      "height_m": [4.2, 6.2],
+      "colors": ["#758f64", "#88a076", "#688259"],
+      "provenance": "原画可见"
+    }
+  ],
+  "camera": {
+    "guess": {
+      "from_uv": [0.48, 1.10],
+      "eye_rise_m": 3.5,
+      "max_eye_above_ground_m": 10.0,
+      "fov_deg": 46,
+      "note": "画家立于坡脚果园南侧平仰视；左侧窄开间错动民居与粉绿簇冠层层叠压，右下呈现无楼梯亚麻自然果园斜坡，山顶受光西山墙+南扶壁+四柱钟室统领天际线。"
+    },
+    "anchors": [
+      {"uv": [0.22, 0.27], "on": "T5", "y_offset_m": 2.0, "px": [90, 265], "note": "左上草坡房组墙身"},
+      {"uv": [0.38, 0.67], "on": "T1", "y_offset_m": 5.5, "px": [195, 398], "note": "中下坡粉质赭黄民居檐口"},
+      {"uv": [0.555, 0.615], "on": "T2", "y_offset_m": 7.5, "px": [505, 345], "note": "中右灰橄榄丝柏林梢"},
+      {"uv": [0.78, 0.26], "on": "T3", "y_offset_m": 10.2, "px": [565, 240], "note": "东侧房群屋脊"}
+    ]
+  },
+  "sections": [
+    {"id": "A", "from_uv": [0.48, 0.92], "to_uv": [0.48, 0.14], "why": "主视线纵剖：果园坡脚→不规则折曲台地→三维视线包络→山顶教堂与四柱钟室"},
+    {"id": "B", "from_uv": [0.08, 0.26], "to_uv": [0.90, 0.26], "why": "上城东西横剖：西上台草坡(T5)→西下留白绿坡→双坡西山墙教堂与东南前广场(T4)→东侧圆烟囱大宅(T3)"},
+    {"id": "C", "from_uv": [0.75, 0.90], "to_uv": [0.65, 0.34], "why": "东侧留白果园纵剖：右下无台阶连续亚麻草石缓坡(T0)→疏朗橄榄树→东侧拱门圆烟囱大宅(T3)"}
+  ],
+  "walk": {
+    "start_uv": [0.295, 0.895],
+    "goal": "church",
+    "note": "步移景异序列：左下果园浓荫起点 S1 → 藏于林隙的窄石阶 S2/S4 框景仰望钟室 → 顺错动石巷 S5/S6 上折曲横街 S7 → 拾级 S8 入教堂东南开敞前广场 S9 斜向仰拍中殿+南扶壁+四柱钟室 → 南缘无遮挡俯瞰层叠灰赤陶屋浪、果园绿冠与南谷远丘。"
+  },
+  "unknowns": [
+    {"what": "右下未涂满亚麻画布区域(x 400–608, y 415–745)", "choice": "彻底取消右下平台挡墙与宽直大楼梯，退让 T1/T2 右翼设为连续亚麻草石缓坡并散植 18 株小橄榄树", "why": "精准呼应塞尚原画右下半幅留白斜坡与疏朗铅笔枝叶，消除人工大坝感"},
+    {"what": "民居顺坡肌理与山顶回望视廊", "choice": "启用 yaw_jitter_deg=9° 与 setback_jitter_m=1.3m 形成窄开间错动体块，不在 T4 正南紧邻处设高排屋并在南谷远方增设低缓远丘", "why": "消除平行兵营条带，确保 lookback 无遮挡俯瞰层叠瓦浪与柔和起伏地平线"}
+  ],
+  "palette": {
+    "sky": "#eae3d4",
+    "sky_zenith": "#e2dac8",
+    "sky_mid": "#e9e2d2",
+    "sky_horizon": "#f0eadc",
+    "ground": "#dbd3bc",
+    "retaining_wall": "#c8bfa6",
+    "street": "#d2c9b0",
+    "stair": "#c9c0a6",
+    "hill": "#96a078",
+    "ridge_far": "#9ba3c0",
+    "shadow_tint": "#7c8094",
+    "sun_azimuth_deg": -134.0,
+    "sun_altitude_deg": 44.0
   }
- ],
- "vegetation": [
-  {
-   "type": "cypress",
-   "points_uv": [
-    [0.425, 0.62], [0.448, 0.65], [0.47, 0.61], [0.495, 0.64],
-    [0.52, 0.62], [0.545, 0.64], [0.57, 0.62], [0.59, 0.65],
-    [0.21, 0.35], [0.24, 0.37],
-    [0.34, 0.77], [0.37, 0.79], [0.44, 0.81]
-   ],
-   "height_m": [11.5, 15.2],
-   "colors": ["#466b48", "#537852", "#3b5d3f"],
-   "provenance": "原画可见"
-  },
-  {
-   "type": "olive",
-   "polygon_uv": [[0.24, 0.81], [0.49, 0.81], [0.48, 0.905], [0.26, 0.905]],
-   "count": 30,
-   "min_sep_m": 2.6,
-   "height_m": [5.2, 7.2],
-   "colors": ["#789467", "#8aa478", "#688558", "#94ad82"],
-   "provenance": "原画可见"
-  },
-  {
-   "type": "broadleaf",
-   "polygon_uv": [[0.16, 0.66], [0.51, 0.66], [0.50, 0.81], [0.18, 0.81]],
-   "count": 40,
-   "min_sep_m": 2.6,
-   "height_m": [5.8, 8.0],
-   "colors": ["#688558", "#789467", "#8aa478", "#58774b"],
-   "provenance": "原画可见"
-  },
-  {
-   "type": "broadleaf",
-   "polygon_uv": [[0.20, 0.41], [0.55, 0.41], [0.55, 0.65], [0.20, 0.65]],
-   "count": 30,
-   "min_sep_m": 2.9,
-   "height_m": [6.2, 8.6],
-   "colors": ["#6e8c5e", "#5e7d50", "#829d70"],
-   "provenance": "原画可见"
-  },
-  {
-   "type": "olive",
-   "polygon_uv": [[0.54, 0.68], [0.68, 0.68], [0.64, 0.88], [0.52, 0.88]],
-   "count": 6,
-   "min_sep_m": 4.8,
-   "height_m": [4.5, 6.0],
-   "colors": ["#7e9a6c", "#8ea77b"],
-   "provenance": "根据原画推断"
-  }
- ],
- "camera": {
-  "guess": {
-   "from_uv": [0.50, 1.10],
-   "eye_rise_m": 3.5,
-   "max_eye_above_ground_m": 10.0,
-   "fov_deg": 46,
-   "note": "画家站在 T0 果园南侧微高石坎向北平仰视；通过移轴 cy_offset 与紧凑高差使前排红瓦与浓荫自然叠压后排。"
-  },
-  "anchors": [
-   {"uv": [0.24, 0.28], "on": "T5", "y_offset_m": 2.0, "px": [90, 265], "note": "左上草坡房组墙身"},
-   {"uv": [0.42, 0.68], "on": "T1", "y_offset_m": 5.5, "px": [195, 398], "note": "中下坡黄墙两窗房檐口"},
-   {"uv": [0.57, 0.72], "on": "T1", "y_offset_m": 10.0, "px": [505, 345], "note": "中右丝柏林梢"},
-   {"uv": [0.78, 0.26], "on": "T3", "y_offset_m": 10.2, "px": [565, 240], "note": "东侧房群屋脊"}
-  ]
- },
- "sections": [
-  {"id": "A", "from_uv": [0.50, 0.92], "to_uv": [0.50, 0.14], "why": "主视线纵剖：果园坡脚→6 级紧凑台地→三维视线高度包络→山顶教堂与钟楼"},
-  {"id": "B", "from_uv": [0.10, 0.26], "to_uv": [0.88, 0.26], "why": "上城东西横剖：西上台(T5)→教堂中殿与东侧钟塔(T4)→东侧大宅群(T3)"},
-  {"id": "C", "from_uv": [0.30, 0.88], "to_uv": [0.22, 0.19], "why": "西坡叠瓦纵剖：前景红瓦房→下城→中台→上城紧密街墙与石砌台基"}
- ],
- "walk": {
-  "start_uv": [0.49, 0.895],
-  "goal": "church",
-  "note": "步移景异序列：果园浓荫起点 S1 → 直跑石阶 S2 登下城 → 穿丝柏林石阶 S4 框景仰望钟塔 → 顺中台石巷 S5 与石阶 S6 上主街 S7 → 钟塔旁石阶 S8 偏心入教堂南缘广场 S9 → 回望层叠红瓦与远谷。"
- },
- "unknowns": [
-  {"what": "画家视点高度与竖向构图", "choice": "锁死坡脚 T0 眼高 +3.5..+13.5 m，配合移轴 cy_offset", "why": "消除高空无人机俯拍，让前排红瓦与高大橄榄树自然遮挡后方台地平面与巷道"},
-  {"what": "中轴坡地与钟楼视野", "choice": "采用三维剖面视锥 sightline_cone 替代二维剃光草坪带", "why": "原画中轴充满橄榄林、丝柏与叠瓦民居，仅需限制屋脊/树顶低于视线面即可完整露出教堂"},
-  {"what": "画面右下留白(x 420–608, y 425–735)", "choice": "设为 NB_right_garden 浅亚麻土石坡地并点缀 6 株疏朗橄榄小树", "why": "尊重塞尚原画右下未涂满的亚麻画布与铅笔树枝留白"},
-  {"what": "场地外围边界", "choice": "46 m 多环连续山麓缓坡自然过渡", "why": "消除俯视图与回望图中的直角切糕盒边界"}
- ],
- "palette": {
-  "sky": "#e5dec8",
-  "sky_zenith": "#ddd5be",
-  "sky_mid": "#e4dcc6",
-  "sky_horizon": "#ebe3cf",
-  "ground": "#cfc6ad",
-  "retaining_wall": "#b8a684",
-  "street": "#c2b698",
-  "stair": "#b7aa8c",
-  "hill": "#9ca270",
-  "ridge_far": "#949dc2",
-  "shadow_tint": "#76869e",
-  "sun_azimuth_deg": -138.0,
-  "sun_altitude_deg": 44.0
- }
 }

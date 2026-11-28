@@ -1,14 +1,14 @@
 {
   "blocked_shots": 0,
-  "exposure_used": 1.06,
-  "luminance_delta": -0.11,
+  "exposure_used": 0.85,
+  "luminance_delta": 0.116,
   "luminance_ref": 0.556,
-  "luminance_render": 0.446,
+  "luminance_render": 0.672,
   "shots": [
     {
       "blocked_ratio": 0.0,
       "clear": true,
-      "landmark_visible": true,
+      "landmark_visible": false,
       "shot": "walk_0.png"
     },
     {
@@ -32,7 +32,7 @@
     {
       "blocked_ratio": 0.0,
       "clear": true,
-      "downhill_roofs": 8,
+      "downhill_roofs": 6,
       "shot": "lookback.png"
     }
   ]

@@ -5,7 +5,7 @@
   "resolution": "1280x720",
   "views": {
     "painting": {
-      "avg_draw_calls": 152,
+      "avg_draw_calls": 147,
       "avg_fps": 31.8
     },
     "top": {
@@ -13,12 +13,12 @@
       "avg_fps": 31.7
     },
     "walk_0": {
-      "avg_draw_calls": 76,
-      "avg_fps": 31.7
+      "avg_draw_calls": 168,
+      "avg_fps": 31.8
     },
     "walk_2": {
-      "avg_draw_calls": 105,
-      "avg_fps": 31.9
+      "avg_draw_calls": 51,
+      "avg_fps": 31.7
     }
   }
 }

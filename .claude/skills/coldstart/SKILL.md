@@ -7,8 +7,8 @@ description: Run the 5-step closed-loop Cold-Start Harness (coldstart/) to turn 
 
 Execute the 5 steps in strict order. Fix `spec.json` or generic solver/runtime code; never add painting-specific logic to `compile_city.py` or `city.gd`.
 
-## 1. Pass 1 — Metric Grounding & Pixel-to-UV Calibration
-1. Inspect `<city>/painting.jpg` (or `.png`). Measure image pixel dimensions `[W_px, H_px]`.
+## 1. Pass 1 — Visual Element Inventory (`看画识形`) & Metric Grounding
+1. Inspect `<city>/painting.jpg` (or `.png`) first and follow `architect-layer` **§0 (`看画识形`)**: measure image dimensions `[W_px, H_px]`, `H_roof : H_wall` ratio, roof pitch (`48°–54°` steep thatch vs `22°–28°` shallow tile), gable/ridge perspective orientation (`雁行` echelon vs parallel `平入`), foreground water/ground ratio, tree trunk-to-crown ratio, and hill slope aspect ratio. Write these measured visual facts into `reading.md` before touching any book template.
 2. Draft initial `site.extent_m`, rough `terraces` / `water` levels, and at least 5 landmark/terrace `px` anchors in `<city>/spec.json`.
 3. Run `python coldstart/tools/compile_city.py coldstart/<city> --uv-grid` to fit the painting camera and generate `<city>/build/uv_guide.png`.
 4. Use `--raycast x,y[,terrace_id]` (or `uv_guide.png`) to convert key painting pixel coordinates into exact planar `[u, v]` coordinates. Do not guess perspective depth by eye.

@@ -73,7 +73,7 @@
       "count": 20,
       "rej_no_build": 0,
       "rej_street": 4,
-      "rej_overlap": 1
+      "rej_overlap": 0
     },
     {
       "rule": "R2",
