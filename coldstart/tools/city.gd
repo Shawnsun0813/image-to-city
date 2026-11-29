@@ -39,6 +39,13 @@ func _ready() -> void:
 	if options.has("roundtrip"):
 		_roundtrip_glb.call_deferred(str(options.roundtrip))
 		return
+	if options.has("calib"):
+		L = {"palette": {}}
+		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+		_init_material()
+		_environment()
+		_calib.call_deferred(str(options.calib))
+		return
 	city_path = str(options.get("city", "res://coldstart/gardanne"))
 	var txt := FileAccess.get_file_as_string(city_path + "/build/layout.json")
 	if txt == "":
@@ -2187,3 +2194,112 @@ func _roundtrip_glb(path: String) -> void:
 	root.free()
 	print("roundtrip: ", JSON.stringify(counts))
 	get_tree().quit(0 if counts.building_nodes > 0 else 1)
+
+# ---------------- colour calibration (--calib=<abs json>) ----------------
+# Renders flat colour cards through the real painterly material, sun and environment,
+# reads the pixels back and reports spec colour vs rendered colour (target error <= 8/255 on sun-lit cards).
+const CALIB_COLOURS := ["#808080", "#c2693f", "#dbcca1", "#afa379", "#61644e", "#4f7c8a", "#3a3530", "#e8dfc4"]
+
+func _calib(out_path: String) -> void:
+	# Top-down orthographic camera. Every card faces up enough to be seen from above, and is tilted
+	# so its normal makes a chosen angle with the sun: lit (flat ground), grazing (ndl ~0.1), shadow (ndl ~-0.45).
+	get_window().size = Vector2i(1280, 960)
+	geo.name = "Calib"
+	add_child(geo)
+	var sun: DirectionalLight3D = null
+	for ch in get_children():
+		if ch is DirectionalLight3D: sun = ch
+	var to_sun := sun.global_transform.basis.z.normalized()   # light shines along -Z, so +Z points towards the sun
+	var sun_h := Vector3(to_sun.x, 0.0, to_sun.z).normalized()
+	var side_h := sun_h.cross(Vector3.UP).normalized()
+	var spacing := 3.0
+	var half := 0.9
+	var n := CALIB_COLOURS.size()
+	var variants := {
+		"unshaded": Vector3.UP,
+		"lit": Vector3.UP,
+		"grazing": (Vector3.UP * 0.55 - sun_h * 0.40).normalized(),
+		"shadow": (Vector3.UP * 0.30 - sun_h * 0.95).normalized(),
+	}
+	var unshaded := StandardMaterial3D.new()
+	unshaded.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	unshaded.vertex_color_use_as_albedo = true
+	var cards := []
+	var vnames: Array = variants.keys()
+	for i in n:
+		var c := Color(CALIB_COLOURS[i])
+		for v in vnames.size():
+			var vname: String = vnames[v]
+			var nrm: Vector3 = variants[vname]
+			var centre := Vector3((float(v) - (vnames.size() - 1) * 0.5) * spacing * 1.2, 0.0, (float(i) - (n - 1) * 0.5) * spacing * 0.8)
+			# in-plane axes: u horizontal (perpendicular to the tilt), w = n x u, stretched so the top-down footprint stays square
+			var u := side_h if nrm.cross(Vector3.UP).length() > 0.01 else Vector3(1, 0, 0)
+			var w := nrm.cross(u).normalized()
+			w = w / maxf(Vector2(w.x, w.z).length(), 0.05)
+			var a := centre - u * half - w * half
+			var b := centre + u * half - w * half
+			var cc := centre + u * half + w * half
+			var d := centre - u * half + w * half
+			var st := SurfaceTool.new()
+			st.begin(Mesh.PRIMITIVE_TRIANGLES)
+			for p in [a, cc, b, a, d, cc]:   # counter-clockwise seen from above (front face up)
+				st.set_normal(nrm)
+				st.set_color(vcol(c, 1))
+				st.add_vertex(p)
+			var mi := MeshInstance3D.new()
+			mi.mesh = st.commit()
+			mi.material_override = unshaded if vname == "unshaded" else painterly_mat
+			mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			geo.add_child(mi)
+			cards.append({"colour": CALIB_COLOURS[i], "variant": vname, "centre": centre, "ndl": snappedf(nrm.dot(to_sun), 0.01)})
+	add_child(cam)
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = float(n) * spacing * 0.8 + 2.0
+	cam.near = 0.1
+	cam.far = 200.0
+	cam.global_position = Vector3(0, 6, 0)   # close camera: keeps distance fog (aerial perspective) out of the measurement
+	cam.look_at(Vector3.ZERO, Vector3(0, 0, -1))
+	cam.make_current()
+	var png := out_path.get_basename() + ".png"
+	await _shot(png)
+	var img := Image.new()
+	img.load(png)
+	var rows := []
+	var worst := 0.0
+	var lit_val := {}
+	for card in cards:
+		var sp := cam.unproject_position(card.centre)
+		var rr := []; var gg := []; var bb := []
+		for dy in range(-6, 7):
+			for dx in range(-6, 7):
+				var px := img.get_pixel(clampi(int(sp.x) + dx, 0, img.get_width() - 1), clampi(int(sp.y) + dy, 0, img.get_height() - 1))
+				rr.append(px.r); gg.append(px.g); bb.append(px.b)
+		rr.sort(); gg.sort(); bb.sort()
+		var mid := rr.size() / 2
+		var got := Color(rr[mid], gg[mid], bb[mid])
+		var want := Color(str(card.colour))
+		var err := maxf(absf(got.r - want.r), maxf(absf(got.g - want.g), absf(got.b - want.b))) * 255.0
+		if card.variant == "lit":
+			worst = maxf(worst, err)
+			lit_val[card.colour] = got.v
+		rows.append({"spec": card.colour, "variant": card.variant, "ndl": card.ndl, "rendered": "#" + got.to_html(false),
+			"max_channel_err_255": snappedf(err, 0.1),
+			"hue_spec": snappedf(want.h * 360.0, 1.0), "hue_rendered": snappedf(got.h * 360.0, 1.0),
+			"sat_spec": snappedf(want.s, 0.01), "sat_rendered": snappedf(got.s, 0.01),
+			"val_spec": snappedf(want.v, 0.01), "val_rendered": snappedf(got.v, 0.01)})
+	# shadow/lit value ratio per colour (a watercolour shadow side should be clearly darker than the lit side, same hue family)
+	var ratios := []
+	for r in rows:
+		if r.variant == "shadow" and lit_val.has(r.spec) and lit_val[r.spec] > 0.01:
+			r["shadow_to_lit_value"] = snappedf(float(r.val_rendered) / float(lit_val[r.spec]), 0.01)
+			ratios.append(r.shadow_to_lit_value)
+	ratios.sort()
+	var rep := {"worst_lit_err_255": snappedf(worst, 0.1), "target_255": 8.0, "lit_pass": worst <= 8.0,
+		"shadow_to_lit_value_min": ratios[0] if ratios.size() > 0 else -1.0,
+		"shadow_to_lit_value_max": ratios[-1] if ratios.size() > 0 else -1.0,
+		"cards": rows, "image": png}
+	var f := FileAccess.open(out_path, FileAccess.WRITE)
+	f.store_string(JSON.stringify(rep, "  "))
+	f.close()
+	print("calib -> ", out_path, " worst_lit=", worst)
+	get_tree().quit(0)

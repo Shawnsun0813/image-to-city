@@ -1,0 +1,12 @@
+PASSE    4 块台地，标高 T0 0.0、T_field 0.5、T1 1.8、T2 3.0
+PASSE    12 条街/梯/桥，35 处交接
+PASSE    3 个地标
+PASSE    原画机位拟合：13 个锚点，RMS 94.8 px（画宽 1920），眼高 3.9 m（坡脚 +3.9 m），fov 54.6°，cy +0.360
+PASSE    R_tokaido_mid（row）生成 9 栋
+PASSE    R_west_loop（row）生成 9 栋
+PASSE    R_hill_back（row）生成 13 栋
+PASSE    R_tokaido_east（row）生成 2 栋
+PASSE    共 33 栋普通建筑
+PASSE    路网连通：起点 → hodogaya_honjin 92 m，爬升 1.3 m
+PASSE    二维图解重投影对齐：6 条边线/山脊最大偏差 3.7% 画高（≤ 7%）
+-> coldstart\hodogaya\build

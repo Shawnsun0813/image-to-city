@@ -1,0 +1,16 @@
+[inventory] hodogaya: median L 0.61  contrast 25.0  chroma 12.0
+  content box [0.0117, 0.0783, 0.9688, 0.9217]
+  R1 #7b7462 share 0.15 centroid (0.47,0.30)
+  R2 #a19580 share 0.13 centroid (0.53,0.59)
+  R3 #bead93 share 0.11 centroid (0.66,0.11)
+  R4 #92958c share 0.09 centroid (0.23,0.86)
+  R5 #bead93 share 0.09 centroid (0.13,0.16)
+  R6 #8d8572 share 0.07 centroid (0.60,0.78)
+  R7 #bead93 share 0.04 centroid (0.51,0.97)
+  R8 #7b7462 share 0.04 centroid (0.90,0.41)
+  B1 #bead93 share 0.26 centroid (0.44,0.30)
+  B2 #a19580 share 0.23 centroid (0.60,0.58)
+  B3 #7b7462 share 0.20 centroid (0.56,0.39)
+  B4 #8d8572 share 0.18 centroid (0.53,0.59)
+  B5 #92958c share 0.09 centroid (0.23,0.86)
+  -> coldstart\hodogaya\build\visual_inventory.json

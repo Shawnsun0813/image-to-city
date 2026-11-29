@@ -1,0 +1,20 @@
+[visual_gate] hodogaya: FAIL  (9 fail, 10 warn)
+  WARN [structure  ] block_share:B2           painting=0.231 render=0.339  too much of colour #a19580 overall (info only: totals can cancel out; regions decide)
+  WARN [structure  ] block_share:B3           painting=0.199 render=0.111  too little of colour #7b7462 overall (info only: totals can cancel out; regions decide)
+  WARN [structure  ] block_share:B4           painting=0.177 render=0.084  too little of colour #8d8572 overall (info only: totals can cancel out; regions decide)
+  FAIL [structure  ] region_share:2@0.47,0.30 painting=0.231 render=0.11  area of #7b7462 around (0.47,0.30) is 48% of the painting's
+  WARN [composition] region_position:2@0.47,0.30 painting=[0.554, 0.379] render=[0.631, 0.39]  area of #7b7462 sits dx=+0.08 dy=+0.01 (frame units) from where the painting has it
+  FAIL [structure  ] region_share:4@0.23,0.86 painting=0.095 render=0.004  area of #92958c around (0.23,0.86) is 4% of the painting's
+  FAIL [composition] region_position:4@0.23,0.86 painting=[0.236, 0.86] render=[0.489, 0.793]  area of #92958c sits dx=+0.25 dy=-0.07 (frame units) from where the painting has it
+  FAIL [structure  ] region_share:0@0.51,0.97 painting=0.041 render=0.0  area of #bead93 around (0.51,0.97) is 0% of the painting's
+  WARN [structure  ] region_share:2@0.90,0.42 painting=0.086 render=0.05  area of #7b7462 around (0.90,0.42) is 58% of the painting's
+  WARN [structure  ] region_share:3@0.52,0.73 painting=0.043 render=0.077  area of #8d8572 around (0.52,0.73) is 179% of the painting's
+  FAIL [composition] skyline                  painting=None render=0.124  top silhouette (sky line / roof-ridge line) is off by 12% of the frame height on average
+  FAIL [rendering  ] dark_share               painting=0.15 render=0.015  pixels darker than L50: render has 10% of the painting's dark share
+  FAIL [rendering  ] bright_share             painting=0.15 render=0.487  pixels brighter than L72: 326% of the painting's bright share
+  WARN [rendering  ] median_value             painting=0.609 render=0.712  overall image too bright
+  FAIL [composition] value_layout             painting=None render=0.353  light/dark masses are not where the painting has them
+  FAIL [structure  ] walk_empty:walk_3        painting=None render=0.455  walk_3: 46% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)
+  WARN [structure  ] walk_empty:lookback      painting=None render=0.343  lookback: 34% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)
+  WARN [composition] walk_depth:walk_1        painting=None render=4.0  walk_1: the nearest 10 % of the view is only 4.0 m away (wall or object in the face)
+  WARN [composition] walk_depth:lookback      painting=None render=3.7  lookback: the nearest 10 % of the view is only 3.7 m away (wall or object in the face)

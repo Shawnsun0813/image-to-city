@@ -1,0 +1,16 @@
+[visual_gate] gardanne: FAIL  (6 fail, 9 warn)
+  WARN [structure  ] block_share:B2           painting=0.179 render=0.264  too much of colour #afa379 overall (info only: totals can cancel out; regions decide)
+  WARN [structure  ] region_share:0@0.81,0.77 painting=0.168 render=0.086  area of #dbcca1 around (0.81,0.77) is 51% of the painting's
+  FAIL [composition] region_position:0@0.81,0.77 painting=[0.76, 0.742] render=[0.679, 0.506]  area of #dbcca1 sits dx=-0.08 dy=-0.24 (frame units) from where the painting has it
+  WARN [structure  ] region_share:0@0.52,0.07 painting=0.118 render=0.181  area of #dbcca1 around (0.52,0.07) is 153% of the painting's
+  WARN [structure  ] region_share:5@0.14,0.72 painting=0.033 render=0.013  area of #? around (0.14,0.72) is 41% of the painting's
+  WARN [structure  ] region_share:1@0.55,0.87 painting=0.111 render=0.186  area of #afa379 around (0.55,0.87) is 167% of the painting's
+  FAIL [structure  ] region_share:2@0.63,0.53 painting=0.059 render=0.018  area of #61644e around (0.63,0.53) is 30% of the painting's
+  WARN [structure  ] region_share:1@0.12,0.23 painting=0.027 render=0.005  area of #afa379 around (0.12,0.23) is 19% of the painting's
+  FAIL [composition] skyline                  painting=None render=0.057  top silhouette (sky line / roof-ridge line) is off by 6% of the frame height on average
+  FAIL [rendering  ] dark_share               painting=0.15 render=0.03  pixels darker than L38: render has 20% of the painting's dark share
+  WARN [rendering  ] median_value             painting=0.604 render=0.687  overall image too bright
+  FAIL [rendering  ] contrast                 painting=51.8 render=35.4  value range is 68% of the painting's (grey / hazy if low)
+  WARN [composition] value_layout             painting=None render=0.569  light/dark masses are not where the painting has them
+  WARN [structure  ] walk_empty:lookback      painting=None render=0.315  lookback: 31% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)
+  FAIL [composition] walk_depth:walk_1        painting=None render=2.6  walk_1: the nearest 10 % of the view is only 2.6 m away (wall or object in the face)

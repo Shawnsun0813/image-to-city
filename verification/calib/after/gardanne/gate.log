@@ -1,0 +1,15 @@
+[visual_gate] gardanne: FAIL  (5 fail, 9 warn)
+  WARN [structure  ] block_share:B5           painting=0.102 render=0.189  too much of colour #9b7a4a overall (info only: totals can cancel out; regions decide)
+  WARN [structure  ] region_share:0@0.81,0.77 painting=0.168 render=0.089  area of #dbcca1 around (0.81,0.77) is 53% of the painting's
+  FAIL [composition] region_position:0@0.81,0.77 painting=[0.76, 0.742] render=[0.688, 0.533]  area of #dbcca1 sits dx=-0.07 dy=-0.21 (frame units) from where the painting has it
+  WARN [structure  ] region_share:0@0.52,0.07 painting=0.118 render=0.18  area of #dbcca1 around (0.52,0.07) is 153% of the painting's
+  WARN [structure  ] region_share:5@0.14,0.72 painting=0.033 render=0.017  area of #? around (0.14,0.72) is 50% of the painting's
+  FAIL [structure  ] region_share:2@0.63,0.53 painting=0.059 render=0.011  area of #61644e around (0.63,0.53) is 19% of the painting's
+  WARN [structure  ] region_share:1@0.12,0.23 painting=0.027 render=0.005  area of #afa379 around (0.12,0.23) is 18% of the painting's
+  FAIL [composition] skyline                  painting=None render=0.056  top silhouette (sky line / roof-ridge line) is off by 6% of the frame height on average
+  FAIL [rendering  ] dark_share               painting=0.15 render=0.044  pixels darker than L38: render has 29% of the painting's dark share
+  WARN [rendering  ] median_value             painting=0.604 render=0.688  overall image too bright
+  WARN [rendering  ] contrast                 painting=51.8 render=37.8  value range is 73% of the painting's (grey / hazy if low)
+  WARN [composition] value_layout             painting=None render=0.589  light/dark masses are not where the painting has them
+  WARN [structure  ] walk_empty:lookback      painting=None render=0.316  lookback: 32% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)
+  FAIL [composition] walk_depth:walk_1        painting=None render=2.6  walk_1: the nearest 10 % of the view is only 2.6 m away (wall or object in the face)

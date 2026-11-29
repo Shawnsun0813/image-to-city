@@ -6,6 +6,11 @@ render_mode cull_disabled, specular_disabled;
 //   0 = terrain/ground, 1 = wall, 2 = roof, 3 = foliage, 4 = water, 5 = retaining_stone.
 
 uniform vec3 shadow_tint : source_color = vec3(0.47, 0.50, 0.58);
+// Shadow side = the surface's own colour darkened (hue kept), nudged slightly towards shadow_tint.
+// shadow_value: shadow/lit brightness ratio as seen on screen (watercolour shade step ~0.6-0.7).
+// shadow_cool: 0 = pure darkening, 1 = fully re-hued by shadow_tint.
+uniform float shadow_value = 0.64;
+uniform float shadow_cool = 0.22;
 uniform float wash_amp = 0.065;
 uniform float grain_amp = 0.028;
 
@@ -100,10 +105,15 @@ void fragment() {
 void light() {
 	float ndl = dot(NORMAL, LIGHT);
 	float ramp = smoothstep(-0.18, 0.45, ndl);
-	vec3 sun_c = clamp(LIGHT_COLOR / 3.14159265, 0.0, 1.2);
-	float lum = dot(ALBEDO, vec3(0.299, 0.587, 0.114));
-	vec3 shadow_col = mix(ALBEDO * vec3(0.70, 0.74, 0.83), shadow_tint * (0.44 + 0.56 * lum), 0.35);
-	vec3 lit_col = ALBEDO * sun_c * 0.96;
+	// Spec colours are sampled from sun-lit areas of the painting, so a sun-lit face must show the spec colour:
+	// use the light's strength only (no warm tint, no extra 0.96 dimming). Calibrated by city.gd --calib (lit error <= 8/255).
+	vec3 sun_c = vec3(clamp(dot(LIGHT_COLOR / 3.14159265, vec3(0.2126, 0.7152, 0.0722)), 0.0, 1.2));
+	// Old shadow mixed every colour towards one fixed grey-blue, so dark colours got LIGHTER in shade and
+	// all hues collapsed to grey (calibration 11-29: #3a3530 shadow = 1.48x its lit value, sat 0.17 -> 0.02).
+	// ALBEDO is linear here, so the on-screen ratio shadow_value becomes pow(shadow_value, 2.2) in linear light.
+	vec3 tint_unit = shadow_tint / max(dot(shadow_tint, vec3(0.2126, 0.7152, 0.0722)), 0.05);
+	vec3 shadow_col = ALBEDO * mix(vec3(1.0), tint_unit, shadow_cool) * pow(shadow_value, 2.2) * sun_c;
+	vec3 lit_col = ALBEDO * sun_c;
 	float lit_amt = clamp(ramp * (0.28 + 0.72 * ATTENUATION), 0.0, 1.0);
 	if (surf_kind > 2.5 && surf_kind < 3.5) {
 		float f_ramp = smoothstep(-0.32, 0.42, ndl);

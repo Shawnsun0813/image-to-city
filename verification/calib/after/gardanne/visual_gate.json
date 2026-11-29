@@ -1,0 +1,443 @@
+{
+ "schema": "visual_gate/1",
+ "city": "gardanne",
+ "verdict": "FAIL",
+ "fail_count": 5,
+ "warn_count": 9,
+ "fails_by_layer": {
+  "structure": [
+   "region_share:2@0.63,0.53"
+  ],
+  "composition": [
+   "region_position:0@0.81,0.77",
+   "skyline",
+   "walk_depth:walk_1"
+  ],
+  "rendering": [
+   "dark_share"
+  ]
+ },
+ "thresholds": {
+  "block_share_fail": 0.15,
+  "block_share_warn": 0.08,
+  "block_min_share": 0.05,
+  "block_pos_fail": 0.15,
+  "block_pos_min_share": 0.08,
+  "dark_ratio_min": 0.5,
+  "bright_ratio_max": 2.0,
+  "median_fail": 0.12,
+  "contrast_ratio_min": 0.7,
+  "chroma_ratio": [
+   0.6,
+   1.6
+  ],
+  "layout_corr_min": 0.5,
+  "walk_empty_fail": 0.35,
+  "walk_flat_std": 1.6,
+  "walk_depth_p10_m": 3.5
+ },
+ "checks": [
+  {
+   "id": "block_share:B1",
+   "layer": "structure",
+   "block": "B1",
+   "hex": "#dbcca1",
+   "painting": 0.295,
+   "render": 0.304,
+   "delta": 0.009,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too much of colour #dbcca1 overall (info only: totals can cancel out; regions decide)"
+  },
+  {
+   "id": "block_share:B2",
+   "layer": "structure",
+   "block": "B2",
+   "hex": "#afa379",
+   "painting": 0.179,
+   "render": 0.229,
+   "delta": 0.05,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too much of colour #afa379 overall (info only: totals can cancel out; regions decide)"
+  },
+  {
+   "id": "block_share:B3",
+   "layer": "structure",
+   "block": "B3",
+   "hex": "#61644e",
+   "painting": 0.17,
+   "render": 0.112,
+   "delta": -0.058,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too little of colour #61644e overall (info only: totals can cancel out; regions decide)"
+  },
+  {
+   "id": "block_share:B4",
+   "layer": "structure",
+   "block": "B4",
+   "hex": "#80885e",
+   "painting": 0.155,
+   "render": 0.094,
+   "delta": -0.061,
+   "limit": "±0.15",
+   "status": "PASS",
+   "hint": "too little of colour #80885e overall (info only: totals can cancel out; regions decide)"
+  },
+  {
+   "id": "block_share:B5",
+   "layer": "structure",
+   "block": "B5",
+   "hex": "#9b7a4a",
+   "painting": 0.102,
+   "render": 0.189,
+   "delta": 0.087,
+   "limit": "±0.15",
+   "status": "WARN",
+   "hint": "too much of colour #9b7a4a overall (info only: totals can cancel out; regions decide)"
+  },
+  {
+   "id": "region_share:0@0.81,0.77",
+   "layer": "structure",
+   "hex": "#dbcca1",
+   "painting": 0.168,
+   "render": 0.089,
+   "delta": 0.53,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "WARN",
+   "hint": "area of #dbcca1 around (0.81,0.77) is 53% of the painting's"
+  },
+  {
+   "id": "region_position:0@0.81,0.77",
+   "layer": "composition",
+   "hex": "#dbcca1",
+   "painting": [
+    0.76,
+    0.742
+   ],
+   "render": [
+    0.688,
+    0.533
+   ],
+   "delta": 0.209,
+   "limit": "≤0.10 (inside window)",
+   "status": "FAIL",
+   "hint": "area of #dbcca1 sits dx=-0.07 dy=-0.21 (frame units) from where the painting has it"
+  },
+  {
+   "id": "region_share:0@0.52,0.07",
+   "layer": "structure",
+   "hex": "#dbcca1",
+   "painting": 0.118,
+   "render": 0.18,
+   "delta": 1.53,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "WARN",
+   "hint": "area of #dbcca1 around (0.52,0.07) is 153% of the painting's"
+  },
+  {
+   "id": "region_position:0@0.52,0.07",
+   "layer": "composition",
+   "hex": "#dbcca1",
+   "painting": [
+    0.518,
+    0.066
+   ],
+   "render": [
+    0.547,
+    0.093
+   ],
+   "delta": 0.029,
+   "limit": "≤0.10 (inside window)",
+   "status": "PASS",
+   "hint": "area of #dbcca1 sits dx=+0.03 dy=+0.03 (frame units) from where the painting has it"
+  },
+  {
+   "id": "region_share:3@0.50,0.70",
+   "layer": "structure",
+   "hex": "#80885e",
+   "painting": 0.086,
+   "render": 0.099,
+   "delta": 1.16,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "PASS",
+   "hint": "area of #80885e around (0.50,0.70) is 116% of the painting's"
+  },
+  {
+   "id": "region_share:4@0.16,0.52",
+   "layer": "structure",
+   "hex": "#9b7a4a",
+   "painting": 0.043,
+   "render": 0.055,
+   "delta": 1.29,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "PASS",
+   "hint": "area of #9b7a4a around (0.16,0.52) is 129% of the painting's"
+  },
+  {
+   "id": "region_share:5@0.14,0.72",
+   "layer": "structure",
+   "hex": "#?",
+   "painting": 0.033,
+   "render": 0.017,
+   "delta": 0.5,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "WARN",
+   "hint": "area of #? around (0.14,0.72) is 50% of the painting's"
+  },
+  {
+   "id": "region_share:1@0.55,0.87",
+   "layer": "structure",
+   "hex": "#afa379",
+   "painting": 0.111,
+   "render": 0.156,
+   "delta": 1.4,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "PASS",
+   "hint": "area of #afa379 around (0.55,0.87) is 140% of the painting's"
+  },
+  {
+   "id": "region_share:2@0.63,0.53",
+   "layer": "structure",
+   "hex": "#61644e",
+   "painting": 0.059,
+   "render": 0.011,
+   "delta": 0.19,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "FAIL",
+   "hint": "area of #61644e around (0.63,0.53) is 19% of the painting's"
+  },
+  {
+   "id": "region_share:1@0.12,0.23",
+   "layer": "structure",
+   "hex": "#afa379",
+   "painting": 0.027,
+   "render": 0.005,
+   "delta": 0.18,
+   "limit": "ratio 0.5–2.0 and ±0.15",
+   "status": "WARN",
+   "hint": "area of #afa379 around (0.12,0.23) is 18% of the painting's"
+  },
+  {
+   "id": "skyline",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.056,
+   "delta": 0.056,
+   "limit": "mean |dy| ≤0.05",
+   "status": "FAIL",
+   "hint": "top silhouette (sky line / roof-ridge line) is off by 6% of the frame height on average"
+  },
+  {
+   "id": "dark_share",
+   "layer": "rendering",
+   "painting": 0.15,
+   "render": 0.044,
+   "delta": 0.29,
+   "limit": "ratio ≥0.5",
+   "status": "FAIL",
+   "hint": "pixels darker than L38: render has 29% of the painting's dark share"
+  },
+  {
+   "id": "bright_share",
+   "layer": "rendering",
+   "painting": 0.15,
+   "render": 0.173,
+   "delta": 1.16,
+   "limit": "ratio ≤2.0",
+   "status": "PASS",
+   "hint": "pixels brighter than L82: 116% of the painting's bright share"
+  },
+  {
+   "id": "median_value",
+   "layer": "rendering",
+   "painting": 0.604,
+   "render": 0.688,
+   "delta": 0.083,
+   "limit": "±0.12",
+   "status": "WARN",
+   "hint": "overall image too bright"
+  },
+  {
+   "id": "contrast",
+   "layer": "rendering",
+   "painting": 51.8,
+   "render": 37.8,
+   "delta": 0.73,
+   "limit": "ratio ≥0.7",
+   "status": "WARN",
+   "hint": "value range is 73% of the painting's (grey / hazy if low)"
+  },
+  {
+   "id": "chroma",
+   "layer": "rendering",
+   "painting": 21.7,
+   "render": 20.2,
+   "delta": 0.93,
+   "limit": "ratio 0.6–1.6",
+   "status": "PASS",
+   "hint": "saturation is 93% of the painting's"
+  },
+  {
+   "id": "value_layout",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.589,
+   "delta": 0.589,
+   "limit": "corr ≥0.5",
+   "status": "WARN",
+   "hint": "light/dark masses are not where the painting has them"
+  },
+  {
+   "id": "walk_empty:walk_0",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.097,
+   "delta": 0.097,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_0: 10% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:walk_1",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.113,
+   "delta": 0.113,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_1: 11% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:walk_2",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.103,
+   "delta": 0.103,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_2: 10% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:walk_3",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.156,
+   "delta": 0.156,
+   "limit": "≤0.35",
+   "status": "PASS",
+   "hint": "walk_3: 16% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_empty:lookback",
+   "layer": "structure",
+   "painting": null,
+   "render": 0.316,
+   "delta": 0.316,
+   "limit": "≤0.35",
+   "status": "WARN",
+   "hint": "lookback: 32% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)"
+  },
+  {
+   "id": "walk_depth:walk_0",
+   "layer": "composition",
+   "painting": null,
+   "render": 5.8,
+   "delta": 5.8,
+   "limit": "p10 ≥3.5 m",
+   "status": "PASS",
+   "hint": "walk_0: the nearest 10 % of the view is only 5.8 m away (wall or object in the face)"
+  },
+  {
+   "id": "walk_open:walk_0",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.215,
+   "delta": 0.215,
+   "limit": "info 0.05–0.60",
+   "status": "PASS",
+   "hint": "walk_0: 22% of rays hit nothing (sky or tree crowns); info only, depends on the painting's genre"
+  },
+  {
+   "id": "walk_depth:walk_1",
+   "layer": "composition",
+   "painting": null,
+   "render": 2.6,
+   "delta": 2.6,
+   "limit": "p10 ≥3.5 m",
+   "status": "FAIL",
+   "hint": "walk_1: the nearest 10 % of the view is only 2.6 m away (wall or object in the face)"
+  },
+  {
+   "id": "walk_open:walk_1",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.234,
+   "delta": 0.234,
+   "limit": "info 0.05–0.60",
+   "status": "PASS",
+   "hint": "walk_1: 23% of rays hit nothing (sky or tree crowns); info only, depends on the painting's genre"
+  },
+  {
+   "id": "walk_depth:walk_2",
+   "layer": "composition",
+   "painting": null,
+   "render": 4.6,
+   "delta": 4.6,
+   "limit": "p10 ≥3.5 m",
+   "status": "PASS",
+   "hint": "walk_2: the nearest 10 % of the view is only 4.6 m away (wall or object in the face)"
+  },
+  {
+   "id": "walk_open:walk_2",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.153,
+   "delta": 0.153,
+   "limit": "info 0.05–0.60",
+   "status": "PASS",
+   "hint": "walk_2: 15% of rays hit nothing (sky or tree crowns); info only, depends on the painting's genre"
+  },
+  {
+   "id": "walk_depth:walk_3",
+   "layer": "composition",
+   "painting": null,
+   "render": 4.5,
+   "delta": 4.5,
+   "limit": "p10 ≥3.5 m",
+   "status": "PASS",
+   "hint": "walk_3: the nearest 10 % of the view is only 4.5 m away (wall or object in the face)"
+  },
+  {
+   "id": "walk_open:walk_3",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.109,
+   "delta": 0.109,
+   "limit": "info 0.05–0.60",
+   "status": "PASS",
+   "hint": "walk_3: 11% of rays hit nothing (sky or tree crowns); info only, depends on the painting's genre"
+  },
+  {
+   "id": "walk_depth:lookback",
+   "layer": "composition",
+   "painting": null,
+   "render": 16.6,
+   "delta": 16.6,
+   "limit": "p10 ≥3.5 m",
+   "status": "PASS",
+   "hint": "lookback: the nearest 10 % of the view is only 16.6 m away (wall or object in the face)"
+  },
+  {
+   "id": "walk_open:lookback",
+   "layer": "composition",
+   "painting": null,
+   "render": 0.34,
+   "delta": 0.34,
+   "limit": "info 0.05–0.60",
+   "status": "PASS",
+   "hint": "lookback: 34% of rays hit nothing (sky or tree crowns); info only, depends on the painting's genre"
+  }
+ ]
+}

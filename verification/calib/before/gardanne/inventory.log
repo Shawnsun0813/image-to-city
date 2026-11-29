@@ -1,0 +1,16 @@
+[inventory] gardanne: median L 0.60  contrast 51.8  chroma 21.7
+  content box [0.0117, 0.0063, 0.9922, 0.9938]
+  R1 #dbcca1 share 0.13 centroid (0.81,0.77)
+  R2 #dbcca1 share 0.12 centroid (0.51,0.07)
+  R3 #61644e share 0.04 centroid (0.53,0.53)
+  R4 #9b7a4a share 0.04 centroid (0.16,0.52)
+  R5 #afa379 share 0.03 centroid (0.57,0.87)
+  R6 #80885e share 0.03 centroid (0.36,0.69)
+  R7 #333b31 share 0.03 centroid (0.14,0.72)
+  R8 #80885e share 0.03 centroid (0.60,0.73)
+  B1 #dbcca1 share 0.29 centroid (0.64,0.46)
+  B2 #afa379 share 0.18 centroid (0.53,0.51)
+  B3 #61644e share 0.17 centroid (0.46,0.48)
+  B4 #80885e share 0.16 centroid (0.45,0.58)
+  B5 #9b7a4a share 0.10 centroid (0.36,0.44)
+  -> coldstart\gardanne\build\visual_inventory.json

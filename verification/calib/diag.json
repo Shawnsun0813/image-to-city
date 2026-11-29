@@ -1,0 +1,568 @@
+{
+  "cards": [
+    {
+      "max_channel_err_255": 1.0,
+      "rendered": "#818181",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.0,
+      "spec": "#808080",
+      "val_rendered": 0.51,
+      "val_spec": 0.5,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 5.0,
+      "rendered": "#84827b",
+      "sat_rendered": 0.07,
+      "sat_spec": 0.0,
+      "spec": "#808080",
+      "val_rendered": 0.52,
+      "val_spec": 0.5,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 8.0,
+      "rendered": "#88857f",
+      "sat_rendered": 0.07,
+      "sat_spec": 0.0,
+      "spec": "#808080",
+      "val_rendered": 0.53,
+      "val_spec": 0.5,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 10.0,
+      "rendered": "#8a8987",
+      "sat_rendered": 0.02,
+      "sat_spec": 0.0,
+      "spec": "#808080",
+      "val_rendered": 0.54,
+      "val_spec": 0.5,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 127.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.0,
+      "spec": "#808080",
+      "val_rendered": 1.0,
+      "val_spec": 0.5,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 127.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.0,
+      "spec": "#808080",
+      "val_rendered": 1.0,
+      "val_spec": 0.5,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 70.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.0,
+      "spec": "#808080",
+      "val_rendered": 0.78,
+      "val_spec": 0.5,
+      "variant": "d_lc"
+    },
+    {
+      "max_channel_err_255": 1.0,
+      "rendered": "#c26a40",
+      "sat_rendered": 0.67,
+      "sat_spec": 0.68,
+      "spec": "#c2693f",
+      "val_rendered": 0.76,
+      "val_spec": 0.76,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 8.0,
+      "rendered": "#ca7042",
+      "sat_rendered": 0.67,
+      "sat_spec": 0.68,
+      "spec": "#c2693f",
+      "val_rendered": 0.79,
+      "val_spec": 0.76,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 7.0,
+      "rendered": "#c96f42",
+      "sat_rendered": 0.67,
+      "sat_spec": 0.68,
+      "spec": "#c2693f",
+      "val_rendered": 0.79,
+      "val_spec": 0.76,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 10.0,
+      "rendered": "#cc7346",
+      "sat_rendered": 0.66,
+      "sat_spec": 0.68,
+      "spec": "#c2693f",
+      "val_rendered": 0.8,
+      "val_spec": 0.76,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 192.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.68,
+      "spec": "#c2693f",
+      "val_rendered": 1.0,
+      "val_spec": 0.76,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 192.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.68,
+      "spec": "#c2693f",
+      "val_rendered": 1.0,
+      "val_spec": 0.76,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 123.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.68,
+      "spec": "#c2693f",
+      "val_rendered": 0.78,
+      "val_spec": 0.76,
+      "variant": "d_lc"
+    },
+    {
+      "max_channel_err_255": 0.0,
+      "rendered": "#dbcca1",
+      "sat_rendered": 0.26,
+      "sat_spec": 0.26,
+      "spec": "#dbcca1",
+      "val_rendered": 0.86,
+      "val_spec": 0.86,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 7.0,
+      "rendered": "#e2d09f",
+      "sat_rendered": 0.3,
+      "sat_spec": 0.26,
+      "spec": "#dbcca1",
+      "val_rendered": 0.89,
+      "val_spec": 0.86,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 6.0,
+      "rendered": "#ddcb9b",
+      "sat_rendered": 0.3,
+      "sat_spec": 0.26,
+      "spec": "#dbcca1",
+      "val_rendered": 0.87,
+      "val_spec": 0.86,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 11.0,
+      "rendered": "#e6d6a9",
+      "sat_rendered": 0.27,
+      "sat_spec": 0.26,
+      "spec": "#dbcca1",
+      "val_rendered": 0.9,
+      "val_spec": 0.86,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 94.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.26,
+      "spec": "#dbcca1",
+      "val_rendered": 1.0,
+      "val_spec": 0.86,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 94.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.26,
+      "spec": "#dbcca1",
+      "val_rendered": 1.0,
+      "val_spec": 0.86,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 25.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.26,
+      "spec": "#dbcca1",
+      "val_rendered": 0.78,
+      "val_spec": 0.86,
+      "variant": "d_lc"
+    },
+    {
+      "max_channel_err_255": 1.0,
+      "rendered": "#afa37a",
+      "sat_rendered": 0.3,
+      "sat_spec": 0.31,
+      "spec": "#afa379",
+      "val_rendered": 0.69,
+      "val_spec": 0.69,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 7.0,
+      "rendered": "#b6a778",
+      "sat_rendered": 0.34,
+      "sat_spec": 0.31,
+      "spec": "#afa379",
+      "val_rendered": 0.71,
+      "val_spec": 0.69,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 6.0,
+      "rendered": "#b5a678",
+      "sat_rendered": 0.34,
+      "sat_spec": 0.31,
+      "spec": "#afa379",
+      "val_rendered": 0.71,
+      "val_spec": 0.69,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 5.0,
+      "rendered": "#b4a87d",
+      "sat_rendered": 0.31,
+      "sat_spec": 0.31,
+      "spec": "#afa379",
+      "val_rendered": 0.71,
+      "val_spec": 0.69,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 134.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.31,
+      "spec": "#afa379",
+      "val_rendered": 1.0,
+      "val_spec": 0.69,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 134.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.31,
+      "spec": "#afa379",
+      "val_rendered": 1.0,
+      "val_spec": 0.69,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 65.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.31,
+      "spec": "#afa379",
+      "val_rendered": 0.78,
+      "val_spec": 0.69,
+      "variant": "d_lc"
+    },
+    {
+      "max_channel_err_255": 1.0,
+      "rendered": "#62654f",
+      "sat_rendered": 0.22,
+      "sat_spec": 0.22,
+      "spec": "#61644e",
+      "val_rendered": 0.4,
+      "val_spec": 0.39,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 5.0,
+      "rendered": "#66674d",
+      "sat_rendered": 0.25,
+      "sat_spec": 0.22,
+      "spec": "#61644e",
+      "val_rendered": 0.4,
+      "val_spec": 0.39,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 9.0,
+      "rendered": "#6a6a50",
+      "sat_rendered": 0.25,
+      "sat_spec": 0.22,
+      "spec": "#61644e",
+      "val_rendered": 0.42,
+      "val_spec": 0.39,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 10.0,
+      "rendered": "#6b6d55",
+      "sat_rendered": 0.22,
+      "sat_spec": 0.22,
+      "spec": "#61644e",
+      "val_rendered": 0.43,
+      "val_spec": 0.39,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 177.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.22,
+      "spec": "#61644e",
+      "val_rendered": 1.0,
+      "val_spec": 0.39,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 177.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.22,
+      "spec": "#61644e",
+      "val_rendered": 1.0,
+      "val_spec": 0.39,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 108.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.22,
+      "spec": "#61644e",
+      "val_rendered": 0.78,
+      "val_spec": 0.39,
+      "variant": "d_lc"
+    },
+    {
+      "max_channel_err_255": 2.0,
+      "rendered": "#517d8a",
+      "sat_rendered": 0.41,
+      "sat_spec": 0.43,
+      "spec": "#4f7c8a",
+      "val_rendered": 0.54,
+      "val_spec": 0.54,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 7.0,
+      "rendered": "#567f85",
+      "sat_rendered": 0.35,
+      "sat_spec": 0.43,
+      "spec": "#4f7c8a",
+      "val_rendered": 0.52,
+      "val_spec": 0.54,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 9.0,
+      "rendered": "#588188",
+      "sat_rendered": 0.35,
+      "sat_spec": 0.43,
+      "spec": "#4f7c8a",
+      "val_rendered": 0.53,
+      "val_spec": 0.54,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 11.0,
+      "rendered": "#5a8793",
+      "sat_rendered": 0.39,
+      "sat_spec": 0.43,
+      "spec": "#4f7c8a",
+      "val_rendered": 0.58,
+      "val_spec": 0.54,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 176.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.43,
+      "spec": "#4f7c8a",
+      "val_rendered": 1.0,
+      "val_spec": 0.54,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 176.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.43,
+      "spec": "#4f7c8a",
+      "val_rendered": 1.0,
+      "val_spec": 0.54,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 119.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.43,
+      "spec": "#4f7c8a",
+      "val_rendered": 0.78,
+      "val_spec": 0.54,
+      "variant": "d_lc"
+    },
+    {
+      "max_channel_err_255": 2.0,
+      "rendered": "#3c3731",
+      "sat_rendered": 0.18,
+      "sat_spec": 0.17,
+      "spec": "#3a3530",
+      "val_rendered": 0.24,
+      "val_spec": 0.23,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 8.0,
+      "rendered": "#423b32",
+      "sat_rendered": 0.24,
+      "sat_spec": 0.17,
+      "spec": "#3a3530",
+      "val_rendered": 0.26,
+      "val_spec": 0.23,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 10.0,
+      "rendered": "#443d34",
+      "sat_rendered": 0.24,
+      "sat_spec": 0.17,
+      "spec": "#3a3530",
+      "val_rendered": 0.27,
+      "val_spec": 0.23,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 12.0,
+      "rendered": "#464038",
+      "sat_rendered": 0.2,
+      "sat_spec": 0.17,
+      "spec": "#3a3530",
+      "val_rendered": 0.27,
+      "val_spec": 0.23,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 207.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.17,
+      "spec": "#3a3530",
+      "val_rendered": 1.0,
+      "val_spec": 0.23,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 207.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.17,
+      "spec": "#3a3530",
+      "val_rendered": 1.0,
+      "val_spec": 0.23,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 141.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.17,
+      "spec": "#3a3530",
+      "val_rendered": 0.78,
+      "val_spec": 0.23,
+      "variant": "d_lc"
+    },
+    {
+      "max_channel_err_255": 0.0,
+      "rendered": "#e8dfc4",
+      "sat_rendered": 0.16,
+      "sat_spec": 0.16,
+      "spec": "#e8dfc4",
+      "val_rendered": 0.91,
+      "val_spec": 0.91,
+      "variant": "unshaded"
+    },
+    {
+      "max_channel_err_255": 6.0,
+      "rendered": "#ede0be",
+      "sat_rendered": 0.2,
+      "sat_spec": 0.16,
+      "spec": "#e8dfc4",
+      "val_rendered": 0.93,
+      "val_spec": 0.91,
+      "variant": "facing_sun"
+    },
+    {
+      "max_channel_err_255": 6.0,
+      "rendered": "#eee1be",
+      "sat_rendered": 0.2,
+      "sat_spec": 0.16,
+      "spec": "#e8dfc4",
+      "val_rendered": 0.93,
+      "val_spec": 0.91,
+      "variant": "ground"
+    },
+    {
+      "max_channel_err_255": 10.0,
+      "rendered": "#f2e8cb",
+      "sat_rendered": 0.16,
+      "sat_spec": 0.16,
+      "spec": "#e8dfc4",
+      "val_rendered": 0.95,
+      "val_spec": 0.91,
+      "variant": "d_one"
+    },
+    {
+      "max_channel_err_255": 59.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.16,
+      "spec": "#e8dfc4",
+      "val_rendered": 1.0,
+      "val_spec": 0.91,
+      "variant": "d_att"
+    },
+    {
+      "max_channel_err_255": 59.0,
+      "rendered": "#ffffff",
+      "sat_rendered": 0.0,
+      "sat_spec": 0.16,
+      "spec": "#e8dfc4",
+      "val_rendered": 1.0,
+      "val_spec": 0.91,
+      "variant": "d_ndl"
+    },
+    {
+      "max_channel_err_255": 34.0,
+      "rendered": "#c6c2ba",
+      "sat_rendered": 0.06,
+      "sat_spec": 0.16,
+      "spec": "#e8dfc4",
+      "val_rendered": 0.78,
+      "val_spec": 0.91,
+      "variant": "d_lc"
+    }
+  ],
+  "image": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/verification/calib/diag.png",
+  "pass": false,
+  "target_255": 8.0,
+  "worst_lit_err_255": 207.0
+}

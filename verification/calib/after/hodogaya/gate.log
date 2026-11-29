@@ -1,0 +1,12 @@
+[visual_gate] hodogaya: FAIL  (4 fail, 7 warn)
+  WARN [structure  ] block_share:B4           painting=0.177 render=0.079  too little of colour #8d8572 overall (info only: totals can cancel out; regions decide)
+  WARN [structure  ] block_share:B5           painting=0.091 render=0.196  too much of colour #92958c overall (info only: totals can cancel out; regions decide)
+  WARN [composition] region_position:2@0.47,0.30 painting=[0.554, 0.379] render=[0.609, 0.451]  area of #7b7462 sits dx=+0.05 dy=+0.07 (frame units) from where the painting has it
+  FAIL [structure  ] region_share:0@0.51,0.97 painting=0.041 render=0.0  area of #bead93 around (0.51,0.97) is 0% of the painting's
+  FAIL [composition] skyline                  painting=None render=0.139  top silhouette (sky line / roof-ridge line) is off by 14% of the frame height on average
+  FAIL [rendering  ] bright_share             painting=0.15 render=0.483  pixels brighter than L72: 323% of the painting's bright share
+  WARN [rendering  ] median_value             painting=0.609 render=0.708  overall image too bright
+  FAIL [composition] value_layout             painting=None render=0.346  light/dark masses are not where the painting has them
+  WARN [structure  ] walk_empty:walk_3        painting=None render=0.322  walk_3: 32% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)
+  WARN [composition] walk_depth:walk_1        painting=None render=4.0  walk_1: the nearest 10 % of the view is only 4.0 m away (wall or object in the face)
+  WARN [composition] walk_depth:lookback      painting=None render=3.7  lookback: the nearest 10 % of the view is only 3.7 m away (wall or object in the face)

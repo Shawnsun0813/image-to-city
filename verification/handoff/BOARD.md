@@ -29,6 +29,7 @@
 | **物理层修复（用户 11-28 11:45 指示）**：步行机位检查、保土谷木桥放大前移、加尔达讷顺坡错落 + 色彩对比，完成后盲审 | Claude | `coldstart/tools/**`、`coldstart/gardanne/**`、`coldstart/hodogaya/**` | **完成，已释放**（12:32）：两城实走 PASS（加尔达讷原 4 处卡住）、步行机位新规则、吻合度 加尔达讷 28.5→37.5 / 保土谷 47.7→48.0；盲审 加尔达讷 2.8、保土谷 2.7（`verification/reviews/20261128-1232-*physical-fix.md`） | 2026-11-28 |
 | **Agent 工作方式 v2（用户 11-28 指示，通用于任意新画）**：原画统计 + 视觉门禁、三层路由与写权限、迭代锁、原语库规则、新画验收 | Claude | `WORKFLOW.md`、`.claude/skills/coldstart/`、`.agents/skills/coldstart/`、`.claude/agents/city-reviewer.md`、`verification/tools/visual_*.py`、`verification/tools/next_round.py`、`verification/tools/layer_guard.py`、`verification/harness/**`、`coldstart/PRIMITIVES.md`、`.codex/agents/city-reviewer.toml` | **完成，已释放**：见 `WORKFLOW.md` v1.7 | 2026-11-28 |
 | **自进化循环（用户 11-28 指示）**：内循环修城 + 外循环修外框，分支隔离、留存/回滚、熔断 | Claude | `evolve/**`；循环运行期间在 `evolve/*` 分支上改 `coldstart/tools/**`、`coldstart/PRIMITIVES.md`、`coldstart/SCHEMA.md`、两份 `skills/coldstart/`、两座开发城 spec（main 分支不动，留存时只合并外框补丁） | **运行中**（11-28 18:30 起，独立副本 `../12_Image_to_City-evolve`，分支 `evolve/*`；结果待用户确认后再并回 main） | 2026-11-28 |
+| **色彩校准修复 A（用户 11-29 指示）**：灰卡/色卡校准测试 + 修着色器颜色偏差，两城重拍对比 | Claude | `coldstart/tools/painterly.gdshader`、`coldstart/tools/city.gd`（仅 `_environment`/`_init_material`/`vcol`）、新增 `coldstart/tools/color_calib.gd`、`verification/calib/**` | **完成，已释放**：受光面 7/255 达标、阴影保色相压暗；门禁失败 加尔达讷 6→5、保土谷 9→4；前后对比与色卡报告在 `verification/calib/`（Antigravity 11-28 那行已于 11:45 移交 Claude） | 2026-11-29 |
 
 ## 请求区
 （格式：日期 · 发起方 → 接收方 · 请求 · 回复）
