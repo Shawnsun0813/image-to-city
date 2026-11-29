@@ -79,14 +79,18 @@ def eval_holdout(tag, rundir, ho_cfg):
             "usd": res["usd"], "minutes": res["minutes"]}
 
 
-def evaluate(tag, snap):
+def evaluate(tag, snap, reuse=None):
     rundir = ROOT / "evolve/runs" / f"{datetime.datetime.now():%Y%m%d-%H%M}-{tag}"
     lib.set_log(rundir / "loop.log")
     log(f"== evaluate {tag} on {git('rev-parse', '--abbrev-ref', 'HEAD')} (frozen evaluators {(lib.FROZEN / 'frozen_at.txt').read_text()[:8]})")
     restore_dev_snapshot(snap)
     t0 = time.time(); usd0 = lib.ledger()["total_usd"]
     dev = []
+    cached = {d["city"]: d for d in (reuse or {}).get("dev", [])}
     for c in CFG["dev_cities"]:
+        if c in cached:
+            log(f"-- dev {c}: REUSED finished result (score {cached[c]['score']}) from {cached[c].get('reused_from')}")
+            dev.append(cached[c]); continue
         log(f"-- dev {c}")
         dev.append(run_inner((ROOT / c).resolve(), CFG["inner_rounds"], rundir, tag))
     hos = []
@@ -199,6 +203,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", type=int, default=CFG["stop"]["max_outer_rounds"])
     ap.add_argument("--baseline-only", action="store_true")
+    ap.add_argument("--reuse-dev", help="JSON with finished dev-city baseline results to reuse (baseline only)")
     a = ap.parse_args()
     if git("rev-parse", "--abbrev-ref", "HEAD") != "evolve/base" and not state():
         sys.exit("run inside the evolve worktree on branch evolve/base (see docstring)")
@@ -210,7 +215,7 @@ def main():
 
     if "baseline" not in s:
         git("checkout", "-q", "-B", "evolve/r00-baseline", "evolve/base")
-        s["baseline"] = evaluate("r00", s["snapshot"])
+        s["baseline"] = evaluate("r00", s["snapshot"], jload(a.reuse_dev) if a.reuse_dev else None)
         s["baseline0_dev_mean"] = s["baseline"]["dev_mean"]
         commit("evolve r00: baseline evaluation artifacts")
         git("checkout", "-q", "-f", "evolve/base")
@@ -233,6 +238,9 @@ def main():
                   .replace("{{SUMMARY}}", json.dumps(meta_summary(base), ensure_ascii=False, indent=1))
                   .replace("{{RUNDIR}}", base["rundir"]).replace("{{EDITABLE}}", editable)
                   .replace("{{MAXLINES}}", str(CFG["patch_max_changed_lines"])))
+        directive = CFG.get("meta_directive_by_round", {}).get(k)
+        if directive:
+            prompt += "\n\n## Human priority for this round\n" + directive + "\n"
         allowed = ["Read", "Glob", "Grep", *[f"Edit({f})" for f in CFG["meta_editable"]], "Write(coldstart/PRIMITIVES.md)",
                    "Bash(python coldstart/tools/compile_city.py *)"]
         r = lib.claude("meta", prompt, CFG["budget_usd"]["meta"], CFG["time_limit_min"]["meta"], allowed, logdir=rundir,

@@ -34,7 +34,37 @@ def log(msg):
             f.write(line + "\n")
 
 
+class godot_lock:
+    """At most CFG.concurrency.godot (=1) Godot processes at a time across every driver process (memory safety)."""
+    def __init__(self):
+        self.path = STATE / "godot.lock"
+    def __enter__(self):
+        STATE.mkdir(exist_ok=True)
+        t0 = time.time()
+        while True:
+            try:
+                self.fd = os.open(self.path, os.O_CREAT | os.O_EXCL | os.O_WRONLY)
+                os.write(self.fd, str(os.getpid()).encode()); return self
+            except FileExistsError:
+                if time.time() - os.path.getmtime(self.path) > 1800:   # stale lock (crashed driver)
+                    os.replace(self.path, STATE / f"godot.lock.stale.{int(time.time())}")
+                    continue
+                if time.time() - t0 > 3600:
+                    raise RuntimeError("waited 1 h for the Godot lock")
+                time.sleep(2)
+    def __exit__(self, *a):
+        os.close(self.fd)
+        os.replace(self.path, STATE / "godot.lock.released")
+
+
 def run(cmd, timeout=600, cwd=ROOT, out=None):
+    if cmd and str(cmd[0]).lower().endswith(".exe") and "godot" in str(cmd[0]).lower():
+        with godot_lock():
+            return _run(cmd, timeout, cwd, out)
+    return _run(cmd, timeout, cwd, out)
+
+
+def _run(cmd, timeout=600, cwd=ROOT, out=None):
     t0 = time.time()
     try:
         p = subprocess.run(cmd, cwd=cwd, env=ENV, capture_output=True, text=True, encoding="utf-8",
@@ -159,6 +189,7 @@ def claude(role, prompt, budget, timeout_min, allowed, deny=(), logdir=None, add
     allowed = list(allowed) + [a.replace("Bash(", "PowerShell(", 1) for a in allowed if a.startswith("Bash(")]
     cmd = ["claude", "-p", "--output-format", "json", "--no-session-persistence", "--permission-mode", "dontAsk",
            "--max-budget-usd", str(budget), "--model", CFG["model"], "--settings", json.dumps(settings),
+           "--disallowedTools", "Agent", "Task", "Workflow",
            "--allowedTools", *allowed]
     for d in add_dirs:
         cmd += ["--add-dir", str(d)]

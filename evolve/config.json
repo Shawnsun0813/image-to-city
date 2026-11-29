@@ -100,5 +100,13 @@
   ],
   "holdouts_note": "盲测池目标 ≥3 幅异构画（不同视点、光线、题材）。只返回分数给 Meta-Agent；画、日志、评语都在 .evolve/holdout_vault/，Meta 无读权限。补画须用户提供或批准。",
   "test_set_requires_approval": true,
-  "test_set_note": "T1–T4（verification/harness/holdout.json → test_set）不自动运行：外框达成留存条件后，主控把对比分数和预估费用报给用户，批准后才跑。"
+  "test_set_note": "T1–T4（verification/harness/holdout.json → test_set）不自动运行：外框达成留存条件后，主控把对比分数和预估费用报给用户，批准后才跑。",
+  "concurrency": {
+    "godot": 1,
+    "agents": 1,
+    "note": "驱动串行：同一时间 1 个 Godot（文件锁 .evolve/godot.lock）、1 个子 Agent 会话；子 Agent 内禁止再开 Agent/Task/Workflow。用户上限：1 个 Godot、≤2 个并行子 Agent。"
+  },
+  "meta_directive_by_round": {
+    "r01": "The human asks you to prioritise class B this round, if the rollback evidence supports it. The ONE change should be in evolve/prompts/generator.md (and coldstart.md if needed) and cover both: (1) explicit permission boundaries — tell the generator to read the ticket's allow.spec_keys before editing, that ANY colour-valued field (#hex, keys with color/colour/tint) belongs to the rendering layer even inside structure objects, and to leave out-of-scope fields untouched; (2) precise, raycast-based feedback — for every failing check, turn painting vs render numbers into direction + amount, use `python coldstart/tools/compile_city.py <city> --raycast X,Y` on points inside the failing screen window to find which spec objects (uv / world position) are there, and edit only those, by a bounded step. If the evidence clearly points to A, C or D instead, say so with evidence and follow the matching rule."
+  }
 }
