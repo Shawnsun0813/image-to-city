@@ -128,9 +128,8 @@
   "reviews_final": 3,
   "reviews_note": "11-29 Shixuan：内循环中间步骤 1 次盲审；每轮外循环最终对比（留存判断）每城 3 次盲审取平均。基线也要按 3 次重评，才可比。",
   "monotonic": {
-    "mode": "no_regression_positive_progress",
-    "min_progress": 0.0,
-    "note": "11-29 Shixuan：不恶化（无新增 FAIL、冻结项不退化、仍可走）且有正向推进（失败/警告项总距离下降）即保留；取代 v1.8 的 >=15%。"
+    "mode": "layer_separated",
+    "note": "11-29 Shixuan：每个改动的层只按本层指标判定（verification/tools/layer_eval.py）；结构补丁不因画法层分数回滚。取代 no_regression_positive_progress。"
   },
   "task_policy": "review_top3 (verification/harness/routing.json)",
   "architect_ir": {

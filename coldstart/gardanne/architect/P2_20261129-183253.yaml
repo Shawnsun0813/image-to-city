@@ -1,0 +1,4 @@
+schema: architect-patch/1
+ops:
+  - {op: terrace_add, id: T4a, within: T4, rect: [0.25, 0.2, 0.75, 0.7], slope: terraced}
+  - {op: terrace_slope, id: T1, slope: terraced}

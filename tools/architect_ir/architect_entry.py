@@ -63,7 +63,7 @@ def check(ir_path, base_path):
         return False, f"{type(e).__name__}: {e}"
 
 
-def run(city: Path, rounds=MAX_ROUNDS, agent=None, tasks_text="", reuse_y0=False, logdir=None, write_spec=True):
+def run(city: Path, rounds=MAX_ROUNDS, agent=None, tasks_text="", reuse_y0=False, logdir=None, write_spec=True, checker=None):
     city = Path(city)
     rel = city.resolve().relative_to(ROOT).as_posix() if city.resolve().is_relative_to(ROOT) else city.as_posix()
     rounds = max(0, min(int(rounds), MAX_ROUNDS))
@@ -125,6 +125,31 @@ def run(city: Path, rounds=MAX_ROUNDS, agent=None, tasks_text="", reuse_y0=False
         log["rounds"].append({"step": f"reflect_{k}", "sheet": sheet.as_posix(), "valid": ok, "check": msg})
         if ok:
             cur = nxt
+    # ---- static compiler pre-check (no game engine) before final submission; problems go back to the Architect
+    import patch_mode as pm
+    chk = checker or pm.static_check
+    for fix in range(2):
+        ok_s, rep = chk(city, cy.compile_file(cur, base_path))
+        log["rounds"].append({"step": f"static_check_{fix + 1}", "ok": ok_s, "new_errors": rep.get("new_errors", []),
+                              "new_warnings": rep.get("new_warnings", [])})
+        if ok_s:
+            break
+        fixed = adir / f"{cur.stem}_fix{fix + 1}.yaml"
+        msg = "\n".join([f"- ERROR {m}" for m in rep.get("new_errors", [])] + [f"- WARNING {m}" for m in rep.get("new_warnings", [])])
+        prompt = fill((HERE / "prompts/reflect.md").read_text(encoding="utf-8"), ROUND="fix", MAX=rounds,
+                      COMPARE=(adir / f"compare_{cur.stem}.png").as_posix(), CURRENT=cur.as_posix(), OUT=fixed.as_posix(), **common)
+        prompt += ("\n\n## The city compiler (static check) rejected this IR - fix it in this same round\n" + msg +
+                   f"\nWrite the corrected YAML to `{fixed.as_posix()}`.")
+        r = agent("architect_static_fix", prompt, allowed)
+        log["usd"] += float(r.get("usd", 0.0))
+        if fixed.exists() and check(fixed, base_path)[0]:
+            cur = fixed
+    else:
+        ok_s = chk(city, cy.compile_file(cur, base_path))[0]
+    if not ok_s:
+        log["result"] = "FAIL: static compiler check"
+        (adir / f"ARCH_LOG_{stamp}.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+        return log
     final_sheet = adir / f"compare_{cur.stem}_final.png"
     rs.render(cur, base_path, final_sheet, painting, layout)
 
@@ -162,7 +187,7 @@ def self_test():
             return {"ok": True, "text": "changed tree density", "usd": 0.0}
         return {"ok": True, "text": "looks right\nNO_CHANGE", "usd": 0.0}
 
-    log = run(td, rounds=2, agent=fake)
+    log = run(td, rounds=2, agent=fake, checker=lambda c, sp: (True, {"new_errors": [], "new_warnings": []}))
     spec = json.loads((td / "spec.json").read_text(encoding="utf-8"))
     checks = [
         ("draft retried after a validation failure", calls[:2] == ["architect_draft", "architect_draft"]),
@@ -173,6 +198,32 @@ def self_test():
         ("rendering fields untouched", spec["palette"] == cy.SAMPLE_BASE["palette"] and spec["style"] == cy.SAMPLE_BASE["style"]),
         ("comparison sheets written", all(Path(r["sheet"]).exists() for r in log["rounds"] if "sheet" in r)),
     ]
+    # static compiler pre-check: an error must be sent back and fixed before submission
+    td2 = Path(tempfile.mkdtemp(prefix="architect_ir_selftest_static_")) / "city"
+    (td2 / "build").mkdir(parents=True)
+    (td2 / "spec.json").write_text(json.dumps(cy.SAMPLE_BASE, ensure_ascii=False), encoding="utf-8")
+    (td2 / "build" / "layout.json").write_text(json.dumps({"camera": cam}), encoding="utf-8")
+    Image.new("RGB", (800, 600), (200, 200, 200)).save(td2 / "painting.jpg")
+    seen = []
+
+    def fake2(role, prompt, allowed):
+        seen.append((role, prompt))
+        if role == "architect_draft":
+            out = prompt.split("Write the file `")[1].split("`")[0]
+            Path(out).write_text(cy.SAMPLE_IR, encoding="utf-8")
+        elif role == "architect_static_fix":
+            out = prompt.split("Write the corrected YAML to `")[-1].split("`")[0]
+            Path(out).write_text(cy.SAMPLE_IR.replace("canopy_density: dense", "canopy_density: sparse"), encoding="utf-8")
+        return {"ok": True, "text": "NO_CHANGE", "usd": 0.0}
+
+    def checker2(c, sp):
+        dens = {v["id"]: v for v in sp["vegetation"]}["V_orchard"]["target_screen_coverage"]
+        bad = dens > 0.3
+        return (not bad), {"new_errors": ["street S_x: unreachable route"] if bad else [], "new_warnings": []}
+    log2 = run(td2, rounds=1, agent=fake2, checker=checker2)
+    checks += [("static check error sent back to the Architect and fixed before submission",
+                log2.get("result") == "OK" and any(r == "architect_static_fix" and "unreachable route" in p for r, p in seen)
+                and log2.get("final_ir", "").endswith("_fix1.yaml"))]
     for name, ok in checks:
         print(f"  {'PASS' if ok else 'FAIL'}  {name}")
     print(f"architect_entry self-test: {sum(c[1] for c in checks)}/{len(checks)} passed   (scratch: {td})")

@@ -206,6 +206,9 @@ def main():
             deferred = [f"{i['layer']}: {i['summary'][:60]}" for i in issues if i not in pick]
 
     unlocked = sorted({t["layer"] for t in tasks if t.get("layer")}, key=ORDER.index)
+    # 11-29 (Shixuan): the painting layer is never blocked behind structure gates; it is unlocked in every round
+    if ROUTING.get("painting_layer_always_unlocked", True) and unlocked and "rendering" not in unlocked:
+        unlocked = sorted(set(unlocked) | {"rendering"}, key=ORDER.index)
     human_unlock = [x.strip() for x in (a.unlock or "").split(",") if x.strip() in ORDER]
     if human_unlock:
         unlocked = sorted(set(unlocked) | set(human_unlock), key=ORDER.index)

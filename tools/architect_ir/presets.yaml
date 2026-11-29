@@ -72,3 +72,19 @@ tree_height:              # tree height range in metres
   tall:      {height_m: [14.0, 24.0]}
 
 tree_type: [cypress, olive, broadleaf, cedar, tall_deciduous]   # generic crown families the city compiler knows
+
+# ---- Patch Mode only (architect-patch/1) ----
+group_density:            # building group density: row = gaps between houses, cluster = number of houses
+  sparse:    {gap_scale: 2.5, gap_prob: 0.25, count_scale: 0.6}
+  medium:    {gap_scale: 1.0, gap_prob: 0.0, count_scale: 1.0}
+  dense:     {gap_scale: 0.4, gap_prob: 0.0, count_scale: 1.5}
+
+setback:                  # distance of a house front from the street edge
+  tight:     {setback_m: 0.1}
+  normal:    {setback_m: 0.6}
+  deep:      {setback_m: 2.0}
+
+tree_tone:                # which of the city's existing foliage colours a NEW tree group inherits (by luminance rank)
+  pale:      {rank: high}
+  mid:       {rank: mid}
+  deep:      {rank: low}

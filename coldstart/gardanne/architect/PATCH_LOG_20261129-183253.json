@@ -1,0 +1,98 @@
+{
+ "city": "coldstart/gardanne",
+ "stamp": "20261129-183253",
+ "ids_added": [
+  "veg_0",
+  "veg_1",
+  "veg_2",
+  "veg_3",
+  "veg_4",
+  "veg_7",
+  "veg_8",
+  "veg_9"
+ ],
+ "attempts": [
+  {
+   "attempt": 0,
+   "file": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/P0_20261129-183253.yaml",
+   "static": {
+    "ok": false,
+    "new_errors": [],
+    "new_warnings": [
+     "S11b 与 S9 交接处高差 0.8 m",
+     "S11b 与 S9 交接处高差 0.8 m"
+    ],
+    "scratch": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/precheck_20261129-183328-365652",
+    "counts": {
+     "terraces": 7,
+     "ridges": 5,
+     "water": 0,
+     "streets": 14,
+     "buildings": 62,
+     "landmarks": 3,
+     "trees": 53
+    }
+   }
+  },
+  {
+   "attempt": 1,
+   "file": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/P1_20261129-183253.yaml",
+   "static": {
+    "ok": false,
+    "new_errors": [],
+    "new_warnings": [
+     "S11b 与 S9 交接处高差 0.8 m",
+     "S11b 与 S9 交接处高差 0.8 m"
+    ],
+    "scratch": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/precheck_20261129-183425-989915",
+    "counts": {
+     "terraces": 7,
+     "ridges": 5,
+     "water": 0,
+     "streets": 14,
+     "buildings": 62,
+     "landmarks": 3,
+     "trees": 53
+    }
+   }
+  },
+  {
+   "attempt": 2,
+   "file": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/P2_20261129-183253.yaml",
+   "static": {
+    "ok": true,
+    "new_errors": [],
+    "new_warnings": [],
+    "scratch": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/precheck_20261129-183523-275172",
+    "counts": {
+     "terraces": 7,
+     "ridges": 5,
+     "water": 0,
+     "streets": 14,
+     "buildings": 62,
+     "landmarks": 3,
+     "trees": 53
+    }
+   },
+   "ok": true,
+   "touched": {
+    "terraces": [
+     "T1",
+     "T4a"
+    ]
+   }
+  }
+ ],
+ "usd": 0.8742158,
+ "result": "OK",
+ "patch": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/P2_20261129-183253.yaml",
+ "sheet": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/coldstart/gardanne/architect/patch_compare_20261129-183253.png",
+ "freeze_ok": true,
+ "touched": {
+  "terraces": [
+   "T1",
+   "T4a"
+  ]
+ },
+ "removed": {}
+}

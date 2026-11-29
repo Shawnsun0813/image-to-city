@@ -1,9 +1,9 @@
 {
   "blocked_shots": 0,
-  "exposure_used": 0.861,
-  "luminance_delta": 0.081,
+  "exposure_used": 0.859,
+  "luminance_delta": 0.083,
   "luminance_ref": 0.556,
-  "luminance_render": 0.637,
+  "luminance_render": 0.639,
   "shots": [
     {
       "blocked_ratio": 0.27,
@@ -16,7 +16,7 @@
       "near_wall_fill": 0.0,
       "pitch_deg": 2.0,
       "shot": "walk_0.png",
-      "sky_share": 0.439,
+      "sky_share": 0.441,
       "street": "S1",
       "view_mode": "fwd",
       "water_share": 0.0,
@@ -76,7 +76,7 @@
     {
       "blocked_ratio": 0.0,
       "clear": true,
-      "depth_p10_m": 16.2,
+      "depth_p10_m": 4.1,
       "downhill_roofs": 5,
       "shot": "lookback.png",
       "sky_share": 0.356

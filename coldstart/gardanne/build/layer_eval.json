@@ -1,0 +1,43 @@
+{
+ "city": "gardanne",
+ "structure": {
+  "compile": true,
+  "walk": true,
+  "physical_scale": true,
+  "local_edit_kept": true,
+  "details": {
+   "compile_errors": [],
+   "walk_problems": 0,
+   "scale_issues": [],
+   "patch": "OK"
+  },
+  "verdict": "PASS"
+ },
+ "composition": {
+  "camera_alignment": true,
+  "ridge_layers": true,
+  "pure_sky_backdrop": true,
+  "details": {
+   "rms_px": 27.8,
+   "rms_pct_width": 4.53,
+   "ridge_count": 5,
+   "haze_range": [
+    0.0,
+    0.225
+   ]
+  },
+  "verdict": "PASS"
+ },
+ "painting": {
+  "colour_accuracy": null,
+  "brushwork_and_foliage_massing": false,
+  "blind_review_ge_3_5": false,
+  "details": {
+   "calib_worst_lit_255": null,
+   "dark_share": "PASS",
+   "latest_review": "20261129-1824-evolve-manualveg-gardanne.md",
+   "review_mean": 2.83
+  },
+  "verdict": "FAIL"
+ }
+}

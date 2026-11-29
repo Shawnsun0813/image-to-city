@@ -246,5 +246,25 @@
     "note": "字段级归属：任何颜色字段（键名含 color/colour/tint/hex，或值是 #hex 色号）都归 ③ 画法层，不管它写在建筑、地标还是植被里。结构层只管形状和数量。"
   },
   "task_policy": "review_top3",
-  "task_policy_note": "2026-11-29 Shixuan：每轮任务直接取最近一次盲审的 Top 3（按其排名），三项所属的层同时解锁（结构、构图、画法），允许大步结构修改。没有盲审时才退回视觉门禁排序。旧策略 upstream_first（只开最上游一层）保留可切换。"
+  "task_policy_note": "2026-11-29 Shixuan：每轮任务直接取最近一次盲审的 Top 3（按其排名），三项所属的层同时解锁（结构、构图、画法），允许大步结构修改。没有盲审时才退回视觉门禁排序。旧策略 upstream_first（只开最上游一层）保留可切换。",
+  "painting_layer_always_unlocked": true,
+  "layer_evaluation": {
+    "note": "11-29 Shixuan：三层分开评估（verification/tools/layer_eval.py）。结构层改动只按结构层指标保留或撤回，不因画面分数回滚；画法层不再等结构层门禁通过才解锁。",
+    "structure": [
+      "city compiler PASS",
+      "walk test PASS",
+      "physical scale PASS",
+      "local edit kept (patch freeze)"
+    ],
+    "composition": [
+      "painting camera alignment < 5 % width",
+      ">= 2 distant ridge layers with separated haze",
+      "pure-sky backdrop"
+    ],
+    "painting": [
+      "colour accuracy (lit <= 8/255)",
+      "surface brushwork + foliage massing",
+      "blind review >= 3.5"
+    ]
+  }
 }

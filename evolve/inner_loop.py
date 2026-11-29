@@ -44,32 +44,45 @@ def architect_round(city: Path, t: dict, logdir: Path, last_rollback=None):
     return res
 
 
-def monotonic_check(city: Path, t: dict, m: dict):
-    """11-29 rule (Shixuan): keep a round if it does not get worse AND makes some positive progress.
-    worse    = compile broke, frozen walk test broke, any frozen gate check PASS -> FAIL, or more FAILs than before
-    progress = total distance-to-painting over the checks that were FAIL/WARN before the round goes down (any amount)"""
+def changed_layers(before_spec: dict, after_spec: dict):
+    """Which layers' fields changed this round (field-level ownership: colour fields belong to rendering)."""
+    sys.path.insert(0, str(ROOT / "verification/tools"))
+    import layer_guard as lg  # noqa: E402
+    layers = set()
+    for path, top, leaf, a, b in lg.diff_leaves(before_spec, after_spec):
+        layers.add("rendering" if lg.is_colour_field(leaf, a, b) else (lg.owner_of("spec_keys", top) or "structure"))
+    return layers
+
+
+def monotonic_check(city: Path, t: dict, m: dict, before_spec=None, after_spec=None, patch_log=None):
+    """11-29 layer-separated rule (Shixuan): each changed layer is judged ONLY on its own metrics.
+    structure   -> compiler PASS, walk PASS, physical scale PASS, local edit kept (patch freeze)
+    composition -> its gate checks (region position, skyline, value layout, walk depth) not further from the painting
+    rendering   -> its gate checks (darks, brights, median, contrast, chroma) not further from the painting
+    A structure patch is never rolled back because of a painting-layer (or composition) visual metric."""
+    sys.path.insert(0, str(ROOT / "verification/tools"))
+    import layer_eval  # noqa: E402
     why = []
-    if not m.get("compile_ok"):
-        why.append("compile broke")
-    if "walk" in " ".join(t.get("frozen", [])) and not m.get("walk_ok"):
-        why.append("frozen walk test went PASS -> FAIL")
+    layers = changed_layers(before_spec, after_spec) if before_spec is not None and after_spec is not None else set(t.get("unlocked_layers", []))
+    t["_changed_layers"] = sorted(layers)
+    if "structure" in layers or not layers:
+        ev = layer_eval.run(city, patch_log)["structure"]
+        for k in ("compile", "walk", "physical_scale", "local_edit_kept"):
+            if not ev[k]:
+                why.append(f"structure: {k} failed ({ev['details']})")
     g = jload(city / "build/visual_gate.json", {})
     now = {c["id"]: c for c in g.get("checks", [])}
     before = t.get("gate_before", {})
-    for cid in t.get("frozen", []):
-        if cid in now and before.get(cid, {}).get("status") == "PASS" and now[cid]["status"] == "FAIL":
-            why.append(f"frozen check {cid} went PASS -> FAIL")
-    nf_b = sum(1 for v in before.values() if v.get("status") == "FAIL")
-    nf_a = sum(1 for c in now.values() if c["status"] == "FAIL")
-    if before and nf_a > nf_b:
-        why.append(f"more gate FAILs than before ({nf_b} -> {nf_a})")
-    ids = [i for i, v in before.items() if v.get("status") in ("FAIL", "WARN") and i in now]
-    b = sum(distance({"id": i, "limit": now[i]["limit"], "delta": before[i]["delta"]}) for i in ids)
-    a = sum(distance(now[i]) for i in ids)
-    t["_last_detail"] = {i: {"before": before[i]["delta"], "after": now[i]["delta"]} for i in ids}
-    min_prog = CFG.get("monotonic", {}).get("min_progress", 0.0)
-    if ids and not (a < b * (1 - min_prog)):
-        why.append(f"no positive progress: distance over failing/warning checks {b:.3f} -> {a:.3f}")
+    t["_last_detail"] = {}
+    for layer in ("composition", "rendering"):
+        if layer not in layers:
+            continue
+        ids = [i for i, c in now.items() if c.get("layer") == layer and i in before]
+        b = sum(distance({"id": i, "limit": now[i]["limit"], "delta": before[i]["delta"]}) for i in ids)
+        a = sum(distance(now[i]) for i in ids)
+        t["_last_detail"][layer] = {"before": round(b, 3), "after": round(a, 3)}
+        if ids and a > b + 1e-6:
+            why.append(f"{layer}: its own gate checks moved away from the painting ({b:.3f} -> {a:.3f})")
     return why
 
 
@@ -150,7 +163,9 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
                          out=logdir / f"{city.name}_guard_r{r}.log")
         m = lib.build_city(city, logdir)
         m["layer_guard"] = "PASS" if rc == 0 else "FAIL"
-        why = monotonic_check(city, t, m) + ([] if rc == 0 else ["layer guard FAIL (edited outside the ticket)"])
+        before_spec = json.loads(snap["spec.json"]) if "spec.json" in snap else None
+        after_spec = jload(city / "spec.json", None)
+        why = monotonic_check(city, t, m, before_spec, after_spec) + ([] if rc == 0 else ["layer guard FAIL (edited outside the ticket)"])
         if why:
             # monotonic lock: keep the failed attempt for the record, restore the pre-round files, rebuild
             keep = logdir / f"rejected_{city.name}_r{r}"

@@ -149,7 +149,7 @@
       "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）",
       "y_m": 4.5,
       "area_m2": 1196.6,
-      "edge": "slope"
+      "edge": "retaining_wall"
     },
     {
       "id": "T2",
@@ -177,6 +177,13 @@
       "label": "山顶卫城：教堂与东南观景前广场（+24.0m）",
       "y_m": 24.0,
       "area_m2": 1031.5,
+      "edge": "retaining_wall"
+    },
+    {
+      "id": "T4a",
+      "label": "architect patch terrace",
+      "y_m": 27.5,
+      "area_m2": 315.8,
       "edge": "retaining_wall"
     }
   ],
@@ -323,7 +330,7 @@
     }
   ],
   "counts": {
-    "terraces": 6,
+    "terraces": 7,
     "ridges": 5,
     "water": 0,
     "streets": 14,
