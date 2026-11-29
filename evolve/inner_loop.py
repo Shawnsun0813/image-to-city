@@ -16,16 +16,21 @@ from lib import ROOT, CFG, log, run, jload, git  # noqa: E402
 sys.path.insert(0, str(ROOT / "verification/tools"))
 from next_round import distance  # noqa: E402
 
-SPEC_FILES = ("spec.json", "reading.md", "LOG.md", "architect/latest.yaml")
+SPEC_FILES = ("spec.json", "reading.md", "LOG.md", "architect/latest.yaml", "architect/Y0.yaml")
 
 
-def architect_round(city: Path, t: dict, logdir: Path):
+def architect_round(city: Path, t: dict, logdir: Path, last_rollback=None):
     """Stage-2 rule (Shixuan 11-29): structure-layer tasks go ONLY through the Architect IR path:
     Y0 draft (or last accepted IR of this run) -> <= 2 visual-symbolic reflection rounds -> deterministic compile."""
     sys.path.insert(0, str(ROOT / "tools/architect_ir"))
     import architect_entry  # noqa: E402
     tasks = [x for x in t.get("tasks", []) if x.get("layer") == "structure"]
     text = "\n".join(f"- {x.get('what', '')} -> {x.get('prescription', '')}" for x in tasks)
+    if last_rollback:
+        text += ("\n\n## Your previous attempt this run was ROLLED BACK by the monotonic lock\n"
+                 f"- why: {'; '.join(last_rollback['why'])}\n"
+                 f"- the rejected attempt is kept in {last_rollback['kept_in']} (spec.json, architect/*): do not resubmit it "
+                 "unchanged; keep its useful moves and avoid the side effects listed above (protect checks that passed).")
     ac = CFG.get("architect_ir", {})
 
     def agent(role, prompt, allowed):
@@ -73,7 +78,7 @@ def latest_ticket(city: Path):
     return max(d.glob("round-*.json"), default=None)
 
 
-def generator_round(city: Path, logdir: Path, holdout=False):
+def generator_round(city: Path, logdir: Path, holdout=False, last_rollback=None):
     rel = city.relative_to(ROOT).as_posix()
     run([sys.executable, "verification/tools/next_round.py", rel], 120, out=logdir / f"{city.name}_next_round.log")
     tp = latest_ticket(city)
@@ -89,7 +94,7 @@ def generator_round(city: Path, logdir: Path, holdout=False):
     before = lib.worktree_fingerprint()   # content hashes of every dirty file BEFORE the session (not HEAD)
     t_gen = t
     if CFG.get("architect_ir", {}).get("enabled") and "structure" in t.get("unlocked_layers", []):
-        architect_round(city, t, logdir)
+        architect_round(city, t, logdir, last_rollback)
         # the generator keeps only the downstream layers; structure fields were just compiled from the Architect IR
         t_gen = {**t, "unlocked_layers": [x for x in t["unlocked_layers"] if x != "structure"],
                  "tasks": [x for x in t.get("tasks", []) if x.get("layer") != "structure"],
@@ -121,11 +126,13 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
     t0 = time.time()
     usd0 = lib.ledger()["total_usd"]
     hist = []
-    prior = city / "architect/latest.yaml"
-    if prior.exists():   # each evaluation starts from the snapshot spec: the Architect drafts afresh (moved aside, not deleted)
-        aside = logdir / f"{city.name}_architect_prior_latest_{int(t0)}.yaml"
-        aside.parent.mkdir(parents=True, exist_ok=True)
-        prior.replace(aside)
+    last_rollback = None
+    # each evaluation starts from the snapshot spec: the Architect drafts afresh (old IR files moved aside, not deleted)
+    for prior in (city / "architect/latest.yaml", city / "architect/Y0.yaml"):
+        if prior.exists():
+            aside = logdir / f"{city.name}_architect_prior_{prior.stem}_{int(t0)}.yaml"
+            aside.parent.mkdir(parents=True, exist_ok=True)
+            prior.replace(aside)
     m = lib.build_city(city, logdir)
     hist.append(m)
     log(f"  {city.name} build 0: compile={m['compile_ok']} walk={m.get('walk_ok')} gate={m.get('gate')} ({m.get('gate_fails')} fails)")
@@ -133,9 +140,10 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
         if lib.budget_left() < CFG["budget_usd"]["generator_round"]:
             log("  [fuse] budget exhausted inside inner loop"); break
         snap = {f: (city / f).read_text(encoding="utf-8") for f in SPEC_FILES if (city / f).exists()}
-        if not (city / "architect/latest.yaml").exists():
-            snap["architect/latest.yaml"] = None      # created this round: set aside again on rollback
-        t = generator_round(city, logdir, holdout)
+        for af in ("architect/latest.yaml", "architect/Y0.yaml"):
+            if not (city / af).exists():
+                snap[af] = None      # created this round: set aside again on rollback (next round drafts afresh)
+        t = generator_round(city, logdir, holdout, last_rollback)
         if not t.get("unlocked_layers"):
             break
         rc, txt, _ = run([sys.executable, "verification/tools/layer_guard.py", city.relative_to(ROOT).as_posix()], 120,
@@ -162,6 +170,7 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
             m = lib.build_city(city, logdir)
             m["layer_guard"] = "PASS" if rc == 0 else "FAIL"
             m["rolled_back"] = why
+            last_rollback = {"why": why, "kept_in": keep.relative_to(ROOT).as_posix()}
             m["rollback_detail"] = {"round": r, "kept_in": keep.relative_to(ROOT).as_posix(), "checks": t.get("_last_detail", {}),
                                     "tasks": [x.get("what", "")[:160] for x in t.get("tasks", [])]}
         hist.append(m)

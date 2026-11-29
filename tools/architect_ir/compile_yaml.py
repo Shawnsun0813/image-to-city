@@ -564,6 +564,32 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
 
     for key in ("terraces", "water", "streets", "building_rules", "vegetation"):
         out[key] = order_like(base.get(key), out[key])
+    # colours of NEW ids come from the base item at the same list position (else the first base item that has them):
+    # a renamed group then keeps exactly the colours the rendering layer already chose for that slot, so a structure
+    # edit never shows up as a colour edit (field-level ownership stays with the rendering layer)
+    for key, keys, pred in (("water", WATER_COLOUR_KEYS, None), ("building_rules", RULE_COLOUR_KEYS, None),
+                            ("vegetation", ("colors",), "type")):
+        blist = base.get(key) or []
+        bids = {b.get("id") for b in blist if isinstance(b, dict)}
+        for i, it in enumerate(out[key]):
+            if it.get("id") in bids:
+                continue
+            src = blist[i] if i < len(blist) and any(k in blist[i] for k in keys) else None
+            if src is None:
+                src = next((b for b in blist if any(k in b for k in keys) and
+                            (pred is None or b.get(pred) == it.get(pred))), None) or                       next((b for b in blist if any(k in b for k in keys)), None)
+            if src is not None:
+                for k in keys:
+                    if k in src:
+                        it[k] = copy.deepcopy(src[k])
+    bstreets = base.get("streets") or []
+    for i, it in enumerate(out["streets"]):
+        if it.get("kind") == "bridge" and it.get("id") not in {b.get("id") for b in bstreets}:
+            src = bstreets[i] if i < len(bstreets) and bstreets[i].get("kind") == "bridge" else None
+            if src is not None:
+                for k in BRIDGE_KEEP_KEYS:
+                    if k in src:
+                        it[k] = copy.deepcopy(src[k])
     out["architect_ir"] = {"schema": SCHEMA_TAG, "source": source,
                            "zones": {zid: {"rect": [round(x, 4) for x in lay.zones[zid]["rect"]],
                                            "kind": "terrace" if "terrace" in lay.zones[zid] else
@@ -684,7 +710,7 @@ def self_test(verbose=True):
         assert rr["R_row"]["rule"] == "row" and rr["R_row"]["roof_pitch_deg"] == 45, rr["R_row"]["roof_pitch_deg"]
         assert rr["R_row"]["wall_colors"] == ["#c9b697"], "rule colours not inherited by id"
         assert rr["R_top"]["rule"] == "cluster" and rr["R_top"]["on_terrace"] == "T_top"
-        assert rr["R_top"]["wall_colors"] == ["#c9b697"], "rule colours: fallback to first base rule with colours"
+        assert rr["R_top"]["wall_colors"] == ["#d8c39a"], "new rule id inherits the base rule at its list position"
         vg = {v["id"]: v for v in a["vegetation"]}
         assert vg["V_orchard"]["target_screen_coverage"] == 0.75 and vg["V_orchard"]["colors"] == ["#56704a"]
         assert vg["V_column"]["colors"] == ["#2f4636"] and len(vg["V_column"]["points_uv"]) == 2

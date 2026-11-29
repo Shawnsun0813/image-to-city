@@ -30,6 +30,7 @@ def log(msg):
     line = f"[{datetime.datetime.now():%H:%M:%S}] {msg}"
     print(line, flush=True)
     if _log_path:
+        Path(_log_path).parent.mkdir(parents=True, exist_ok=True)   # run folder can vanish after a branch switch
         with open(_log_path, "a", encoding="utf-8") as f:
             f.write(line + "\n")
 
@@ -96,8 +97,15 @@ def worktree_fingerprint():
     """{path: content hash} for every modified / untracked file (so a session's own edits can be told apart)."""
     import hashlib
     out = {}
-    for line in git("status", "--porcelain", "--untracked-files=all").splitlines():
+    # raw porcelain (git() strips the output, which ate the leading space of the first line and cut its path)
+    raw = subprocess.run(["git", "status", "--porcelain", "--untracked-files=all"], cwd=ROOT, capture_output=True,
+                         text=True, encoding="utf-8", errors="replace").stdout
+    for line in raw.splitlines():
+        if len(line) < 4:
+            continue
         f = line[3:].strip().strip('"')
+        if " -> " in f:                     # rename: keep the new path
+            f = f.split(" -> ", 1)[1].strip('"')
         fp = ROOT / f
         if fp.is_file():
             out[f] = hashlib.md5(fp.read_bytes()).hexdigest()

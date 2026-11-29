@@ -254,7 +254,8 @@ def main():
         viol = [v for v in viol if not v.endswith(".agents/skills/coldstart/SKILL.md")]  # driver-made mirror
         cause = (mj.get("rollback_cause") or "").upper()[:1]
         rec.update(rollback_cause=cause, rollback_evidence=mj.get("rollback_evidence"))
-        prompt_files = {"evolve/prompts/generator.md", "evolve/prompts/coldstart.md"}
+        prompt_files = {"evolve/prompts/generator.md", "evolve/prompts/coldstart.md",
+                        "tools/architect_ir/prompts/draft.md", "tools/architect_ir/prompts/reflect.md"}
         if cause in ("B", "C") and changed and set(changed) - prompt_files and viol != ["empty patch"]:
             viol.append(f"cause {cause} allows only feedback/step changes in {sorted(prompt_files)}; patch touched {sorted(set(changed) - prompt_files)}")
         if cause == "A" and changed and set(changed) <= prompt_files:
@@ -302,12 +303,15 @@ def main():
         s.setdefault("evals", {}).setdefault(k, {"dev_mean": None, "rollbacks": 0, "generator_rounds": 0})
         archive(rec); save_state(s)
         es = CFG["stop"].get("early_stop_after_round", 2)
-        if s["round"] >= es:
-            ev = [s["evals"].get(f"r{i:02d}", {}) for i in range(1, es + 1)]
+        # early stop counts only rounds that were actually evaluated (interrupted / precheck-rejected rounds have no
+        # evidence either way; the no-gain streak fuse still covers repeated rejections)
+        ev = [e for e in (s["evals"].get(f"r{i:02d}", {}) for i in range(1, s["round"] + 1)) if e.get("dev_mean") is not None]
+        if len(ev) >= es:
+            ev = ev[:es]
             gr = sum(e.get("generator_rounds", 0) for e in ev); rb = sum(e.get("rollbacks", 0) for e in ev)
-            means = [e["dev_mean"] for e in ev if e.get("dev_mean") is not None]
+            means = [e["dev_mean"] for e in ev]
             b0 = s.get("baseline0_dev_mean", s["baseline"]["dev_mean"])
-            if (gr and rb / gr > CFG["stop"].get("rollback_rate_max", 0.75)) or not means or max(means) <= b0:
+            if (gr and rb / gr > CFG["stop"].get("rollback_rate_max", 0.75)) or max(means) <= b0:
                 stop_report(s, f"提前止损：第 1–{es} 轮内循环回滚 {rb}/{gr}，开发城均分 {means} vs 基线 {b0}"); return
         if s["streak"] >= CFG["stop"]["no_gain_streak"]:
             stop_dossier(f"连续 {s['streak']} 轮没有有效提分"); return
