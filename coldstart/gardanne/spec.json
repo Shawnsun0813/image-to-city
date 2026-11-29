@@ -810,7 +810,11 @@
     ],
     [
      0.46,
-     0.01
+     0.0
+    ],
+    [
+     0.62,
+     0.05
     ]
    ],
    "peak_y_m": 62.0,
@@ -820,7 +824,8 @@
    "crest_color": "#5f6f4e",
    "provenance": "原画可见",
    "crest_noise_m": 4.5,
-   "extend_frac": 0.18
+   "extend_frac": 0.18,
+   "note_11-29 阶段1": "盲审：左山未延伸到教堂背后，教堂后露天空；脊线延到 u=0.62"
   },
   {
    "id": "ne_valley_fold",
@@ -869,11 +874,13 @@
    "peak_y_m": 82.0,
    "width_m": 140.0,
    "end_ratio": 0.88,
-   "color": "#9a9fc2",
-   "crest_color": "#878db3",
+   "color": "#7e86b0",
+   "crest_color": "#6f77a3",
    "provenance": "原画可见",
    "crest_noise_m": 3.5,
-   "extend_frac": 0.2
+   "extend_frac": 0.2,
+   "haze": 0.06,
+   "note_11-29 阶段1": "盲审 Top2：远山渲染为灰白 #D8D8E2，原画蓝紫约 #7E86B0；退晕压低到 0.06"
   },
   {
    "id": "south_valley_hills",
@@ -925,12 +932,13 @@
    "peak_y_m": 98.0,
    "width_m": 170.0,
    "end_ratio": 0.85,
-   "color": "#aaa8c8",
-   "crest_color": "#9e9cbf",
+   "color": "#8f90b8",
+   "crest_color": "#8486b0",
    "crest_noise_m": 5.0,
    "extend_frac": 0.22,
    "provenance": "新增设计",
-   "note": "第三层退远蓝紫山脊（原画右上远山后的空气层）"
+   "note": "第三层退远蓝紫山脊（原画右上远山后的空气层）",
+   "haze": 0.1
   }
  ],
  "no_build_zones": [
@@ -2436,20 +2444,20 @@
    "type": "olive",
    "polygon_uv": [
     [
-     0.27,
-     0.755
+     0.25,
+     0.74
     ],
     [
-     0.55,
-     0.755
+     0.56,
+     0.74
     ],
     [
-     0.55,
-     0.885
+     0.53,
+     0.875
     ],
     [
-     0.27,
-     0.885
+     0.28,
+     0.875
     ]
    ],
    "height_m": [
@@ -2460,38 +2468,41 @@
     "#56704a",
     "#6a8456",
     "#4a6240",
-    "#7a9462"
+    "#7a9462",
+    "#2f4a35",
+    "#36513a"
    ],
    "provenance": "原画可见",
    "allow_in_corridor": true,
    "note": "11-28：原画左下果树冠群 x30–380, y480–720，经 --raycast 换算为 u0.29–0.44, v0.69–0.86；允许进入教堂视廊，高度由视线封顶",
-   "target_screen_coverage": 0.75,
+   "target_screen_coverage": 0.8,
    "crown": {
     "aspect_wh": 1.35,
     "droop": 0.08,
     "trunk_exposure": 0.26,
     "clump_count": 6
    },
-   "note_1129": "下半幅 ≥60% 橄榄冠：按目标屏幕覆盖率 0.62 由编译器反推株数"
+   "note_1129": "下半幅 ≥60% 橄榄冠：按目标屏幕覆盖率 0.62 由编译器反推株数",
+   "note_11-29 阶段1": "盲审 Top1：前景树冠仅 20–25%（原画约 60%）；按 --raycast 原画 y≥560 前景楔形（u 0.26–0.56, v 0.74–0.87），覆盖率 0.75→0.8"
   },
   {
    "type": "broadleaf",
    "polygon_uv": [
     [
-     0.2,
-     0.64
+     0.03,
+     0.6
     ],
     [
      0.57,
-     0.64
+     0.6
     ],
     [
      0.57,
-     0.755
+     0.74
     ],
     [
-     0.2,
-     0.755
+     0.03,
+     0.74
     ]
    ],
    "height_m": [
@@ -2502,10 +2513,12 @@
     "#4f6a44",
     "#61804f",
     "#3f573a",
-    "#6f8a58"
+    "#6f8a58",
+    "#2f4a35",
+    "#36513a"
    ],
    "provenance": "原画可见",
-   "target_screen_coverage": 0.6,
+   "target_screen_coverage": 0.7,
    "crown": {
     "aspect_wh": 1.15,
     "droop": 0.05,
@@ -2578,6 +2591,91 @@
     "#4a6240"
    ],
    "provenance": "原画可见"
+  },
+  {
+   "id": "se_slope_grove",
+   "type": "olive",
+   "polygon_uv": [
+    [
+     0.53,
+     0.5
+    ],
+    [
+     0.72,
+     0.5
+    ],
+    [
+     0.6,
+     0.75
+    ],
+    [
+     0.5,
+     0.75
+    ]
+   ],
+   "height_m": [
+    5.5,
+    8.0
+   ],
+   "colors": [
+    "#56704a",
+    "#4a6240",
+    "#2f4a35",
+    "#6a8456"
+   ],
+   "target_screen_coverage": 0.65,
+   "allow_in_corridor": true,
+   "crown": {
+    "aspect_wh": 1.3,
+    "droop": 0.08,
+    "trunk_exposure": 0.28,
+    "clump_count": 6
+   },
+   "provenance": "原画可见",
+   "note": "11-29 阶段1：原画右下坡（px x 450–600, y 330–560，--raycast 得 u 0.5–0.71, v 0.5–0.75）为橄榄与灌丛，渲染为裸台地 + 直跑楼梯"
+  },
+  {
+   "id": "se_cypress_column",
+   "type": "cypress",
+   "points_uv": [
+    [
+     0.563,
+     0.513
+    ],
+    [
+     0.581,
+     0.556
+    ],
+    [
+     0.548,
+     0.679
+    ],
+    [
+     0.544,
+     0.719
+    ],
+    [
+     0.507,
+     0.692
+    ],
+    [
+     0.45,
+     0.774
+    ]
+   ],
+   "height_m": [
+    10.0,
+    14.0
+   ],
+   "colors": [
+    "#2f4636",
+    "#283d2f"
+   ],
+   "crown": {
+    "aspect_wh": 0.22
+   },
+   "provenance": "原画可见",
+   "note": "11-29 阶段1：塔下至右坡的竖向柏树串（原画 px (450,330)…(420,520)，--raycast 换算）"
   }
  ],
  "camera": {
@@ -2714,7 +2812,7 @@
   "street": "#c4b894",
   "stair": "#bfb394",
   "hill": "#7f8f5c",
-  "ridge_far": "#9ba3c0",
+  "ridge_far": "#7e86b0",
   "shadow_tint": "#5b6190",
   "sun_azimuth_deg": -134.0,
   "sun_altitude_deg": 44.0

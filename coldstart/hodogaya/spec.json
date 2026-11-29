@@ -617,8 +617,8 @@
    "peak_y_m": 51.0,
    "width_m": 66.0,
    "end_ratio": 0.5,
-   "color": "#99a68e",
-   "crest_color": "#6a7a62",
+   "color": "#8c8a74",
+   "crest_color": "#6f7463",
    "provenance": "原画可见",
    "crest_noise_m": 3.0,
    "extend_frac": 0.15
@@ -740,7 +740,7 @@
      1.16
     ]
    ],
-   "level_m": -1.4,
+   "level_m": -2.2,
    "color": "#7694a6",
    "shallow_color": "#9eb4be",
    "boats": [
@@ -777,7 +777,8 @@
      "color": "#7d6e5b"
     }
    ],
-   "provenance": "原画可见"
+   "provenance": "原画可见",
+   "note_11-29 阶段1": "盲审：石砌桥台/护岸仅约 0.8 m 高，原画为高石台；水位 −1.4→−2.2 m 让护岸露出更高"
   }
  ],
  "no_build_zones": [
@@ -892,7 +893,7 @@
     ]
    ],
    "width_m": 7.0,
-   "arch_rise_m": 2.2,
+   "arch_rise_m": 4.2,
    "deck_color": "#d1c4aa",
    "railing_color": "#baa98d",
    "provenance": "原画可见",
@@ -911,7 +912,8 @@
      ],
      "note": "11-28 物理层修复：桥近端前移至机位前约 10 m，右下出画；桥长约 40 m、宽 5.5 m（原画右下前景主角，占画面约 12%）"
     }
-   ]
+   ],
+   "note_11-29 阶段1": "盲审 Top1：桥面读作平直斜板；拱高 2.2→4.2 m（约 10% 跨长，编译器上限 18%）"
   },
   {
    "id": "S1_bridge_neck",
@@ -1236,9 +1238,9 @@
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
-    "#8c7b68",
-    "#968572",
-    "#867562"
+    "#c9b697",
+    "#c2ae8e",
+    "#cfbd9e"
    ],
    "roof_colors": [
     "#d6cbbf",
@@ -1259,7 +1261,8 @@
    "shell_thickness_m": 0.45,
    "hip_ratio": 0.35,
    "camber": 0.06,
-   "roof_jitter": 0.06
+   "roof_jitter": 0.06,
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
   },
   {
    "id": "R_west_loop",
@@ -1295,8 +1298,8 @@
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
-    "#8c7b68",
-    "#968572"
+    "#c9b697",
+    "#c2ae8e"
    ],
    "roof_colors": [
     "#d6cbbf",
@@ -1317,7 +1320,8 @@
    "shell_thickness_m": 0.45,
    "hip_ratio": 0.35,
    "camber": 0.06,
-   "roof_jitter": 0.06
+   "roof_jitter": 0.06,
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
   },
   {
    "id": "R_hill_back",
@@ -1353,8 +1357,8 @@
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
-    "#8c7b68",
-    "#968572"
+    "#c9b697",
+    "#c2ae8e"
    ],
    "roof_colors": [
     "#d6cbbf",
@@ -1375,7 +1379,8 @@
    "shell_thickness_m": 0.45,
    "hip_ratio": 0.35,
    "camber": 0.06,
-   "roof_jitter": 0.06
+   "roof_jitter": 0.06,
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
   },
   {
    "id": "R_tokaido_east",
@@ -1411,8 +1416,8 @@
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
-    "#8c7b68",
-    "#968572"
+    "#c9b697",
+    "#c2ae8e"
    ],
    "roof_colors": [
     "#d6cbbf",
@@ -1433,7 +1438,8 @@
    "shell_thickness_m": 0.45,
    "hip_ratio": 0.35,
    "camber": 0.06,
-   "roof_jitter": 0.06
+   "roof_jitter": 0.06,
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
   }
  ],
  "landmarks": [
@@ -2122,7 +2128,7 @@
   "retaining_wall": "#bab5a6",
   "street": "#cfc4ae",
   "stair": "#c2b8a2",
-  "hill": "#99a68e",
+  "hill": "#8c8a74",
   "ridge_far": "#6b8096",
   "shadow_tint": "#788392",
   "sun_azimuth_deg": 138.0,

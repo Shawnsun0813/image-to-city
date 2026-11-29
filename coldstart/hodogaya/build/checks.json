@@ -12,7 +12,7 @@
   "R_tokaido_east（row）生成 2 栋",
   "共 31 栋普通建筑",
   "vegetation cedar: target_screen_coverage 0.55 -> 1 trees (free ground 20%)",
-  "路网连通：起点 → hodogaya_honjin 92 m，爬升 1.3 m",
+  "路网连通：起点 → hodogaya_honjin 92 m，爬升 0.1 m",
   "二维图解重投影对齐：6 条边线/山脊最大偏差 3.6% 画高（≤ 7%）"
  ],
  "autofix": [],

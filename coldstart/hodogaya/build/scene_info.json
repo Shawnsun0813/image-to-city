@@ -258,7 +258,7 @@
   "walk": {
     "ok": true,
     "length_m": 91.83386988108634,
-    "climb_m": 1.316512110726643,
+    "climb_m": 0.09408996539792325,
     "goal": "hodogaya_honjin",
     "gap_to_goal_m": 9.760617250642087
   }

@@ -185,23 +185,6 @@
    "hex": "#80885e"
   }
  ],
- "style_estimate": {
-  "ink_outline_strength": 0.0,
-  "shade_bands": 0.19,
-  "brush_facet": 0.68,
-  "canvas_tooth": 0.8,
-  "shadow_hue_shift_deg": 24.5,
-  "shadow_value": 0.53,
-  "bokashi_band": 0.0,
-  "_measures": {
-   "dark_edge_share": 0.013,
-   "flat_share": 0.393,
-   "gradient_coherence": 0.555,
-   "fine_energy_smooth": 2.579,
-   "dark_vs_mid_hue_deg": 24.5,
-   "top_band_drop_L": -24.17
-  }
- },
  "skyline": [
   0.1686,
   0.1608,

@@ -1,61 +1,77 @@
 {
   "blocked_shots": 0,
-  "exposure_used": 0.915,
-  "luminance_delta": 0.054,
+  "exposure_used": 0.934,
+  "luminance_delta": 0.043,
   "luminance_ref": 0.64,
-  "luminance_render": 0.694,
+  "luminance_render": 0.683,
   "shots": [
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
-      "depth_p10_m": 4.5,
+      "depth_p10_m": 4.1,
       "forward_clear_m": 14.0,
-      "landmark_visible": true,
-      "near_wall_fill": 0.0,
-      "pitch_deg": 2.0,
+      "hero": false,
+      "landmark_visible": false,
+      "near_wall_fill": 0.1,
+      "pitch_deg": 5.8,
       "shot": "walk_0.png",
-      "sky_share": 0.394,
-      "street": "S1_bridge_neck"
+      "sky_share": 0.608,
+      "street": "B1",
+      "view_mode": "fwd",
+      "water_share": 0.0,
+      "waypoint_idx": 2
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
-      "depth_p10_m": 4.5,
-      "forward_clear_m": 14.0,
+      "depth_p10_m": 3.8,
+      "forward_clear_m": 9.0,
+      "hero": true,
       "landmark_visible": true,
-      "near_wall_fill": 0.14,
-      "pitch_deg": 2.0,
+      "near_wall_fill": 0.1,
+      "pitch_deg": 4.6,
       "shot": "walk_1.png",
-      "sky_share": 0.389,
-      "street": "S1_tokaido_mid"
+      "sky_share": 0.566,
+      "street": "B1",
+      "view_mode": "lm_r",
+      "water_share": 0.04,
+      "waypoint_idx": 8
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
-      "depth_p10_m": 4.5,
-      "forward_clear_m": 11.0,
-      "landmark_visible": true,
-      "near_wall_fill": 0.0,
-      "pitch_deg": 2.0,
-      "shot": "walk_2.png",
-      "sky_share": 0.467,
-      "street": "S5_ramp_parvis"
-    },
-    {
-      "blocked_ratio": 0.0,
-      "centre_offset_m": 0.0,
-      "clear": true,
-      "depth_p10_m": 4.5,
+      "depth_p10_m": 6.1,
       "forward_clear_m": 14.0,
+      "hero": false,
       "landmark_visible": true,
       "near_wall_fill": 0.0,
-      "pitch_deg": 2.0,
+      "pitch_deg": 10.0,
+      "shot": "walk_2.png",
+      "sky_share": 0.55,
+      "street": "S1_tokaido_mid",
+      "view_mode": "lm_r",
+      "water_share": 0.0,
+      "waypoint_idx": 17
+    },
+    {
+      "blocked_ratio": 0.0,
+      "centre_offset_m": 0.0,
+      "clear": true,
+      "depth_p10_m": 2.9,
+      "forward_clear_m": 14.0,
+      "hero": false,
+      "landmark_visible": true,
+      "near_wall_fill": 0.0,
+      "pitch_deg": 10.0,
       "shot": "walk_3.png",
-      "sky_share": 0.394,
-      "street": "S1_bridge_neck"
+      "sky_share": 0.58,
+      "street": "S1_tokaido_mid",
+      "view_mode": "lm",
+      "water_share": 0.0,
+      "waypoint_idx": 20
     },
     {
       "blocked_ratio": 0.0,
@@ -63,7 +79,7 @@
       "depth_p10_m": 3.8,
       "downhill_roofs": 4,
       "shot": "lookback.png",
-      "sky_share": 0.389
+      "sky_share": 0.378
     }
   ]
 }

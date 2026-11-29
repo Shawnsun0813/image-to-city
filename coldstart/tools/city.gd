@@ -1762,10 +1762,11 @@ func _in_frame_well(eye: Vector3, look_tgt: Vector3, world_pt: Vector3) -> bool:
 const STREET_CAM_MIN_CLEAR_M := 6.0
 const STREET_CAM_MAX_PITCH := 10.0
 
-func _path_point_ahead(wps: Array, idx: int, dist_m: float) -> Vector3:
+func _path_point_ahead(wps: Array, idx: int, dist_m: float, sgn := 1) -> Vector3:
+	# sgn = +1 walks forward along the path, -1 walks backward (looking back down the street)
 	var acc := 0.0
 	var prev := Vector3(wps[idx].x, float(wps[idx].y), wps[idx].z)
-	for j in range(idx + 1, wps.size()):
+	for j in (range(idx + 1, wps.size()) if sgn >= 0 else range(idx - 1, -1, -1)):
 		var cur := Vector3(wps[j].x, float(wps[j].y), wps[j].z)
 		var seg := Vector2(cur.x - prev.x, cur.z - prev.z).length()
 		if acc + seg >= dist_m and seg > 0.001:
@@ -1792,11 +1793,11 @@ func _segment_clear(space: PhysicsDirectSpaceState3D, a: Vector3, b: Vector3) ->
 			return false
 	return true
 
-func _forward_clear_m(space: PhysicsDirectSpaceState3D, wps: Array, idx: int, eye: Vector3, max_m := 14.0) -> float:
+func _forward_clear_m(space: PhysicsDirectSpaceState3D, wps: Array, idx: int, eye: Vector3, max_m := 14.0, sgn := 1) -> float:
 	var clear := 0.0
 	var d := 1.0
 	while d <= max_m + 0.001:
-		var p := _path_point_ahead(wps, idx, d)
+		var p := _path_point_ahead(wps, idx, d, sgn)
 		if p.x == INF:
 			break
 		if not _segment_clear(space, eye, p + Vector3(0, 1.5, 0)):
@@ -1891,6 +1892,163 @@ func _pick_street_cam(wps: Array, base_idx: int, min_idx := 0) -> Dictionary:
 		if score > float(best.score):
 			best = {"eye": eye, "tgt": tgt, "score": score, "idx": idx, "clear_m": clear_m, "pitch": pitch, "lm_vis": lm_vis, "centre_off_m": centre_off, "ok": ok, "near_fill": near_fill}
 	return best
+
+# ---- walk shot set (rule 2026-11-29): every shot on a walkable street centreline, no two shots
+# from the same spot, and at least one "hero" shot that shows the primary landmark (and water, if the city has any) ----
+const WALK_SHOT_MIN_SEP_M := 8.0
+
+func _ray_clear_m(space: PhysicsDirectSpaceState3D, eye: Vector3, dir: Vector3, max_m := 14.0) -> float:
+	var clear := 0.0
+	var d := 1.0
+	while d <= max_m + 0.001:
+		if not _segment_clear(space, eye, eye + dir * d):
+			break
+		clear = d
+		d += 1.0
+	return clear
+
+func _water_share(eye: Vector3, tgt: Vector3) -> float:
+	# share of a 9x5 ray grid across the 62 deg 16:9 frame that lands on water
+	var space := get_world_3d().direct_space_state
+	if space == null:
+		return 0.0
+	var fwd := (tgt - eye).normalized()
+	var right := fwd.cross(Vector3.UP).normalized()
+	if right == Vector3.ZERO: right = Vector3.RIGHT
+	var up := right.cross(fwd).normalized()
+	var tv := tan(deg_to_rad(31.0))
+	var th := tv * (1280.0 / 720.0)
+	var hits := 0
+	var total := 0
+	for xi in 9:
+		for yi in 5:
+			total += 1
+			var xn := (float(xi) / 8.0 * 2.0 - 1.0) * 0.9
+			var yn := (float(yi) / 4.0 * 2.0 - 1.0) * 0.9
+			var d := (fwd + right * xn * th + up * yn * tv).normalized()
+			var from := eye
+			for hop in 4:   # thin railings are see-through in the render: step past them
+				var res := space.intersect_ray(PhysicsRayQueryParameters3D.create(from, eye + d * 160.0))
+				if res.is_empty():
+					break
+				var sh = res.collider.shape_owner_get_owner(res.collider.shape_find_owner(res.shape)) if res.has("collider") else null
+				var tg := str(sh.get_meta("tag", "")) if sh else ""
+				if tg == "bridge_railing":
+					from = Vector3(res.position) + d * 0.3
+					continue
+				if tg == "water":
+					hits += 1
+				break
+	return float(hits) / float(maxi(total, 1))
+
+func _street_kind(street_id: String) -> String:
+	for st in L.streets:
+		if str(st.id) == street_id:
+			return str(st.get("kind", "street"))
+	return "street"
+
+func _eval_street_cam(space: PhysicsDirectSpaceState3D, wps: Array, idx: int, mode: String, lm_pt: Vector3) -> Dictionary:
+	# mode: "fwd" / "back" look along the street; "lm" looks from the street centreline towards the primary landmark
+	var a: Dictionary = wps[idx]
+	var eye := Vector3(a.x, float(a.y) + 1.62, a.z)
+	var none := {"score": -INF}
+	var dir: Vector3
+	var pitch := 0.0
+	var clear_m := 0.0
+	if mode.begins_with("lm"):
+		# "lm" faces the landmark; "lm_l"/"lm_r" turn 20 deg left/right; "lm_low" tilts 6 deg down (water / bridge below eye level)
+		var h := Vector2(lm_pt.x - eye.x, lm_pt.z - eye.z)
+		if h.length() < 15.0:
+			return none
+		var yaw_off := -20.0 if mode == "lm_l" else (20.0 if mode == "lm_r" else 0.0)
+		var p_off := -6.0 if mode == "lm_low" else 0.0
+		pitch = clampf(rad_to_deg(atan2(lm_pt.y - eye.y, h.length())) - 3.0 + p_off, -STREET_CAM_MAX_PITCH, STREET_CAM_MAX_PITCH)
+		var hu := h.normalized().rotated(deg_to_rad(yaw_off))
+		dir = Vector3(hu.x * cos(deg_to_rad(pitch)), sin(deg_to_rad(pitch)), hu.y * cos(deg_to_rad(pitch)))
+		clear_m = _ray_clear_m(space, eye, Vector3(hu.x, 0.0, hu.y)) if space != null else 0.0
+	else:
+		var sgn := 1 if mode == "fwd" else -1
+		var ahead := _path_point_ahead(wps, idx, 8.0, sgn)
+		if ahead.x == INF:
+			ahead = _path_point_ahead(wps, idx, 4.0, sgn)
+		if ahead.x == INF:
+			return none
+		var h2 := Vector2(ahead.x - eye.x, ahead.z - eye.z)
+		if h2.length() < 0.5:
+			return none
+		pitch = clampf(rad_to_deg(atan2(ahead.y + 1.62 - eye.y, h2.length())) + 2.0, -STREET_CAM_MAX_PITCH, STREET_CAM_MAX_PITCH)
+		var hu2 := h2.normalized()
+		dir = Vector3(hu2.x * cos(deg_to_rad(pitch)), sin(deg_to_rad(pitch)), hu2.y * cos(deg_to_rad(pitch)))
+		clear_m = _forward_clear_m(space, wps, idx, eye, 14.0, sgn) if space != null else 0.0
+	var tgt := eye + dir * 20.0
+	var street := str(a.get("street", ""))
+	var view_clear := space == null or _segment_clear(space, eye, eye + dir * STREET_CAM_MIN_CLEAR_M)
+	var centre_off := _dist_to_street_centreline(eye, street)
+	var near_fill := _near_wall_fill(space, eye, dir) if space != null else 0.0
+	var kind := _street_kind(street)
+	var ok := clear_m >= STREET_CAM_MIN_CLEAR_M and view_clear and centre_off <= 0.35 and _has_solid_floor(eye) \
+		and not _trunk_in_near_view(eye, dir) and near_fill <= STREET_CAM_MAX_NEAR_FILL
+	var lm_vis := _in_frame_well(eye, tgt, lm_pt) and space != null and _segment_clear(space, eye, eye.lerp(lm_pt, 0.85))
+	var water := _water_share(eye, tgt)
+	var score := (100.0 if ok else 0.0) + minf(clear_m, 14.0) + (6.0 if lm_vis else 0.0) - (6.0 if kind == "stair" else 0.0) - 20.0 * near_fill
+	return {"eye": eye, "tgt": tgt, "score": score, "idx": idx, "mode": mode, "clear_m": clear_m, "pitch": pitch,
+		"lm_vis": lm_vis, "water": water, "centre_off_m": centre_off, "ok": ok, "near_fill": near_fill, "street": street, "kind": kind}
+
+func _pick_walk_shot_set(wps: Array, stops: Array) -> Array:
+	var space := get_world_3d().direct_space_state
+	var lm_pt := _primary_landmark_target()
+	var has_water: bool = not L.get("water", []).is_empty()
+	var cands := []
+	for idx in wps.size():
+		for mode in ["fwd", "back", "lm", "lm_l", "lm_r", "lm_low"]:
+			var c := _eval_street_cam(space, wps, idx, mode, lm_pt)
+			if float(c.score) > -INF:
+				cands.append(c)
+	if cands.is_empty():
+		return []
+	# hero: walkable + primary landmark in frame + (water in frame when the city has water)
+	var hero: Dictionary = cands[0]
+	var hero_val := -INF
+	for c in cands:
+		var w_ok: bool = (not has_water) or float(c.water) >= 0.04
+		var v := (1000.0 if c.ok else 0.0) + (300.0 if c.lm_vis else 0.0) + (300.0 if (has_water and w_ok) else 0.0) \
+			+ (100.0 * minf(float(c.water), 0.4) if has_water else 0.0) + float(c.score)
+		if v > hero_val:
+			hero_val = v
+			hero = c
+	hero["hero"] = true
+	var chosen := [hero]
+	# the remaining stops (drop the stop closest to the hero's place on the path), each far from every chosen shot
+	var n1 := float(maxi(wps.size() - 1, 1))
+	var rest := stops.duplicate()
+	var drop_k := 0
+	for k in rest.size():
+		if absf(float(rest[k]) * n1 - float(hero.idx)) < absf(float(rest[drop_k]) * n1 - float(hero.idx)):
+			drop_k = k
+	rest.remove_at(drop_k)
+	for stop in rest:
+		var target := float(stop) * n1
+		var pick := {}
+		for sep in [WALK_SHOT_MIN_SEP_M, WALK_SHOT_MIN_SEP_M * 0.5, 0.01]:
+			var best_v := -INF
+			for c in cands:
+				var far := true
+				for o in chosen:
+					if Vector3(c.eye).distance_to(o.eye) < sep or (c.idx == o.idx and c.mode == o.mode):
+						far = false
+						break
+				if not far:
+					continue
+				var v2 := float(c.score) - 0.8 * absf(float(c.idx) - target)
+				if v2 > best_v:
+					best_v = v2
+					pick = c
+			if not pick.is_empty():
+				break
+		if not pick.is_empty():
+			chosen.append(pick)
+	chosen.sort_custom(func(x, y): return int(x.idx) < int(y.idx) or (int(x.idx) == int(y.idx) and str(x.mode) < str(y.mode)))
+	return chosen
 
 func _pick_clear_walk_cam(wps: Array, base_idx: int, look_ahead_steps: int, pitch_deg: float, min_idx := 0, is_final_stop := false) -> Dictionary:
 	var max_idx := (wps.size() - 1) if is_final_stop else maxi(0, wps.size() - 2)
@@ -2251,18 +2409,11 @@ func _capture() -> void:
 	player.set_physics_process(false)
 	var shot_reports := []
 	var stops := [0.08, 0.30, 0.56, 0.94]
-	var next_min_idx := 0
 	cam.projection = Camera3D.PROJECTION_PERSPECTIVE
 	cam.fov = 62.0
-	for k in stops.size():
-		if wps.size() < 3: break
-		var is_last := (k == stops.size() - 1)
-		var base_idx := clampi(int(stops[k] * (wps.size() - 1)), 0, (wps.size() - 1) if is_last else (wps.size() - 2))
-		var pick := _pick_street_cam(wps, base_idx, next_min_idx)
-		if float(pick.score) == -INF:
-			# ran out of path (no point 8 m ahead): search back from the end instead
-			pick = _pick_street_cam(wps, maxi(0, wps.size() - 20), 0)
-		next_min_idx = int(pick.idx) + maxi(2, wps.size() / 10)
+	var shot_set := _pick_walk_shot_set(wps, stops) if wps.size() >= 3 else []
+	for k in shot_set.size():
+		var pick: Dictionary = shot_set[k]
 		cam.global_position = pick.eye
 		cam.look_at(pick.tgt, Vector3.UP)
 		cam.make_current()
@@ -2279,6 +2430,10 @@ func _capture() -> void:
 			"blocked_ratio": snappedf(blk, 0.01),
 			"near_wall_fill": snappedf(float(pick.get("near_fill", 0.0)), 0.01),
 			"landmark_visible": bool(pick.lm_vis),
+			"water_share": snappedf(float(pick.water), 0.01),
+			"view_mode": str(pick.mode),
+			"waypoint_idx": int(pick.idx),
+			"hero": bool(pick.get("hero", false)),
 			"depth_p10_m": dstat.depth_p10_m,
 			"sky_share": dstat.sky_share,
 			"clear": bool(pick.ok),

@@ -1,69 +1,85 @@
 {
   "blocked_shots": 0,
-  "exposure_used": 0.859,
-  "luminance_delta": 0.083,
+  "exposure_used": 1.0,
+  "luminance_delta": 0.056,
   "luminance_ref": 0.556,
-  "luminance_render": 0.639,
+  "luminance_render": 0.612,
   "shots": [
     {
-      "blocked_ratio": 0.95,
+      "blocked_ratio": 0.53,
       "centre_offset_m": 0.0,
       "clear": true,
-      "depth_p10_m": 5.5,
-      "forward_clear_m": 14.0,
+      "depth_p10_m": 5.2,
+      "forward_clear_m": 12.0,
+      "hero": true,
       "landmark_visible": true,
       "near_wall_fill": 0.1,
       "pitch_deg": 10.0,
       "shot": "walk_0.png",
-      "sky_share": 0.262,
-      "street": "S2"
+      "sky_share": 0.38,
+      "street": "S1",
+      "view_mode": "lm_r",
+      "water_share": 0.0,
+      "waypoint_idx": 2
     },
     {
-      "blocked_ratio": 0.95,
+      "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
       "depth_p10_m": 2.6,
       "forward_clear_m": 14.0,
+      "hero": false,
       "landmark_visible": true,
       "near_wall_fill": 0.0,
       "pitch_deg": 10.0,
       "shot": "walk_1.png",
       "sky_share": 0.234,
-      "street": "S4"
+      "street": "S4",
+      "view_mode": "fwd",
+      "water_share": 0.0,
+      "waypoint_idx": 11
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
-      "depth_p10_m": 4.6,
+      "depth_p10_m": 7.0,
       "forward_clear_m": 14.0,
+      "hero": false,
       "landmark_visible": false,
       "near_wall_fill": 0.0,
-      "pitch_deg": 2.0,
+      "pitch_deg": 10.0,
       "shot": "walk_2.png",
-      "sky_share": 0.153,
-      "street": "S6"
+      "sky_share": 0.262,
+      "street": "S7",
+      "view_mode": "lm",
+      "water_share": 0.0,
+      "waypoint_idx": 20
     },
     {
       "blocked_ratio": 0.0,
       "centre_offset_m": 0.0,
       "clear": true,
-      "depth_p10_m": 4.5,
-      "forward_clear_m": 14.0,
+      "depth_p10_m": 4.3,
+      "forward_clear_m": 11.0,
+      "hero": false,
       "landmark_visible": false,
       "near_wall_fill": 0.0,
-      "pitch_deg": 2.0,
+      "pitch_deg": -0.1,
       "shot": "walk_3.png",
-      "sky_share": 0.109,
-      "street": "S7"
+      "sky_share": 0.517,
+      "street": "S9",
+      "view_mode": "back",
+      "water_share": 0.0,
+      "waypoint_idx": 34
     },
     {
       "blocked_ratio": 0.0,
       "clear": true,
-      "depth_p10_m": 16.6,
+      "depth_p10_m": 16.2,
       "downhill_roofs": 5,
       "shot": "lookback.png",
-      "sky_share": 0.34
+      "sky_share": 0.356
     }
   ]
 }
