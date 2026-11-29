@@ -64,14 +64,17 @@ def generator_round(city: Path, logdir: Path, holdout=False):
         return t
     prompt = (ROOT / "evolve/prompts/generator.md").read_text(encoding="utf-8")
     prompt = prompt.replace("{{CITY}}", rel).replace("{{TICKET}}", json.dumps(t, ensure_ascii=False, indent=1))
-    before = git("rev-parse", "HEAD")
+    before = lib.worktree_fingerprint()   # content hashes of every dirty file BEFORE the session (not HEAD)
     allowed = ["Read", "Glob", "Grep", f"Edit({rel}/spec.json)", f"Edit({rel}/reading.md)", f"Edit({rel}/LOG.md)",
                f"Write({rel}/LOG.md)", f"Write({rel}/reading.md)",
                f"Bash(python coldstart/tools/compile_city.py {rel}*)"]
     lib.claude(f"generator_{city.name}", prompt, CFG["budget_usd"]["generator_round"], CFG["time_limit_min"]["generator_round"],
                allowed, logdir=logdir)
     # belt and braces: anything changed outside the city folder is stashed away (kept, never deleted)
-    stray = [f for f in git("diff", "--name-only", before).split("\n") if f and not f.startswith(rel + "/")]
+    after = lib.worktree_fingerprint()
+    # only files this session actually changed; build artefacts the driver regenerates are not edits
+    stray = [f for f, h in after.items() if before.get(f) != h and not f.startswith(rel + "/") and "/build/" not in f
+             and not f.startswith(("evolve/runs/", "verification/reviews/", "verification/harness/rounds/"))]
     if stray:
         log(f"  [guard] generator touched files outside {rel}: {stray} -> stashed")
         git("stash", "push", "-m", f"evolve-stray-{int(time.time())}", "--", *stray)

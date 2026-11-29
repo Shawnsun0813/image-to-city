@@ -92,6 +92,20 @@ def git(*a, check=False):
     return p.stdout.strip()
 
 
+def worktree_fingerprint():
+    """{path: content hash} for every modified / untracked file (so a session's own edits can be told apart)."""
+    import hashlib
+    out = {}
+    for line in git("status", "--porcelain", "--untracked-files=all").splitlines():
+        f = line[3:].strip().strip('"')
+        fp = ROOT / f
+        if fp.is_file():
+            out[f] = hashlib.md5(fp.read_bytes()).hexdigest()
+        else:
+            out[f] = "missing"
+    return out
+
+
 # ------------------------------------------------------------------ budget ledger
 def ledger():
     return jload(LEDGER, {"total_usd": 0.0, "calls": []})
@@ -194,13 +208,18 @@ def claude(role, prompt, budget, timeout_min, allowed, deny=(), logdir=None, add
     for d in add_dirs:
         cmd += ["--add-dir", str(d)]
     t0 = time.time()
+    proc = subprocess.Popen(cmd, cwd=ROOT, env=CLAUDE_ENV, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, text=True, encoding="utf-8", errors="replace")
     try:
-        p = subprocess.run(cmd, input=prompt, cwd=ROOT, env=CLAUDE_ENV, capture_output=True, text=True, encoding="utf-8",
-                           errors="replace", timeout=timeout_min * 60)
-        raw = p.stdout
-    except subprocess.TimeoutExpired as e:
-        raw = e.stdout or ""
-        log(f"  [{role}] timed out after {timeout_min} min")
+        raw, _ = proc.communicate(prompt, timeout=timeout_min * 60)
+    except subprocess.TimeoutExpired:
+        # hard stop: kill the whole process tree (the agent may have started Godot / python children that keep pipes open)
+        subprocess.run(["taskkill", "/PID", str(proc.pid), "/T", "/F"], capture_output=True)
+        try:
+            raw, _ = proc.communicate(timeout=30)
+        except Exception:
+            raw = ""
+        log(f"  [{role}] timed out after {timeout_min} min -> process tree killed")
     sec = time.time() - t0
     try:
         j = json.loads(raw.strip().splitlines()[-1]) if raw.strip() else {}
