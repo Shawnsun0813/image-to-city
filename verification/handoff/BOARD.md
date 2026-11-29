@@ -33,6 +33,7 @@
 | **通用外框与三层能力升级（用户 11-29 指示）**：剖面壳体屋顶 + 簇生林冠 + 视锥覆盖散布、自然斜坡与窄径、多层山脊与法线、参数化风格层（墨线/冷暗部/色阶/晕染/纸纹/预留湿反射暖光）、四联审阅板、两城重建 | Claude（12-image-to-city-23） | `coldstart/tools/compile_city.py`、`coldstart/tools/city.gd`、`coldstart/tools/painterly.gdshader`、新增 `coldstart/tools/*.gdshader`、`coldstart/SCHEMA.md`、`coldstart/PRIMITIVES.md`、`coldstart/gardanne/**`、`coldstart/hodogaya/**`、`verification/tools/visual_inventory.py`、`verification/harness/routing.json` | **完成，已释放**：两城重建，实走 PASS，色卡受光误差 ≤ 8/255 | 2026-11-29 |
 | **三阶段指令（用户 11-29 晚）阶段 1**：通用步行机位修复 + 两城 spec 启用新工具 + 保土谷墙面明暗校准 + 3×盲审 | Claude（本会话） | `coldstart/tools/city.gd`（步行机位函数）、`coldstart/gardanne/**`、`coldstart/hodogaya/**` | **完成，已释放**：机位不重复/全在街心/保土谷主镜头见地标+水 13%；3×盲审 加尔达讷 2.83、保土谷 2.72 | 2026-11-29 |
 | **三阶段指令 阶段 2**：Architect IR（两层 YAML + 预设 + 编译器 + 示意图 + 2 轮反思入口） | Claude（本会话） | 新增 `tools/architect_ir/**`（入口与提示词也放在此目录） | **完成，已释放**：compile_yaml/render_schematic/architect_entry 自测 13/13、6/6、6/6，退出码均 0 | 2026-11-29 |
+| **三阶段指令 阶段 3**：外循环接入 Architect IR + 配置落地 + 启动 r02（不自动合并 main、不自动 T1–T4、不 push） | Claude（本会话） | `evolve/**`、`verification/harness/routing.json`、`tools/architect_ir/**`、`WORKFLOW.md`；运行期间 `../12_Image_to_City-evolve` 工作树与 `evolve/*` 分支 | 进行中 | 2026-11-29 |
 
 ## 请求区
 （格式：日期 · 发起方 → 接收方 · 请求 · 回复）

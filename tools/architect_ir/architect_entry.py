@@ -43,6 +43,7 @@ def default_agent(logdir: Path):
 def keep_ids(base):
     ids = {a.get("on") for a in (base.get("camera", {}) or {}).get("anchors", []) if a.get("on")}
     ids |= {lm.get("on") for lm in base.get("landmarks", []) if lm.get("on")}
+    ids |= {c.get("terrace") for c in (base.get("diagram", {}) or {}).get("contours", []) if c.get("terrace")}
     return sorted(i for i in ids if i)
 
 
@@ -83,9 +84,13 @@ def run(city: Path, rounds=MAX_ROUNDS, agent=None, tasks_text="", reuse_y0=False
                   TASKS=tasks_text.strip() or "- (none given: read the painting)")
     log = {"city": rel, "stamp": stamp, "base": base_path.as_posix(), "rounds": [], "usd": 0.0}
 
-    # ---- draft Y0
+    # ---- draft Y0 (or continue from the last accepted IR of this run: architect/latest.yaml)
     y0 = adir / "Y0.yaml"
-    if not (reuse_y0 and y0.exists() and check(y0, base_path)[0]):
+    latest = adir / "latest.yaml"
+    if reuse_y0 and latest.exists() and check(latest, base_path)[0]:
+        shutil.copy2(latest, y0)
+        log["rounds"].append({"step": "draft", "reused": latest.as_posix()})
+    elif not (reuse_y0 and y0.exists() and check(y0, base_path)[0]):
         prompt = fill((HERE / "prompts/draft.md").read_text(encoding="utf-8"), OUT=y0.as_posix(), **common)
         for attempt in range(2):
             r = agent("architect_draft", prompt, allowed)
@@ -126,6 +131,7 @@ def run(city: Path, rounds=MAX_ROUNDS, agent=None, tasks_text="", reuse_y0=False
     # ---- deterministic compile into the city spec
     if write_spec:
         cy.compile_file(cur, base_path, spec_path)
+        shutil.copy2(cur, latest)
     log.update(result="OK", final_ir=cur.as_posix(), final_sheet=final_sheet.as_posix(), wrote_spec=bool(write_spec))
     (adir / f"ARCH_LOG_{stamp}.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
     return log
@@ -163,7 +169,7 @@ def self_test():
         ("reflection stops at NO_CHANGE within 2 rounds", calls[2:] == ["architect_reflect_1", "architect_reflect_2"]),
         ("final IR is Y1", log.get("final_ir", "").endswith("Y1.yaml")),
         ("spec compiled from the final IR", spec["architect_ir"]["source"].endswith("Y1.yaml")
-         and spec["vegetation"][0]["target_screen_coverage"] == 0.5),
+         and {v["id"]: v for v in spec["vegetation"]}["V_orchard"]["target_screen_coverage"] == 0.5),
         ("rendering fields untouched", spec["palette"] == cy.SAMPLE_BASE["palette"] and spec["style"] == cy.SAMPLE_BASE["style"]),
         ("comparison sheets written", all(Path(r["sheet"]).exists() for r in log["rounds"] if "sheet" in r)),
     ]

@@ -16,7 +16,27 @@ from lib import ROOT, CFG, log, run, jload, git  # noqa: E402
 sys.path.insert(0, str(ROOT / "verification/tools"))
 from next_round import distance  # noqa: E402
 
-SPEC_FILES = ("spec.json", "reading.md", "LOG.md")
+SPEC_FILES = ("spec.json", "reading.md", "LOG.md", "architect/latest.yaml")
+
+
+def architect_round(city: Path, t: dict, logdir: Path):
+    """Stage-2 rule (Shixuan 11-29): structure-layer tasks go ONLY through the Architect IR path:
+    Y0 draft (or last accepted IR of this run) -> <= 2 visual-symbolic reflection rounds -> deterministic compile."""
+    sys.path.insert(0, str(ROOT / "tools/architect_ir"))
+    import architect_entry  # noqa: E402
+    tasks = [x for x in t.get("tasks", []) if x.get("layer") == "structure"]
+    text = "\n".join(f"- {x.get('what', '')} -> {x.get('prescription', '')}" for x in tasks)
+    ac = CFG.get("architect_ir", {})
+
+    def agent(role, prompt, allowed):
+        return lib.claude(f"{role}_{city.name}", prompt, ac.get("budget_usd_per_call", CFG["budget_usd"]["generator_round"]),
+                          ac.get("time_limit_min_per_call", CFG["time_limit_min"]["generator_round"]), allowed, logdir=logdir,
+                          deny=["Write(**/spec.json)", "Edit(**/spec.json)"])
+    res = architect_entry.run(city, rounds=ac.get("reflect_rounds", 2), agent=agent, tasks_text=text, reuse_y0=True,
+                              logdir=logdir)
+    log(f"  [architect] {city.name}: {res.get('result')} final={Path(res.get('final_ir', '-')).name} "
+        f"steps={[r.get('step') for r in res.get('rounds', [])]} ${res.get('usd', 0):.2f}")
+    return res
 
 
 def monotonic_check(city: Path, t: dict, m: dict):
@@ -66,9 +86,21 @@ def generator_round(city: Path, logdir: Path, holdout=False):
     if not t.get("unlocked_layers"):
         log(f"  {city.name}: nothing unlocked (mode={t.get('mode')}) -> skip generator")
         return t
-    prompt = (ROOT / "evolve/prompts/generator.md").read_text(encoding="utf-8")
-    prompt = prompt.replace("{{CITY}}", rel).replace("{{TICKET}}", json.dumps(t, ensure_ascii=False, indent=1))
     before = lib.worktree_fingerprint()   # content hashes of every dirty file BEFORE the session (not HEAD)
+    t_gen = t
+    if CFG.get("architect_ir", {}).get("enabled") and "structure" in t.get("unlocked_layers", []):
+        architect_round(city, t, logdir)
+        # the generator keeps only the downstream layers; structure fields were just compiled from the Architect IR
+        t_gen = {**t, "unlocked_layers": [x for x in t["unlocked_layers"] if x != "structure"],
+                 "tasks": [x for x in t.get("tasks", []) if x.get("layer") != "structure"],
+                 "architect_note": "Structure fields (terraces, water, no_build_zones, streets, building_rules, vegetation, "
+                                   "landmark positions) were rewritten this round by the Architect IR "
+                                   f"({rel}/architect/latest.yaml). Do not edit them."}
+        if not t_gen["unlocked_layers"] or not t_gen["tasks"]:
+            log(f"  {city.name}: only structure tasks this round -> Architect only, no spec generator")
+            return t
+    prompt = (ROOT / "evolve/prompts/generator.md").read_text(encoding="utf-8")
+    prompt = prompt.replace("{{CITY}}", rel).replace("{{TICKET}}", json.dumps(t_gen, ensure_ascii=False, indent=1))
     allowed = ["Read", "Glob", "Grep", f"Edit({rel}/spec.json)", f"Edit({rel}/reading.md)", f"Edit({rel}/LOG.md)",
                f"Write({rel}/LOG.md)", f"Write({rel}/reading.md)",
                f"Bash(python coldstart/tools/compile_city.py {rel}*)"]
@@ -89,6 +121,11 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
     t0 = time.time()
     usd0 = lib.ledger()["total_usd"]
     hist = []
+    prior = city / "architect/latest.yaml"
+    if prior.exists():   # each evaluation starts from the snapshot spec: the Architect drafts afresh (moved aside, not deleted)
+        aside = logdir / f"{city.name}_architect_prior_latest_{int(t0)}.yaml"
+        aside.parent.mkdir(parents=True, exist_ok=True)
+        prior.replace(aside)
     m = lib.build_city(city, logdir)
     hist.append(m)
     log(f"  {city.name} build 0: compile={m['compile_ok']} walk={m.get('walk_ok')} gate={m.get('gate')} ({m.get('gate_fails')} fails)")
@@ -96,6 +133,8 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
         if lib.budget_left() < CFG["budget_usd"]["generator_round"]:
             log("  [fuse] budget exhausted inside inner loop"); break
         snap = {f: (city / f).read_text(encoding="utf-8") for f in SPEC_FILES if (city / f).exists()}
+        if not (city / "architect/latest.yaml").exists():
+            snap["architect/latest.yaml"] = None      # created this round: set aside again on rollback
         t = generator_round(city, logdir, holdout)
         if not t.get("unlocked_layers"):
             break
@@ -110,8 +149,13 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
             keep.mkdir(parents=True, exist_ok=True)
             for f, txt in snap.items():
                 if (city / f).exists():
+                    (keep / f).parent.mkdir(parents=True, exist_ok=True)
                     (keep / f).write_text((city / f).read_text(encoding="utf-8"), encoding="utf-8")
-                (city / f).write_text(txt, encoding="utf-8")
+                if txt is None:
+                    if (city / f).exists():                       # move aside, never delete
+                        (city / f).replace(keep / (f.replace("/", "_") + ".created_this_round"))
+                else:
+                    (city / f).write_text(txt, encoding="utf-8")
             with open(city / "LOG.md", "a", encoding="utf-8") as fh:
                 fh.write(f"\n- round {r} rolled back by monotonic lock: {'; '.join(why)} (attempt kept in {keep.relative_to(ROOT).as_posix()})\n")
             log(f"  [monotonic lock] {city.name} round {r} rolled back: {'; '.join(why)}")

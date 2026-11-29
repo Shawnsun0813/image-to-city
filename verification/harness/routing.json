@@ -22,7 +22,8 @@
         "vegetation",
         "sections",
         "walk",
-        "unknowns"
+        "unknowns",
+        "architect_ir"
       ],
       "files": [
         "coldstart/tools/compile_city.py",

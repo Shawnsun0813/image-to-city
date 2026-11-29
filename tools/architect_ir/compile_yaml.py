@@ -288,6 +288,13 @@ COMP_KEYS = {"buildings", "bridges", "vegetation", "landmarks", "links"}
 RELATIONS = {"fronts", "crosses", "overlooks", "connects", "frames", "screens"}
 
 
+def order_like(base_list, new_list):
+    """Items whose id exists in the base list keep the base order (so per-item diffs line up); new ids follow in IR order."""
+    pos = {it.get("id"): i for i, it in enumerate(base_list or []) if isinstance(it, dict) and it.get("id")}
+    known = sorted((it for it in new_list if it.get("id") in pos), key=lambda it: pos[it["id"]])
+    return known + [it for it in new_list if it.get("id") not in pos]
+
+
 def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = "") -> dict:
     P = presets or load_presets()
     scan_permissions(ir, "$")
@@ -555,6 +562,8 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
         wk = only(ul["walk"], {"start"}, "$.urban_layout.walk", required=("start",))
         out.setdefault("walk", {})["start_uv"] = r4(lay.anchor(wk["start"], "$.urban_layout.walk.start", base))
 
+    for key in ("terraces", "water", "streets", "building_rules", "vegetation"):
+        out[key] = order_like(base.get(key), out[key])
     out["architect_ir"] = {"schema": SCHEMA_TAG, "source": source,
                            "zones": {zid: {"rect": [round(x, 4) for x in lay.zones[zid]["rect"]],
                                            "kind": "terrace" if "terrace" in lay.zones[zid] else
@@ -663,7 +672,7 @@ def self_test(verbose=True):
         b = compile_ir(copy.deepcopy(ir), copy.deepcopy(SAMPLE_BASE), P)
         assert json.dumps(a, sort_keys=True) == json.dumps(b, sort_keys=True), "compile is not deterministic"
         tids = [t["id"] for t in a["terraces"]]
-        assert tids == ["T_top", "T_mid", "step_1", "step_2", "T_low"], f"terrace ids/order {tids}"
+        assert tids == ["T_low", "T_top", "T_mid", "step_1", "step_2"], f"terrace ids/order (base ids first) {tids}"
         lv = {t["id"]: t["level"] for t in a["terraces"]}
         assert lv["step_1"] == {"of": "T_low", "rise_m": 3.5} and lv["step_2"]["of"] == "step_1", f"repeat levels {lv}"
         assert lv["T_top"] == {"of": "T_mid", "rise_m": 3.5}, lv["T_top"]
@@ -683,7 +692,7 @@ def self_test(verbose=True):
         nb = {n["id"]: n["kind"] for n in a["no_build_zones"]}
         assert nb == {"front_orchard": "orchard", "NB_cone": "sightline_cone"}, nb
         assert a["landmarks"][0]["at_uv"] == [0.5, 0.12] and a["landmarks"][0]["parts"] == [{"id": "x"}]
-        assert a["terraces"][-1]["evidence"][0]["note"] == "kept"
+        assert a["terraces"][0]["evidence"][0]["note"] == "kept"
         assert a["palette"] == SAMPLE_BASE["palette"] and a["style"] == SAMPLE_BASE["style"], "rendering fields changed"
         assert a["walk"]["start_uv"] == [0.25, 1.0]
 

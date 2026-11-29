@@ -6,6 +6,8 @@ You are the Architect (structure layer ①). This is visual–symbolic reflectio
   50/50 overlay | plan. The schematic uses diagram colours (grey terraces, blue water, brown bridge, orange houses,
   green trees, red landmark); judge shapes, positions and proportions only, never colour.
 - Your current YAML: `{{CURRENT}}`
+- Structural problems found by an independent reviewer of the built city (big structural steps are allowed):
+{{TASKS}}
 
 ## Compare (structure only)
 1. Land vs water outline and where the water sits in the frame.
@@ -15,7 +17,7 @@ You are the Architect (structure layer ①). This is visual–symbolic reflectio
 5. Tree masses: where the big green masses are and how much of the frame they cover.
 6. The landmark's position and what stands in front of it.
 
-List the at most 3 largest mismatches (each: what the painting shows, what the schematic shows, which YAML node
+List the at most 3 largest mismatches (the reviewer's problems first) (each: what the painting shows, what the schematic shows, which YAML node
 changes). Then either
 - write the corrected YAML to `{{OUT}}` (start from the current file, change only what fixes those mismatches),
   validate it with `python tools/architect_ir/compile_yaml.py {{OUT}} --base {{BASE}} --check` until `OK`, or

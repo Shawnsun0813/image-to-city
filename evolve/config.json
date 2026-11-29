@@ -49,7 +49,12 @@
     "evolve/evolve_loop.py",
     "evolve/prompts/reviewer.md",
     "evolve/prompts/meta.md",
-    "coldstart/tools/city.tscn"
+    "coldstart/tools/city.tscn",
+    "tools/architect_ir/compile_yaml.py",
+    "tools/architect_ir/render_schematic.py",
+    "tools/architect_ir/architect_entry.py",
+    "tools/architect_ir/schema.md",
+    "verification/harness/routing.json"
   ],
   "locked_functions_city_gd": [
     "_capture",
@@ -80,7 +85,13 @@
     "_shot",
     "_frames",
     "<top-level>",
-    "_view_depth_stats"
+    "_view_depth_stats",
+    "_pick_walk_shot_set",
+    "_eval_street_cam",
+    "_water_share",
+    "_ray_clear_m",
+    "_street_kind",
+    "_calib"
   ],
   "meta_editable": [
     "coldstart/tools/compile_city.py",
@@ -90,7 +101,10 @@
     "coldstart/PRIMITIVES.md",
     ".claude/skills/coldstart/SKILL.md",
     "evolve/prompts/generator.md",
-    "evolve/prompts/coldstart.md"
+    "evolve/prompts/coldstart.md",
+    "tools/architect_ir/presets.yaml",
+    "tools/architect_ir/prompts/draft.md",
+    "tools/architect_ir/prompts/reflect.md"
   ],
   "holdouts": [
     {
@@ -104,10 +118,11 @@
   "concurrency": {
     "godot": 1,
     "agents": 1,
-    "note": "驱动串行：同一时间 1 个 Godot（文件锁 .evolve/godot.lock）、1 个子 Agent 会话；子 Agent 内禁止再开 Agent/Task/Workflow。用户上限：1 个 Godot、≤2 个并行子 Agent。"
+    "note": "驱动串行：同一时间 1 个 Godot（文件锁 .evolve/godot.lock）、1 个子 Agent 会话（≤ 用户上限 2）；子 Agent 内禁止再开 Agent/Task/Workflow。"
   },
   "meta_directive_by_round": {
-    "r01": "The human asks you to prioritise class B this round, if the rollback evidence supports it. The ONE change should be in evolve/prompts/generator.md (and coldstart.md if needed) and cover both: (1) explicit permission boundaries — tell the generator to read the ticket's allow.spec_keys before editing, that ANY colour-valued field (#hex, keys with color/colour/tint) belongs to the rendering layer even inside structure objects, and to leave out-of-scope fields untouched; (2) precise, raycast-based feedback — for every failing check, turn painting vs render numbers into direction + amount, use `python coldstart/tools/compile_city.py <city> --raycast X,Y` on points inside the failing screen window to find which spec objects (uv / world position) are there, and edit only those, by a bounded step. If the evidence clearly points to A, C or D instead, say so with evidence and follow the matching rule."
+    "r01": "The human asks you to prioritise class B this round, if the rollback evidence supports it. The ONE change should be in evolve/prompts/generator.md (and coldstart.md if needed) and cover both: (1) explicit permission boundaries — tell the generator to read the ticket's allow.spec_keys before editing, that ANY colour-valued field (#hex, keys with color/colour/tint) belongs to the rendering layer even inside structure objects, and to leave out-of-scope fields untouched; (2) precise, raycast-based feedback — for every failing check, turn painting vs render numbers into direction + amount, use `python coldstart/tools/compile_city.py <city> --raycast X,Y` on points inside the failing screen window to find which spec objects (uv / world position) are there, and edit only those, by a bounded step. If the evidence clearly points to A, C or D instead, say so with evidence and follow the matching rule.",
+    "r02": "This round runs with the new structure-layer path: structure tasks are handled by the Architect IR (tools/architect_ir: two-level YAML -> draft + up to 2 visual reflection rounds -> deterministic compile). If the evidence shows the Architect cannot express what the reviewer asks for, the ONE generic change should be in tools/architect_ir/presets.yaml or its prompts (new or re-calibrated levels, clearer reflection checklist), never painting-specific values."
   },
   "reviews_inner": 1,
   "reviews_final": 3,
@@ -117,5 +132,12 @@
     "min_progress": 0.0,
     "note": "11-29 Shixuan：不恶化（无新增 FAIL、冻结项不退化、仍可走）且有正向推进（失败/警告项总距离下降）即保留；取代 v1.8 的 >=15%。"
   },
-  "task_policy": "review_top3 (verification/harness/routing.json)"
+  "task_policy": "review_top3 (verification/harness/routing.json)",
+  "architect_ir": {
+    "enabled": true,
+    "reflect_rounds": 2,
+    "budget_usd_per_call": 2.0,
+    "time_limit_min_per_call": 15,
+    "note": "11-29 Shixuan 三阶段指令：结构层任务只走 tools/architect_ir（Y0 草稿或本轮已接受的 IR → 最多 2 轮视觉-符号反思 → compile_yaml 确定性编译）；spec 生成器只接构图层与画法层任务。"
+  }
 }
