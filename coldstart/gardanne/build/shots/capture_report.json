@@ -1,9 +1,9 @@
 {
   "blocked_shots": 0,
-  "exposure_used": 0.86,
-  "luminance_delta": 0.082,
+  "exposure_used": 0.859,
+  "luminance_delta": 0.083,
   "luminance_ref": 0.556,
-  "luminance_render": 0.638,
+  "luminance_render": 0.639,
   "shots": [
     {
       "blocked_ratio": 0.95,

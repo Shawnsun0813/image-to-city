@@ -2725,7 +2725,7 @@
   "ink_color": "#33405a",
   "shadow_value": 0.56,
   "shadow_cool": 0.3,
-  "shadow_hue_shift_deg": 34,
+  "shadow_hue_shift_deg": 18,
   "shade_bands": 0.2,
   "brush_facet": 0.55,
   "bokashi_band": 0.0,
@@ -2734,6 +2734,6 @@
   "wet_ground_reflect": 0.0,
   "local_warm_glow": 0.0,
   "provenance": "新增设计",
-  "note": "构造式块面笔触 + 蓝紫冷暗部 + 画布留白；轮廓线弱"
+  "note": "构造式块面笔触 + 蓝紫冷暗部 + 画布留白；轮廓线弱；11-29 暗部色相偏移 34°→18°（橙色经品红转向蓝紫，34° 时屋顶暗面发紫红）"
  }
 }
