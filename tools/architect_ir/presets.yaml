@@ -1,0 +1,74 @@
+# Architect IR presets: discrete, painting-agnostic and style-agnostic levels.
+# Every level maps to real human-scale metres / degrees. No colour, haze, material or shader values live here.
+# Change a level here = change it for every city; per-city values belong in the city's IR YAML (level names only).
+version: 1
+
+terrace_slope:            # height step of a terrace above the terrace (or ground) it sits on
+  flat:      {rise_m: 0.0, edge: slope, slope_run_ratio: 3.0, slope_max_run_m: 6.0}
+  gentle:    {rise_m: 1.5, edge: slope, slope_run_ratio: 2.5, slope_max_run_m: 5.0}
+  terraced:  {rise_m: 3.5, edge: retaining_wall}
+  steep:     {rise_m: 6.0, edge: retaining_wall}
+
+street_width:             # clear walking width; kind is the spec street kind it compiles to
+  alley:     {width_m: 1.8, kind: lane}
+  lane:      {width_m: 2.6, kind: lane}
+  street:    {width_m: 4.2, kind: street}
+  promenade: {width_m: 7.0, kind: street}
+
+water_edge:               # water surface below the lowest walkable ground; width is the expected clear width
+  narrow_canal: {level_m: -1.2, width_m: [4.0, 9.0]}
+  river:        {level_m: -2.0, width_m: [10.0, 30.0]}
+  wide_harbor:  {level_m: -1.0, width_m: [40.0, 400.0]}
+
+height_class:             # building storeys (storey height 3.0 m)
+  low_1f:    {storeys: [1, 1], storey_h_m: 3.0}
+  mid_2f:    {storeys: [2, 2], storey_h_m: 3.0}
+  tall_3f:   {storeys: [3, 3], storey_h_m: 3.0}
+  landmark:  {storeys: [4, 6], storey_h_m: 3.2}
+
+roof_pitch:               # roof slope in degrees
+  flat:      {deg: 3}
+  low:       {deg: 18}
+  medium:    {deg: 30}
+  steep:     {deg: 50}
+
+roof_form:                # roof geometry (spec roof + shell parameters)
+  flat:          {roof: mono, max_pitch_deg: 6}
+  gable:         {roof: gable}
+  hip:           {roof: hip, hip_ratio: 1.0}
+  thatch_steep:  {roof: gable, hip_ratio: 0.45, shell_thickness_m: 0.45, camber: 0.12, min_pitch_deg: 45}
+
+plot_width:               # frontage (bay) and depth of one house plot
+  narrow:    {bay_m: [4.0, 6.0], depth_m: [6.0, 9.0]}
+  medium:    {bay_m: [6.0, 9.0], depth_m: [7.0, 10.0]}
+  wide:      {bay_m: [9.0, 13.0], depth_m: [8.0, 12.0]}
+
+bridge_form:              # rise of the deck at mid-span, as a share of the span length
+  none:      {}
+  flat:      {rise_ratio: 0.01}
+  low_arch:  {rise_ratio: 0.06}
+  high_arch: {rise_ratio: 0.12}
+
+cluster_layout:           # how a building group is laid out
+  grid:               {rule: cluster, gap_m: [0.2, 0.6], ridge_jitter_deg: 0}
+  contour_staggered:  {rule: cluster, gap_m: [0.4, 1.4], ridge_jitter_deg: 12}
+  linear_waterfront:  {rule: row, gap_m: [0.0, 0.25], setback_m: 0.0}
+
+canopy_density:           # share of the group's on-screen area covered by crowns in the painting view
+  sparse:    {target_screen_coverage: 0.25}
+  medium:    {target_screen_coverage: 0.5}
+  dense:     {target_screen_coverage: 0.75}
+
+tree_form:                # crown shape
+  column:    {aspect_wh: 0.22, droop: 0.0, trunk_exposure: 0.1, clump_count: 3}
+  round:     {aspect_wh: 1.2, droop: 0.05, trunk_exposure: 0.28, clump_count: 6}
+  broad:     {aspect_wh: 1.5, droop: 0.0, trunk_exposure: 0.45, clump_count: 6}
+  weeping:   {aspect_wh: 0.5, droop: 0.7, trunk_exposure: 0.3, clump_count: 6}
+
+tree_height:              # tree height range in metres
+  shrub:     {height_m: [2.0, 3.5]}
+  small:     {height_m: [4.0, 7.0]}
+  medium:    {height_m: [7.0, 12.0]}
+  tall:      {height_m: [14.0, 24.0]}
+
+tree_type: [cypress, olive, broadleaf, cedar, tall_deciduous]   # generic crown families the city compiler knows

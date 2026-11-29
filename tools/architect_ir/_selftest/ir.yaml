@@ -1,0 +1,38 @@
+
+schema: architect-ir/1
+urban_layout:
+  root:
+    split: {axis: v, ratios: [3, 4, 3]}
+    parts:
+      - zone: {id: T_top, terrace: {slope: terraced, above: T_mid}, provenance: 原画可见}
+      - split: {axis: u, ratios: [2, 1]}
+        parts:
+          - zone: {id: T_mid, terrace: {slope: gentle, above: T_low}}
+          - repeat: {count: 2, axis: v}
+            part: {zone: {id: "step_{i}", terrace: {slope: terraced, above: previous, first_above: T_low}}}
+      - split: {axis: u, ratios: [1, 1]}
+        parts:
+          - zone: {id: T_low, terrace: {slope: flat, above: ground}}
+          - zone: {id: canal, water: {edge: river}}
+  overlays:
+    - {id: front_orchard, within: T_low, rect: [0.0, 0.5, 1.0, 1.0], no_build: {kind: orchard}}
+  network:
+    - {id: main_street, width: street, through: [T_low.front@0.5, T_mid.center, T_top.front@0.5]}
+    - {id: side_stair, width: lane, kind: stair, through: [T_mid.right@0.5, step_2.center]}
+  walk: {start: T_low.front@0.5}
+components:
+  buildings:
+    - {id: R_row, along: main_street, side: both, cluster_layout: linear_waterfront, height_class: mid_2f,
+       roof_form: thatch_steep, roof_pitch: medium, plot_width: narrow}
+    - {id: R_top, zone: T_top, cluster_layout: contour_staggered, count: 6, height_class: tall_3f,
+       roof_form: gable, roof_pitch: low, plot_width: medium, ridge_dir_deg: 10}
+  bridges:
+    - {id: B_main, bridge_form: high_arch, width: street, from: T_low.right@0.3, to: canal.right@0.3}
+  vegetation:
+    - {id: V_orchard, type: olive, zone: front_orchard, canopy_density: dense, tree_form: round, tree_height: small}
+    - {id: V_column, type: cypress, points: ["T_mid:0.2/0.8", "T_mid:0.3/0.9"], tree_form: column, tree_height: medium}
+  landmarks:
+    - {id: tower, at: "T_top:0.5/0.4", on_terrace: T_top}
+  links:
+    - {from: R_row, to: main_street, relation: fronts}
+    - {from: B_main, to: canal, relation: crosses}
