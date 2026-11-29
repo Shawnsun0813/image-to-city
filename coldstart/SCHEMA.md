@@ -133,3 +133,18 @@
   }
 }
 ```
+
+## 2026-11-29 通用原语与风格层字段（纯几何 / 光学命名）
+
+| 位置 | 字段 | 范围 | 作用 |
+|---|---|---|---|
+| `building_rules[]` | `shell_thickness_m` | 0.18–0.55 | 屋顶壳厚（厚檐封边） |
+| | `hip_ratio` | 0–1 | 0 双坡、0.35–0.55 半四坡（歇山类）、1 四坡 |
+| | `camber` | −0.35–0.35 | 屋面隆起（>0 圆厚壳）/ 反曲（<0） |
+| | `roof_jitter` | 0–0.1 | 同组屋顶的明度 ±、色相微漂 |
+| `vegetation[]` | `crown.aspect_wh` / `droop` / `trunk_exposure` / `clump_count` | 0.2–3 / 0–1 / 0.05–0.85 / 3–9 | 簇生树冠：宽高比、下垂度（垂枝帘）、露干比、偏心团数 |
+| | `target_screen_coverage` | 0–1 | 按原画机位下多边形的屏幕面积反推株数（只算可种的空地，树冠可外伸 0.8 m） |
+| `terraces[]` | `edge: "slope"` + `slope_run_ratio` / `slope_max_run_m` | 1–3 / 1.6–6 | 台地间自然草石斜坡（折曲扰动、圆唇缓脚），不切垂直挡墙 |
+| `no_build_zones[]` | `kind: "orchard"` | — | 不建房；穿过 `foreground_void` / `garden` / `orchard` 的台阶自动收窄到 ≤ 2.0 m |
+| `ridges[]` | `crest_noise_m`、`extend_frac`（缺省 0.15）、`haze`（缺省按远近自动 0–0.45） | — | 脊顶起伏、画框外延、空气退晕；顶层 `auto_lookback_ridge`（缺省 true）在画家身后自动生成远谷山脊 |
+| 顶层 `style`（③ 画法层） | `ink_outline_strength` `ink_width_px` `ink_color` `shadow_value` `shadow_cool` `shadow_hue_shift_deg` `shade_bands` `brush_facet` `bokashi_band` `canvas_tooth` `edge_reserve` `wet_ground_reflect` `local_warm_glow` | 见 `compile_city.STYLE_DEFAULTS` | 缺省 ← `visual_inventory.style_estimate`（原画边缘、平涂比例、笔触方向一致性、细纹能量、暗部色相）← spec 覆盖；`layout.style._source` 记录每项来源 |

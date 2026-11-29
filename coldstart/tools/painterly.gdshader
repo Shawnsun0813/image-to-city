@@ -14,6 +14,17 @@ uniform float shadow_cool = 0.22;
 uniform float wash_amp = 0.065;
 uniform float grain_amp = 0.028;
 
+// ---- generic style channels (rendering layer; spec.style, all default 0 = previous look) ----
+uniform vec3 paper_col : source_color = vec3(0.91, 0.88, 0.80);
+uniform vec3 sky_col : source_color = vec3(0.82, 0.80, 0.72);
+uniform float shadow_hue_shift_deg = 0.0;   // max hue rotation of shadow sides TOWARD shadow_tint's hue (degrees)
+uniform float shade_bands = 0.0;            // 0 smooth light ramp .. 1 hard flat bands (2 levels)
+uniform float brush_facet = 0.0;            // directional stroke / facet modulation of the surface colour
+uniform float canvas_tooth = 0.0;           // paper / canvas grain strength (screen space, no aliasing)
+uniform float edge_reserve = 0.0;           // paper left unpainted at silhouettes (grazing faces)
+uniform float wet_ground_reflect = 0.0;     // reserved: sky reflection on flat ground (rain scenes)
+uniform float local_warm_glow = 0.0;        // reserved: warm emissive glow on walls (night scenes)
+
 varying vec3 wpos;
 varying float surf_kind;
 
@@ -21,6 +32,29 @@ float hash21(vec2 p) {
 	p = fract(p * vec2(123.34, 456.21));
 	p += dot(p, p + 45.32);
 	return fract(p.x * p.y);
+}
+
+vec3 rgb2hsv(vec3 c) {
+	vec4 K = vec4(0.0, -1.0 / 3.0, 2.0 / 3.0, -1.0);
+	vec4 p = mix(vec4(c.bg, K.wz), vec4(c.gb, K.xy), step(c.b, c.g));
+	vec4 q = mix(vec4(p.xyw, c.r), vec4(c.r, p.yzx), step(p.x, c.r));
+	float d = q.x - min(q.w, q.y);
+	return vec3(abs(q.z + (q.w - q.y) / (6.0 * d + 1e-10)), d / (q.x + 1e-10), q.x);
+}
+
+vec3 hsv2rgb(vec3 c) {
+	vec3 p = abs(fract(c.xxx + vec3(1.0, 2.0 / 3.0, 1.0 / 3.0)) * 6.0 - 3.0);
+	return c.z * mix(vec3(1.0), clamp(p - 1.0, 0.0, 1.0), c.y);
+}
+
+vec3 hue_toward(vec3 col, vec3 target, float max_deg) {
+	// rotate col's hue toward target's hue by at most max_deg (value and saturation kept)
+	vec3 a = rgb2hsv(col);
+	vec3 t = rgb2hsv(target);
+	float dh = fract(t.x - a.x + 0.5) - 0.5;
+	float lim = max_deg / 360.0;
+	a.x = fract(a.x + clamp(dh, -lim, lim));
+	return hsv2rgb(a);
 }
 
 float vnoise(vec2 p) {
@@ -95,9 +129,42 @@ void fragment() {
 
 	c = clamp(c * (1.0 + k * 0.65), 0.0, 1.0);
 
-	// Subtle cold-press paper tooth
+	// Directional brush facets: oriented stroke cells in world space, faded by screen derivative (no moire)
+	if (brush_facet > 0.001 && surf_kind < 4.5) {
+		// Constructive strokes: small patches (~1.6 m) each with ONE stroke direction (hash), strokes ~0.25 x 0.9 m
+		vec2 q = wpos.xz + vec2(wpos.y * 0.71, -wpos.y * 0.53);
+		vec2 patch = floor(q / 1.6);
+		float ang = (hash21(patch + 0.37) * 0.9 + 0.55) * 3.14159;        // mostly diagonal family, varied per patch
+		vec2 dv = vec2(cos(ang), sin(ang));
+		vec2 sq = vec2(dot(q, dv) / 0.9, dot(q, vec2(-dv.y, dv.x)) / 0.25);
+		float cell = hash21(floor(sq) + patch * 7.13);
+		float patch_tone = hash21(patch + 5.1) - 0.5;
+		float aa_b = clamp(1.0 - max(fwidth(sq.x), fwidth(sq.y)) * 0.7, 0.0, 1.0);
+		c = clamp(c * (1.0 + ((cell - 0.5) * 0.10 * aa_b + patch_tone * 0.03) * brush_facet), 0.0, 1.0);
+	}
+	// Reserved wet-ground sky reflection (flat, upward ground only)
+	if (wet_ground_reflect > 0.001 && surf_kind < 0.5) {
+		float fres = pow(1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0), 3.0);
+		c = mix(c, sky_col, clamp(wet_ground_reflect * (0.15 + 0.6 * fres), 0.0, 0.8));
+	}
+	// Paper reserve at grazing silhouettes
+	if (edge_reserve > 0.001) {
+		float fr = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
+		c = mix(c, paper_col, edge_reserve * 0.55 * smoothstep(0.70, 0.98, fr));
+	}
+
+	// Paper / canvas tooth (screen space -> never aliases into stripes)
 	float tooth = (vnoise(SCREEN_UV * vec2(320.0, 180.0)) - 0.5) * grain_amp;
+	if (canvas_tooth > 0.001) {
+		vec2 sp = SCREEN_UV * vec2(900.0, 600.0);
+		float weave = (sin(sp.x * 2.1) * sin(sp.y * 2.3)) * 0.5;
+		float fine = vnoise(SCREEN_UV * vec2(760.0, 520.0)) - 0.5;
+		tooth += (fine * 0.75 + weave * 0.25) * 0.075 * canvas_tooth;
+	}
 	ALBEDO = clamp(c * (1.0 + tooth), 0.0, 1.0);
+	if (local_warm_glow > 0.001 && surf_kind > 0.5 && surf_kind < 1.5) {
+		EMISSION = vec3(1.0, 0.72, 0.38) * local_warm_glow * 0.35 * smoothstep(0.55, 0.85, vnoise(wpos.xz * 0.6 + wpos.y));
+	}
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
 }
@@ -112,12 +179,18 @@ void light() {
 	// all hues collapsed to grey (calibration 11-29: #3a3530 shadow = 1.48x its lit value, sat 0.17 -> 0.02).
 	// ALBEDO is linear here, so the on-screen ratio shadow_value becomes pow(shadow_value, 2.2) in linear light.
 	vec3 tint_unit = shadow_tint / max(dot(shadow_tint, vec3(0.2126, 0.7152, 0.0722)), 0.05);
-	vec3 shadow_col = ALBEDO * mix(vec3(1.0), tint_unit, shadow_cool) * pow(shadow_value, 2.2) * sun_c;
+	vec3 sh_base = shadow_hue_shift_deg > 0.01 ? hue_toward(ALBEDO, shadow_tint, shadow_hue_shift_deg) : ALBEDO;
+	vec3 shadow_col = sh_base * mix(vec3(1.0), tint_unit, shadow_cool) * pow(shadow_value, 2.2) * sun_c;
 	vec3 lit_col = ALBEDO * sun_c;
 	float lit_amt = clamp(ramp * (0.28 + 0.72 * ATTENUATION), 0.0, 1.0);
 	if (surf_kind > 2.5 && surf_kind < 3.5) {
 		float f_ramp = smoothstep(-0.32, 0.42, ndl);
 		lit_amt = mix(0.46, 1.0, clamp(f_ramp * (0.36 + 0.64 * ATTENUATION), 0.0, 1.0));
+	}
+	if (shade_bands > 0.001) {
+		float levels = mix(12.0, 2.0, clamp(shade_bands, 0.0, 1.0));
+		float q = floor(lit_amt * (levels - 1.0) + 0.5) / (levels - 1.0);
+		lit_amt = mix(lit_amt, q, clamp(shade_bands * 1.4, 0.0, 1.0));
 	}
 	vec3 target_rgb = mix(shadow_col, lit_col, lit_amt);
 	// Godot 4 Spatial Shader multiplies DIFFUSE_LIGHT * ALBEDO after light(); divide out ALBEDO so colors are never squared.

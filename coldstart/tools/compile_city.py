@@ -79,7 +79,7 @@ class City:
             poly = np.array([self.xz(p) for p in t["polygon_uv"]], dtype=float)
             self.terraces.append({
                 "id": tid, "label": t.get("label", tid), "y": lv(tid), "poly": poly,
-                "path": MPath(poly), "edge": t.get("edge", "retaining_wall"),
+                "path": MPath(poly), "edge": t.get("edge", "retaining_wall"), **{k: float(t[k]) for k in ("slope_run_ratio", "slope_max_run_m") if k in t},
                 "provenance": t.get("provenance", ""),
             })
         lo = min(t["y"] for t in self.terraces)
@@ -174,6 +174,12 @@ class City:
         top_y = max(t["y"] for t in self.terraces) if self.terraces else 0.0
         for rg in self.spec.get("ridges", []):
             pts = np.array([self.xz(p) for p in rg["points_uv"]], dtype=float)
+            ext = float(rg.get("extend_frac", 0.15))
+            if ext > 0 and len(pts) >= 2:   # carry the ridge past both ends so its silhouette leaves the frame
+                L_tot = float(np.sum(np.linalg.norm(np.diff(pts, axis=0), axis=1)))
+                d0 = (pts[0] - pts[1]) / (np.linalg.norm(pts[0] - pts[1]) or 1)
+                d1 = (pts[-1] - pts[-2]) / (np.linalg.norm(pts[-1] - pts[-2]) or 1)
+                pts = np.vstack([pts[0] + d0 * ext * L_tot, pts, pts[-1] + d1 * ext * L_tot])
             peak_y = float(rg["peak_y_m"]) if "peak_y_m" in rg else (top_y + float(rg.get("peak_rise_m", 25.0)))
             self.ridges.append({
                 "id": rg["id"],
@@ -183,6 +189,9 @@ class City:
                 "end_ratio": float(rg.get("end_ratio", 0.38)),
                 "color": rg.get("color", "#6b7854"),
                 "crest_color": rg.get("crest_color", ""),
+                "crest_noise_m": float(rg.get("crest_noise_m", 0.0)),
+                "haze": rg.get("haze"),
+                "seed": float(len(self.ridges) * 1.7 + 0.3),
                 "provenance": rg.get("provenance", ""),
             })
 
@@ -301,6 +310,18 @@ class City:
             if dy > 0.3:
                 self.warnings.append(f"{self.streets[a]['id']} 与 {self.streets[b]['id']} 交接处高差 {dy:.1f} m")
         self.passes.append(f"{len(self.streets)} 条街/梯/桥，{len(links)} 处交接")
+
+    def cap_void_stairs(self):
+        """A stair whose midpoints fall inside an unbuilt zone (foreground_void / garden / orchard) is a narrow path:
+        width is capped at 2.0 m so wide, straight stair blocks never show in the painting's unbuilt foreground."""
+        voids = [nb for nb in self.no_build_zones if nb["kind"] in ("foreground_void", "garden", "orchard")]
+        for st in self.streets:
+            if st["kind"] != "stair" or st["width"] <= 2.0 or not voids:
+                continue
+            mids = (st["pts"][:-1] + st["pts"][1:]) / 2
+            if any(nb["path"].contains_point(m) for nb in voids for m in mids):
+                self.autofix.append(f"{st['id']}: stair inside an unbuilt zone, width {st['width']} -> 2.0 m (narrow path rule)")
+                st["width"] = 2.0
 
     @staticmethod
     def envelope(s, h, g):
@@ -625,6 +646,7 @@ class City:
             "ridge_along_w": ridge_along_w,
             "front_face": int(front_face),
             "eave_m": float(rule.get("eave_m", 0.45)),
+            **{k: float(rule[k]) for k in ("shell_thickness_m", "hip_ratio", "camber", "roof_jitter") if k in rule},
             "ground_interface": rule.get("ground_interface", "wall"),
             "chimney": bool(self.rng.random() < chim_prob),
             "wall": pick("wall_colors", "#d8c39a"),
@@ -814,10 +836,85 @@ class City:
                 return False
         return True
 
+    CROWN_DEFAULTS = {   # geometric crown parameters per broad growth form (overridable by vegetation[].crown)
+        "cypress": {"aspect_wh": 0.25, "droop": 0.0, "trunk_exposure": 0.10, "clump_count": 3},
+        "olive": {"aspect_wh": 1.25, "droop": 0.05, "trunk_exposure": 0.30, "clump_count": 5},
+        "broadleaf": {"aspect_wh": 1.05, "droop": 0.05, "trunk_exposure": 0.32, "clump_count": 5},
+        "tall_deciduous": {"aspect_wh": 0.85, "droop": 0.20, "trunk_exposure": 0.42, "clump_count": 6},
+        "cedar": {"aspect_wh": 0.60, "droop": 0.0, "trunk_exposure": 0.45, "clump_count": 6},
+    }
+
+    @staticmethod
+    def _clip_poly_to_rect(poly, W, H):
+        """Sutherland-Hodgman clip of a screen polygon to the image rectangle."""
+        def clip(pts, inside, inter):
+            out = []
+            for i in range(len(pts)):
+                a, b = pts[i - 1], pts[i]
+                ia, ib = inside(a), inside(b)
+                if ib:
+                    if not ia:
+                        out.append(inter(a, b))
+                    out.append(b)
+                elif ia:
+                    out.append(inter(a, b))
+            return out
+        pts = [tuple(p) for p in poly]
+        for axis, lim, keep_lo in ((0, 0.0, False), (0, W, True), (1, 0.0, False), (1, H, True)):
+            if not pts:
+                break
+            inside = (lambda p, a=axis, l=lim, k=keep_lo: p[a] <= l if k else p[a] >= l)
+            def inter(a, b, ax=axis, l=lim):
+                t = (l - a[ax]) / ((b[ax] - a[ax]) or 1e-9)
+                return (a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1]))
+            pts = clip(pts, inside, inter)
+        return pts
+
+    def _coverage_count(self, poly_xz, h_mid, crown, coverage):
+        """Tree count so that crowns cover `coverage` of the polygon's on-screen area in the painting view."""
+        cam = self.camera
+        params = [*cam["eye"], cam["yaw"], cam["pitch"], cam["fov"], cam.get("cy_offset", 0.0)]
+        W, H = self.spec["painting"]["size_px"]
+        ys = np.array([self.walk_height(x, z) if np.isfinite(self.walk_height(x, z)) else 0.0 for x, z in poly_xz])
+        P3 = np.column_stack([poly_xz[:, 0], ys + h_mid * 0.6, poly_xz[:, 1]])
+        uv, zc = self.project(params, P3, (W, H))
+        if (zc <= 0.5).any():
+            return None
+        clipped = self._clip_poly_to_rect(uv, W, H)
+        if len(clipped) < 3:
+            return None
+        cx = np.array(clipped)
+        area_poly = 0.5 * abs(np.dot(cx[:, 0], np.roll(cx[:, 1], 1)) - np.dot(cx[:, 1], np.roll(cx[:, 0], 1)))
+        c = poly_xz.mean(0)
+        yc = float(np.median(ys))
+        ch = h_mid * (1.0 - crown["trunk_exposure"])
+        cw = max(ch * crown["aspect_wh"], 0.6)
+        fwd, right, up = self._cam_basis(cam["yaw"], cam["pitch"])
+        mid = np.array([c[0], yc + h_mid - ch * 0.5, c[1]])
+        pts = np.array([mid - right * cw / 2, mid + right * cw / 2, mid - np.array([0, ch / 2, 0]), mid + np.array([0, ch / 2, 0])])
+        q, _ = self.project(params, pts, (W, H))
+        crown_px = math.pi / 4 * abs(q[1, 0] - q[0, 0]) * abs(q[3, 1] - q[2, 1])
+        if crown_px < 1.0:
+            return None
+        # crowns can only grow on the free part of the polygon (streets / houses excluded; crowns may overhang by 0.8 m)
+        mp = MPath(poly_xz); lo, hi = poly_xz.min(0), poly_xz.max(0)
+        tot = ok = 0
+        for _ in range(600):
+            pt = np.array([self.rng.uniform(lo[0], hi[0]), self.rng.uniform(lo[1], hi[1])])
+            if not mp.contains_point(pt):
+                continue
+            tot += 1
+            ok += self._tree_ok(pt[0], pt[1], allow_view_corridor=True, crown_pad_m=0.8)
+        free = ok / max(tot, 1)
+        reach = min(coverage, free * 1.25)
+        return int(min(400, math.ceil(reach * area_poly / (crown_px * 0.72)))), cw, round(free, 2)
+
     def resolve_vegetation(self):
         self.trees = []
         for v in self.spec.get("vegetation", []):
             vtype = v.get("type", "broadleaf")
+            crown = dict(self.CROWN_DEFAULTS.get(vtype, self.CROWN_DEFAULTS["broadleaf"]))
+            crown.update(v.get("crown", {}))
             h_spec = v.get("height_m", 8)
             h_lo, h_hi = (float(h_spec[0]), float(h_spec[1])) if isinstance(h_spec, list) else (float(h_spec) * 0.88, float(h_spec) * 1.12)
             cols = v.get("colors") or [v.get("color", "#5d7a45")]
@@ -846,8 +943,17 @@ class City:
                     "type": vtype, "c": [float(pt[0]), float(pt[1])],
                     "y": yg, "h": round(float(th), 2),
                     "color": self.rng.choice(cols),
+                    "crown": crown,
                     "provenance": prov,
                 })
+            if v.get("polygon_uv") and v.get("target_screen_coverage") and not v.get("count"):
+                poly_xz = np.array([self.xz(p) for p in v["polygon_uv"]], dtype=float)
+                res = self._coverage_count(poly_xz, (h_lo + h_hi) / 2, crown, float(v["target_screen_coverage"]))
+                if res:
+                    v = {**v, "count": res[0], "min_sep_m": v.get("min_sep_m", max(1.2, 0.55 * res[1])), "_dense": True}
+                    self.passes.append(f"vegetation {v.get('id', vtype)}: target_screen_coverage {v['target_screen_coverage']} -> {res[0]} trees (free ground {res[2]:.0%})")
+                else:
+                    self.warnings.append(f"vegetation {v.get('id', vtype)}: target_screen_coverage set but polygon not visible in the painting view")
             if v.get("polygon_uv") and v.get("count"):
                 poly = np.array([self.xz(p) for p in v["polygon_uv"]], dtype=float)
                 path = MPath(poly)
@@ -857,7 +963,7 @@ class City:
                 tries = 0
                 min_sep = float(v.get("min_sep_m", 2.2 if vtype == "cypress" else 3.6))
                 pts_local = []
-                while placed < want and tries < want * 90:
+                while placed < want and tries < want * (300 if v.get("_dense") else 90):
                     tries += 1
                     pt = np.array([self.rng.uniform(lo[0], hi[0]), self.rng.uniform(lo[1], hi[1])])
                     if not path.contains_point(pt):
@@ -866,6 +972,8 @@ class City:
                         continue
                     th = self.rng.uniform(h_lo, h_hi)
                     pad_m = (th * 0.16 + 1.2) if vtype == "cypress" else (th * 0.28 + 1.4)
+                    if v.get("_dense"):
+                        pad_m = 0.8   # coverage-driven wood: crowns may overhang lanes, trunks stay off the street
                     if not self._tree_ok(pt[0], pt[1], allow_view_corridor=bool(v.get("allow_in_corridor", False)), crown_pad_m=pad_m):
                         continue
                     yg = self.walk_height(pt[0], pt[1])
@@ -880,6 +988,7 @@ class City:
                         "type": vtype, "c": [float(pt[0]), float(pt[1])],
                         "y": yg, "h": round(float(th), 2),
                         "color": self.rng.choice(cols),
+                        "crown": crown,
                         "provenance": prov,
                     })
 
@@ -1349,18 +1458,19 @@ class City:
         b_keys = (
             "id", "rule", "c", "yaw", "w", "d", "base", "foot", "h", "roof", "pitch",
             "ridge_along_w", "front_face", "eave_m", "ground_interface", "chimney",
-            "wall", "roof_color", "plinth_color",
+            "wall", "roof_color", "plinth_color", "shell_thickness_m", "hip_ratio", "camber", "roof_jitter",
         )
         layout = {
             "schema": "coldstart-layout-1",
             "extent_m": [self.W, self.D],
             "palette": self.spec.get("palette", {}),
-            "terraces": [{"id": t["id"], "y": t["y"], "poly": clean(t["poly"]), "edge": t["edge"], "label": t["label"]} for t in self.terraces],
+            "terraces": [{"id": t["id"], "y": t["y"], "poly": clean(t["poly"]), "edge": t["edge"], "label": t["label"], **{k: t[k] for k in ("slope_run_ratio", "slope_max_run_m") if k in t}} for t in self.terraces],
             "ridges": [{
                 "id": r["id"], "pts": clean(r["pts"]), "peak_y": round(r["peak_y"], 2),
                 "width_m": r["width_m"], "end_ratio": r["end_ratio"],
                 "color": r["color"], "crest_color": r["crest_color"],
-            } for r in self.ridges],
+                "crest_noise_m": r.get("crest_noise_m", 0.0), "haze": r.get("haze_auto", 0.0), "seed": r.get("seed", 0.0),
+            } for r in self.ridges_with_lookback()],
             "hill": self.hill(),
             "water": [{
                 "id": w["id"], "poly": clean(w["poly"]), "level_m": w["level_m"],
@@ -1376,9 +1486,10 @@ class City:
                 "deck_color": s["deck_color"],
                 "railing_color": s["railing_color"],
             } for s in self.streets],
-            "buildings": [{k: b[k] for k in b_keys} for b in self.buildings],
+            "buildings": [{k: b[k] for k in b_keys if k in b} for b in self.buildings],
             "landmarks": lm_out,
-            "trees": [{k: t[k] for k in ("type", "c", "y", "h", "color")} for t in self.trees],
+            "trees": [{k: t[k] for k in ("type", "c", "y", "h", "color", "crown") if k in t} for t in self.trees],
+            "style": self.style(),
             "camera": self.camera,
             "walk": self.walk,
         }
@@ -1395,6 +1506,55 @@ class City:
         self.draw_provenance_map(out)
         self.draw_diagram(out)
         return checks
+
+    def ridges_with_lookback(self):
+        """Atmospheric haze by depth order (nearest ridge 0, farthest up to 0.45 unless set) and, when the spec has
+        ridges, an automatic far ridge behind the painter so the lookback view meets hills instead of a flat disc."""
+        out = [dict(r) for r in self.ridges]
+        if not out or not self.camera:
+            return out
+        eye = np.array([self.camera["eye"][0], self.camera["eye"][2]])
+        dists = [float(np.linalg.norm(r["pts"].mean(0) - eye)) for r in out]
+        order = np.argsort(dists)
+        for rank, i in enumerate(order):
+            auto = 0.45 * rank / max(len(out) - 1, 1)
+            out[i]["haze_auto"] = float(out[i]["haze"]) if out[i].get("haze") is not None else auto
+        if self.spec.get("auto_lookback_ridge", True):
+            yaw = self.camera["yaw"]
+            fwd = np.array([math.sin(yaw), -math.cos(yaw)])
+            right = np.array([math.cos(yaw), math.sin(yaw)])
+            diag = float(math.hypot(self.W, self.D))
+            c = eye - fwd * diag * 0.95
+            pts = np.array([c - right * diag * 1.1, c - right * diag * 0.35 - fwd * diag * 0.12,
+                            c + right * diag * 0.4 + fwd * diag * 0.05, c + right * diag * 1.1])
+            top_y = max(t["y"] for t in self.terraces) if self.terraces else 0.0
+            col = self.spec.get("palette", {}).get("ridge_far", self.spec.get("palette", {}).get("hill", "#7f8f6c"))
+            out.append({"id": "auto_lookback_ridge", "pts": pts, "peak_y": top_y + 0.32 * diag * 0.35 + 12.0,
+                        "width_m": diag * 0.30, "end_ratio": 0.55, "color": col, "crest_color": "",
+                        "crest_noise_m": 3.0, "haze_auto": 0.40, "seed": 9.1})
+        return out
+
+    STYLE_DEFAULTS = {
+        "ink_outline_strength": 0.0, "ink_width_px": 1.2, "ink_color": "#2a2622",
+        "shadow_value": 0.64, "shadow_cool": 0.22, "shadow_hue_shift_deg": 0.0,
+        "shade_bands": 0.0, "brush_facet": 0.0, "bokashi_band": 0.0,
+        "canvas_tooth": 0.0, "edge_reserve": 0.0, "wet_ground_reflect": 0.0, "local_warm_glow": 0.0,
+    }
+
+    def style(self):
+        """Rendering-layer style block: defaults <- visual_inventory estimate (if built) <- spec.style."""
+        st = dict(self.STYLE_DEFAULTS)
+        src = {k: "default" for k in st}
+        inv = self.folder / "build" / "visual_inventory.json"
+        if inv.exists():
+            est = json.loads(inv.read_text(encoding="utf-8")).get("style_estimate", {})
+            for k, v in est.items():
+                if k in st:
+                    st[k] = v; src[k] = "visual_inventory"
+        for k, v in self.spec.get("style", {}).items():
+            st[k] = v; src[k] = "spec"
+        st["_source"] = src
+        return st
 
     def hill(self):
         h = self.spec.get("hill")
@@ -1605,6 +1765,40 @@ class City:
         canvas.paste(im1r, (0, 0))
         canvas.paste(im2r, (im1r.width + gap, 0))
         canvas.save(out / "side_by_side.png")
+        self.draw_review_sheet()
+
+    def draw_review_sheet(self):
+        """30-second human check board. Top: painting | 2D reading overlay | 3D reprojection overlay | styled render.
+        Bottom: figure-ground plan + key sections."""
+        from PIL import Image, ImageDraw
+        out = self.folder / "build"
+        tiles_top = [("1 painting", self.folder / self.spec["painting"]["file"]), ("2 diagram_on_painting", out / "diagram_on_painting.png"),
+                     ("3 camera_overlay", out / "camera_overlay.png"), ("4 render (style on)", out / "shots" / "painting.png")]
+        tiles_bot = [("plan (figure-ground)", out / "plan.png"), ("sections", out / "sections.png")]
+        TH = 720
+
+        def load(pth, h):
+            if not pth.exists():
+                im = Image.new("RGB", (int(h * 0.75), h), (220, 215, 205))
+                ImageDraw.Draw(im).text((10, 10), f"missing {pth.name}", fill=(120, 0, 0))
+                return im
+            im = Image.open(pth).convert("RGB")
+            return im.resize((max(1, round(im.width * h / im.height)), h), Image.Resampling.LANCZOS)
+
+        top = [(t, load(pth, TH)) for t, pth in tiles_top]
+        bot = [(t, load(pth, TH)) for t, pth in tiles_bot]
+        gap, pad = 10, 34
+        W = max(sum(im.width for _, im in top) + gap * 3, sum(im.width for _, im in bot) + gap)
+        sheet = Image.new("RGB", (W, 2 * (TH + pad) + gap), (246, 242, 234))
+        d = ImageDraw.Draw(sheet)
+        for row, tiles in ((0, top), (1, bot)):
+            x = 0
+            y0 = row * (TH + pad + gap)
+            for title, im in tiles:
+                d.text((x + 6, y0 + 8), title, fill=(40, 30, 20))
+                sheet.paste(im, (x, y0 + pad))
+                x += im.width + gap
+        sheet.save(out / "review_sheet.png")
 
     def draw(self, out: Path):
         import matplotlib
@@ -1769,6 +1963,7 @@ def main():
     c = City(folder)
     c.resolve_terraces()
     c.resolve_streets()
+    c.cap_void_stairs()
     c.resolve_landmarks()
     c.fit_camera()
     c.resolve_buildings()

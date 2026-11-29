@@ -85,22 +85,22 @@
         "contour_id": "C_NW_RIDGE",
         "target_kind": "ridge",
         "target_id": "nw_green_hill",
-        "diagram_y_median_px": 112.4,
-        "projected_y_median_px": 114.0,
-        "median_abs_dy_px": 24.2,
-        "signed_dy_px": 17.6,
-        "pct_height": 3.15,
+        "diagram_y_median_px": 114.7,
+        "projected_y_median_px": 108.2,
+        "median_abs_dy_px": 10.1,
+        "signed_dy_px": 7.0,
+        "pct_height": 1.32,
         "ok": true
       },
       {
         "contour_id": "C_NE_RIDGE",
         "target_kind": "ridge",
         "target_id": "ne_blue_ridge",
-        "diagram_y_median_px": 129.7,
-        "projected_y_median_px": 170.3,
-        "median_abs_dy_px": 40.6,
-        "signed_dy_px": 40.6,
-        "pct_height": 5.29,
+        "diagram_y_median_px": 127.8,
+        "projected_y_median_px": 167.0,
+        "median_abs_dy_px": 39.2,
+        "signed_dy_px": 39.2,
+        "pct_height": 5.1,
         "ok": true
       }
     ],
@@ -324,12 +324,12 @@
   ],
   "counts": {
     "terraces": 6,
-    "ridges": 4,
+    "ridges": 5,
     "water": 0,
     "streets": 14,
     "buildings": 62,
     "landmarks": 3,
-    "trees": 52
+    "trees": 44
   },
   "walk": {
     "ok": true,

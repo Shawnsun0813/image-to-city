@@ -138,6 +138,7 @@ def git_head():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("city")
+    ap.add_argument("--unlock", help="human directive: comma-separated layers to unlock in addition to the ticket's (recorded in the ticket)")
     ap.add_argument("--harness", action="store_true", help="harness round: shared infrastructure may change; holdout run becomes mandatory")
     a = ap.parse_args()
     city = Path(a.city).resolve()
@@ -205,6 +206,9 @@ def main():
             deferred = [f"{i['layer']}: {i['summary'][:60]}" for i in issues if i not in pick]
 
     unlocked = sorted({t["layer"] for t in tasks if t.get("layer")}, key=ORDER.index)
+    human_unlock = [x.strip() for x in (a.unlock or "").split(",") if x.strip() in ORDER]
+    if human_unlock:
+        unlocked = sorted(set(unlocked) | set(human_unlock), key=ORDER.index)
     allow = {"spec_keys": [], "files": [], "code_functions": []}
     for L in unlocked:
         for k in allow:
@@ -228,6 +232,7 @@ def main():
         "monotonic_lock": "round is rolled back if any frozen check goes PASS->FAIL, or the unlocked checks do not improve by >=15 %",
         "blind_review_allowed": review_allowed,
         "harness_change": a.harness,
+        "human_unlock": human_unlock,
         "holdout_required": a.harness,
         "exit": ["rebuild (compile -> walk -> capture)", "visual_gate.py PASS (or the unlocked checks improved and no frozen check regressed)",
                  "layer_guard.py PASS", "only then: blind review", "next_round.py again"],

@@ -63,22 +63,22 @@
         "contour_id": "C_EAST_HILL",
         "target_kind": "ridge",
         "target_id": "east_pine_hill",
-        "diagram_y_median_px": 261.6,
-        "projected_y_median_px": 299.6,
-        "median_abs_dy_px": 46.2,
-        "signed_dy_px": 46.2,
-        "pct_height": 3.7,
+        "diagram_y_median_px": 271.2,
+        "projected_y_median_px": 289.9,
+        "median_abs_dy_px": 41.2,
+        "signed_dy_px": 41.2,
+        "pct_height": 3.3,
         "ok": true
       },
       {
         "contour_id": "C_WEST_RIDGE",
         "target_kind": "ridge",
         "target_id": "west_indigo_ridge",
-        "diagram_y_median_px": 434.6,
-        "projected_y_median_px": 477.8,
-        "median_abs_dy_px": 43.2,
-        "signed_dy_px": 43.2,
-        "pct_height": 3.46,
+        "diagram_y_median_px": 433.6,
+        "projected_y_median_px": 478.0,
+        "median_abs_dy_px": 45.4,
+        "signed_dy_px": 45.4,
+        "pct_height": 3.64,
         "ok": true
       }
     ],
@@ -111,7 +111,7 @@
         ]
       }
     ],
-    "max_pct_height": 3.7,
+    "max_pct_height": 3.64,
     "ok": true
   },
   "terraces": [
@@ -224,17 +224,17 @@
     {
       "rule": "R_west_loop",
       "kind": "row",
-      "count": 9,
+      "count": 8,
       "rej_no_build": 4,
-      "rej_street": 7,
+      "rej_street": 8,
       "rej_overlap": 2
     },
     {
       "rule": "R_hill_back",
       "kind": "row",
-      "count": 13,
+      "count": 12,
       "rej_no_build": 0,
-      "rej_street": 8,
+      "rej_street": 10,
       "rej_overlap": 4
     },
     {
@@ -251,7 +251,7 @@
     "ridges": 3,
     "water": 1,
     "streets": 12,
-    "buildings": 33,
+    "buildings": 31,
     "landmarks": 3,
     "trees": 20
   },

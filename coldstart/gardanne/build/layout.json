@@ -15,7 +15,7 @@
   "stair": "#bfb394",
   "hill": "#7f8f5c",
   "ridge_far": "#9ba3c0",
-  "shadow_tint": "#5e6274",
+  "shadow_tint": "#5b6190",
   "sun_azimuth_deg": -134.0,
   "sun_altitude_deg": 44.0
  },
@@ -122,7 +122,9 @@
     ]
    ],
    "edge": "slope",
-   "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）"
+   "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）",
+   "slope_run_ratio": 1.6,
+   "slope_max_run_m": 3.4
   },
   {
    "id": "T2",
@@ -174,7 +176,9 @@
     ]
    ],
    "edge": "slope",
-   "label": "中坡：丝柏林与错动民居折曲缓坡（+9.5m）"
+   "label": "中坡：丝柏林与错动民居折曲缓坡（+9.5m）",
+   "slope_run_ratio": 1.6,
+   "slope_max_run_m": 3.4
   },
   {
    "id": "T3",
@@ -282,7 +286,9 @@
     ]
    ],
    "edge": "slope",
-   "label": "西上台：左上不规则草坡房组（+21.5m）"
+   "label": "西上台：左上不规则草坡房组（+21.5m）",
+   "slope_run_ratio": 1.6,
+   "slope_max_run_m": 3.4
   },
   {
    "id": "T4",
@@ -330,6 +336,10 @@
    "id": "nw_green_hill",
    "pts": [
     [
+     -101.491,
+     -62.674
+    ],
+    [
      -87.04,
      -69.6
     ],
@@ -344,17 +354,28 @@
     [
      -5.12,
      -71.05
+    ],
+    [
+     8.823,
+     -63.152
     ]
    ],
    "peak_y": 62.0,
    "width_m": 68.0,
    "end_ratio": 0.72,
    "color": "#96a078",
-   "crest_color": "#647858"
+   "crest_color": "#5f6f4e",
+   "crest_noise_m": 4.5,
+   "haze": 0.225,
+   "seed": 0.3
   },
   {
    "id": "ne_valley_fold",
    "pts": [
+    [
+     -3.14,
+     -62.779
+    ],
     [
      7.68,
      -63.8
@@ -366,17 +387,28 @@
     [
      79.36,
      -59.45
+    ],
+    [
+     90.062,
+     -57.556
     ]
    ],
    "peak_y": 24.0,
    "width_m": 44.0,
    "end_ratio": 0.52,
    "color": "#a8af8c",
-   "crest_color": ""
+   "crest_color": "",
+   "crest_noise_m": 1.5,
+   "haze": 0.1125,
+   "seed": 2.0
   },
   {
    "id": "ne_blue_ridge",
    "pts": [
+    [
+     -65.244,
+     -189.619
+    ],
     [
      -32.0,
      -195.75
@@ -392,17 +424,28 @@
     [
      134.4,
      -197.2
+    ],
+    [
+     167.292,
+     -189.401
     ]
    ],
    "peak_y": 82.0,
    "width_m": 140.0,
    "end_ratio": 0.88,
-   "color": "#9ba3c0",
-   "crest_color": "#8d96b4"
+   "color": "#9a9fc2",
+   "crest_color": "#878db3",
+   "crest_noise_m": 3.5,
+   "haze": 0.3375,
+   "seed": 3.6999999999999997
   },
   {
    "id": "south_valley_hills",
    "pts": [
+    [
+     -140.051,
+     132.292
+    ],
     [
      -108.8,
      136.3
@@ -418,13 +461,86 @@
     [
      99.84,
      130.5
+    ],
+    [
+     131.036,
+     126.083
     ]
    ],
    "peak_y": 19.5,
    "width_m": 88.0,
    "end_ratio": 0.7,
    "color": "#b7be9f",
-   "crest_color": "#9ca688"
+   "crest_color": "#9ca688",
+   "crest_noise_m": 0.0,
+   "haze": 0.0,
+   "seed": 5.3999999999999995
+  },
+  {
+   "id": "far_violet_ridge",
+   "pts": [
+    [
+     -94.643,
+     -271.814
+    ],
+    [
+     -51.2,
+     -282.75
+    ],
+    [
+     6.4,
+     -297.25
+    ],
+    [
+     70.4,
+     -304.5
+    ],
+    [
+     147.2,
+     -282.75
+    ],
+    [
+     190.303,
+     -270.543
+    ]
+   ],
+   "peak_y": 98.0,
+   "width_m": 170.0,
+   "end_ratio": 0.85,
+   "color": "#aaa8c8",
+   "crest_color": "#9e9cbf",
+   "crest_noise_m": 5.0,
+   "haze": 0.45,
+   "seed": 7.1
+  },
+  {
+   "id": "auto_lookback_ridge",
+   "pts": [
+    [
+     -252.246,
+     224.547
+    ],
+    [
+     -111.626,
+     267.061
+    ],
+    [
+     36.539,
+     253.995
+    ],
+    [
+     169.397,
+     281.793
+    ]
+   ],
+   "peak_y": 57.66,
+   "width_m": 58.02421908134568,
+   "end_ratio": 0.55,
+   "color": "#9ba3c0",
+   "crest_color": "",
+   "crest_noise_m": 3.0,
+   "haze": 0.4,
+   "seed": 9.1
   }
  ],
  "hill": null,
@@ -5230,7 +5346,7 @@
   {
    "id": "S11b",
    "kind": "stair",
-   "width": 2.1,
+   "width": 2.0,
    "pts": [
     [
      -28.16,
@@ -6064,7 +6180,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1_01",
@@ -6088,7 +6207,10 @@
    "chimney": true,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1_02",
@@ -6112,7 +6234,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1_03",
@@ -6136,7 +6261,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1_04",
@@ -6160,7 +6288,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1_05",
@@ -6184,7 +6315,10 @@
    "chimney": true,
    "wall": "#e0c896",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1b_00",
@@ -6208,7 +6342,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1b_01",
@@ -6232,7 +6369,10 @@
    "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1b_02",
@@ -6256,7 +6396,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1b_03",
@@ -6280,7 +6423,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1b_04",
@@ -6304,7 +6450,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1b_05",
@@ -6328,7 +6477,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R1b_06",
@@ -6352,7 +6504,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_00",
@@ -6376,7 +6531,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_01",
@@ -6400,7 +6558,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_02",
@@ -6424,7 +6585,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_03",
@@ -6448,7 +6612,10 @@
    "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_04",
@@ -6472,7 +6639,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_05",
@@ -6496,7 +6666,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_06",
@@ -6520,7 +6693,10 @@
    "chimney": true,
    "wall": "#e0c896",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_07",
@@ -6544,7 +6720,10 @@
    "chimney": true,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_08",
@@ -6568,7 +6747,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2_09",
@@ -6592,7 +6774,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2b_00",
@@ -6616,7 +6801,11 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2b_01",
@@ -6640,7 +6829,11 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R2b_02",
@@ -6664,7 +6857,11 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R3_00",
@@ -6688,7 +6885,10 @@
    "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R3_01",
@@ -6712,7 +6912,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R3_02",
@@ -6736,7 +6939,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R3_03",
@@ -6760,7 +6966,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R3_04",
@@ -6784,7 +6993,10 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R3_05",
@@ -6808,7 +7020,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R3_06",
@@ -6832,7 +7047,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_00",
@@ -6856,7 +7074,11 @@
    "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_01",
@@ -6880,7 +7102,11 @@
    "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_02",
@@ -6904,7 +7130,11 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_03",
@@ -6928,7 +7158,11 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_04",
@@ -6952,7 +7186,11 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_05",
@@ -6976,7 +7214,11 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_06",
@@ -7000,7 +7242,11 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_07",
@@ -7024,7 +7270,11 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_08",
@@ -7048,7 +7298,11 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_09",
@@ -7072,7 +7326,11 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_10",
@@ -7096,7 +7354,11 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_11",
@@ -7120,7 +7382,11 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_12",
@@ -7144,7 +7410,11 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_13",
@@ -7168,7 +7438,11 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R4_14",
@@ -7192,7 +7466,11 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R5_00",
@@ -7216,7 +7494,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R5_01",
@@ -7240,7 +7521,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_00",
@@ -7264,7 +7548,10 @@
    "chimney": true,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_01",
@@ -7288,7 +7575,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_02",
@@ -7312,7 +7602,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_03",
@@ -7336,7 +7629,10 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_04",
@@ -7360,7 +7656,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_05",
@@ -7384,7 +7683,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_06",
@@ -7408,7 +7710,10 @@
    "chimney": true,
    "wall": "#e0c896",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_07",
@@ -7432,7 +7737,10 @@
    "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R6_08",
@@ -7456,7 +7764,10 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R7_00",
@@ -7480,7 +7791,11 @@
    "chimney": false,
    "wall": "#d8bb82",
    "roof_color": "#c0643a",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R7_01",
@@ -7504,7 +7819,11 @@
    "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#b5582f",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   },
   {
    "id": "B_R7_02",
@@ -7528,7 +7847,11 @@
    "chimney": false,
    "wall": "#ccaa6c",
    "roof_color": "#c87448",
-   "plinth_color": "#b9ad8e"
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07
   }
  ],
  "landmarks": [
@@ -7860,8 +8183,14 @@
     18.125
    ],
    "y": 9.5,
-   "h": 9.01,
-   "color": "#2f4636"
+   "h": 9.68,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
    "type": "cypress",
@@ -7870,8 +8199,14 @@
     21.189482920588
    ],
    "y": 9.5,
-   "h": 10.07,
-   "color": "#3a5340"
+   "h": 10.91,
+   "color": "#3a5340",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
    "type": "cypress",
@@ -7880,8 +8215,14 @@
     16.06109550603772
    ],
    "y": 9.5,
-   "h": 10.79,
-   "color": "#2f4636"
+   "h": 11.97,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
    "type": "cypress",
@@ -7890,8 +8231,14 @@
     19.575000000000003
    ],
    "y": 9.5,
-   "h": 8.51,
-   "color": "#3a5340"
+   "h": 9.02,
+   "color": "#3a5340",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
    "type": "cypress",
@@ -7900,8 +8247,14 @@
     16.674999999999997
    ],
    "y": 9.5,
-   "h": 8.79,
-   "color": "#283d2f"
+   "h": 9.38,
+   "color": "#283d2f",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
    "type": "cypress",
@@ -7910,8 +8263,14 @@
     20.590000000000003
    ],
    "y": 9.5,
-   "h": 10.89,
-   "color": "#2f4636"
+   "h": 11.35,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
    "type": "cypress",
@@ -7920,460 +8279,642 @@
     -19.575000000000003
    ],
    "y": 16.0,
-   "h": 11.4,
-   "color": "#283d2f"
+   "h": 12.87,
+   "color": "#283d2f",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
-   "type": "olive",
+   "type": "cypress",
    "c": [
-    -20.052152410247547,
-    42.65026555701828
+    -15.36,
+    28.999999999999993
    ],
    "y": 4.5,
-   "h": 5.23,
-   "color": "#4a6240"
+   "h": 10.39,
+   "color": "#283d2f",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
-   "type": "olive",
+   "type": "cypress",
    "c": [
-    -17.257148556074412,
-    42.29991708673118
+    -15.872,
+    41.760000000000005
    ],
    "y": 4.5,
-   "h": 6.01,
-   "color": "#56704a"
+   "h": 10.04,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
-   "type": "olive",
+   "type": "cypress",
    "c": [
-    -15.713643246651621,
-    44.57162831036345
+    1.2916405048885067,
+    27.423597990387087
    ],
    "y": 4.5,
-   "h": 5.99,
-   "color": "#6a8456"
+   "h": 10.13,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
-   "type": "olive",
+   "type": "cypress",
    "c": [
-    -24.45970471371836,
-    43.61918667071372
-   ],
-   "y": 0.0,
-   "h": 6.02,
-   "color": "#56704a"
-  },
-  {
-   "type": "olive",
-   "c": [
-    -24.78223728784171,
-    41.09075135608357
+    -5.986793420701405,
+    40.767223321812004
    ],
    "y": 4.5,
-   "h": 5.24,
-   "color": "#4a6240"
+   "h": 12.34,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
-   "type": "olive",
+   "type": "cypress",
    "c": [
-    -25.198536503188773,
-    52.1441106009395
-   ],
-   "y": 0.0,
-   "h": 5.24,
-   "color": "#4a6240"
-  },
-  {
-   "type": "olive",
-   "c": [
-    -25.26163943865634,
-    46.27653931336066
-   ],
-   "y": 0.0,
-   "h": 5.73,
-   "color": "#6a8456"
-  },
-  {
-   "type": "olive",
-   "c": [
-    -21.92825766758348,
-    44.43768175928482
-   ],
-   "y": 0.0,
-   "h": 5.78,
-   "color": "#6a8456"
-  },
-  {
-   "type": "olive",
-   "c": [
-    -16.76953595832904,
-    39.21383899929808
+    1.2228357290570946,
+    39.47986945434668
    ],
    "y": 4.5,
-   "h": 5.3,
-   "color": "#6a8456"
+   "h": 10.99,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.22,
+    "droop": 0.0,
+    "trunk_exposure": 0.1,
+    "clump_count": 3
+   }
   },
   {
    "type": "olive",
    "c": [
-    -18.321266159715417,
-    44.47422553217338
+    -6.319338248362186,
+    55.00941534664803
    ],
    "y": 0.0,
-   "h": 4.79,
-   "color": "#4a6240"
+   "h": 7.22,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
   },
   {
    "type": "olive",
    "c": [
-    -8.392609847118138,
-    38.823047397846786
+    -29.142451571843395,
+    54.30864267844514
+   ],
+   "y": 0.0,
+   "h": 7.61,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "olive",
+   "c": [
+    -28.533497336537557,
+    44.42589869593127
+   ],
+   "y": 0.0,
+   "h": 6.36,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "olive",
+   "c": [
+    3.7730855855774976,
+    40.15045507979421
+   ],
+   "y": 0.0,
+   "h": 7.96,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "olive",
+   "c": [
+    -2.8351377747510647,
+    43.1327946901413
+   ],
+   "y": 0.0,
+   "h": 6.46,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "olive",
+   "c": [
+    -17.96562276414561,
+    43.92171000294433
    ],
    "y": 4.5,
-   "h": 5.31,
-   "color": "#4a6240"
+   "h": 7.38,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
   },
   {
    "type": "olive",
    "c": [
-    -25.738040465823868,
-    49.098949165584955
+    3.571417989278416,
+    55.8228742066776
    ],
    "y": 0.0,
-   "h": 4.84,
-   "color": "#56704a"
+   "h": 7.01,
+   "color": "#56704a",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "olive",
+   "c": [
+    4.42641923961996,
+    46.29405991787593
+   ],
+   "y": 0.0,
+   "h": 7.25,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "olive",
+   "c": [
+    -6.986449487242535,
+    39.64958271845057
+   ],
+   "y": 4.5,
+   "h": 6.57,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.35,
+    "droop": 0.08,
+    "trunk_exposure": 0.26,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -27.28126832476242,
-    41.23817305383441
+    -14.498862858599203,
+    27.3687324586753
    ],
    "y": 4.5,
-   "h": 6.42,
-   "color": "#6a8456"
+   "h": 5.66,
+   "color": "#3f573a",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -37.66113595325182,
-    42.40006906027976
-   ],
-   "y": 0.0,
-   "h": 6.43,
-   "color": "#6a8456"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -16.087914960983124,
-    25.454024839600848
-   ],
-   "y": 4.5,
-   "h": 4.81,
-   "color": "#4a6240"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -41.872201436874214,
-    42.31255519925236
-   ],
-   "y": 0.0,
-   "h": 5.31,
-   "color": "#56704a"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -44.99172522760138,
-    23.915046340217543
-   ],
-   "y": 4.5,
-   "h": 5.92,
-   "color": "#4a6240"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -20.369314750378432,
-    22.44286977339894
+    8.308917859219697,
+    21.49029407744549
    ],
    "y": 9.5,
-   "h": 6.19,
-   "color": "#4a6240"
+   "h": 6.69,
+   "color": "#61804f",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -16.399616655414118,
-    42.136726629761974
+    -33.101272517142654,
+    23.06085068536582
    ],
    "y": 4.5,
-   "h": 6.06,
-   "color": "#6a8456"
+   "h": 7.4,
+   "color": "#4f6a44",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -36.71278277153843,
-    36.26713226379349
-   ],
-   "y": 4.5,
-   "h": 4.88,
-   "color": "#6a8456"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -25.80581032675867,
-    22.137848812869073
-   ],
-   "y": 9.5,
-   "h": 5.46,
-   "color": "#6a8456"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -23.49248804663078,
-    23.62428140824043
-   ],
-   "y": 4.5,
-   "h": 4.96,
-   "color": "#56704a"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -18.894660572280767,
-    43.42471530756269
-   ],
-   "y": 4.5,
-   "h": 4.91,
-   "color": "#6a8456"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -1.8750840432980311,
-    22.33356845408355
-   ],
-   "y": 4.5,
-   "h": 6.18,
-   "color": "#6a8456"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -31.940579248060054,
-    42.601134416399354
+    7.681961707692345,
+    32.76709200765167
    ],
    "y": 0.0,
-   "h": 5.76,
-   "color": "#6a8456"
+   "h": 7.87,
+   "color": "#4f6a44",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -27.963355159275086,
-    23.97235602201725
+    -37.78367837036015,
+    34.699902190999865
    ],
    "y": 4.5,
-   "h": 5.96,
-   "color": "#4a6240"
+   "h": 7.3,
+   "color": "#3f573a",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -7.5725247381218,
-    41.090241212816956
+    4.096251319987353,
+    36.57925041943501
    ],
    "y": 4.5,
-   "h": 4.98,
-   "color": "#4a6240"
+   "h": 7.62,
+   "color": "#3f573a",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -32.359270822320504,
-    21.887257966494605
+    -14.344124399284897,
+    23.789895973167447
+   ],
+   "y": 4.5,
+   "h": 6.13,
+   "color": "#4f6a44",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "broadleaf",
+   "c": [
+    6.000755440027447,
+    23.519697307183097
    ],
    "y": 9.5,
-   "h": 5.15,
-   "color": "#4a6240"
+   "h": 6.2,
+   "color": "#6f8a58",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -38.828448111934776,
-    23.346741803262383
+    4.052216931636806,
+    27.581624298964513
    ],
    "y": 4.5,
-   "h": 6.01,
-   "color": "#56704a"
+   "h": 5.85,
+   "color": "#4f6a44",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -23.35534585956181,
-    43.292561320675986
+    -8.114829106807012,
+    23.73038485178604
    ],
    "y": 4.5,
-   "h": 5.16,
-   "color": "#6a8456"
+   "h": 6.11,
+   "color": "#3f573a",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -35.48987026745764,
-    38.721359083402405
-   ],
-   "y": 4.5,
-   "h": 5.38,
-   "color": "#4a6240"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -41.94033603370366,
-    25.073730595330485
-   ],
-   "y": 4.5,
-   "h": 5.56,
-   "color": "#4a6240"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -3.5395203495773018,
-    42.55369429737146
-   ],
-   "y": 0.0,
-   "h": 4.53,
-   "color": "#6a8456"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -35.18836014626143,
-    22.35669038277329
-   ],
-   "y": 4.5,
-   "h": 5.77,
-   "color": "#4a6240"
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -38.477843158670396,
-    20.228001319363223
+    -20.27954983156141,
+    22.03450256854399
    ],
    "y": 9.5,
-   "h": 4.71,
-   "color": "#4a6240"
+   "h": 6.98,
+   "color": "#61804f",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -10.69600358366878,
-    4.125949395439054
+    -11.307374566413209,
+    35.64890378517369
+   ],
+   "y": 4.5,
+   "h": 7.21,
+   "color": "#6f8a58",
+   "crown": {
+    "aspect_wh": 1.15,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 6
+   }
+  },
+  {
+   "type": "broadleaf",
+   "c": [
+    -0.00037599903802032486,
+    19.006903748995885
    ],
    "y": 9.5,
-   "h": 5.48,
-   "color": "#56704a"
+   "h": 6.05,
+   "color": "#56704a",
+   "crown": {
+    "aspect_wh": 1.05,
+    "droop": 0.05,
+    "trunk_exposure": 0.32,
+    "clump_count": 5
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -7.121942888106638,
-    1.2864284335432572
+    -10.824030608268654,
+    7.500586460700919
    ],
    "y": 9.5,
-   "h": 6.25,
-   "color": "#4a6240"
+   "h": 5.54,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.05,
+    "droop": 0.05,
+    "trunk_exposure": 0.32,
+    "clump_count": 5
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -2.8311687311257003,
-    1.7962817435600762
+    -35.0830949125362,
+    17.46649037183581
    ],
    "y": 9.5,
-   "h": 5.03,
-   "color": "#56704a"
+   "h": 6.1,
+   "color": "#56704a",
+   "crown": {
+    "aspect_wh": 1.05,
+    "droop": 0.05,
+    "trunk_exposure": 0.32,
+    "clump_count": 5
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -31.865428072406154,
-    -0.941136416078507
+    -17.577558439796846,
+    19.204047574186816
    ],
-   "y": 16.0,
-   "h": 6.31,
-   "color": "#4a6240"
+   "y": 9.5,
+   "h": 4.82,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.05,
+    "droop": 0.05,
+    "trunk_exposure": 0.32,
+    "clump_count": 5
+   }
   },
   {
    "type": "broadleaf",
    "c": [
-    -12.538644518736675,
-    -0.23029275121149695
+    2.0945280910743307,
+    16.410278909098594
    ],
-   "y": 16.0,
-   "h": 6.28,
-   "color": "#6a8456"
+   "y": 9.5,
+   "h": 6.22,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.05,
+    "droop": 0.05,
+    "trunk_exposure": 0.32,
+    "clump_count": 5
+   }
+  },
+  {
+   "type": "broadleaf",
+   "c": [
+    -0.07549867389792553,
+    1.2235450640196284
+   ],
+   "y": 9.5,
+   "h": 5.86,
+   "color": "#56704a",
+   "crown": {
+    "aspect_wh": 1.05,
+    "droop": 0.05,
+    "trunk_exposure": 0.32,
+    "clump_count": 5
+   }
   },
   {
    "type": "olive",
    "c": [
-    41.850585663078384,
-    28.896852111572283
+    27.54232603405643,
+    21.292085064649015
    ],
    "y": 0.0,
-   "h": 4.74,
-   "color": "#4a6240"
+   "h": 3.68,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.25,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 5
+   }
   },
   {
    "type": "olive",
    "c": [
-    24.354782798499443,
-    15.151723613533724
+    33.75730281166631,
+    34.75106542952363
    ],
    "y": 0.0,
-   "h": 3.7,
-   "color": "#56704a"
+   "h": 4.19,
+   "color": "#56704a",
+   "crown": {
+    "aspect_wh": 1.25,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 5
+   }
   },
   {
    "type": "olive",
    "c": [
-    16.276386600461585,
-    18.324123815803173
+    38.24518124572995,
+    13.525036898104016
    ],
    "y": 0.0,
-   "h": 4.29,
-   "color": "#4a6240"
+   "h": 4.6,
+   "color": "#56704a",
+   "crown": {
+    "aspect_wh": 1.25,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 5
+   }
   },
   {
    "type": "olive",
    "c": [
-    30.658787640291358,
-    34.24204729351698
+    25.49305358873955,
+    29.995937498217625
    ],
    "y": 0.0,
-   "h": 3.9,
-   "color": "#56704a"
+   "h": 3.93,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.25,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 5
+   }
   },
   {
    "type": "olive",
    "c": [
-    48.25399921552926,
-    35.11036122630931
+    14.101195802911167,
+    12.397742777703467
    ],
-   "y": 0.0,
-   "h": 4.22,
-   "color": "#6a8456"
+   "y": 9.5,
+   "h": 4.1,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.25,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 5
+   }
   }
  ],
+ "style": {
+  "ink_outline_strength": 0.18,
+  "ink_width_px": 1.0,
+  "ink_color": "#33405a",
+  "shadow_value": 0.56,
+  "shadow_cool": 0.3,
+  "shadow_hue_shift_deg": 34,
+  "shade_bands": 0.2,
+  "brush_facet": 0.55,
+  "bokashi_band": 0.0,
+  "canvas_tooth": 0.45,
+  "edge_reserve": 0.3,
+  "wet_ground_reflect": 0.0,
+  "local_warm_glow": 0.0,
+  "provenance": "新增设计",
+  "note": "构造式块面笔触 + 蓝紫冷暗部 + 画布留白；轮廓线弱",
+  "_source": {
+   "ink_outline_strength": "spec",
+   "ink_width_px": "spec",
+   "ink_color": "spec",
+   "shadow_value": "spec",
+   "shadow_cool": "spec",
+   "shadow_hue_shift_deg": "spec",
+   "shade_bands": "spec",
+   "brush_facet": "spec",
+   "bokashi_band": "spec",
+   "canvas_tooth": "spec",
+   "edge_reserve": "spec",
+   "wet_ground_reflect": "spec",
+   "local_warm_glow": "spec",
+   "provenance": "spec",
+   "note": "spec"
+  }
+ },
  "camera": {
   "fitted": true,
   "eye": [

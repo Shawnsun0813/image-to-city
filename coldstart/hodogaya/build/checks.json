@@ -7,12 +7,13 @@
   "3 个地标",
   "原画机位拟合：13 个锚点，RMS 94.8 px（画宽 1920），眼高 3.9 m（坡脚 +3.9 m），fov 54.6°，cy +0.360",
   "R_tokaido_mid（row）生成 9 栋",
-  "R_west_loop（row）生成 9 栋",
-  "R_hill_back（row）生成 13 栋",
+  "R_west_loop（row）生成 8 栋",
+  "R_hill_back（row）生成 12 栋",
   "R_tokaido_east（row）生成 2 栋",
-  "共 33 栋普通建筑",
+  "共 31 栋普通建筑",
+  "vegetation cedar: target_screen_coverage 0.55 -> 1 trees (free ground 20%)",
   "路网连通：起点 → hodogaya_honjin 92 m，爬升 1.3 m",
-  "二维图解重投影对齐：6 条边线/山脊最大偏差 3.7% 画高（≤ 7%）"
+  "二维图解重投影对齐：6 条边线/山脊最大偏差 3.6% 画高（≤ 7%）"
  ],
  "autofix": [],
  "counts": {
@@ -20,7 +21,7 @@
   "ridges": 3,
   "water": 1,
   "streets": 12,
-  "buildings": 33,
+  "buildings": 31,
   "landmarks": 3,
   "trees": 20
  },
@@ -74,22 +75,22 @@
     "contour_id": "C_EAST_HILL",
     "target_kind": "ridge",
     "target_id": "east_pine_hill",
-    "diagram_y_median_px": 261.6,
-    "projected_y_median_px": 299.6,
-    "median_abs_dy_px": 46.2,
-    "signed_dy_px": 46.2,
-    "pct_height": 3.7,
+    "diagram_y_median_px": 271.2,
+    "projected_y_median_px": 289.9,
+    "median_abs_dy_px": 41.2,
+    "signed_dy_px": 41.2,
+    "pct_height": 3.3,
     "ok": true
    },
    {
     "contour_id": "C_WEST_RIDGE",
     "target_kind": "ridge",
     "target_id": "west_indigo_ridge",
-    "diagram_y_median_px": 434.6,
-    "projected_y_median_px": 477.8,
-    "median_abs_dy_px": 43.2,
-    "signed_dy_px": 43.2,
-    "pct_height": 3.46,
+    "diagram_y_median_px": 433.6,
+    "projected_y_median_px": 478.0,
+    "median_abs_dy_px": 45.4,
+    "signed_dy_px": 45.4,
+    "pct_height": 3.64,
     "ok": true
    }
   ],
@@ -122,7 +123,7 @@
     ]
    }
   ],
-  "max_pct_height": 3.7,
+  "max_pct_height": 3.64,
   "ok": true
  }
 }

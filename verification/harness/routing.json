@@ -49,7 +49,11 @@
         "_in_any_poly",
         "_on_block_edge",
         "_walk_test",
-        "_walk_to"
+        "_walk_to",
+        "_roof_jitter",
+        "_roof_quad",
+        "_roof_tri",
+        "_clustered_crown"
       ],
       "review_keywords": [
         "形状",
@@ -141,11 +145,13 @@
       "name": "③ 画法层",
       "owns": "光照、雾气、色域与色板、明暗对比、暗部、材质、轮廓线、笔触与纸纹、后处理",
       "spec_keys": [
-        "palette"
+        "palette",
+        "style"
       ],
       "files": [
         "coldstart/tools/painterly.gdshader",
-        "config/art_direction.json"
+        "config/art_direction.json",
+        "coldstart/tools/ink_outline.gdshader"
       ],
       "code_functions": [
         "_environment",
@@ -153,7 +159,9 @@
         "col",
         "vcol",
         "jitter",
-        "_median_luma"
+        "_median_luma",
+        "sty",
+        "_add_outline"
       ],
       "review_keywords": [
         "雾",

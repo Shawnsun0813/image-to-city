@@ -15,7 +15,7 @@ into the SAME blocks, so block shares are directly comparable).
 
 Usage: python verification/tools/visual_inventory.py coldstart/<city> [--k 6]
 """
-import json, sys, argparse
+import json, sys, argparse, math
 from pathlib import Path
 import numpy as np
 import cv2
@@ -162,6 +162,12 @@ def trim_box(bgr, max_frac=0.08):
     return [box[0] / W, box[1] / H, box[2] / W, box[3] / H]
 
 
+def bgr_full_res(img_path, box, width=900):
+    img = cv2.imdecode(np.fromfile(str(img_path), np.uint8), cv2.IMREAD_COLOR)
+    img = crop_frac(img, box)
+    return cv2.resize(img, (width, max(1, round(img.shape[0] * width / img.shape[1]))), interpolation=cv2.INTER_AREA)
+
+
 def crop_frac(img, f):
     H, W = img.shape[:2]
     return img[int(round(f[1] * H)):int(round(f[3] * H)), int(round(f[0] * W)):int(round(f[2] * W))]
@@ -205,6 +211,51 @@ def skyline(bgr):
     return [round(float(v), 4) for v in y[xs]]
 
 
+def style_estimate(bgr):
+    """Initial values for the rendering-layer style block, measured from the painting (generic optics only):
+    ink lines = dark thin edges; flat bands = share of flat-colour pixels; brush facets = gradient coherence in textured
+    areas; paper tooth = fine-scale energy in smooth areas; shadow hue/value = darks vs mid-tones. spec.style overrides."""
+    lab = to_lab(bgr)
+    L = lab[..., 0]
+    g = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)
+    med = float(np.median(g))
+    edges = cv2.Canny(g, int(max(10, 0.66 * med * 0.5)), int(min(255, 1.33 * med * 0.7))) > 0
+    local = cv2.blur(L, (7, 7))
+    dark_edge = edges & (L < local - 6.0)
+    ink = float(np.clip((dark_edge.mean() - 0.015) / 0.05, 0, 1))
+    mu = cv2.blur(L, (5, 5)); sd = np.sqrt(np.maximum(cv2.blur(L * L, (5, 5)) - mu * mu, 0))
+    flat = float((sd < 2.2).mean())
+    gx = cv2.Sobel(L, cv2.CV_32F, 1, 0, ksize=3); gy = cv2.Sobel(L, cv2.CV_32F, 0, 1, ksize=3)
+    jxx, jyy, jxy = (cv2.GaussianBlur(a, (0, 0), 3) for a in (gx * gx, gy * gy, gx * gy))
+    coh = np.sqrt((jxx - jyy) ** 2 + 4 * jxy ** 2) / (jxx + jyy + 1e-6)
+    textured = sd > 4.0
+    coherence = float(coh[textured].mean()) if textured.any() else 0.0
+    lap = np.abs(cv2.Laplacian(L, cv2.CV_32F, ksize=1))
+    smooth = sd < 3.5
+    tooth = float(lap[smooth].mean()) if smooth.any() else 0.0
+    p15, p60 = np.percentile(L, 15), np.percentile(L, 60)
+    dark = L < np.percentile(L, 20); mid = (L > np.percentile(L, 40)) & (L < np.percentile(L, 70))
+    def hue(m):
+        a, b = lab[..., 1][m].mean(), lab[..., 2][m].mean()
+        return math.degrees(math.atan2(b, a)), math.hypot(a, b)
+    hd, cd = hue(dark); hm, cm = hue(mid)
+    dh = abs((hd - hm + 180) % 360 - 180) if cd > 3.0 else 0.0
+    H = L.shape[0]
+    top_drop = float(L[int(H * 0.15):int(H * 0.35)].mean() - L[:int(H * 0.12)].mean())
+    return {
+        "ink_outline_strength": round(ink, 2),
+        "shade_bands": round(float(np.clip((flat - 0.30) / 0.40, 0, 1)) * 0.8, 2),
+        "brush_facet": round(float(np.clip((coherence - 0.30) / 0.30, 0, 1)) * 0.8, 2),
+        "canvas_tooth": round(float(np.clip((tooth - 0.6) / 1.6, 0, 1)) * 0.8, 2),
+        "shadow_hue_shift_deg": round(float(np.clip(dh, 0, 60)), 1),
+        "shadow_value": round(float(np.clip((p15 / max(p60, 1)) ** 1.0, 0.35, 0.75)), 2),
+        "bokashi_band": round(float(np.clip(top_drop / 12.0, 0, 1)) * 0.7, 2),
+        "_measures": {"dark_edge_share": round(float(dark_edge.mean()), 4), "flat_share": round(flat, 3),
+                      "gradient_coherence": round(coherence, 3), "fine_energy_smooth": round(tooth, 3),
+                      "dark_vs_mid_hue_deg": round(dh, 1), "top_band_drop_L": round(top_drop, 2)},
+    }
+
+
 def extract(img_path, k=6, content_box=None):
     bgr0, size = load(img_path)
     box = content_box or trim_box(bgr0)
@@ -228,6 +279,7 @@ def extract(img_path, k=6, content_box=None):
         "content_box_frac": [round(v, 4) for v in box],
         "analysis_px": [bgr.shape[1], bgr.shape[0]],
         "regions": regs,
+        "style_estimate": style_estimate(bgr_full_res(img_path, box)),
         "skyline": skyline(bgr),
         "value": value_stats(L),
         "colour": chroma_stats(lab),
