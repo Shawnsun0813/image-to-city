@@ -112,8 +112,11 @@ def meta_summary(base):
     return {"baseline_tag": base["tag"], "dev_mean": base["dev_mean"], "holdout_score_only": base["holdout"],
             "holdout_gate_fail_count_only": base["holdout_gate_fails"],
             "dev": [{"city": d["city"], "score": d["score"], "review_file": d["review"], "top_issues": d["issues"],
+                     "generator_rounds": d.get("generator_rounds"), "rollbacks": d.get("rollbacks"),
+                     "rollback_details": d.get("rollback_details", []),
                      "final_gate": {k: d["final"].get(k) for k in ("gate", "gate_fails", "gate_fails_by_layer", "walk_ok", "compile_ok")}}
                     for d in base["dev"]],
+            "rollback_note": "rollback_details[].kept_in holds each rejected spec.json / LOG.md; generator transcripts are in evidence_dir",
             "evidence_dir": base["rundir"], "archive_entries": sum(1 for _ in open(ARCHIVE, encoding="utf-8")) if ARCHIVE.exists() else 0}
 
 
@@ -157,6 +160,41 @@ def stop_dossier(reason):
     log(f"[stop] {reason} -> {out.relative_to(ROOT)}")
 
 
+def stop_report(s, reason):
+    """Minimal human report (user rule 3): 2 typical failed edits with diff + before/after, plus the meta diagnoses."""
+    import difflib
+    recs = [json.loads(l) for l in open(ARCHIVE, encoding="utf-8")] if ARCHIVE.exists() else []
+    lines = [f"# 自进化循环停机 · {datetime.datetime.now():%Y-%m-%d %H:%M}", "", f"**原因**：{reason}", "",
+             "## Meta-Agent 各轮诊断", ""]
+    for r in recs:
+        if r.get("round") not in (None, "r00"):
+            lines.append(f"- {r['round']} · 根因 {r.get('rollback_cause')} · {r.get('status')} · {r.get('hypothesis')}")
+    lines += ["", "## 两个典型失败修改（内循环被单调锁撤回）", ""]
+    shown = 0
+    for k in sorted(s.get("evals", {}), reverse=True):
+        rd = s["evals"][k].get("rundir")
+        ev = jload(ROOT / rd / "eval.json", {}) if rd else {}
+        for d in ev.get("dev", []):
+            for rb in d.get("rollback_details", []):
+                if shown >= 2:
+                    break
+                kept = ROOT / rb["kept_in"] / "spec.json"
+                cur = ROOT / d["city"] / "spec.json"
+                diff = ""
+                if kept.exists() and cur.exists():
+                    a = json.dumps(json.loads(cur.read_text(encoding="utf-8")), ensure_ascii=False, indent=1).splitlines()
+                    b = json.dumps(json.loads(kept.read_text(encoding="utf-8")), ensure_ascii=False, indent=1).splitlines()
+                    diff = "\n".join(list(difflib.unified_diff(a, b, "restored", "rejected", n=1, lineterm=""))[:40])
+                lines += [f"### {k} · {d['city']} · 内循环第 {rb['round']} 轮", f"- 任务：{'; '.join(rb.get('tasks', []))}",
+                          f"- 前后对比：{json.dumps(rb.get('checks', {}), ensure_ascii=False)}", "```diff", diff or "(diff unavailable)", "```", ""]
+                shown += 1
+    lines += ["## 主控根因判断", "", "（由主控 Claude 汇报时补充）", ""]
+    out = ROOT / "evolve/STOPPED.md"
+    out.write_text("\n".join(lines), encoding="utf-8")
+    shutil.copy2(out, lib.STATE / "STOPPED.md")
+    log(f"[stop] {reason} -> {out.relative_to(ROOT)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rounds", type=int, default=CFG["stop"]["max_outer_rounds"])
@@ -173,6 +211,7 @@ def main():
     if "baseline" not in s:
         git("checkout", "-q", "-B", "evolve/r00-baseline", "evolve/base")
         s["baseline"] = evaluate("r00", s["snapshot"])
+        s["baseline0_dev_mean"] = s["baseline"]["dev_mean"]
         commit("evolve r00: baseline evaluation artifacts")
         git("checkout", "-q", "-f", "evolve/base")
         save_state(s)
@@ -205,6 +244,21 @@ def main():
             shutil.copy2(ROOT / ".claude/skills/coldstart/SKILL.md", ROOT / ".agents/skills/coldstart/SKILL.md")
         viol, changed = lib.check_patch("evolve/base")
         viol = [v for v in viol if not v.endswith(".agents/skills/coldstart/SKILL.md")]  # driver-made mirror
+        cause = (mj.get("rollback_cause") or "").upper()[:1]
+        rec.update(rollback_cause=cause, rollback_evidence=mj.get("rollback_evidence"))
+        prompt_files = {"evolve/prompts/generator.md", "evolve/prompts/coldstart.md"}
+        if cause in ("B", "C") and changed and set(changed) - prompt_files and viol != ["empty patch"]:
+            viol.append(f"cause {cause} allows only feedback/step changes in {sorted(prompt_files)}; patch touched {sorted(set(changed) - prompt_files)}")
+        if cause == "A" and changed and set(changed) <= prompt_files:
+            viol.append("cause A requires a generic primitive change, but only prompts were edited")
+        if cause == "D" or mj.get("class") == "harness_defect":
+            pdir = ROOT / "evolve/proposals"; pdir.mkdir(exist_ok=True)
+            (pdir / f"{k}-harness-defect.md").write_text(r["text"], encoding="utf-8")
+            rec.update(status="harness-defect-for-human", why=["cause D: the loop itself is broken; stopping for the human"])
+            commit(f"evolve {k}: harness defect reported - {rec.get('hypothesis')}")
+            git("checkout", "-q", "-f", "evolve/base"); git("branch", "-M", f"evolve/{k}", f"evolve/rejected-{k}")
+            archive(rec); save_state(s)
+            stop_report(s, f"Meta-Agent 判定根因 D（循环本身有缺陷），已停机，见 evolve/proposals/{k}-harness-defect.md"); return
         if mj.get("class") == "gate_miss":
             pdir = ROOT / "evolve/proposals"; pdir.mkdir(exist_ok=True)
             (pdir / f"{k}-gate-proposal.md").write_text(r["text"], encoding="utf-8")
@@ -220,6 +274,9 @@ def main():
         else:
             patch = commit(f"evolve {k}: harness patch — {rec.get('hypothesis')}")
             new = evaluate(k, s["snapshot"])
+            s.setdefault("evals", {})[k] = {"dev_mean": new["dev_mean"], "rundir": new["rundir"],
+                                            "rollbacks": sum(d.get("rollbacks", 0) for d in new["dev"]),
+                                            "generator_rounds": sum(d.get("generator_rounds", 0) for d in new["dev"])}
             commit(f"evolve {k}: evaluation artifacts")
             ok, why = decide(new, base)
             rec.update(result={x: new[x] for x in ("dev_mean", "holdout", "gate_fails", "usd", "minutes")},
@@ -234,10 +291,20 @@ def main():
                 git("branch", "-M", f"evolve/{k}", f"evolve/rejected-{k}")
                 s["streak"] += 1
                 log(f"[rollback] {k}: {'; '.join(why)}")
+        s.setdefault("evals", {}).setdefault(k, {"dev_mean": None, "rollbacks": 0, "generator_rounds": 0})
         archive(rec); save_state(s)
+        es = CFG["stop"].get("early_stop_after_round", 2)
+        if s["round"] >= es:
+            ev = [s["evals"].get(f"r{i:02d}", {}) for i in range(1, es + 1)]
+            gr = sum(e.get("generator_rounds", 0) for e in ev); rb = sum(e.get("rollbacks", 0) for e in ev)
+            means = [e["dev_mean"] for e in ev if e.get("dev_mean") is not None]
+            b0 = s.get("baseline0_dev_mean", s["baseline"]["dev_mean"])
+            if (gr and rb / gr > CFG["stop"].get("rollback_rate_max", 0.75)) or not means or max(means) <= b0:
+                stop_report(s, f"提前止损：第 1–{es} 轮内循环回滚 {rb}/{gr}，开发城均分 {means} vs 基线 {b0}"); return
         if s["streak"] >= CFG["stop"]["no_gain_streak"]:
             stop_dossier(f"连续 {s['streak']} 轮没有有效提分"); return
     stop_dossier(f"达到最大轮数 {a.rounds}")
+    log("[note] T1-T4 final test set is NOT started automatically: report scores + cost estimate to the user and wait for approval")
 
 
 if __name__ == "__main__":

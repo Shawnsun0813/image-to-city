@@ -42,17 +42,51 @@ def hard_gates(city):
     return out
 
 
+import math
+
+RATIO_FAMILIES = {"region_share", "dark_share", "bright_share", "contrast", "chroma"}   # delta = render/painting ratio, ideal 1
+HIGHER_BETTER = {"value_layout": 1.0, "walk_depth": None}                          # ideal = 1.0 corr / >= limit metres
+# everything else: delta is an absolute error, ideal 0 (median_value, region/block_position, skyline, walk_empty, block_share)
+
+
+def _family(c):
+    return c["id"].split(":")[0]
+
+
+def distance(c):
+    """Distance from the IDEAL value (direction-aware), used to judge whether a round improved a check.
+    11-28 bug fix: the old excess-over-limit formula treated a ratio moving 0.30 -> 0.35 (towards 1.0) as worse."""
+    v = float(c["delta"]); fam = _family(c)
+    if fam in RATIO_FAMILIES:
+        return abs(math.log(max(v, 1e-3)))
+    if fam == "value_layout":
+        return max(0.0, 1.0 - v)
+    if fam == "walk_depth":
+        lim = float(re.findall(r"\d*\.?\d+", str(c["limit"]).split("≥")[-1])[0])  # "p10 ≥3.5 m" -> 3.5
+        return max(0.0, lim - v) / lim
+    return abs(v)
+
+
+def tolerance(c):
+    fam = _family(c)
+    if fam == "region_share":
+        return math.log(2.0)
+    if fam in RATIO_FAMILIES:
+        lim = [float(x) for x in re.findall(r"\d*\.\d+|\d+", str(c["limit"]))]
+        lo = lim[0] if lim else 0.7
+        return abs(math.log(lo)) if lo < 1 else math.log(lo)
+    if fam == "value_layout":
+        return 0.5
+    if fam == "walk_depth":
+        return 0.25
+    lim = re.findall(r"\d*\.?\d+", str(c["limit"]))
+    return float(lim[-1]) if lim else 1.0
+
+
 def severity(c):
-    """How far past the limit, normalised so different checks are comparable (0 = at limit)."""
-    lim = re.findall(r"[-+]?\d*\.?\d+", str(c["limit"]))
-    v = c["delta"]
+    """How far past the tolerance (0 = at the limit), comparable across checks. Direction-aware."""
     try:
-        if c["id"] == "chroma":
-            lo, hi = float(lim[0]), float(lim[1]); return max(lo - v, v - hi) / lo
-        L = float(lim[-1])
-        if "≥" in c["limit"]:
-            return (L - v) / max(L, 1e-3)
-        return (abs(v) - L) / max(L, 1e-3)
+        return distance(c) / max(tolerance(c), 1e-3) - 1.0
     except Exception:
         return 0.0
 

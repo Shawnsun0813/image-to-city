@@ -14,7 +14,7 @@ from lib import ROOT, CFG, log, run, jload, git  # noqa: E402
 
 
 sys.path.insert(0, str(ROOT / "verification/tools"))
-from next_round import severity  # noqa: E402
+from next_round import distance  # noqa: E402
 
 SPEC_FILES = ("spec.json", "reading.md", "LOG.md")
 
@@ -34,12 +34,13 @@ def monotonic_check(city: Path, t: dict, m: dict):
             why.append(f"frozen check {cid} went PASS -> FAIL")
     task_ids = [c for task in t.get("tasks", []) for c in task.get("checks", [])]
     if task_ids:
-        def total(src):
-            return sum(max(0.0, severity({"id": i, "limit": src[i]["limit"], "delta": src[i]["delta"]})) for i in task_ids if i in src)
-        b = total({i: {**before[i], "limit": now.get(i, {}).get("limit", "")} for i in task_ids if i in before and i in now})
-        a = total(now)
+        ids = [i for i in task_ids if i in before and i in now]
+        b = sum(distance({"id": i, "limit": now[i]["limit"], "delta": before[i]["delta"]}) for i in ids)
+        a = sum(distance(now[i]) for i in ids)
+        detail = {i: {"before": before[i]["delta"], "after": now[i]["delta"]} for i in ids}
+        t["_last_detail"] = detail
         if b > 0 and a > 0.85 * b:
-            why.append(f"unlocked checks improved only {(1 - a / b):.0%} (< 15 %)")
+            why.append(f"unlocked checks moved only {(1 - a / b):+.0%} towards the painting (need >= +15 %): {detail}")
     return why
 
 
@@ -110,6 +111,8 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
             m = lib.build_city(city, logdir)
             m["layer_guard"] = "PASS" if rc == 0 else "FAIL"
             m["rolled_back"] = why
+            m["rollback_detail"] = {"round": r, "kept_in": keep.relative_to(ROOT).as_posix(), "checks": t.get("_last_detail", {}),
+                                    "tasks": [x.get("what", "")[:160] for x in t.get("tasks", [])]}
         hist.append(m)
         log(f"  {city.name} build {r}: compile={m['compile_ok']} walk={m.get('walk_ok')} gate={m.get('gate')} "
             f"({m.get('gate_fails')} fails) guard={m.get('layer_guard')}" + (" ROLLED BACK" if m.get("rolled_back") else ""))
@@ -117,7 +120,10 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
     if review and hist[-1].get("capture_ok"):
         score, issues, rpath = lib.review(city, logdir, tag, out_dir=(lib.VAULT / "reviews") if holdout else None)
         log(f"  {city.name} blind review: {score}")
+    gen_rounds = len(hist) - 1
+    rb = [h["rollback_detail"] for h in hist if h.get("rollback_detail")]
     return {"city": city.relative_to(ROOT).as_posix(), "score": score, "issues": issues,
+            "generator_rounds": gen_rounds, "rollbacks": len(rb), "rollback_details": rb,
             "review": str(rpath.relative_to(ROOT)).replace("\\", "/") if rpath and not holdout else None,
             "final": hist[-1], "builds": len(hist), "usd": round(lib.ledger()["total_usd"] - usd0, 2),
             "minutes": round((time.time() - t0) / 60, 1)}

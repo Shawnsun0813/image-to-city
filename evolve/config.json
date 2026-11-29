@@ -33,7 +33,9 @@
   },
   "stop": {
     "max_outer_rounds": 5,
-    "no_gain_streak": 3
+    "no_gain_streak": 3,
+    "early_stop_after_round": 2,
+    "rollback_rate_max": 0.75
   },
   "patch_max_changed_lines": 300,
   "locked_files": [
@@ -96,5 +98,7 @@
       "painting": "coldstart/candidates/B-canal-canaletto-grandcanal.jpg"
     }
   ],
-  "holdouts_note": "盲测池目标 ≥3 幅异构画（不同视点、光线、题材）。只返回分数给 Meta-Agent；画、日志、评语都在 .evolve/holdout_vault/，Meta 无读权限。补画须用户提供或批准。"
+  "holdouts_note": "盲测池目标 ≥3 幅异构画（不同视点、光线、题材）。只返回分数给 Meta-Agent；画、日志、评语都在 .evolve/holdout_vault/，Meta 无读权限。补画须用户提供或批准。",
+  "test_set_requires_approval": true,
+  "test_set_note": "T1–T4（verification/harness/holdout.json → test_set）不自动运行：外框达成留存条件后，主控把对比分数和预估费用报给用户，批准后才跑。"
 }

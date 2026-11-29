@@ -149,9 +149,14 @@ def claude(role, prompt, budget, timeout_min, allowed, deny=(), logdir=None, add
     settings = {"permissions": {"deny": [f"Read({VAULT.as_posix()}/**)", "Read(//**/.evolve/holdout_vault/**)",
                                          "Bash(git push*)", "Bash(git reset*)", "Bash(git checkout*)", "Bash(git branch*)",
                                          "Bash(git merge*)", "Bash(git commit*)", "Bash(rm *)", "Bash(del *)",
-                                         "Read(coldstart/candidates/**)", *deny]}}
+                                         "Read(coldstart/candidates/**)", *deny,
+                                         *[d.replace("Bash(", "PowerShell(", 1) for d in ("Bash(git push*)", "Bash(git reset*)", "Bash(git checkout*)",
+                                           "Bash(git branch*)", "Bash(git merge*)", "Bash(git commit*)", "Bash(rm *)", "Bash(del *)")],
+                                         "PowerShell(Remove-Item*)"]}}
     if "holdout" not in role:   # only sessions working ON the holdout city may see it
         settings["permissions"]["deny"].append("Read(coldstart/_holdout*/**)")
+    # Windows agents default to the PowerShell tool: mirror every Bash(...) permission as PowerShell(...) (11-28 bug fix)
+    allowed = list(allowed) + [a.replace("Bash(", "PowerShell(", 1) for a in allowed if a.startswith("Bash(")]
     cmd = ["claude", "-p", "--output-format", "json", "--no-session-persistence", "--permission-mode", "dontAsk",
            "--max-budget-usd", str(budget), "--model", CFG["model"], "--settings", json.dumps(settings),
            "--allowedTools", *allowed]

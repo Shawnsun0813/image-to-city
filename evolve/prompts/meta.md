@@ -14,25 +14,36 @@ You change the generic harness so that EVERY future painting comes out better. W
   `coldstart/tools/compile_city.py`, `coldstart/tools/city.gd`, `coldstart/tools/painterly.gdshader`, `evolve/prompts/generator.md`, `evolve/prompts/coldstart.md`.
 - The holdout painting is hidden from you on purpose: you only get its score. Do not try to find it.
 
-## Step 1 — Diagnose
-Put the biggest repeated deduction (seen in more than one city, or one that clearly generalises) into exactly ONE class:
-- `primitive`   : a generic geometric capability is missing or too weak
-- `routing_rule`: the routine / prompts / layer rules make the generator do the wrong thing
-- `gate_miss`   : the deterministic gate fails to catch a problem the reviewers punish
+## Step 1 — Rollback forensics FIRST (mandatory, before choosing any change)
+The summary lists every inner-loop attempt the monotonic lock rolled back (`rollback_details`: the task, the checks before → after,
+and `kept_in` = folder with the rejected spec.json / LOG.md). For EACH rolled-back attempt:
+- diff the rejected `kept_in/spec.json` against the city's current `spec.json` (the restored one), read the generator transcript in
+  the evidence folder (`generator_<city>_*.md`) and the gate before/after numbers;
+- then put the common root cause of the rollbacks into exactly ONE class, with evidence:
+  - `A` missing generic primitive: the existing primitives cannot express the target form, whatever the parameters;
+  - `B` feedback too coarse: the generator only saw a FAIL number, not which direction / how much / which spec objects, so it guessed;
+  - `C` step too large: one edit caused large occlusion or a chain of regressions elsewhere;
+  - `D` harness defect: a tool, permission or measurement in the loop itself is broken (you cannot fix it: report it).
+If nothing was rolled back, say so and diagnose the biggest repeated deduction instead (same A/B/C/D classes).
 
-## Step 2 — Propose and apply ONE generic change
-- `primitive` or `routing_rule`: edit only these files: {{EDITABLE}}.
-  If you change `.claude/skills/coldstart/SKILL.md`, the driver mirrors it to `.agents/skills/coldstart/SKILL.md`.
-- `gate_miss`: gates and scoring are LOCKED (you may not edit them). Do not edit code; instead write the proposal into your answer;
-  the driver files it for the human.
-- Hard rules (a violation auto-rejects the round): one hypothesis only (≤ {{MAXLINES}} changed lines); no city names, no object ids,
-  no coordinates of any particular painting in code or prompts; never touch cameras, walk test, capture, gates, reviewer, evolve driver
-  or config; do not edit any city's spec.json; do not run git.
+## Step 2 — Exactly ONE generic change, chosen by the root cause
+- `B` or `C` → change ONLY how the inner loop reads feedback and how big one edit may be: edit `evolve/prompts/generator.md`
+  (and, if needed, `evolve/prompts/coldstart.md`). E.g. tell the generator to turn each failing check into direction + amount,
+  to find the spec objects inside the failing screen window with `--raycast`, and to cap a single edit (e.g. one object group,
+  ≤ 30 % change of a count / size / height per round). No code, no new primitives in this case.
+- `A` → add or upgrade exactly ONE generic primitive, preferably the top fitting item of the queue in `coldstart/PRIMITIVES.md`;
+  edit only {{EDITABLE}}; register it in `PRIMITIVES.md` (table + 升级记录); make sure it compiles:
+  `python coldstart/tools/compile_city.py coldstart/<dev city>` (0 errors).
+- `D` → edit nothing; describe the defect and the fix in your answer; the driver stops and hands it to the human.
+- Gate misses (the gate does not catch what reviewers punish) are also reported, never edited: gates and scoring are LOCKED.
+- Hard rules (a violation auto-rejects the round): one hypothesis only (≤ {{MAXLINES}} changed lines); no painting or city names,
+  no object ids, no coordinates of any particular painting anywhere; never touch cameras, walk test, capture, gates, reviewer,
+  evolve driver or config; do not edit any city's spec.json; do not run git. If you change `.claude/skills/coldstart/SKILL.md`
+  the driver mirrors it to `.agents/skills/coldstart/SKILL.md`.
 - Do not repeat an idea the archive already rejected unless you state the new evidence.
-- If you change geometry code, make sure it still compiles: `python coldstart/tools/compile_city.py coldstart/<dev city>` (0 errors).
-  Register any new or upgraded primitive in `coldstart/PRIMITIVES.md` (table + 升级记录).
 
 ## Final answer
 End with exactly one ```json block:
-{"class": "primitive|routing_rule|gate_miss", "hypothesis": "<one sentence, generic>", "evidence": ["<file: what it shows>"],
+{"rollback_cause": "A|B|C|D", "rollback_evidence": ["<attempt: what the diff / numbers show>"],
+ "class": "primitive|feedback_step|harness_defect|gate_miss", "hypothesis": "<one sentence, generic>", "evidence": ["<file: what it shows>"],
  "change": "<what you edited, or the gate proposal>", "expected_effect": "<which review dimension / gate check should move, by how much>"}
