@@ -1,0 +1,284 @@
+{
+ "schema": "round_ticket/1",
+ "city": "coldstart/hodogaya",
+ "round": 3,
+ "created": "2026-11-28T19:16",
+ "base_commit": "380c956839e9dad1c646a4594f90f06b031d9cb3",
+ "mode": "visual-gate",
+ "tasks": [
+  {
+   "what": "region_share: area of #7b7462 around (0.47,0.30) is 48% of the painting's; area of #92958c around (0.23,0.86) is 4% of the painting's; area of #bead93 around (0.51,0.97) is 0% of the painting's",
+   "layer": "structure",
+   "severity": 8.97,
+   "source": "visual-gate",
+   "checks": [
+    "region_share:2@0.47,0.30",
+    "region_share:4@0.23,0.86",
+    "region_share:0@0.51,0.97"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  },
+  {
+   "what": "walk_empty: walk_3: 46% of the frame is one flat, featureless area (empty ground / blank wall / bare sky)",
+   "layer": "structure",
+   "severity": 0.3,
+   "source": "visual-gate",
+   "checks": [
+    "walk_empty:walk_3"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  }
+ ],
+ "unlocked_layers": [
+  "structure"
+ ],
+ "allow": {
+  "spec_keys": [
+   "site",
+   "diagram",
+   "terraces",
+   "water",
+   "no_build_zones",
+   "streets",
+   "building_rules",
+   "landmarks",
+   "vegetation",
+   "sections",
+   "walk",
+   "unknowns"
+  ],
+  "files": [
+   "coldstart/tools/compile_city.py",
+   "coldstart/PRIMITIVES.md",
+   "coldstart/SCHEMA.md"
+  ],
+  "code_functions": [
+   "_build_terraces",
+   "_build_water",
+   "_emit_boat",
+   "_build_hill",
+   "_build_streets",
+   "_build_buildings",
+   "_build_landmarks",
+   "_build_part",
+   "_emit_prism",
+   "_add_box_collider",
+   "_house",
+   "_add_sph_clump",
+   "_emit_limb",
+   "_build_trees",
+   "_outer_skirt_y",
+   "_dist_to_poly_2d",
+   "_in_any_poly",
+   "_on_block_edge",
+   "_walk_test",
+   "_walk_to"
+  ]
+ },
+ "frozen": [
+  "compile (0 errors)",
+  "walk (0 problems)",
+  "fps (60.0 fps)",
+  "block_share:B1",
+  "block_share:B5",
+  "region_share:1@0.53,0.59",
+  "region_position:1@0.53,0.59",
+  "region_share:0@0.66,0.11",
+  "region_position:0@0.66,0.11",
+  "region_share:0@0.13,0.16",
+  "region_position:0@0.13,0.16",
+  "contrast",
+  "chroma",
+  "walk_empty:walk_0",
+  "walk_empty:walk_1",
+  "walk_empty:walk_2",
+  "walk_depth:walk_0",
+  "walk_open:walk_0",
+  "walk_open:walk_1",
+  "walk_depth:walk_2",
+  "walk_open:walk_2",
+  "walk_depth:walk_3",
+  "walk_open:walk_3",
+  "walk_open:lookback"
+ ],
+ "deferred": [
+  "composition:region_position",
+  "composition:skyline",
+  "composition:value_layout",
+  "rendering:dark_share",
+  "rendering:bright_share"
+ ],
+ "gate_before": {
+  "block_share:B1": {
+   "status": "PASS",
+   "delta": -0.059
+  },
+  "block_share:B2": {
+   "status": "WARN",
+   "delta": 0.107
+  },
+  "block_share:B3": {
+   "status": "WARN",
+   "delta": -0.087
+  },
+  "block_share:B4": {
+   "status": "WARN",
+   "delta": -0.093
+  },
+  "block_share:B5": {
+   "status": "PASS",
+   "delta": 0.048
+  },
+  "region_share:2@0.47,0.30": {
+   "status": "FAIL",
+   "delta": 0.48
+  },
+  "region_position:2@0.47,0.30": {
+   "status": "WARN",
+   "delta": 0.076
+  },
+  "region_share:1@0.53,0.59": {
+   "status": "PASS",
+   "delta": 1.23
+  },
+  "region_position:1@0.53,0.59": {
+   "status": "PASS",
+   "delta": 0.018
+  },
+  "region_share:0@0.66,0.11": {
+   "status": "PASS",
+   "delta": 1.36
+  },
+  "region_position:0@0.66,0.11": {
+   "status": "PASS",
+   "delta": 0.023
+  },
+  "region_share:4@0.23,0.86": {
+   "status": "FAIL",
+   "delta": 0.04
+  },
+  "region_position:4@0.23,0.86": {
+   "status": "FAIL",
+   "delta": 0.254
+  },
+  "region_share:0@0.13,0.16": {
+   "status": "PASS",
+   "delta": 1.41
+  },
+  "region_position:0@0.13,0.16": {
+   "status": "PASS",
+   "delta": 0.032
+  },
+  "region_share:0@0.51,0.97": {
+   "status": "FAIL",
+   "delta": 0.0
+  },
+  "region_share:2@0.90,0.42": {
+   "status": "WARN",
+   "delta": 0.58
+  },
+  "region_share:3@0.52,0.73": {
+   "status": "WARN",
+   "delta": 1.79
+  },
+  "skyline": {
+   "status": "FAIL",
+   "delta": 0.124
+  },
+  "dark_share": {
+   "status": "FAIL",
+   "delta": 0.1
+  },
+  "bright_share": {
+   "status": "FAIL",
+   "delta": 3.26
+  },
+  "median_value": {
+   "status": "WARN",
+   "delta": 0.103
+  },
+  "contrast": {
+   "status": "PASS",
+   "delta": 1.13
+  },
+  "chroma": {
+   "status": "PASS",
+   "delta": 0.98
+  },
+  "value_layout": {
+   "status": "FAIL",
+   "delta": 0.353
+  },
+  "walk_empty:walk_0": {
+   "status": "PASS",
+   "delta": 0.249
+  },
+  "walk_empty:walk_1": {
+   "status": "PASS",
+   "delta": 0.188
+  },
+  "walk_empty:walk_2": {
+   "status": "PASS",
+   "delta": 0.154
+  },
+  "walk_empty:walk_3": {
+   "status": "FAIL",
+   "delta": 0.455
+  },
+  "walk_empty:lookback": {
+   "status": "WARN",
+   "delta": 0.343
+  },
+  "walk_depth:walk_0": {
+   "status": "PASS",
+   "delta": 4.5
+  },
+  "walk_open:walk_0": {
+   "status": "PASS",
+   "delta": 0.394
+  },
+  "walk_depth:walk_1": {
+   "status": "WARN",
+   "delta": 4.0
+  },
+  "walk_open:walk_1": {
+   "status": "PASS",
+   "delta": 0.359
+  },
+  "walk_depth:walk_2": {
+   "status": "PASS",
+   "delta": 4.5
+  },
+  "walk_open:walk_2": {
+   "status": "PASS",
+   "delta": 0.398
+  },
+  "walk_depth:walk_3": {
+   "status": "PASS",
+   "delta": 4.5
+  },
+  "walk_open:walk_3": {
+   "status": "PASS",
+   "delta": 0.464
+  },
+  "walk_depth:lookback": {
+   "status": "WARN",
+   "delta": 3.7
+  },
+  "walk_open:lookback": {
+   "status": "PASS",
+   "delta": 0.389
+  }
+ },
+ "monotonic_lock": "round is rolled back if any frozen check goes PASS->FAIL, or the unlocked checks do not improve by >=15 %",
+ "blind_review_allowed": false,
+ "harness_change": false,
+ "holdout_required": false,
+ "exit": [
+  "rebuild (compile -> walk -> capture)",
+  "visual_gate.py PASS (or the unlocked checks improved and no frozen check regressed)",
+  "layer_guard.py PASS",
+  "only then: blind review",
+  "next_round.py again"
+ ]
+}

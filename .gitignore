@@ -17,3 +17,4 @@ verification/**/*.webp
 __pycache__/
 .evolve/
 coldstart/_holdout_*/
+.trash/
