@@ -20,7 +20,9 @@ SPEC_FILES = ("spec.json", "reading.md", "LOG.md")
 
 
 def monotonic_check(city: Path, t: dict, m: dict):
-    """Return list of reasons to roll the round back (empty = keep)."""
+    """11-29 rule (Shixuan): keep a round if it does not get worse AND makes some positive progress.
+    worse    = compile broke, frozen walk test broke, any frozen gate check PASS -> FAIL, or more FAILs than before
+    progress = total distance-to-painting over the checks that were FAIL/WARN before the round goes down (any amount)"""
     why = []
     if not m.get("compile_ok"):
         why.append("compile broke")
@@ -32,15 +34,17 @@ def monotonic_check(city: Path, t: dict, m: dict):
     for cid in t.get("frozen", []):
         if cid in now and before.get(cid, {}).get("status") == "PASS" and now[cid]["status"] == "FAIL":
             why.append(f"frozen check {cid} went PASS -> FAIL")
-    task_ids = [c for task in t.get("tasks", []) for c in task.get("checks", [])]
-    if task_ids:
-        ids = [i for i in task_ids if i in before and i in now]
-        b = sum(distance({"id": i, "limit": now[i]["limit"], "delta": before[i]["delta"]}) for i in ids)
-        a = sum(distance(now[i]) for i in ids)
-        detail = {i: {"before": before[i]["delta"], "after": now[i]["delta"]} for i in ids}
-        t["_last_detail"] = detail
-        if b > 0 and a > 0.85 * b:
-            why.append(f"unlocked checks moved only {(1 - a / b):+.0%} towards the painting (need >= +15 %): {detail}")
+    nf_b = sum(1 for v in before.values() if v.get("status") == "FAIL")
+    nf_a = sum(1 for c in now.values() if c["status"] == "FAIL")
+    if before and nf_a > nf_b:
+        why.append(f"more gate FAILs than before ({nf_b} -> {nf_a})")
+    ids = [i for i, v in before.items() if v.get("status") in ("FAIL", "WARN") and i in now]
+    b = sum(distance({"id": i, "limit": now[i]["limit"], "delta": before[i]["delta"]}) for i in ids)
+    a = sum(distance(now[i]) for i in ids)
+    t["_last_detail"] = {i: {"before": before[i]["delta"], "after": now[i]["delta"]} for i in ids}
+    min_prog = CFG.get("monotonic", {}).get("min_progress", 0.0)
+    if ids and not (a < b * (1 - min_prog)):
+        why.append(f"no positive progress: distance over failing/warning checks {b:.3f} -> {a:.3f}")
     return why
 
 
@@ -56,7 +60,7 @@ def generator_round(city: Path, logdir: Path, holdout=False):
     t = jload(tp, {})
     if t.get("mode") == "review-due":
         log(f"  {city.name}: gate PASS -> intermediate blind review to get the next tasks")
-        lib.review(city, logdir, "inner", out_dir=(lib.VAULT / "reviews") if holdout else None)
+        lib.review(city, logdir, "inner", out_dir=(lib.VAULT / "reviews") if holdout else None, n=CFG.get("reviews_inner", 1))
         run([sys.executable, "verification/tools/next_round.py", rel], 120)
         t = jload(latest_ticket(city), {})
     if not t.get("unlocked_layers"):
@@ -121,7 +125,8 @@ def run_inner(city: Path, rounds: int, logdir: Path, tag: str, review=True, hold
             f"({m.get('gate_fails')} fails) guard={m.get('layer_guard')}" + (" ROLLED BACK" if m.get("rolled_back") else ""))
     score, issues, rpath = (None, [], None)
     if review and hist[-1].get("capture_ok"):
-        score, issues, rpath = lib.review(city, logdir, tag, out_dir=(lib.VAULT / "reviews") if holdout else None)
+        score, issues, rpath = lib.review(city, logdir, tag, out_dir=(lib.VAULT / "reviews") if holdout else None,
+                                          n=CFG.get("reviews_final", CFG.get("reviews_per_city", 1)))
         log(f"  {city.name} blind review: {score}")
     gen_rounds = len(hist) - 1
     rb = [h["rollback_detail"] for h in hist if h.get("rollback_detail")]

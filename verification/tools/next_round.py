@@ -21,6 +21,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 ROUTING = json.loads((ROOT / "verification/harness/routing.json").read_text(encoding="utf-8"))
 ORDER = ROUTING["order"]
+# task policy: "review_top3" (11-29, default) = tasks are the latest blind review's Top 3, all their layers unlocked;
+# "upstream_first" (v1.8) = only the most upstream failing layer, top 1-2 items
+POLICY = ROUTING.get("task_policy", "review_top3")
 
 
 def jload(p):
@@ -152,6 +155,20 @@ def main():
     elif vg is None:
         mode = "no-visual-gate"
         tasks = [{"what": "run verification/tools/visual_gate.py first", "layer": None, "source": "harness"}]
+    elif POLICY == "review_top3" and latest_review(city)[1]:
+        # 11-29 policy (Shixuan): the task list IS the latest blind review's Top 3, in its own rank order, and every layer
+        # those issues name is unlocked together (structure + composition + rendering). Large structural edits are allowed.
+        mode = "review-top3"
+        rp, issues = latest_review(city)
+        issues.sort(key=lambda i: i["rank"])
+        fails = [c for c in vg["checks"] if c["status"] in ("FAIL", "WARN")]
+        frozen += [c["id"] for c in vg["checks"] if c["status"] == "PASS"]
+        for i in issues[:3]:
+            tasks.append({"what": i["summary"], "prescription": i["prescription"], "layer": i["layer"],
+                          "source": f"{rp.name} ({i['source']})",
+                          "checks": [c["id"] for c in fails if c["layer"] == i["layer"]]})
+        deferred = [f"{i['layer']}: {i['summary'][:60]}" for i in issues[3:]]
+        review_allowed = vg["verdict"] == "PASS"
     elif vg["verdict"] == "FAIL":
         mode = "visual-gate"
         fails = [c for c in vg["checks"] if c["status"] == "FAIL"]

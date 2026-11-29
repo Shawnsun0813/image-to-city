@@ -238,7 +238,7 @@ def claude(role, prompt, budget, timeout_min, allowed, deny=(), logdir=None, add
 
 
 # ------------------------------------------------------------------ blind review
-def review(city: Path, logdir: Path, tag: str, out_dir=None):
+def review(city: Path, logdir: Path, tag: str, out_dir=None, n=None):
     """Independent blind review in a fresh session; returns (mean_score or None, issues, saved_path)."""
     tmpl = (FROZEN / "reviewer.md").read_text(encoding="utf-8")
     spec = (FROZEN / "city-reviewer.md").read_text(encoding="utf-8").split("---", 2)[-1]
@@ -247,11 +247,13 @@ def review(city: Path, logdir: Path, tag: str, out_dir=None):
     prompt = tmpl.replace("{{SPEC}}", spec).replace("{{CITY}}", rel).replace("{{PAINTING}}", f"{rel}/{painting}")
     scores = []
     issues, text = [], ""
-    for i in range(CFG["reviews_per_city"]):
+    texts = []
+    for i in range(n or CFG.get("reviews_per_city", 1)):
         r = claude(f"review_{city.name}", prompt, CFG["budget_usd"]["reviewer"], CFG["time_limit_min"]["reviewer"],
                    ["Read", "Glob"], logdir=logdir, deny=["Read(**/LOG.md)", "Read(**/spec.json)", "Read(**/reading.md)",
                    "Read(verification/reviews/**)", "Read(evolve/runs/**)"])
         text = r["text"]
+        texts.append(text)
         js = parse_review_json(text)
         if js and js.get("scores"):
             vals = [float(v) for v in js["scores"].values() if isinstance(v, (int, float))]
@@ -261,7 +263,9 @@ def review(city: Path, logdir: Path, tag: str, out_dir=None):
     od = Path(out_dir) if out_dir else ROOT / "verification/reviews"
     od.mkdir(parents=True, exist_ok=True)
     out = od / f"{datetime.datetime.now():%Y%m%d-%H%M}-evolve-{tag}-{city.name}.md"
-    out.write_text(text, encoding="utf-8")
+    body = text if len(texts) <= 1 else ("\n\n---\n\n".join(f"<!-- review {k+1}/{len(texts)} -->\n{t}" for k, t in enumerate(texts))
+                                         + f"\n\n<!-- mean of {len(scores)} scores: {round(sum(scores)/len(scores),2) if scores else None} -->")
+    out.write_text(body, encoding="utf-8")
     return (round(sum(scores) / len(scores), 2) if scores else None), issues, out
 
 

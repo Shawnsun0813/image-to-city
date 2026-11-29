@@ -108,5 +108,14 @@
   },
   "meta_directive_by_round": {
     "r01": "The human asks you to prioritise class B this round, if the rollback evidence supports it. The ONE change should be in evolve/prompts/generator.md (and coldstart.md if needed) and cover both: (1) explicit permission boundaries — tell the generator to read the ticket's allow.spec_keys before editing, that ANY colour-valued field (#hex, keys with color/colour/tint) belongs to the rendering layer even inside structure objects, and to leave out-of-scope fields untouched; (2) precise, raycast-based feedback — for every failing check, turn painting vs render numbers into direction + amount, use `python coldstart/tools/compile_city.py <city> --raycast X,Y` on points inside the failing screen window to find which spec objects (uv / world position) are there, and edit only those, by a bounded step. If the evidence clearly points to A, C or D instead, say so with evidence and follow the matching rule."
-  }
+  },
+  "reviews_inner": 1,
+  "reviews_final": 3,
+  "reviews_note": "11-29 Shixuan：内循环中间步骤 1 次盲审；每轮外循环最终对比（留存判断）每城 3 次盲审取平均。基线也要按 3 次重评，才可比。",
+  "monotonic": {
+    "mode": "no_regression_positive_progress",
+    "min_progress": 0.0,
+    "note": "11-29 Shixuan：不恶化（无新增 FAIL、冻结项不退化、仍可走）且有正向推进（失败/警告项总距离下降）即保留；取代 v1.8 的 >=15%。"
+  },
+  "task_policy": "review_top3 (verification/harness/routing.json)"
 }
