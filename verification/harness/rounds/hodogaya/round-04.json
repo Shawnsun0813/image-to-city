@@ -1,0 +1,339 @@
+{
+ "schema": "round_ticket/1",
+ "city": "coldstart/hodogaya",
+ "round": 4,
+ "created": "2026-11-29T11:47",
+ "base_commit": "5f61e8ede921045ec761f4f04e34fd650dcba212",
+ "mode": "review-top3",
+ "tasks": [
+  {
+   "what": "：`[木桥 + 中左柳树] -> painting.png 右下：桥是平直坡道，22 根平行桩横向排开；中左（x260–570）是圆冠树，没有画面主竖向的柳树` - **定量处方**：`-> 桥面改为拱桥，中跨起拱约 1.2–1.5 m，桥长约 25 m，两端落在石砌岸墩上，桩数减到 4–5 组斜撑；在桥头左后方约 8 m 处立一株高约 18 m 的柳树，冠宽约 7 m，在 painting 机位下占画高 ≥55%（y40–700），冠",
+   "prescription": "",
+   "layer": "structure",
+   "source": "20261128-1232-m1-hodogaya-physical-fix.md (review-keywords (no JSON block; re-route by hand if wrong))",
+   "checks": [
+    "block_share:B2",
+    "block_share:B3",
+    "block_share:B4",
+    "region_share:2@0.47,0.30",
+    "region_share:4@0.23,0.86",
+    "region_share:0@0.51,0.97",
+    "region_share:2@0.90,0.42",
+    "region_share:3@0.52,0.73",
+    "walk_empty:walk_3",
+    "walk_empty:lookback"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  },
+  {
+   "what": "：`[河道 + 左侧远山] -> top.png 水体是矩形池（x260–970, y460–680）；painting.png 水面占约 35%，远山蓝块在 y360–580` - **定量处方**：`-> 河道改为宽约 15–20 m 的带状弯河，从桥下穿过，左岸弧形收进；在 painting 机位下水面压到 ≤22%（y≥720）。远山后移 ≥600 m、降高，使其在画面中为一条约 3% 画高的低蓝带（y≈440–470 比例位）",
+   "prescription": "",
+   "layer": "composition",
+   "source": "20261128-1232-m1-hodogaya-physical-fix.md (review-keywords (no JSON block; re-route by hand if wrong))",
+   "checks": [
+    "region_position:2@0.47,0.30",
+    "region_position:4@0.23,0.86",
+    "skyline",
+    "value_layout",
+    "walk_depth:walk_1",
+    "walk_depth:lookback"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  },
+  {
+   "what": "：`[全部屋群] -> painting.png x470–740 是带方窗的西式小屋；所有屋顶都是薄板浅棕双坡；walk_0 墙面一侧暖棕一侧冷灰` - **定量处方**：`-> 换成坡度约 45–50°、厚度约 0.4 m 的茅草歇山顶，屋顶在 #d9c8c0（粉灰）与 #c9c4b4（米灰）之间交替；去掉方窗，改用格子门；墙面统一用 #cfc6b0；加一道约 1.5 px 的墨色轮廓线（#3a3530），压低雾化，使对比度提高约 ",
+   "prescription": "",
+   "layer": "rendering",
+   "source": "20261128-1232-m1-hodogaya-physical-fix.md (review-keywords (no JSON block; re-route by hand if wrong))",
+   "checks": [
+    "dark_share",
+    "bright_share",
+    "median_value"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  }
+ ],
+ "unlocked_layers": [
+  "structure",
+  "composition",
+  "rendering"
+ ],
+ "allow": {
+  "spec_keys": [
+   "site",
+   "diagram",
+   "terraces",
+   "water",
+   "no_build_zones",
+   "streets",
+   "building_rules",
+   "landmarks",
+   "vegetation",
+   "sections",
+   "walk",
+   "unknowns",
+   "camera",
+   "ridges",
+   "painting",
+   "palette"
+  ],
+  "files": [
+   "coldstart/tools/compile_city.py",
+   "coldstart/PRIMITIVES.md",
+   "coldstart/SCHEMA.md",
+   "coldstart/tools/painterly.gdshader",
+   "config/art_direction.json"
+  ],
+  "code_functions": [
+   "_build_terraces",
+   "_build_water",
+   "_emit_boat",
+   "_build_hill",
+   "_build_streets",
+   "_build_buildings",
+   "_build_landmarks",
+   "_build_part",
+   "_emit_prism",
+   "_add_box_collider",
+   "_house",
+   "_add_sph_clump",
+   "_emit_limb",
+   "_build_trees",
+   "_outer_skirt_y",
+   "_dist_to_poly_2d",
+   "_in_any_poly",
+   "_on_block_edge",
+   "_walk_test",
+   "_walk_to",
+   "_build_ridges",
+   "_build_sky",
+   "painting_view",
+   "top_view",
+   "_pick_street_cam",
+   "_pick_clear_walk_cam",
+   "_pick_lookback_cam",
+   "_capture",
+   "_ray_fan_blocked",
+   "_min_wall_dist",
+   "_has_solid_floor",
+   "_primary_landmark_target",
+   "_landmark_visible",
+   "_in_frame_well",
+   "_path_point_ahead",
+   "_segment_clear",
+   "_forward_clear_m",
+   "_dist_to_street_centreline",
+   "_near_wall_fill",
+   "_trunk_in_near_view",
+   "_count_downhill_vista",
+   "_center_cone_min_dist",
+   "_view_depth_stats",
+   "_environment",
+   "_init_material",
+   "col",
+   "vcol",
+   "jitter",
+   "_median_luma"
+  ]
+ },
+ "frozen": [
+  "compile (0 errors)",
+  "walk (0 problems)",
+  "fps (60.0 fps)",
+  "block_share:B1",
+  "block_share:B5",
+  "region_share:1@0.53,0.59",
+  "region_position:1@0.53,0.59",
+  "region_share:0@0.66,0.11",
+  "region_position:0@0.66,0.11",
+  "region_share:0@0.13,0.16",
+  "region_position:0@0.13,0.16",
+  "contrast",
+  "chroma",
+  "walk_empty:walk_0",
+  "walk_empty:walk_1",
+  "walk_empty:walk_2",
+  "walk_depth:walk_0",
+  "walk_open:walk_0",
+  "walk_open:walk_1",
+  "walk_depth:walk_2",
+  "walk_open:walk_2",
+  "walk_depth:walk_3",
+  "walk_open:walk_3",
+  "walk_open:lookback"
+ ],
+ "deferred": [],
+ "gate_before": {
+  "block_share:B1": {
+   "status": "PASS",
+   "delta": -0.059
+  },
+  "block_share:B2": {
+   "status": "WARN",
+   "delta": 0.107
+  },
+  "block_share:B3": {
+   "status": "WARN",
+   "delta": -0.087
+  },
+  "block_share:B4": {
+   "status": "WARN",
+   "delta": -0.093
+  },
+  "block_share:B5": {
+   "status": "PASS",
+   "delta": 0.048
+  },
+  "region_share:2@0.47,0.30": {
+   "status": "FAIL",
+   "delta": 0.48
+  },
+  "region_position:2@0.47,0.30": {
+   "status": "WARN",
+   "delta": 0.076
+  },
+  "region_share:1@0.53,0.59": {
+   "status": "PASS",
+   "delta": 1.23
+  },
+  "region_position:1@0.53,0.59": {
+   "status": "PASS",
+   "delta": 0.018
+  },
+  "region_share:0@0.66,0.11": {
+   "status": "PASS",
+   "delta": 1.36
+  },
+  "region_position:0@0.66,0.11": {
+   "status": "PASS",
+   "delta": 0.023
+  },
+  "region_share:4@0.23,0.86": {
+   "status": "FAIL",
+   "delta": 0.04
+  },
+  "region_position:4@0.23,0.86": {
+   "status": "FAIL",
+   "delta": 0.254
+  },
+  "region_share:0@0.13,0.16": {
+   "status": "PASS",
+   "delta": 1.41
+  },
+  "region_position:0@0.13,0.16": {
+   "status": "PASS",
+   "delta": 0.032
+  },
+  "region_share:0@0.51,0.97": {
+   "status": "FAIL",
+   "delta": 0.0
+  },
+  "region_share:2@0.90,0.42": {
+   "status": "WARN",
+   "delta": 0.58
+  },
+  "region_share:3@0.52,0.73": {
+   "status": "WARN",
+   "delta": 1.79
+  },
+  "skyline": {
+   "status": "FAIL",
+   "delta": 0.124
+  },
+  "dark_share": {
+   "status": "FAIL",
+   "delta": 0.1
+  },
+  "bright_share": {
+   "status": "FAIL",
+   "delta": 3.26
+  },
+  "median_value": {
+   "status": "WARN",
+   "delta": 0.103
+  },
+  "contrast": {
+   "status": "PASS",
+   "delta": 1.13
+  },
+  "chroma": {
+   "status": "PASS",
+   "delta": 0.98
+  },
+  "value_layout": {
+   "status": "FAIL",
+   "delta": 0.353
+  },
+  "walk_empty:walk_0": {
+   "status": "PASS",
+   "delta": 0.249
+  },
+  "walk_empty:walk_1": {
+   "status": "PASS",
+   "delta": 0.188
+  },
+  "walk_empty:walk_2": {
+   "status": "PASS",
+   "delta": 0.154
+  },
+  "walk_empty:walk_3": {
+   "status": "FAIL",
+   "delta": 0.455
+  },
+  "walk_empty:lookback": {
+   "status": "WARN",
+   "delta": 0.343
+  },
+  "walk_depth:walk_0": {
+   "status": "PASS",
+   "delta": 4.5
+  },
+  "walk_open:walk_0": {
+   "status": "PASS",
+   "delta": 0.394
+  },
+  "walk_depth:walk_1": {
+   "status": "WARN",
+   "delta": 4.0
+  },
+  "walk_open:walk_1": {
+   "status": "PASS",
+   "delta": 0.359
+  },
+  "walk_depth:walk_2": {
+   "status": "PASS",
+   "delta": 4.5
+  },
+  "walk_open:walk_2": {
+   "status": "PASS",
+   "delta": 0.398
+  },
+  "walk_depth:walk_3": {
+   "status": "PASS",
+   "delta": 4.5
+  },
+  "walk_open:walk_3": {
+   "status": "PASS",
+   "delta": 0.464
+  },
+  "walk_depth:lookback": {
+   "status": "WARN",
+   "delta": 3.7
+  },
+  "walk_open:lookback": {
+   "status": "PASS",
+   "delta": 0.389
+  }
+ },
+ "monotonic_lock": "round is rolled back if any frozen check goes PASS->FAIL, or the unlocked checks do not improve by >=15 %",
+ "blind_review_allowed": false,
+ "harness_change": false,
+ "holdout_required": false,
+ "exit": [
+  "rebuild (compile -> walk -> capture)",
+  "visual_gate.py PASS (or the unlocked checks improved and no frozen check regressed)",
+  "layer_guard.py PASS",
+  "only then: blind review",
+  "next_round.py again"
+ ]
+}

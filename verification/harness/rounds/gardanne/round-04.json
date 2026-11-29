@@ -1,0 +1,324 @@
+{
+ "schema": "round_ticket/1",
+ "city": "coldstart/gardanne",
+ "round": 4,
+ "created": "2026-11-29T11:47",
+ "base_commit": "5f61e8ede921045ec761f4f04e34fd650dcba212",
+ "mode": "review-top3",
+ "tasks": [
+  {
+   "what": "：`painting.png 下半部 y480–960` -> 大片沙色台地加楼梯，绿冠覆盖约 12%；原画同区域约 55–60% 是绿色（橄榄树团块，加上 x230–280 和 x400–520 两组高柏树）。右下多出一栋大房子 (x500–700, y460–640)。 - **定量处方**：-> 绿冠覆盖提高到 ≥50%。橄榄树每公顷 25–40 棵，冠径 4–6 m，高 5–8 m；在 x200–560 带内加 8–10 棵柏树",
+   "prescription": "",
+   "layer": "structure",
+   "source": "20261128-1232-m1-gardanne-physical-fix.md (review-keywords (no JSON block; re-route by hand if wrong))",
+   "checks": [
+    "block_share:B2",
+    "region_share:0@0.81,0.77",
+    "region_share:0@0.52,0.07",
+    "region_share:5@0.14,0.72",
+    "region_share:1@0.55,0.87",
+    "region_share:2@0.63,0.53",
+    "region_share:1@0.12,0.23",
+    "walk_empty:lookback"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  },
+  {
+   "what": "：`painting.png 全幅；walk_0–3` -> 雾把整个画面压灰，墙面的亮面和暗面差别不到约 15%；屋顶 #D0603A 过艳；绿色偏冷且面积太小。 - **定量处方**：-> 雾密度降低 40–50%。屋顶改为 #B8734E；墙面亮部 #D9B77A，暗部 #A08458，明度差 ≥30%。植被分三档：#5E8A5C / #7FA36E / 柏树 #2F4A3A。天空和远处留白改为画布色 #EDE6CF。加笔触或纸纹",
+   "prescription": "",
+   "layer": "rendering",
+   "source": "20261128-1232-m1-gardanne-physical-fix.md (review-keywords (no JSON block; re-route by hand if wrong))",
+   "checks": [
+    "dark_share",
+    "median_value",
+    "contrast"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  },
+  {
+   "what": "：`painting.png 左上山丘、右侧远山；top.png` -> 山丘是光滑圆顶，没有岩脊；远山是一块平紫面，硬边；top.png 里城镇只占画面约 20%（x420–860, y170–560），四周是无特征的沙地和几块平涂多边形；lookback 的远景是一块平的绿色椭圆。 - **定量处方**：-> 山顶加一条岩脊带，宽 15–25 m，高低起伏 ±8 m，颜色 #A89E86。远山做 2–3 层山脊，颜色由近到远 #8C",
+   "prescription": "",
+   "layer": "composition",
+   "source": "20261128-1232-m1-gardanne-physical-fix.md (review-keywords (no JSON block; re-route by hand if wrong))",
+   "checks": [
+    "region_position:0@0.81,0.77",
+    "skyline",
+    "value_layout",
+    "walk_depth:walk_1"
+   ],
+   "capability_check": "Can this be fixed with parameters of an existing primitive in coldstart/PRIMITIVES.md? YES -> change spec only. NO -> upgrade the generic primitive first (no city names / object ids in code), register it in PRIMITIVES.md, then rebuild this city."
+  }
+ ],
+ "unlocked_layers": [
+  "structure",
+  "composition",
+  "rendering"
+ ],
+ "allow": {
+  "spec_keys": [
+   "site",
+   "diagram",
+   "terraces",
+   "water",
+   "no_build_zones",
+   "streets",
+   "building_rules",
+   "landmarks",
+   "vegetation",
+   "sections",
+   "walk",
+   "unknowns",
+   "camera",
+   "ridges",
+   "painting",
+   "palette"
+  ],
+  "files": [
+   "coldstart/tools/compile_city.py",
+   "coldstart/PRIMITIVES.md",
+   "coldstart/SCHEMA.md",
+   "coldstart/tools/painterly.gdshader",
+   "config/art_direction.json"
+  ],
+  "code_functions": [
+   "_build_terraces",
+   "_build_water",
+   "_emit_boat",
+   "_build_hill",
+   "_build_streets",
+   "_build_buildings",
+   "_build_landmarks",
+   "_build_part",
+   "_emit_prism",
+   "_add_box_collider",
+   "_house",
+   "_add_sph_clump",
+   "_emit_limb",
+   "_build_trees",
+   "_outer_skirt_y",
+   "_dist_to_poly_2d",
+   "_in_any_poly",
+   "_on_block_edge",
+   "_walk_test",
+   "_walk_to",
+   "_build_ridges",
+   "_build_sky",
+   "painting_view",
+   "top_view",
+   "_pick_street_cam",
+   "_pick_clear_walk_cam",
+   "_pick_lookback_cam",
+   "_capture",
+   "_ray_fan_blocked",
+   "_min_wall_dist",
+   "_has_solid_floor",
+   "_primary_landmark_target",
+   "_landmark_visible",
+   "_in_frame_well",
+   "_path_point_ahead",
+   "_segment_clear",
+   "_forward_clear_m",
+   "_dist_to_street_centreline",
+   "_near_wall_fill",
+   "_trunk_in_near_view",
+   "_count_downhill_vista",
+   "_center_cone_min_dist",
+   "_view_depth_stats",
+   "_environment",
+   "_init_material",
+   "col",
+   "vcol",
+   "jitter",
+   "_median_luma"
+  ]
+ },
+ "frozen": [
+  "compile (0 errors)",
+  "walk (0 problems)",
+  "fps (60.0 fps)",
+  "block_share:B1",
+  "block_share:B3",
+  "block_share:B4",
+  "block_share:B5",
+  "region_position:0@0.52,0.07",
+  "region_share:3@0.50,0.70",
+  "region_share:4@0.16,0.52",
+  "bright_share",
+  "chroma",
+  "walk_empty:walk_0",
+  "walk_empty:walk_1",
+  "walk_empty:walk_2",
+  "walk_empty:walk_3",
+  "walk_depth:walk_0",
+  "walk_open:walk_0",
+  "walk_open:walk_1",
+  "walk_depth:walk_2",
+  "walk_open:walk_2",
+  "walk_depth:walk_3",
+  "walk_open:walk_3",
+  "walk_depth:lookback",
+  "walk_open:lookback"
+ ],
+ "deferred": [],
+ "gate_before": {
+  "block_share:B1": {
+   "status": "PASS",
+   "delta": 0.001
+  },
+  "block_share:B2": {
+   "status": "WARN",
+   "delta": 0.084
+  },
+  "block_share:B3": {
+   "status": "PASS",
+   "delta": -0.066
+  },
+  "block_share:B4": {
+   "status": "PASS",
+   "delta": -0.032
+  },
+  "block_share:B5": {
+   "status": "PASS",
+   "delta": 0.041
+  },
+  "region_share:0@0.81,0.77": {
+   "status": "WARN",
+   "delta": 0.51
+  },
+  "region_position:0@0.81,0.77": {
+   "status": "FAIL",
+   "delta": 0.236
+  },
+  "region_share:0@0.52,0.07": {
+   "status": "WARN",
+   "delta": 1.53
+  },
+  "region_position:0@0.52,0.07": {
+   "status": "PASS",
+   "delta": 0.028
+  },
+  "region_share:3@0.50,0.70": {
+   "status": "PASS",
+   "delta": 1.13
+  },
+  "region_share:4@0.16,0.52": {
+   "status": "PASS",
+   "delta": 0.88
+  },
+  "region_share:5@0.14,0.72": {
+   "status": "WARN",
+   "delta": 0.41
+  },
+  "region_share:1@0.55,0.87": {
+   "status": "WARN",
+   "delta": 1.67
+  },
+  "region_share:2@0.63,0.53": {
+   "status": "FAIL",
+   "delta": 0.3
+  },
+  "region_share:1@0.12,0.23": {
+   "status": "WARN",
+   "delta": 0.19
+  },
+  "skyline": {
+   "status": "FAIL",
+   "delta": 0.057
+  },
+  "dark_share": {
+   "status": "FAIL",
+   "delta": 0.2
+  },
+  "bright_share": {
+   "status": "PASS",
+   "delta": 1.16
+  },
+  "median_value": {
+   "status": "WARN",
+   "delta": 0.083
+  },
+  "contrast": {
+   "status": "FAIL",
+   "delta": 0.68
+  },
+  "chroma": {
+   "status": "PASS",
+   "delta": 0.92
+  },
+  "value_layout": {
+   "status": "WARN",
+   "delta": 0.569
+  },
+  "walk_empty:walk_0": {
+   "status": "PASS",
+   "delta": 0.232
+  },
+  "walk_empty:walk_1": {
+   "status": "PASS",
+   "delta": 0.12
+  },
+  "walk_empty:walk_2": {
+   "status": "PASS",
+   "delta": 0.212
+  },
+  "walk_empty:walk_3": {
+   "status": "PASS",
+   "delta": 0.229
+  },
+  "walk_empty:lookback": {
+   "status": "WARN",
+   "delta": 0.315
+  },
+  "walk_depth:walk_0": {
+   "status": "PASS",
+   "delta": 5.8
+  },
+  "walk_open:walk_0": {
+   "status": "PASS",
+   "delta": 0.215
+  },
+  "walk_depth:walk_1": {
+   "status": "FAIL",
+   "delta": 2.6
+  },
+  "walk_open:walk_1": {
+   "status": "PASS",
+   "delta": 0.234
+  },
+  "walk_depth:walk_2": {
+   "status": "PASS",
+   "delta": 4.6
+  },
+  "walk_open:walk_2": {
+   "status": "PASS",
+   "delta": 0.153
+  },
+  "walk_depth:walk_3": {
+   "status": "PASS",
+   "delta": 4.5
+  },
+  "walk_open:walk_3": {
+   "status": "PASS",
+   "delta": 0.109
+  },
+  "walk_depth:lookback": {
+   "status": "PASS",
+   "delta": 16.6
+  },
+  "walk_open:lookback": {
+   "status": "PASS",
+   "delta": 0.34
+  }
+ },
+ "monotonic_lock": "round is rolled back if any frozen check goes PASS->FAIL, or the unlocked checks do not improve by >=15 %",
+ "blind_review_allowed": false,
+ "harness_change": false,
+ "holdout_required": false,
+ "exit": [
+  "rebuild (compile -> walk -> capture)",
+  "visual_gate.py PASS (or the unlocked checks improved and no frozen check regressed)",
+  "layer_guard.py PASS",
+  "only then: blind review",
+  "next_round.py again"
+ ]
+}
