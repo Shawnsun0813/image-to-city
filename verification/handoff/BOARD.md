@@ -34,7 +34,7 @@
 | **三阶段指令（用户 11-29 晚）阶段 1**：通用步行机位修复 + 两城 spec 启用新工具 + 保土谷墙面明暗校准 + 3×盲审 | Claude（本会话） | `coldstart/tools/city.gd`（步行机位函数）、`coldstart/gardanne/**`、`coldstart/hodogaya/**` | **完成，已释放**：机位不重复/全在街心/保土谷主镜头见地标+水 13%；3×盲审 加尔达讷 2.83、保土谷 2.72 | 2026-11-29 |
 | **三阶段指令 阶段 2**：Architect IR（两层 YAML + 预设 + 编译器 + 示意图 + 2 轮反思入口） | Claude（本会话） | 新增 `tools/architect_ir/**`（入口与提示词也放在此目录） | **完成，已释放**：compile_yaml/render_schematic/architect_entry 自测 13/13、6/6、6/6，退出码均 0 | 2026-11-29 |
 | **三阶段指令 阶段 3**：外循环接入 Architect IR + 配置落地 + 启动 r02（不自动合并 main、不自动 T1–T4、不 push） | Claude（本会话） | `evolve/**`、`verification/harness/routing.json`、`tools/architect_ir/**`、`WORKFLOW.md`；运行期间 `../12_Image_to_City-evolve` 工作树与 `evolve/*` 分支 | **已停机，已释放**（17:22）：新基线 开发城 2.78 / 盲测 2.22；Architect 4/4 轮回滚；r02 补丁被预检误拒（配置遗漏）→ 提前止损。等 Shixuan 决定 | 2026-11-29 |
-| **修 5 个循环 bug + 重跑 r02（用户 11-29 晚指示）** | Claude（本会话） | `evolve/**`、`tools/architect_ir/compile_yaml.py`；运行期间 `../12_Image_to_City-evolve` 工作树与 `evolve/*` 分支 | 进行中 | 2026-11-29 |
+| **修 5 个循环 bug + 重跑 r02（用户 11-29 晚指示）** | Claude（本会话） | `evolve/**`、`tools/architect_ir/compile_yaml.py`；运行期间 `../12_Image_to_City-evolve` 工作树与 `evolve/*` 分支 | **已止损停机，已释放**（18:0x）：r02 加尔达讷 2 轮 Architect 均回滚（第 2 轮编译失败：S1 入口悬空 0.9 m、步行路线到不了教堂），按用户止损线停，保土谷/盲测/盲审未跑；分支 `evolve/stopped-r02` | 2026-11-29 |
 
 ## 请求区
 （格式：日期 · 发起方 → 接收方 · 请求 · 回复）
