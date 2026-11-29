@@ -135,6 +135,7 @@ func _init_material() -> void:
 	painterly_mat.set_shader_parameter("edge_reserve", sty("edge_reserve", 0.0))
 	painterly_mat.set_shader_parameter("wet_ground_reflect", sty("wet_ground_reflect", 0.0))
 	painterly_mat.set_shader_parameter("local_warm_glow", sty("local_warm_glow", 0.0))
+	painterly_mat.set_shader_parameter("foliage_massing", sty("foliage_massing", 0.0))
 	painterly_mat.set_shader_parameter("sky_col", col("sky_zenith", "#d2c8ac", "sky"))
 	var ink := sty("ink_outline_strength", 0.0)
 	if ink > 0.01:
@@ -606,6 +607,8 @@ func _build_ridges() -> void:
 		var crest_noise := float(rg.get("crest_noise_m", 0.0))
 		var haze := clampf(float(rg.get("haze", 0.0)), 0.0, 0.9)
 		var nseed := float(rg.get("seed", 0.0))
+		var spur := float(rg.get("spur_m", 0.0))
+		var peak_at := clampf(float(rg.get("peak_at", 0.5)), 0.1, 0.9)
 		var segs := 32
 		var rows := 14
 		var spine: Array = []
@@ -630,7 +633,9 @@ func _build_ridges() -> void:
 		var gcol_grid := []
 		for si in segs + 1:
 			var u_along := float(si) / segs
-			var along_env := sin(PI * u_along)
+			# asymmetric silhouette: the summit sits at peak_at instead of always mid-ridge
+			var u_sk := (0.5 * u_along / peak_at) if u_along < peak_at else (0.5 + 0.5 * (u_along - peak_at) / (1.0 - peak_at))
+			var along_env := sin(PI * u_sk)
 			var crest := peak_y * (end_r + (1.0 - end_r) * along_env) + 1.2 * sin(u_along * 8.0) * along_env
 			crest += crest_noise * (0.55 * sin(u_along * 23.0 + nseed) + 0.30 * sin(u_along * 47.0 + 2.1 * nseed) + 0.15 * sin(u_along * 91.0 + nseed * 0.7)) * sqrt(maxf(along_env, 0.0))
 			var row := []
@@ -639,6 +644,8 @@ func _build_ridges() -> void:
 				var v := (float(ri) / rows - 0.5) * 2.0
 				var xz: Vector2 = spine[si] + norms[si] * (v * wm)
 				var y := crest * exp(-2.5 * v * v) - 1.5
+				# spurs and gullies running down both flanks: catch the sun on one side, shadow on the other (3D read)
+				y += spur * sin(u_along * 31.0 + nseed + absf(v) * 2.2) * exp(-1.4 * v * v) * (0.35 + 0.65 * absf(v)) * sqrt(maxf(along_env, 0.0))
 				row.append(Vector3(xz.x, y, xz.y))
 				var k := clampf(y / maxf(peak_y, 1.0), 0.0, 1.0)
 				var c_use := base_col.lerp(sky_hor, clampf(0.08 + 0.12 * (1.0 - k) + haze, 0.0, 0.95))

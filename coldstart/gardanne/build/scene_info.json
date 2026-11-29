@@ -270,46 +270,46 @@
       "count": 7,
       "rej_no_build": 0,
       "rej_street": 2,
-      "rej_overlap": 0
+      "rej_overlap": 1
     },
     {
       "rule": "R2",
       "kind": "row",
-      "count": 10,
+      "count": 11,
       "rej_no_build": 0,
-      "rej_street": 3,
+      "rej_street": 2,
       "rej_overlap": 1
     },
     {
       "rule": "R2b",
       "kind": "row",
       "count": 3,
-      "rej_no_build": 4,
+      "rej_no_build": 5,
       "rej_street": 2,
       "rej_overlap": 0
     },
     {
       "rule": "R3",
       "kind": "row",
-      "count": 7,
+      "count": 9,
       "rej_no_build": 0,
-      "rej_street": 3,
+      "rej_street": 2,
       "rej_overlap": 1
     },
     {
       "rule": "R4",
       "kind": "row",
-      "count": 15,
+      "count": 14,
       "rej_no_build": 0,
       "rej_street": 4,
-      "rej_overlap": 5
+      "rej_overlap": 6
     },
     {
       "rule": "R5",
       "kind": "row",
       "count": 2,
       "rej_no_build": 2,
-      "rej_street": 0,
+      "rej_street": 1,
       "rej_overlap": 0
     },
     {
@@ -318,14 +318,14 @@
       "count": 9,
       "rej_no_build": 0,
       "rej_street": 0,
-      "rej_overlap": 1
+      "rej_overlap": 0
     },
     {
       "rule": "R7",
       "kind": "cluster",
-      "count": 3,
+      "count": 2,
       "rej_no_build": 1,
-      "rej_street": 14,
+      "rej_street": 13,
       "rej_overlap": 14
     }
   ],
@@ -334,9 +334,9 @@
     "ridges": 5,
     "water": 0,
     "streets": 14,
-    "buildings": 62,
+    "buildings": 63,
     "landmarks": 3,
-    "trees": 53
+    "trees": 52
   },
   "walk": {
     "ok": true,

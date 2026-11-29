@@ -24,6 +24,7 @@ uniform float canvas_tooth = 0.0;           // paper / canvas grain strength (sc
 uniform float edge_reserve = 0.0;           // paper left unpainted at silhouettes (grazing faces)
 uniform float wet_ground_reflect = 0.0;     // reserved: sky reflection on flat ground (rain scenes)
 uniform float local_warm_glow = 0.0;        // reserved: warm emissive glow on walls (night scenes)
+uniform float foliage_massing = 0.0;        // dark inner foliage masses: deeper crown shade + clump-scale dark patches
 
 varying vec3 wpos;
 varying float surf_kind;
@@ -104,6 +105,10 @@ void fragment() {
 		// 3 = Foliage: loose painterly brushstroke dapple and warm-cool leaf clusters
 		k *= 1.25;
 		c = clamp(c + vec3(0.018, 0.024, -0.006) * wash, 0.0, 1.0);
+		if (foliage_massing > 0.001) {
+			float m = smoothstep(0.42, 0.78, vnoise(wpos.xz * 0.33 + vec2(wpos.y * 0.41, 2.7)));
+			c *= 1.0 - foliage_massing * 0.32 * m;
+		}
 	} else if (surf_kind < 4.5) {
 		// 4 = Water: calm horizontal woodblock/watercolor ripple wash
 		float rip = vnoise(vec2(wpos.x * 0.45, wpos.z * 1.25));
@@ -185,7 +190,7 @@ void light() {
 	float lit_amt = clamp(ramp * (0.28 + 0.72 * ATTENUATION), 0.0, 1.0);
 	if (surf_kind > 2.5 && surf_kind < 3.5) {
 		float f_ramp = smoothstep(-0.32, 0.42, ndl);
-		lit_amt = mix(0.46, 1.0, clamp(f_ramp * (0.36 + 0.64 * ATTENUATION), 0.0, 1.0));
+		lit_amt = mix(mix(0.46, 0.14, foliage_massing), 1.0, clamp(f_ramp * (0.36 + 0.64 * ATTENUATION), 0.0, 1.0));
 	}
 	if (shade_bands > 0.001) {
 		float levels = mix(12.0, 2.0, clamp(shade_bands, 0.0, 1.0));

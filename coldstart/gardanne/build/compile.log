@@ -5,15 +5,15 @@ PASSE    3 个地标
 PASSE    原画机位拟合：11 个锚点，RMS 27.8 px（画宽 614），眼高 13.5 m（坡脚 +13.5 m），fov 61.8°，cy +0.206
 PASSE    R1（row）生成 6 栋
 PASSE    R1b（row）生成 7 栋
-PASSE    R2（row）生成 10 栋
+PASSE    R2（row）生成 11 栋
 PASSE    R2b（row）生成 3 栋
-PASSE    R3（row）生成 7 栋
-PASSE    R4（row）生成 15 栋
+PASSE    R3（row）生成 9 栋
+PASSE    R4（row）生成 14 栋
 PASSE    R5（row）生成 2 栋
 PASSE    R6（cluster）生成 9 栋
-PASSE    R7（cluster）生成 3 栋
-PASSE    共 62 栋普通建筑
-PASSE    vegetation veg_2: target_screen_coverage 0.7 -> 5 trees (free ground 27%)
+PASSE    R7（cluster）生成 2 栋
+PASSE    共 63 栋普通建筑
+PASSE    vegetation veg_2: target_screen_coverage 0.7 -> 5 trees (free ground 30%)
 PASSE    vegetation se_slope_grove: target_screen_coverage 0.65 -> 7 trees (free ground 94%)
 PASSE    路网连通：起点 → church 133 m，爬升 24.0 m
 PASSE    二维图解重投影对齐：8 条边线/山脊最大偏差 6.1% 画高（≤ 7%）

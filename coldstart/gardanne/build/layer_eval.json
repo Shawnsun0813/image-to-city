@@ -9,7 +9,7 @@
    "compile_errors": [],
    "walk_problems": 0,
    "scale_issues": [],
-   "patch": "OK"
+   "patch": "no patch in this build"
   },
   "verdict": "PASS"
  },
@@ -20,20 +20,20 @@
   "details": {
    "rms_px": 27.8,
    "rms_pct_width": 4.53,
-   "ridge_count": 5,
+   "ridge_count": 8,
    "haze_range": [
     0.0,
-    0.225
+    0.45
    ]
   },
   "verdict": "PASS"
  },
  "painting": {
-  "colour_accuracy": null,
-  "brushwork_and_foliage_massing": false,
+  "colour_accuracy": true,
+  "brushwork_and_foliage_massing": true,
   "blind_review_ge_3_5": false,
   "details": {
-   "calib_worst_lit_255": null,
+   "calib_worst_lit_255": 8.0,
    "dark_share": "PASS",
    "latest_review": "20261129-1824-evolve-manualveg-gardanne.md",
    "review_mean": 2.83

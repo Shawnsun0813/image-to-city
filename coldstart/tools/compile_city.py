@@ -190,6 +190,9 @@ class City:
                 "color": rg.get("color", "#6b7854"),
                 "crest_color": rg.get("crest_color", ""),
                 "crest_noise_m": float(rg.get("crest_noise_m", 0.0)),
+                "spur_m": float(rg.get("spur_m", float(rg.get("crest_noise_m", 0.0)) * 0.9)),
+                "peak_at": float(rg.get("peak_at", 0.5)),
+                "layers": int(rg.get("layers", 1)),
                 "haze": rg.get("haze"),
                 "seed": float(len(self.ridges) * 1.7 + 0.3),
                 "provenance": rg.get("provenance", ""),
@@ -1470,6 +1473,7 @@ class City:
                 "width_m": r["width_m"], "end_ratio": r["end_ratio"],
                 "color": r["color"], "crest_color": r["crest_color"],
                 "crest_noise_m": r.get("crest_noise_m", 0.0), "haze": r.get("haze_auto", 0.0), "seed": r.get("seed", 0.0),
+                "spur_m": r.get("spur_m", 0.0), "peak_at": r.get("peak_at", 0.5),
             } for r in self.ridges_with_lookback()],
             "hill": self.hill(),
             "water": [{
@@ -1514,6 +1518,26 @@ class City:
         if not out or not self.camera:
             return out
         eye = np.array([self.camera["eye"][0], self.camera["eye"][2]])
+        # depth layers: a ridge with layers = n gets n-1 echoes further from the painter, higher, rougher and hazier,
+        # so a distant range reads as overlapping 3D crests instead of one flat slab
+        echoes = []
+        for r in out:
+            n = max(1, min(3, int(r.get("layers", 1))))
+            away = r["pts"].mean(0) - eye
+            away = away / (np.linalg.norm(away) or 1.0)
+            for k in range(1, n):
+                e = dict(r)
+                e["id"] = f"{r['id']}__layer{k + 1}"
+                e["pts"] = r["pts"] + away * r["width_m"] * 0.55 * k + np.array([away[1], -away[0]]) * r["width_m"] * 0.18 * (1 if k % 2 else -1)
+                e["peak_y"] = r["peak_y"] * (1.0 + 0.14 * k)
+                e["crest_noise_m"] = r.get("crest_noise_m", 0.0) * (1.0 + 0.3 * k) + 1.0
+                e["spur_m"] = r.get("spur_m", 0.0) * (1.0 + 0.2 * k)
+                e["peak_at"] = min(0.85, max(0.15, r.get("peak_at", 0.5) + (0.12 if k % 2 else -0.12)))
+                e["layers"] = 1
+                e["haze"] = None
+                e["seed"] = r.get("seed", 0.0) + 3.3 * k
+                echoes.append(e)
+        out += echoes
         dists = [float(np.linalg.norm(r["pts"].mean(0) - eye)) for r in out]
         order = np.argsort(dists)
         for rank, i in enumerate(order):
@@ -1538,7 +1562,7 @@ class City:
         "ink_outline_strength": 0.0, "ink_width_px": 1.2, "ink_color": "#2a2622",
         "shadow_value": 0.64, "shadow_cool": 0.22, "shadow_hue_shift_deg": 0.0,
         "shade_bands": 0.0, "brush_facet": 0.0, "bokashi_band": 0.0,
-        "canvas_tooth": 0.0, "edge_reserve": 0.0, "wet_ground_reflect": 0.0, "local_warm_glow": 0.0,
+        "canvas_tooth": 0.0, "edge_reserve": 0.0, "wet_ground_reflect": 0.0, "local_warm_glow": 0.0, "foliage_massing": 0.0,
     }
 
     def style(self):

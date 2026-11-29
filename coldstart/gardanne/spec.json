@@ -851,7 +851,10 @@
    "provenance": "原画可见",
    "crest_noise_m": 4.5,
    "extend_frac": 0.18,
-   "note_11-29 阶段1": "盲审：左山未延伸到教堂背后，教堂后露天空；脊线延到 u=0.62"
+   "note_11-29 阶段1": "盲审：左山未延伸到教堂背后，教堂后露天空；脊线延到 u=0.62",
+   "spur_m": 6.0,
+   "peak_at": 0.35,
+   "layers": 1
   },
   {
    "id": "ne_valley_fold",
@@ -906,7 +909,10 @@
    "crest_noise_m": 3.5,
    "extend_frac": 0.2,
    "haze": 0.06,
-   "note_11-29 阶段1": "盲审 Top2：远山渲染为灰白 #D8D8E2，原画蓝紫约 #7E86B0；退晕压低到 0.06"
+   "note_11-29 阶段1": "盲审 Top2：远山渲染为灰白 #D8D8E2，原画蓝紫约 #7E86B0；退晕压低到 0.06",
+   "spur_m": 5.0,
+   "peak_at": 0.62,
+   "layers": 3
   },
   {
    "id": "south_valley_hills",
@@ -933,7 +939,9 @@
    "end_ratio": 0.7,
    "color": "#b7be9f",
    "crest_color": "#9ca688",
-   "provenance": "新增设计"
+   "provenance": "新增设计",
+   "layers": 2,
+   "spur_m": 3.0
   },
   {
    "id": "far_violet_ridge",
@@ -964,7 +972,9 @@
    "extend_frac": 0.22,
    "provenance": "新增设计",
    "note": "第三层退远蓝紫山脊（原画右上远山后的空气层）",
-   "haze": 0.1
+   "haze": 0.1,
+   "spur_m": 4.0,
+   "peak_at": 0.4
   }
  ],
  "no_build_zones": [
@@ -1538,9 +1548,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -1591,9 +1602,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "根据原画推断",
    "evidence": [
@@ -1644,9 +1656,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -1697,9 +1710,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -1751,9 +1765,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -1804,9 +1819,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -1858,9 +1874,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -1925,9 +1942,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -1993,9 +2011,10 @@
     "#e0c896"
    ],
    "roof_colors": [
-    "#c0643a",
-    "#b5582f",
-    "#c87448"
+    "#b8734e",
+    "#a9654a",
+    "#c08060",
+    "#9e6448"
    ],
    "provenance": "原画可见",
    "evidence": [
@@ -2507,7 +2526,8 @@
     "#7d9a62",
     "#8fa86c",
     "#6f8c58",
-    "#9bb077"
+    "#9bb077",
+    "#3f5a3f"
    ],
    "crown": {
     "aspect_wh": 1.35,
@@ -2549,7 +2569,8 @@
     "#3f573a",
     "#6f8a58",
     "#2f4a35",
-    "#36513a"
+    "#36513a",
+    "#3f5a3f"
    ],
    "provenance": "原画可见",
    "target_screen_coverage": 0.7,
@@ -2590,7 +2611,8 @@
    "colors": [
     "#56704a",
     "#6a8456",
-    "#4a6240"
+    "#4a6240",
+    "#3f5a3f"
    ],
    "provenance": "原画可见",
    "id": "veg_3"
@@ -2624,7 +2646,8 @@
    "colors": [
     "#56704a",
     "#6a8456",
-    "#4a6240"
+    "#4a6240",
+    "#3f5a3f"
    ],
    "provenance": "原画可见",
    "id": "veg_4"
@@ -2658,7 +2681,8 @@
     "#56704a",
     "#4a6240",
     "#2f4a35",
-    "#6a8456"
+    "#6a8456",
+    "#3f5a3f"
    ],
    "target_screen_coverage": 0.65,
    "allow_in_corridor": true,
@@ -2784,7 +2808,8 @@
    "colors": [
     "#56704a",
     "#6a8456",
-    "#4a6240"
+    "#4a6240",
+    "#3f5a3f"
    ],
    "crown": {
     "aspect_wh": 1.2,
@@ -2822,7 +2847,8 @@
    ],
    "colors": [
     "#8fa080",
-    "#9aab88"
+    "#9aab88",
+    "#3f5a3f"
    ],
    "crown": {
     "aspect_wh": 0.75,
@@ -2982,13 +3008,14 @@
   "shadow_cool": 0.3,
   "shadow_hue_shift_deg": 18,
   "shade_bands": 0.2,
-  "brush_facet": 0.55,
+  "brush_facet": 0.6,
   "bokashi_band": 0.0,
   "canvas_tooth": 0.45,
   "edge_reserve": 0.3,
   "wet_ground_reflect": 0.0,
   "local_warm_glow": 0.0,
   "provenance": "新增设计",
-  "note": "构造式块面笔触 + 蓝紫冷暗部 + 画布留白；轮廓线弱；11-29 暗部色相偏移 34°→18°（橙色经品红转向蓝紫，34° 时屋顶暗面发紫红）"
+  "note": "构造式块面笔触 + 蓝紫冷暗部 + 画布留白；轮廓线弱；11-29 暗部色相偏移 34°→18°（橙色经品红转向蓝紫，34° 时屋顶暗面发紫红）",
+  "foliage_massing": 0.6
  }
 }

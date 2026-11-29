@@ -18,3 +18,4 @@ __pycache__/
 .evolve/
 coldstart/_holdout_*/
 .trash/
+coldstart/*/architect/precheck_*/
