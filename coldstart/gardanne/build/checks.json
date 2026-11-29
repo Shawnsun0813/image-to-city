@@ -16,8 +16,7 @@
   "R6（cluster）生成 9 栋",
   "R7（cluster）生成 3 栋",
   "共 62 栋普通建筑",
-  "vegetation olive: target_screen_coverage 0.8 -> 9 trees (free ground 61%)",
-  "vegetation broadleaf: target_screen_coverage 0.7 -> 15 trees (free ground 42%)",
+  "vegetation broadleaf: target_screen_coverage 0.7 -> 5 trees (free ground 27%)",
   "vegetation se_slope_grove: target_screen_coverage 0.65 -> 7 trees (free ground 94%)",
   "路网连通：起点 → church 133 m，爬升 24.0 m",
   "二维图解重投影对齐：8 条边线/山脊最大偏差 6.1% 画高（≤ 7%）"
@@ -32,7 +31,7 @@
   "streets": 14,
   "buildings": 62,
   "landmarks": 3,
-  "trees": 59
+  "trees": 53
  },
  "diagram_alignment": {
   "contours": [
