@@ -33,6 +33,7 @@ var tree_trunks: Array = []      # [Vector3 base] for near-field walk-camera gua
 var walk_cam_spots: Array = []   # cached clear walk viewpoints for bench
 var export_cols: Array = []      # [{name, mesh} | {name, box: [c, basis, w, h, d, y_base]}] collision geometry for the .glb bundle
 var veg_nodes := {}              # vegetation group id -> true (node names of tree / hedge meshes)
+var depth_lut := PackedFloat32Array()   # measured output byte -> written code value (depth decoding)
 
 func inb(x: float, z: float) -> bool:
 	return (not has_block) or block.has_point(Vector2(x, z))
@@ -43,6 +44,10 @@ func _ready() -> void:
 		options[parts[0]] = parts[1] if parts.size() == 2 else true
 	if options.has("roundtrip"):
 		_roundtrip_glb.call_deferred(str(options.roundtrip))
+		return
+	if options.has("glbview"):
+		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+		_glb_view.call_deferred(str(options.glbview), str(options.get("cams", "")), str(options.get("out", "")))
 		return
 	if options.has("calib"):
 		L = {"palette": {}}
@@ -3665,6 +3670,7 @@ shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled, depth_draw_always;
 uniform float far_m = 600.0;
 uniform bool compensate = true;
+uniform bool calib = false;
 float s2l(float c) { return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
 void fragment() {
 	float d = clamp(-VERTEX.z / far_m, 0.0, 1.0);
@@ -3673,6 +3679,7 @@ void fragment() {
 	float lo = v - hi * 256.0;
 	vec3 enc = vec3(hi / 255.0, lo / 255.0, 128.0 / 255.0);
 	ALBEDO = compensate ? vec3(s2l(enc.r), s2l(enc.g), s2l(enc.b)) : enc;
+	if (calib) { float k = floor(SCREEN_UV.x * 256.0) / 255.0; ALBEDO = vec3(k, k, k); }
 }
 """
 
@@ -3694,6 +3701,7 @@ func _bundle(dir: String) -> void:
 	var wps: Array = L.walk.get("waypoints", [])
 	var specs := [{"name": "painting", "role": "painting", "w": pw, "h": 960}]
 	specs.append({"name": "elevated_45", "role": "overview", "w": 1280, "h": 720})
+	specs.append({"name": "elevated_45_back", "role": "overview", "w": 1280, "h": 720, "flip": true})   # covers faces the painter never sees
 	if wps.size() >= 3:
 		var shot_set := _pick_walk_shot_set(wps, [0.08, 0.30, 0.56, 0.94])
 		for k in shot_set.size():
@@ -3717,7 +3725,13 @@ func _bundle(dir: String) -> void:
 	var nolli := _apply_nolli()
 	top_view()
 	await _shot(dir + "/clay_nolli.png")
-	# 3. depth passes + calibrated camera records
+	# 3. clay frame for every camera (M2 restyle input), then depth passes + calibrated camera records
+	_apply_clay()
+	for c in specs:
+		get_window().size = Vector2i(int(c.w), int(c.h))
+		await _frames(4)
+		_set_bundle_cam(c)
+		await _shot(dir + "/clay_view_%s.png" % str(c.name))
 	_apply_depth()
 	var cams := []
 	var depth_mode := ""
@@ -3751,6 +3765,60 @@ func _bundle(dir: String) -> void:
 	print("bundle OK -> ", dir)
 	get_tree().quit(0)
 
+func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
+	# Render any whitebox / skinned .glb from the calibrated cameras of a cameras.json (consumer-side check of the
+	# M1 handoff bundle): textures shown unshaded (the painting already carries its light), collision group hidden.
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	if doc.append_from_file(glb, state) != OK:
+		print("glbview FAILED load ", glb)
+		get_tree().quit(1)
+		return
+	var scene := doc.generate_scene(state)
+	add_child(scene)
+	var stack := [scene]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if str(cur.name) == "colliders" and cur is Node3D:
+			(cur as Node3D).visible = false
+			continue
+		if cur is MeshInstance3D:
+			var mi := cur as MeshInstance3D
+			for si in mi.mesh.get_surface_count():
+				var m := mi.mesh.surface_get_material(si)
+				if m is BaseMaterial3D:
+					var m2 := (m as BaseMaterial3D).duplicate() as BaseMaterial3D
+					m2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+					m2.cull_mode = BaseMaterial3D.CULL_DISABLED
+					mi.set_surface_override_material(si, m2)
+		for ch in cur.get_children():
+			stack.append(ch)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("#ece6d8")
+	var we := WorldEnvironment.new()
+	we.environment = env
+	add_child(we)
+	add_child(cam)
+	var cj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(cams_path))
+	for c in cj.cameras:
+		var w := int(c.width)
+		var h := int(c.height)
+		get_window().size = Vector2i(w, h)
+		await _frames(4)
+		var m: Array = c.world_from_camera
+		var basis := Basis(Vector3(m[0][0], m[1][0], m[2][0]), Vector3(m[0][1], m[1][1], m[2][1]), Vector3(m[0][2], m[1][2], m[2][2]))
+		cam.global_transform = Transform3D(basis, Vector3(m[0][3], m[1][3], m[2][3]))
+		var k: Dictionary = c.intrinsics
+		var near := 0.1
+		cam.keep_aspect = Camera3D.KEEP_HEIGHT
+		cam.set_frustum(float(h) / float(k.fy) * near, Vector2((w * 0.5 - float(k.cx)) / float(k.fx) * near, (float(k.cy) - h * 0.5) / float(k.fy) * near), near, 2000.0)
+		cam.make_current()
+		await _shot(out_dir + "/%s.png" % str(c.name))
+	print("glbview OK -> ", out_dir)
+	get_tree().quit(0)
+
 func _apply_clay() -> void:
 	# uniform matte neutral clay: no textures, no specular, no ink, no sky, no fog
 	var clay := StandardMaterial3D.new()
@@ -3764,6 +3832,7 @@ func _apply_clay() -> void:
 			if str(ch.name).ends_with("_Ink"):
 				ch.visible = false
 			else:
+				ch.visible = true
 				ch.material_override = clay
 	for ch in get_children():
 		if ch is MeshInstance3D and str(ch.name) == "SkyDome":
@@ -3863,14 +3932,14 @@ func _set_bundle_cam(c: Dictionary) -> void:
 	if str(c.role) == "overview":
 		var k: Dictionary = L.camera
 		var yaw := float(k.yaw)
-		var fwd_h := Vector3(sin(yaw), 0.0, -cos(yaw))
+		var fwd_h := Vector3(sin(yaw), 0.0, -cos(yaw)) * (-1.0 if bool(c.get("flip", false)) else 1.0)
 		var e: Array = L.extent_m
 		var top := 0.0
 		for t in L.terraces:
 			top = maxf(top, float(t.y))
 		var centre := Vector3(0.0, top * 0.5, 0.0)
 		cam.fov = 45.0
-		var dist := maxf(float(e[0]), float(e[1])) * 1.15 / tan(deg_to_rad(22.5)) * 0.5
+		var dist := maxf(float(e[0]), float(e[1])) * 0.62 / tan(deg_to_rad(22.5)) * 0.5   # the built site fills the frame
 		cam.global_position = centre - fwd_h * dist * cos(deg_to_rad(45.0)) + Vector3.UP * dist * sin(deg_to_rad(45.0))
 		cam.look_at(centre, Vector3.UP)
 	else:
@@ -3903,30 +3972,54 @@ func _cam_record(c: Dictionary) -> Dictionary:
 	return rec
 
 func _depth_pass(dir: String, name: String, mode: String) -> Dictionary:
-	# packed 16-bit depth; the B channel carries a 128 marker that tells whether the output was sRGB-encoded
+	# Packed 16-bit depth (R = high byte, G = low byte). The output transfer curve of the renderer is MEASURED:
+	# a plane in front of the camera shows the 256 code values, the read-back bytes give a LUT that is inverted
+	# when decoding (no assumption about sRGB conversion).
 	var sh_mat: ShaderMaterial = null
 	for ch in geo.get_children():
 		if ch is MeshInstance3D and ch.material_override is ShaderMaterial:
 			sh_mat = ch.material_override
 			break
 	if sh_mat != null:
-		sh_mat.set_shader_parameter("compensate", mode != "raw")
+		sh_mat.set_shader_parameter("compensate", false)
+	if depth_lut.is_empty() and sh_mat != null:
+		var plane := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = Vector2(4000, 4000)
+		plane.mesh = qm
+		plane.material_override = sh_mat
+		cam.add_child(plane)
+		plane.position = Vector3(0, 0, -0.5)
+		sh_mat.set_shader_parameter("calib", true)
+		await _frames(6)
+		await RenderingServer.frame_post_draw
+		var cimg := get_viewport().get_texture().get_image()
+		sh_mat.set_shader_parameter("calib", false)
+		plane.queue_free()
+		var cw := cimg.get_width()
+		var acc := {}
+		for x in cw:
+			var code := int(floor((float(x) + 0.5) / float(cw) * 256.0))
+			var outb := cimg.get_pixel(x, cimg.get_height() / 2).r8
+			if not acc.has(outb):
+				acc[outb] = []
+			acc[outb].append(code)
+		depth_lut.resize(256)
+		var last := 0.0
+		for b in 256:
+			if acc.has(b):
+				var sm := 0.0
+				for v in acc[b]:
+					sm += float(v)
+				last = sm / float(acc[b].size())
+			depth_lut[b] = last
+		await _frames(2)
 	await _frames(6)
 	await RenderingServer.frame_post_draw
 	var img := get_viewport().get_texture().get_image()
 	var w := img.get_width()
 	var h := img.get_height()
-	var mk := img.get_pixel(w / 2, h / 2).b8
-	if mode == "" and absi(mk - 128) > 6:
-		# output was not sRGB-encoded: render again without compensation
-		if sh_mat != null:
-			sh_mat.set_shader_parameter("compensate", false)
-		await _frames(6)
-		await RenderingServer.frame_post_draw
-		img = get_viewport().get_texture().get_image()
-		mode = "raw"
-	elif mode == "":
-		mode = "srgb_compensated"
+	mode = "measured_lut"
 	var fimg := Image.create(w, h, false, Image.FORMAT_RF)
 	var p16 := Image.create(w, h, false, Image.FORMAT_RGB8)
 	var zs := PackedFloat32Array()
@@ -3935,13 +4028,15 @@ func _depth_pass(dir: String, name: String, mode: String) -> Dictionary:
 	for y in h:
 		for x in w:
 			var c := img.get_pixel(x, y)
-			var v := c.r8 * 256 + c.g8
+			var hi := int(round(depth_lut[c.r8])) if depth_lut.size() == 256 else c.r8
+			var lo := int(round(depth_lut[c.g8])) if depth_lut.size() == 256 else c.g8
+			var v := hi * 256 + lo
 			var z := float(v) / 65535.0 * BUNDLE_FAR_M
 			zs[y * w + x] = z
 			if v < 65000:
 				zmin = minf(zmin, z)
 			fimg.set_pixel(x, y, Color(z, 0, 0))
-			p16.set_pixel(x, y, Color8(c.r8, c.g8, 0))
+			p16.set_pixel(x, y, Color8(hi, lo, 0))
 	var prev := Image.create(w, h, false, Image.FORMAT_L8)
 	zmin = maxf(zmin if zmin < INF else 1.0, 0.5)
 	for y in h:

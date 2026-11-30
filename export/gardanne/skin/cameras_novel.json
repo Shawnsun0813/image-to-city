@@ -1,0 +1,147 @@
+{
+ "axes": "Y up, right-handed, camera looks along -Z (glTF / Godot); world_from_camera is row-major 4x4",
+ "cameras": [
+  {
+   "depth": {
+    "exr": "depth_elevated_45.exr",
+    "png16": "depth_elevated_45_16.png",
+    "preview": "depth_elevated_45.png"
+   },
+   "eye": [
+    -10.2612009048462,
+    92.9844436645508,
+    76.0452651977539
+   ],
+   "forward": [
+    0.0945568159222603,
+    -0.707106828689575,
+    -0.700755953788757
+   ],
+   "fov_y_deg": 45.0,
+   "height": 720,
+   "intrinsics": {
+    "cx": 640.0,
+    "cy": 360.0,
+    "fx": 869.12,
+    "fy": 869.12
+   },
+   "name": "novel_orbit60",
+   "role": "overview",
+   "width": 1280,
+   "world_from_camera": [
+    [
+     0.6113173537027253,
+     -0.5595941935546669,
+     0.5595940498731276,
+     75.75954145086277
+    ],
+    [
+     0.0,
+     0.70710676908493,
+     0.707106828689575,
+     92.9844436645508
+    ],
+    [
+     -0.7913856021708903,
+     -0.4322666903481686,
+     0.43226658158402487,
+     40.73895235876209
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "depth": {
+    "exr": "depth_walk_1.exr",
+    "png16": "depth_walk_1_16.png",
+    "preview": "depth_walk_1.png"
+   },
+   "eye": [
+    -11.6510276794434,
+    11.1000003814697,
+    18.6194553375244
+   ],
+   "forward": [
+    -0.0169323962181807,
+    0.139173105359077,
+    -0.990123271942139
+   ],
+   "fov_y_deg": 62.0,
+   "height": 720,
+   "intrinsics": {
+    "cx": 640.0,
+    "cy": 360.0,
+    "fx": 599.14,
+    "fy": 599.14
+   },
+   "name": "novel_walk",
+   "role": "walk",
+   "street": "S4",
+   "width": 1280,
+   "world_from_camera": [
+    [
+     0.91340159526521,
+     -0.056651765186459306,
+     -0.4030982135514735,
+     -8.651466131210366
+    ],
+    [
+     0.0,
+     0.990268051624298,
+     -0.139173105359077,
+     11.1000003814697
+    ],
+    [
+     0.4070597191467401,
+     0.12712093661151044,
+     0.9045123713441995,
+     18.568158933892832
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  }
+ ],
+ "depth": {
+  "exr": "linear view-space depth in metres (float); sky = far_m",
+  "far_m": 600.0,
+  "png16": "R = high byte, G = low byte of round(depth / far_m * 65535)",
+  "preview": "8-bit disparity (near = white)",
+  "readback": "measured_lut"
+ },
+ "glb": "whitebox.glb",
+ "nolli": {
+  "rule": "black = B_* and LM_* nodes, white = terraces / streets / water / ground",
+  "solid_nodes": 59
+ },
+ "schema": "image-to-city/cameras-1",
+ "section": {
+  "a_xz": [
+   -2.55999994277954,
+   60.9000015258789
+  ],
+  "b_xz": [
+   -2.55999994277954,
+   -52.2000007629395
+  ],
+  "look_dir_xz": [
+   1.0,
+   0.0
+  ],
+  "source": "spec.sections[0]",
+  "y_range": [
+   -6.0,
+   71.367
+  ]
+ },
+ "units": "metres"
+}

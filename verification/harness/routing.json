@@ -193,7 +193,9 @@
         "coldstart/tools/painterly.gdshader",
         "config/art_direction.json",
         "coldstart/tools/ink_outline.gdshader",
-        "coldstart/tools/texture_pack.py"
+        "coldstart/tools/texture_pack.py",
+        "tools/m2_skin/restyle_views.py",
+        "tools/m2_skin/bake_skin.py"
       ],
       "code_functions": [
         "_environment",
@@ -204,7 +206,8 @@
         "_median_luma",
         "sty",
         "_add_outline",
-        "_load_texture_pack"
+        "_load_texture_pack",
+        "_glb_view"
       ],
       "review_keywords": [
         "雾",
