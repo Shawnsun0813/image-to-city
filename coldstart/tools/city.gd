@@ -3744,6 +3744,17 @@ func _bundle(dir: String) -> void:
 		var rec := _cam_record(c)
 		rec["depth"] = dres.files
 		cams.append(rec)
+	# 3b. object-id pass per camera (M2 bake masks): every mesh node gets a coarse code colour (16-level steps)
+	var ids := _apply_ids()
+	for c in specs:
+		get_window().size = Vector2i(int(c.w), int(c.h))
+		await _frames(4)
+		_set_bundle_cam(c)
+		await _shot(dir + "/id_%s.png" % str(c.name))
+	var fi := FileAccess.open(dir + "/ids.json", FileAccess.WRITE)
+	fi.store_string(JSON.stringify({"code": "index = rq + 16 * gq + 256 * bq, q = round((LUT[byte] - 8) / 16); 0 = background",
+		"lut": Array(depth_lut), "nodes": ids}, "  "))
+	fi.close()
 	var cj := {"schema": "image-to-city/cameras-1", "glb": "whitebox.glb", "units": "metres",
 		"axes": "Y up, right-handed, camera looks along -Z (glTF / Godot); world_from_camera is row-major 4x4",
 		"depth": {"far_m": BUNDLE_FAR_M, "exr": "linear view-space depth in metres (float); sky = far_m",
@@ -3905,6 +3916,31 @@ func _apply_nolli() -> Dictionary:
 			ch.material_override = white
 	world_env.environment.background_color = Color.WHITE
 	return {"solid_nodes": nb, "rule": "black = B_* and LM_* nodes, white = terraces / streets / water / ground"}
+
+func _apply_ids() -> Dictionary:
+	var sh := Shader.new()
+	sh.code = "shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled;
+uniform vec3 code;
+void fragment() { ALBEDO = code; }
+"
+	var ids := {}
+	var i := 0
+	for ch in geo.get_children():
+		if not (ch is MeshInstance3D): continue
+		var nm := str(ch.name)
+		if nm.ends_with("_Ink"):
+			ch.visible = false
+			continue
+		i += 1
+		ids[nm] = i
+		var m := ShaderMaterial.new()
+		m.shader = sh
+		m.set_shader_parameter("code", Vector3(float((i % 16) * 16 + 8), float(((i / 16) % 16) * 16 + 8), float((i / 256) * 16 + 8)) / 255.0)
+		ch.material_override = m
+		ch.visible = true
+	world_env.environment.background_color = Color.BLACK
+	return ids
 
 func _apply_depth() -> void:
 	var sh := Shader.new()

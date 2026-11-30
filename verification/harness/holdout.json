@@ -1,118 +1,122 @@
 {
- "schema": "holdout/1",
- "rule": "WORKFLOW v1.7 规则 5：外框（工具、原语、门禁、规程、评审规范）每次改动后，用一幅从未参与调试的新画从零冷启动跑完整流程。调试中的画作（dev set）的分数不能用来证明外框变好了。一幅新画跑过一次就转入 dev set，之后不再算新画。",
- "metrics": {
-  "first_draft_score": "零人工介入跑完第一稿后的盲审平均分（/5）。人工介入 = 用户或主控手工改 spec / 代码 / 截图中的任何一项",
-  "rounds_to_gate": "从第一稿到盲审 ≥ 3.5/5 所用的修改轮次（next_round.py 的 round 数）；超过 6 轮记为“未达标”",
-  "also_log": [
-   "visual_gate 首稿 fail 数",
-   "人工介入次数与内容",
-   "总耗时（分钟）",
-   "调用的原语是否全部来自 PRIMITIVES.md"
-  ]
- },
- "dev_set": [
-  {
-   "painting": "coldstart/gardanne/painting.jpg",
-   "why": "调试中（11-27 起）"
+  "schema": "holdout/1",
+  "rule": "WORKFLOW v1.7 规则 5：外框（工具、原语、门禁、规程、评审规范）每次改动后，用一幅从未参与调试的新画从零冷启动跑完整流程。调试中的画作（dev set）的分数不能用来证明外框变好了。一幅新画跑过一次就转入 dev set，之后不再算新画。",
+  "metrics": {
+    "first_draft_score": "零人工介入跑完第一稿后的盲审平均分（/5）。人工介入 = 用户或主控手工改 spec / 代码 / 截图中的任何一项",
+    "rounds_to_gate": "从第一稿到盲审 ≥ 3.5/5 所用的修改轮次（next_round.py 的 round 数）；超过 6 轮记为“未达标”",
+    "also_log": [
+      "visual_gate 首稿 fail 数",
+      "人工介入次数与内容",
+      "总耗时（分钟）",
+      "调用的原语是否全部来自 PRIMITIVES.md"
+    ]
   },
-  {
-   "painting": "coldstart/hodogaya/painting.jpg",
-   "why": "调试中（11-27 起）"
+  "dev_set": [
+    {
+      "painting": "coldstart/gardanne/painting.jpg",
+      "why": "调试中（11-27 起）"
+    },
+    {
+      "painting": "coldstart/hodogaya/painting.jpg",
+      "why": "调试中（11-27 起）"
+    },
+    {
+      "painting": "harbor-five-views/01-harbor.png",
+      "why": "港城主画，从项目开始就在调"
+    },
+    {
+      "painting": "coldstart/canaletto/painting.jpg",
+      "why": "2026-11-30 起用于 Option B 冷启动流程测试（原盲测池 H1）"
+    }
+  ],
+  "pool": [
+    {
+      "id": "H1",
+      "painting": "coldstart/candidates/B-canal-canaletto-grandcanal.jpg",
+      "status": "used",
+      "note": "HARNESS.md 计划过 coldstart/canaletto/，但从未建过，任何 agent 都没针对它调过参数；2026-11-30 用户指示用作 Option B 端到端冷启动流程测试（单次蓝图 + M1 交接包 + M2 皮肤），从此不再是未见过的画，按池规则转入开发集"
+    }
+  ],
+  "pool_policy": "池里至少保留 2 幅未用新画；风格、题材尽量与 dev set 拉开（例如夜景、雪景、现代街区、俯视鸟瞰）。补充新画需要用户提供或批准（下载属于机器外操作）。",
+  "runs": [],
+  "test_set": {
+    "rule": "最终验收集（2026-11-28 Shixuan 选定）。自进化循环运行期间完全不用、也不把分数给 Meta-Agent；循环结束后，用基线外框和最终外框各跑一次，比较零人工首稿盲审分与达 3.5 分所需轮次。跑完即转入 dev set。",
+    "paintings": [
+      {
+        "id": "T1",
+        "painting": "coldstart/candidates/holdout_pool/S1.jpg",
+        "why": "snow, high viewpoint over village and valley",
+        "title": "File:Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
+        "artist": "Pieter Bruegel the Elder",
+        "date": "1565",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
+        "status": "unused"
+      },
+      {
+        "id": "T2",
+        "painting": "coldstart/candidates/holdout_pool/N1.jpg",
+        "why": "night, eye-level street, warm/cool contrast, thick brushwork",
+        "title": "File:Vincent van Gogh (1853-1890) Caféterras bij nacht (place du Forum) Kröller-Müller Museum Otterlo 23-8-2016 13-35-40.JPG",
+        "artist": "Vincent van Gogh",
+        "date": "1888",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_(1853-1890)_Caf%C3%A9terras_bij_nacht_(place_du_Forum)_Kr%C3%B6ller-M%C3%BCller_Museum_Otterlo_23-8-2016_13-35-40.JPG",
+        "status": "unused"
+      },
+      {
+        "id": "T3",
+        "painting": "coldstart/candidates/holdout_pool/C1.jpg",
+        "why": "very close view of one house front and lane",
+        "title": "File:Johannes Vermeer - Gezicht op huizen in Delft, bekend als 'Het straatje' - Google Art Project.jpg",
+        "artist": "Johannes Vermeer",
+        "date": "c. 1658",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Gezicht_op_huizen_in_Delft,_bekend_als_%27Het_straatje%27_-_Google_Art_Project.jpg",
+        "status": "unused"
+      },
+      {
+        "id": "T4",
+        "painting": "coldstart/candidates/holdout_pool/R1.jpg",
+        "why": "modern boulevard in rain, eye level, large foreground figures",
+        "title": "File:Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
+        "artist": "Gustave Caillebotte",
+        "date": "1877",
+        "license": "Public domain",
+        "source": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg",
+        "status": "unused"
+      }
+    ]
   },
-  {
-   "painting": "harbor-five-views/01-harbor.png",
-   "why": "港城主画，从项目开始就在调"
-  }
- ],
- "pool": [
-  {
-   "id": "H1",
-   "painting": "coldstart/candidates/B-canal-canaletto-grandcanal.jpg",
-   "status": "unused",
-   "note": "HARNESS.md 计划过 coldstart/canaletto/，但从未建过，任何 agent 都没针对它调过参数"
-  }
- ],
- "pool_policy": "池里至少保留 2 幅未用新画；风格、题材尽量与 dev set 拉开（例如夜景、雪景、现代街区、俯视鸟瞰）。补充新画需要用户提供或批准（下载属于机器外操作）。",
- "runs": [],
- "test_set": {
-  "rule": "最终验收集（2026-11-28 Shixuan 选定）。自进化循环运行期间完全不用、也不把分数给 Meta-Agent；循环结束后，用基线外框和最终外框各跑一次，比较零人工首稿盲审分与达 3.5 分所需轮次。跑完即转入 dev set。",
-  "paintings": [
-   {
-    "id": "T1",
-    "painting": "coldstart/candidates/holdout_pool/S1.jpg",
-    "why": "snow, high viewpoint over village and valley",
-    "title": "File:Pieter Bruegel the Elder - Hunters in the Snow (Winter) - Google Art Project.jpg",
-    "artist": "Pieter Bruegel the Elder",
-    "date": "1565",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_the_Elder_-_Hunters_in_the_Snow_(Winter)_-_Google_Art_Project.jpg",
-    "status": "unused"
-   },
-   {
-    "id": "T2",
-    "painting": "coldstart/candidates/holdout_pool/N1.jpg",
-    "why": "night, eye-level street, warm/cool contrast, thick brushwork",
-    "title": "File:Vincent van Gogh (1853-1890) Caféterras bij nacht (place du Forum) Kröller-Müller Museum Otterlo 23-8-2016 13-35-40.JPG",
-    "artist": "Vincent van Gogh",
-    "date": "1888",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_(1853-1890)_Caf%C3%A9terras_bij_nacht_(place_du_Forum)_Kr%C3%B6ller-M%C3%BCller_Museum_Otterlo_23-8-2016_13-35-40.JPG",
-    "status": "unused"
-   },
-   {
-    "id": "T3",
-    "painting": "coldstart/candidates/holdout_pool/C1.jpg",
-    "why": "very close view of one house front and lane",
-    "title": "File:Johannes Vermeer - Gezicht op huizen in Delft, bekend als 'Het straatje' - Google Art Project.jpg",
-    "artist": "Johannes Vermeer",
-    "date": "c. 1658",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_Gezicht_op_huizen_in_Delft,_bekend_als_%27Het_straatje%27_-_Google_Art_Project.jpg",
-    "status": "unused"
-   },
-   {
-    "id": "T4",
-    "painting": "coldstart/candidates/holdout_pool/R1.jpg",
-    "why": "modern boulevard in rain, eye level, large foreground figures",
-    "title": "File:Gustave Caillebotte - Paris Street; Rainy Day - Google Art Project.jpg",
-    "artist": "Gustave Caillebotte",
-    "date": "1877",
-    "license": "Public domain",
-    "source": "https://commons.wikimedia.org/wiki/File:Gustave_Caillebotte_-_Paris_Street;_Rainy_Day_-_Google_Art_Project.jpg",
-    "status": "unused"
-   }
-  ]
- },
- "spares": [
-  {
-   "code": "N2",
-   "painting": "coldstart/candidates/holdout_pool/N2.jpg",
-   "title": "File:Camille Pissarro - Boulevard Montmartre at Night - c 1897 - National Gallery UK.jpg",
-   "license": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Boulevard_Montmartre_at_Night_-_c_1897_-_National_Gallery_UK.jpg"
-  },
-  {
-   "code": "S2",
-   "painting": "coldstart/candidates/holdout_pool/S2.jpg",
-   "title": "File:The Boulevard Montmartre on a Winter Morning.JPG",
-   "license": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:The_Boulevard_Montmartre_on_a_Winter_Morning.JPG"
-  },
-  {
-   "code": "W1",
-   "painting": "coldstart/candidates/holdout_pool/W1.jpg",
-   "title": "File:View of Delft, by Johannes Vermeer.jpg",
-   "license": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:View_of_Delft,_by_Johannes_Vermeer.jpg"
-  },
-  {
-   "code": "H1",
-   "painting": "coldstart/candidates/holdout_pool/H1.jpg",
-   "title": "File:Claude Monet - Boulevard des Capucines - Google Art Project.jpg",
-   "license": "Public domain",
-   "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Boulevard_des_Capucines_-_Google_Art_Project.jpg"
-  }
- ],
- "spares_note": "已下载但未选用，可作为以后的新画。注意：holdout_pool 里的 H1.jpg（莫奈）和循环里的盲测画编号 H1（卡纳莱托）不是同一幅。"
+  "spares": [
+    {
+      "code": "N2",
+      "painting": "coldstart/candidates/holdout_pool/N2.jpg",
+      "title": "File:Camille Pissarro - Boulevard Montmartre at Night - c 1897 - National Gallery UK.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Camille_Pissarro_-_Boulevard_Montmartre_at_Night_-_c_1897_-_National_Gallery_UK.jpg"
+    },
+    {
+      "code": "S2",
+      "painting": "coldstart/candidates/holdout_pool/S2.jpg",
+      "title": "File:The Boulevard Montmartre on a Winter Morning.JPG",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Boulevard_Montmartre_on_a_Winter_Morning.JPG"
+    },
+    {
+      "code": "W1",
+      "painting": "coldstart/candidates/holdout_pool/W1.jpg",
+      "title": "File:View of Delft, by Johannes Vermeer.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Delft,_by_Johannes_Vermeer.jpg"
+    },
+    {
+      "code": "H1",
+      "painting": "coldstart/candidates/holdout_pool/H1.jpg",
+      "title": "File:Claude Monet - Boulevard des Capucines - Google Art Project.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet_-_Boulevard_des_Capucines_-_Google_Art_Project.jpg"
+    }
+  ],
+  "spares_note": "已下载但未选用，可作为以后的新画。注意：holdout_pool 里的 H1.jpg（莫奈）和循环里的盲测画编号 H1（卡纳莱托）不是同一幅。"
 }

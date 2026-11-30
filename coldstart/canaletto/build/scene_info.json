@@ -1,0 +1,88 @@
+{
+  "schema": "coldstart-scene-info-1",
+  "camera": {
+    "fitted": false,
+    "eye": [
+      0.0,
+      3.0,
+      195.0
+    ],
+    "eye_above_guess_ground_m": 0.0,
+    "rms_px": 0.0,
+    "rms_pct_width": 0.0,
+    "fov_deg": 60.0,
+    "cy_offset": 0.0
+  },
+  "diagram_alignment": {
+    "contours": [],
+    "landmarks": [],
+    "max_pct_height": 0.0,
+    "ok": true
+  },
+  "terraces": [
+    {
+      "id": "left_bank",
+      "label": "left_bank",
+      "y_m": 0.0,
+      "area_m2": 4680.0,
+      "edge": "embankment"
+    },
+    {
+      "id": "right_bank",
+      "label": "right_bank",
+      "y_m": 0.0,
+      "area_m2": 4680.0,
+      "edge": "embankment"
+    },
+    {
+      "id": "far_town",
+      "label": "far_town",
+      "y_m": 0.0,
+      "area_m2": 3556.8,
+      "edge": "slope"
+    }
+  ],
+  "landmarks": [],
+  "building_rules": [
+    {
+      "rule": "left_palazzi",
+      "kind": "row",
+      "count": 30,
+      "rej_no_build": 18,
+      "rej_street": 0,
+      "rej_overlap": 0
+    },
+    {
+      "rule": "right_palazzi",
+      "kind": "row",
+      "count": 74,
+      "rej_no_build": 42,
+      "rej_street": 0,
+      "rej_overlap": 0
+    },
+    {
+      "rule": "far_row",
+      "kind": "cluster",
+      "count": 0,
+      "rej_no_build": 32,
+      "rej_street": 0,
+      "rej_overlap": 0
+    }
+  ],
+  "counts": {
+    "terraces": 3,
+    "ridges": 0,
+    "water": 1,
+    "streets": 2,
+    "buildings": 104,
+    "landmarks": 0,
+    "trees": 0
+  },
+  "walk": {
+    "ok": true,
+    "length_m": 260.24868665855513,
+    "climb_m": 0.0,
+    "goal": null,
+    "gap_to_goal_m": 0.0
+  }
+}

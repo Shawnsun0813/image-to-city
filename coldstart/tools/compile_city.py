@@ -1281,7 +1281,7 @@ class City:
         goal_lm = next((l for l in self.landmarks if l["id"] == walk.get("goal")), None)
         goal = np.array(goal_lm["c"]) if goal_lm else self.xz([0.5, 0.2])
         s0 = int(np.linalg.norm(P - start, axis=1).argmin())
-        g0 = int(np.linalg.norm(P - goal, axis=1).argmin())
+        g0 = int(np.linalg.norm(P - goal, axis=1).argmin()) if goal_lm else -1
         dist, prev, q = {s0: 0.0}, {}, [(0.0, s0)]
         while q:
             dd, u = heapq.heappop(q)
@@ -1293,6 +1293,10 @@ class City:
                 if dd + w < dist.get(v, 1e18):
                     dist[v], prev[v] = dd + w, u
                     heapq.heappush(q, (dd + w, v))
+        if not goal_lm:
+            # no goal landmark (cold start without landmarks): walk to the farthest reachable node of the network
+            g0 = max(dist, key=lambda k: dist[k])
+            goal = nodes[g0][0]
         if g0 not in dist:
             reach = {k for k in dist}
             self.errors.append(f"步行路线不通：从起点只能到达 {len(reach)} 个路网节点，到不了 {walk.get('goal')}")

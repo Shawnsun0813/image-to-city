@@ -129,10 +129,30 @@ def blueprint_schema(P, base):
                ["id", "foliage", "tree_height"])
     lmk = _obj({"id": _enum(lm_ids), "at": {"type": "string"}, "on_terrace": {"type": "string"},
                 "kit": {"type": "array", "items": _enum(_lv(P, "landmark_kit"))}}, ["id"])
+    cam = _obj({"from_uv": {"type": "array", "items": {"type": "number"}}, "eye_rise_m": {"type": "number"},
+                "fov_deg": {"type": "number"}}, ["from_uv", "eye_rise_m", "fov_deg"])
     return _obj({"zones": {"type": "array", "items": zone}, "network": {"type": "array", "items": street},
                  "buildings": {"type": "array", "items": bld}, "vegetation": {"type": "array", "items": veg},
-                 "landmarks": {"type": "array", "items": lmk}, "walk_start": {"type": "string"}, "notes": {"type": "string"}},
+                 "landmarks": {"type": "array", "items": lmk}, "walk_start": {"type": "string"}, "notes": {"type": "string"},
+                 "site_extent_m": {"type": "array", "items": {"type": "number"}}, "camera": cam},
                 ["zones", "network", "buildings", "vegetation", "landmarks", "notes"])
+
+
+def init_base(city):
+    """Minimal base spec for a cold start (painting only): the single blueprint call fills site size and painter."""
+    from PIL import Image
+    city = Path(city)
+    pf = next((f for f in ("painting.jpg", "painting.png") if (city / f).exists()), None)
+    if pf is None:
+        raise SystemExit(f"{city}: no painting.jpg / painting.png")
+    w, h = Image.open(city / pf).size
+    base = {"schema": "coldstart-spec-1", "painting": {"file": pf, "size_px": [w, h]},
+            "site": {"extent_m": [160.0, 120.0], "scale_evidence": "cold start: set by the blueprint call"},
+            "terraces": [], "streets": [], "building_rules": [], "landmarks": [], "vegetation": [], "water": [],
+            "no_build_zones": [], "ridges": [], "camera": {"guess": {"from_uv": [0.5, 1.05], "eye_rise_m": 3.0, "fov_deg": 45}},
+            "walk": {"start_uv": [0.5, 0.9]}, "palette": {}, "provenance_note": "cold-start base written by llm_once --init"}
+    (city / "spec.json").write_text(json.dumps(base, ensure_ascii=False, indent=1), encoding="utf-8")
+    return base
 
 
 # ---------------------------------------------------------------- flat blueprint -> architect-ir/1 (+ deterministic repairs)
@@ -234,7 +254,11 @@ def blueprint_to_ir(bp, base):
             continue
         vegs.append(item)
     lms = []
+    base_lm = {l.get("id") for l in base.get("landmarks", []) if l.get("id")}
     for lm in bp.get("landmarks", []):
+        if lm.get("id") not in base_lm:
+            rep.append(f"landmark {lm.get('id')}: not in the base spec (the IR only places existing landmarks), dropped")
+            continue
         item = {"id": lm["id"]}
         if anchor_ok(lm.get("at")):
             item["at"] = lm["at"]
@@ -243,7 +267,8 @@ def blueprint_to_ir(bp, base):
         if lm.get("kit"):
             item["kit"] = lm["kit"]
         lms.append(item)
-    ul = {"root": {"zone": {"id": "site", "terrace": {"slope": "flat", "above": "ground"}}}, "overlays": overlays, "network": net}
+    # the root is OPEN ground (not a terrace): a site-wide terrace would cover every water zone below it
+    ul = {"root": {"zone": {"id": "site"}}, "overlays": overlays, "network": net}
     if anchor_ok(bp.get("walk_start")):
         ul["walk"] = {"start": bp["walk_start"]}
     ir = {"schema": cy.SCHEMA_TAG, "urban_layout": ul,
@@ -438,10 +463,11 @@ def run_patch(city, task, model_key="sonnet", client=None, write=True, use_stati
     return out
 
 
-def run_blueprint(city, model_key="sonnet", client=None, write=False, backend="api"):
+def run_blueprint(city, model_key="sonnet", client=None, write=False, backend="api", init=False):
     city = Path(city)
     model = MODELS[model_key]
-    base = json.loads((city / "spec.json").read_text(encoding="utf-8"))
+    cold = init and not (city / "spec.json").exists()
+    base = init_base(city) if cold else json.loads((city / "spec.json").read_text(encoding="utf-8"))
     P = cy.load_presets()
     sys.path.insert(0, str(HERE))
     import architect_entry as ae
@@ -450,7 +476,10 @@ def run_blueprint(city, model_key="sonnet", client=None, write=False, backend="a
            "camera_anchor_terraces": keep}
     painting = city / base.get("painting", {}).get("file", "painting.jpg")
     user = [_image_block(painting),
-            {"type": "text", "text": "Read the painting and write the city's structure as a flat blueprint.\n"
+            {"type": "text", "text": ("COLD START: also give site_extent_m [width, depth] in metres (judge scale from doors, "
+                                      "storeys, boats, people) and camera {from_uv, eye_rise_m, fov_deg} for where the painter "
+                                      "stood (from_uv v > 1 = in front of the site).\n" if cold else "")
+             + "Read the painting and write the city's structure as a flat blueprint.\n"
              f"KEEP IDS (terrace zones that must exist with exactly these ids): {keep}\n"
              f"Base facts: {json.dumps(inv, ensure_ascii=False)}\nReturn JSON only."}]
     if backend == "cli":
@@ -465,11 +494,22 @@ def run_blueprint(city, model_key="sonnet", client=None, write=False, backend="a
         rec["cli_reported_usd"] = round(resp.cli_usd, 6)
         rec["model_seen"] = resp.model_seen
     out = {"record": rec, "ok": False}
+    if data is not None and cold:
+        ext = data.get("site_extent_m") or []
+        if len(ext) == 2 and all(20 <= float(x) <= 800 for x in ext):
+            base["site"]["extent_m"] = [float(ext[0]), float(ext[1])]
+        cg = data.get("camera")
+        if cg and len(cg.get("from_uv", [])) == 2:
+            base["camera"]["guess"] = {"from_uv": [float(cg["from_uv"][0]), float(cg["from_uv"][1])],
+                                       "eye_rise_m": min(max(float(cg["eye_rise_m"]), 1.2), 60.0),
+                                       "fov_deg": min(max(float(cg["fov_deg"]), 24.0), 75.0), "max_eye_above_ground_m": 60.0}
+        (city / "spec.json").write_text(json.dumps(base, ensure_ascii=False, indent=1), encoding="utf-8")
     if data is not None:
         ir, repairs = blueprint_to_ir(data, base)
         stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
         f = city / "architect" / f"B_once_{model_key}_{stamp}.yaml"
         f.parent.mkdir(parents=True, exist_ok=True)
+        (city / "architect" / f"B_once_{model_key}_{stamp}_raw.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
         f.write_text(yaml.safe_dump(ir, allow_unicode=True, sort_keys=False), encoding="utf-8")
         out.update(ir_file=f.as_posix(), repairs=repairs,
                    counts={k: len(data.get(k, [])) for k in ("zones", "network", "buildings", "vegetation", "landmarks")})
@@ -489,6 +529,45 @@ def run_blueprint(city, model_key="sonnet", client=None, write=False, backend="a
         out["diagnostics"] = [f"model stopped: {rec['stop']}"]
     rec["result"] = "OK" if out["ok"] else "REJECTED"
     out["ledger_total_usd"] = ledger(city, rec)
+    return out
+
+
+def recompile(city, src, write=True):
+    """No model call: re-run the deterministic repairs + compile + static check on a saved blueprint
+    (raw JSON from a previous single call, or its architect-ir YAML)."""
+    city = Path(city)
+    base = json.loads((city / "spec.json").read_text(encoding="utf-8"))
+    for key in ("terraces", "streets", "building_rules", "vegetation", "water", "no_build_zones"):
+        base[key] = []          # structure is rebuilt from the blueprint; composition fields are kept
+    P = cy.load_presets()
+    src = Path(src)
+    if src.suffix == ".json":
+        ir, repairs = blueprint_to_ir(json.loads(src.read_text(encoding="utf-8")), base)
+    else:
+        ir = yaml.safe_load(src.read_text(encoding="utf-8"))
+        root = ((ir.get("urban_layout") or {}).get("root") or {}).get("zone")
+        if root and root.get("terrace") and any("water" in ov for ov in (ir["urban_layout"].get("overlays") or [])):
+            root.pop("terrace")          # same rule as blueprint_to_ir: a site-wide root terrace would cover the water
+            repairs_root = ["root zone made open ground (it covered the water zones)"]
+        else:
+            repairs_root = []
+        base_lm = {l.get("id") for l in base.get("landmarks", []) if l.get("id")}
+        lms = (ir.get("components") or {}).get("landmarks") or []
+        keep = [l for l in lms if l.get("id") in base_lm]
+        repairs = repairs_root + [f"landmark {l.get('id')}: not in the base spec, dropped" for l in lms if l not in keep]
+        ir.setdefault("components", {})["landmarks"] = keep
+    out = {"source": src.as_posix(), "repairs": repairs, "ok": False, "model_calls": 0}
+    try:
+        spec = cy.compile_ir(ir, copy.deepcopy(base), P, source=src.as_posix())
+        ok, srep = pm.static_check(city, spec)
+        out.update(compile="PASS", static={"ok": ok, "new_errors": srep.get("new_errors", []),
+                                            "new_warnings": srep.get("new_warnings", [])[:10], "counts": srep.get("counts", {})})
+        out["ok"] = True
+        if write:
+            (city / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+            out["written"] = (city / "spec.json").as_posix()
+    except cy.IRError as e:
+        out.update(compile=f"FAIL exit {e.code}", diagnostics=[f"{type(e).__name__}: {e}"])
     return out
 
 
@@ -615,7 +694,7 @@ def self_test():
         b2["camera"] = {"anchors": [{"uv": [0.5, 0.9], "on": "T_low", "px": [1, 1]}]}
         spec = cy.compile_ir(ir, b2, P)
         tids = {t["id"] for t in spec["terraces"]}
-        assert {"T_low", "T_top", "site"} <= tids and spec["terraces"]
+        assert {"T_low", "T_top"} <= tids and "site" not in tids, f"root must be open ground, not a terrace: {tids}"
         assert {r["id"]: r for r in spec["building_rules"]}["R2"]["rule"] == "row"
     check("flat blueprint -> architect-ir/1 with deterministic repairs, compiles", flat_blueprint)
 
@@ -641,6 +720,8 @@ def main(argv=None):
                     help="api = Anthropic Messages API (needs credit); cli = Claude Code headless on the subscription")
     ap.add_argument("--check", action="store_true", help="patch: validate only, do not write spec.json")
     ap.add_argument("--write", action="store_true", help="blueprint: write the compiled spec when the static check passes")
+    ap.add_argument("--init", action="store_true", help="blueprint: cold start - create a minimal base spec from the painting")
+    ap.add_argument("--recompile", default="", help="blueprint: no model call - repair + compile a saved blueprint (raw .json or IR .yaml)")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -652,7 +733,8 @@ def main(argv=None):
     if a.job == "patch":
         out = run_patch(a.city, a.task, a.model, write=not a.check, backend=a.backend)
     else:
-        out = run_blueprint(a.city, a.model, write=a.write, backend=a.backend)
+        out = recompile(a.city, a.recompile, write=a.write) if a.recompile else \
+            run_blueprint(a.city, a.model, write=a.write, backend=a.backend, init=a.init)
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0 if out["ok"] else 7
 

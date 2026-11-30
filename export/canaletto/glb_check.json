@@ -1,0 +1,823 @@
+{
+ "summary": {
+  "glb": "export/canaletto/whitebox.glb",
+  "nodes": 232,
+  "missing_ids": {},
+  "id_counts": {
+   "terraces": 3,
+   "streets": 2,
+   "buildings": 104,
+   "landmarks": 0,
+   "vegetation": 0
+  },
+  "colliders": 111,
+  "ink_shells": 0,
+  "materials": [
+   "matte_terraces",
+   "matte_streets",
+   "matte_buildings",
+   "matte_context",
+   "matte_colliders"
+  ],
+  "meshes_without_uv": [],
+  "meshes_without_material": [],
+  "alpha_not_opaque": [],
+  "uv_worst_overlap": 0.0,
+  "uv_meshes": 113,
+  "uv_outside_unit": [],
+  "pass": true
+ },
+ "uv": [
+  {
+   "node": "left_bank",
+   "tris": 328,
+   "overlap": 0.0,
+   "coverage": 0.679,
+   "in_unit_square": true
+  },
+  {
+   "node": "left_bank_skin",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.861,
+   "in_unit_square": true
+  },
+  {
+   "node": "right_bank",
+   "tris": 328,
+   "overlap": 0.0,
+   "coverage": 0.679,
+   "in_unit_square": true
+  },
+  {
+   "node": "right_bank_skin",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.86,
+   "in_unit_square": true
+  },
+  {
+   "node": "far_town",
+   "tris": 130,
+   "overlap": 0.0,
+   "coverage": 0.672,
+   "in_unit_square": true
+  },
+  {
+   "node": "left_fondamenta",
+   "tris": 1040,
+   "overlap": 0.0,
+   "coverage": 0.622,
+   "in_unit_square": true
+  },
+  {
+   "node": "right_fondamenta",
+   "tris": 1040,
+   "overlap": 0.0,
+   "coverage": 0.633,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_00",
+   "tris": 2356,
+   "overlap": 0.0,
+   "coverage": 0.735,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_01",
+   "tris": 1514,
+   "overlap": 0.0,
+   "coverage": 0.752,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_02",
+   "tris": 1634,
+   "overlap": 0.0,
+   "coverage": 0.753,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_03",
+   "tris": 1306,
+   "overlap": 0.0,
+   "coverage": 0.775,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_04",
+   "tris": 1868,
+   "overlap": 0.0,
+   "coverage": 0.741,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_05",
+   "tris": 2356,
+   "overlap": 0.0,
+   "coverage": 0.735,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_06",
+   "tris": 1488,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_07",
+   "tris": 1878,
+   "overlap": 0.0,
+   "coverage": 0.746,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_08",
+   "tris": 1306,
+   "overlap": 0.0,
+   "coverage": 0.781,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_09",
+   "tris": 1986,
+   "overlap": 0.0,
+   "coverage": 0.74,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_10",
+   "tris": 1644,
+   "overlap": 0.0,
+   "coverage": 0.758,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_11",
+   "tris": 2356,
+   "overlap": 0.0,
+   "coverage": 0.723,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_12",
+   "tris": 2356,
+   "overlap": 0.0,
+   "coverage": 0.736,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_13",
+   "tris": 2044,
+   "overlap": 0.0,
+   "coverage": 0.73,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_14",
+   "tris": 1098,
+   "overlap": 0.0,
+   "coverage": 0.79,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_15",
+   "tris": 1726,
+   "overlap": 0.0,
+   "coverage": 0.747,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_16",
+   "tris": 1868,
+   "overlap": 0.0,
+   "coverage": 0.753,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_17",
+   "tris": 1726,
+   "overlap": 0.0,
+   "coverage": 0.748,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_18",
+   "tris": 1878,
+   "overlap": 0.0,
+   "coverage": 0.74,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_19",
+   "tris": 1316,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_20",
+   "tris": 2356,
+   "overlap": 0.0,
+   "coverage": 0.74,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_21",
+   "tris": 1732,
+   "overlap": 0.0,
+   "coverage": 0.75,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_22",
+   "tris": 1488,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_23",
+   "tris": 1306,
+   "overlap": 0.0,
+   "coverage": 0.78,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_24",
+   "tris": 2044,
+   "overlap": 0.0,
+   "coverage": 0.739,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_25",
+   "tris": 1488,
+   "overlap": 0.0,
+   "coverage": 0.763,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_26",
+   "tris": 1868,
+   "overlap": 0.0,
+   "coverage": 0.751,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_27",
+   "tris": 1868,
+   "overlap": 0.0,
+   "coverage": 0.744,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_28",
+   "tris": 1306,
+   "overlap": 0.0,
+   "coverage": 0.778,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_palazzi_29",
+   "tris": 1650,
+   "overlap": 0.0,
+   "coverage": 0.746,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_00",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.773,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_01",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.773,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_02",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_03",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.769,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_04",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.813,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_05",
+   "tris": 730,
+   "overlap": 0.0,
+   "coverage": 0.763,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_06",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.821,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_07",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.823,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_08",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.822,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_09",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_10",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_11",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.823,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_12",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.758,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_13",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.772,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_14",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_15",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.764,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_16",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.779,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_17",
+   "tris": 564,
+   "overlap": 0.0,
+   "coverage": 0.778,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_18",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.827,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_19",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.82,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_20",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.763,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_21",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.775,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_22",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.765,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_23",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.813,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_24",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.778,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_25",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.76,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_26",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.763,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_27",
+   "tris": 564,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_28",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.821,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_29",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_30",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.76,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_31",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_32",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.82,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_33",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.777,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_34",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.774,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_35",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.765,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_36",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_37",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.822,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_38",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.776,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_39",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_40",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.757,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_41",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.764,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_42",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.769,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_43",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.807,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_44",
+   "tris": 720,
+   "overlap": 0.0,
+   "coverage": 0.768,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_45",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.773,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_46",
+   "tris": 564,
+   "overlap": 0.0,
+   "coverage": 0.766,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_47",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_48",
+   "tris": 564,
+   "overlap": 0.0,
+   "coverage": 0.765,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_49",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_50",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.813,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_51",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.769,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_52",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.776,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_53",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.758,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_54",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_55",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_56",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.781,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_57",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_58",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_59",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.765,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_60",
+   "tris": 624,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_61",
+   "tris": 720,
+   "overlap": 0.0,
+   "coverage": 0.769,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_62",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.763,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_63",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.769,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_64",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.807,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_65",
+   "tris": 564,
+   "overlap": 0.0,
+   "coverage": 0.76,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_66",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_67",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.76,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_68",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.768,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_69",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.808,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_70",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_71",
+   "tris": 790,
+   "overlap": 0.0,
+   "coverage": 0.764,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_72",
+   "tris": 634,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_right_palazzi_73",
+   "tris": 780,
+   "overlap": 0.0,
+   "coverage": 0.764,
+   "in_unit_square": true
+  },
+  {
+   "node": "Ground",
+   "tris": 2,
+   "overlap": 0.0,
+   "coverage": 0.993,
+   "in_unit_square": true
+  },
+  {
+   "node": "Water",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.972,
+   "in_unit_square": true
+  }
+ ]
+}

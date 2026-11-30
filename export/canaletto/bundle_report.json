@@ -1,0 +1,16 @@
+{
+  "colliders": 111,
+  "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/canaletto/whitebox.glb",
+  "nodes": {
+    "buildings": 104,
+    "context": 2,
+    "streets": 2,
+    "terraces": 5
+  },
+  "ok": true,
+  "skipped_ink": 0,
+  "uv": {
+    "grid_fallback": 0,
+    "xatlas": 113
+  }
+}

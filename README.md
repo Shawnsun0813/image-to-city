@@ -13,7 +13,9 @@
 | 结构蓝图（单次模型调用） | `python tools/architect_ir/llm_once.py blueprint coldstart/<city> [--model opus] [--write]` | 扁平蓝图 → architect-ir/1 → 确定性编译 + 静态预检 |
 | M2 单帧探针（花钱，需批准） | `python verification/tools/restyle_probe.py coldstart/<city> export/<city>` | `restyle_probe_sheet.png` |
 | M2 逐机位重绘（花钱，需批准） | `python tools/m2_skin/restyle_views.py coldstart/<city> export/<city> [--max-usd 1.0]` | `export/<city>/skin/restyle_<camera>.png`（原画机位作风格锚） |
-| M2 投影烘焙（$0） | `python tools/m2_skin/bake_skin.py export/<city>` | `skin/whitebox_skinned.glb`（每节点一张贴图、unlit）+ `skin_report.json`（覆盖率、跨视角一致性） |
+| M2 投影烘焙（$0） | `python tools/m2_skin/bake_skin.py export/<city>` | `skin/whitebox_skinned.glb`（每节点一张贴图、unlit）+ `skin_report.json`（观测 / 斜视兜底 / 平滑填充覆盖率、跨视角一致性）；v1：72° 掠射剔除（无正视样本时 85° 兜底）、cos⁶ + 像素分辨率加权、频率分离融合、逐对象腐蚀掩膜 + 深度边缘余量、推拉平滑填充；`--legacy` = v0 |
+| M2 留出机位 | `python tools/m2_skin/novel_cams.py export/<city>` | `skin/cameras_novel.json`（不参与烘焙的环绕俯视 + 街上前移步行机位） |
+| 冷启动蓝图 | `python tools/architect_ir/llm_once.py blueprint coldstart/<city> --init --write [--backend cli]` | 只有画作时自动写最小底稿，同一次调用给出场地尺寸与画家站位；`--recompile <raw.json/ir.yaml>` 零调用重新修复 + 编译 |
 | 任意 `.glb` 按机位渲染 | `Godot --path . res://coldstart/tools/city.tscn -- "--glbview=<glb>" "--cams=<cameras.json>" "--out=<dir>"` | 每个机位一张 PNG（消费端检查交接包） |
 
 以下为早期水彩港城（第一、二代）的说明，保留备查。

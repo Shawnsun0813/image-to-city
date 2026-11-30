@@ -1,0 +1,496 @@
+{
+ "summary": {
+  "glb": "export/hodogaya/whitebox.glb",
+  "nodes": 139,
+  "missing_ids": {},
+  "id_counts": {
+   "terraces": 4,
+   "streets": 12,
+   "buildings": 37,
+   "landmarks": 3,
+   "vegetation": 6
+  },
+  "colliders": 65,
+  "ink_shells": 0,
+  "materials": [
+   "matte_terraces",
+   "matte_streets",
+   "matte_buildings",
+   "matte_landmarks",
+   "matte_vegetation",
+   "matte_context",
+   "matte_colliders"
+  ],
+  "meshes_without_uv": [],
+  "meshes_without_material": [],
+  "alpha_not_opaque": [],
+  "uv_worst_overlap": 0.0,
+  "uv_meshes": 66,
+  "uv_outside_unit": [],
+  "pass": true
+ },
+ "uv": [
+  {
+   "node": "T0",
+   "tris": 79,
+   "overlap": 0.0,
+   "coverage": 0.663,
+   "in_unit_square": true
+  },
+  {
+   "node": "T_field",
+   "tris": 82,
+   "overlap": 0.0,
+   "coverage": 0.583,
+   "in_unit_square": true
+  },
+  {
+   "node": "T1",
+   "tris": 94,
+   "overlap": 0.0,
+   "coverage": 0.69,
+   "in_unit_square": true
+  },
+  {
+   "node": "T2",
+   "tris": 118,
+   "overlap": 0.0,
+   "coverage": 0.758,
+   "in_unit_square": true
+  },
+  {
+   "node": "S0_south",
+   "tris": 50,
+   "overlap": 0.0,
+   "coverage": 0.73,
+   "in_unit_square": true
+  },
+  {
+   "node": "B1",
+   "tris": 4500,
+   "overlap": 0.0,
+   "coverage": 0.613,
+   "in_unit_square": true
+  },
+  {
+   "node": "S1_bridge_neck",
+   "tris": 30,
+   "overlap": 0.0,
+   "coverage": 0.99,
+   "in_unit_square": true
+  },
+  {
+   "node": "S1_tokaido_mid",
+   "tris": 136,
+   "overlap": 0.0,
+   "coverage": 0.675,
+   "in_unit_square": true
+  },
+  {
+   "node": "S1_tokaido_east",
+   "tris": 52,
+   "overlap": 0.0,
+   "coverage": 0.762,
+   "in_unit_square": true
+  },
+  {
+   "node": "S2_tokaido_west",
+   "tris": 40,
+   "overlap": 0.0,
+   "coverage": 0.829,
+   "in_unit_square": true
+  },
+  {
+   "node": "S3_west_loop",
+   "tris": 282,
+   "overlap": 0.0,
+   "coverage": 0.688,
+   "in_unit_square": true
+  },
+  {
+   "node": "S5_ramp_parvis",
+   "tris": 76,
+   "overlap": 0.0,
+   "coverage": 0.713,
+   "in_unit_square": true
+  },
+  {
+   "node": "S6_honjin_front",
+   "tris": 120,
+   "overlap": 0.0,
+   "coverage": 0.714,
+   "in_unit_square": true
+  },
+  {
+   "node": "S7_stair_east",
+   "tris": 88,
+   "overlap": 0.0,
+   "coverage": 0.683,
+   "in_unit_square": true
+  },
+  {
+   "node": "S8a_stair_nw",
+   "tris": 140,
+   "overlap": 0.0,
+   "coverage": 0.701,
+   "in_unit_square": true
+  },
+  {
+   "node": "S8b_hill_back",
+   "tris": 258,
+   "overlap": 0.0,
+   "coverage": 0.66,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_00",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.781,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_01",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.697,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_02",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.658,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_03",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.75,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_04",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_05",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.695,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_06",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.78,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_mid_07",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.687,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_00",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.7,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_01",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.71,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_02",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.797,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_03",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_04",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.687,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_05",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.682,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_06",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.711,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_07",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.804,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_08",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.683,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_09",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.72,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_10",
+   "tris": 244,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_west_loop_11",
+   "tris": 102,
+   "overlap": 0.0,
+   "coverage": 0.675,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_00",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.696,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_01",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.776,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_02",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.736,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_03",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.806,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_04",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.664,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_05",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.698,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_06",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.655,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_07",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.825,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_08",
+   "tris": 102,
+   "overlap": 0.0,
+   "coverage": 0.661,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_09",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.782,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_10",
+   "tris": 244,
+   "overlap": 0.0,
+   "coverage": 0.748,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_11",
+   "tris": 102,
+   "overlap": 0.0,
+   "coverage": 0.672,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_12",
+   "tris": 102,
+   "overlap": 0.0,
+   "coverage": 0.713,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_13",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.694,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_hill_back_14",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.793,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_east_00",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.78,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R_tokaido_east_01",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.773,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_hodogaya_honjin",
+   "tris": 154,
+   "overlap": 0.0,
+   "coverage": 0.684,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_bridgehead_inn",
+   "tris": 116,
+   "overlap": 0.0,
+   "coverage": 0.706,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_west_farmhouse",
+   "tris": 68,
+   "overlap": 0.0,
+   "coverage": 0.679,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_0",
+   "tris": 3590,
+   "overlap": 0.0,
+   "coverage": 0.42,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_1",
+   "tris": 1164,
+   "overlap": 0.0,
+   "coverage": 0.586,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_2",
+   "tris": 1164,
+   "overlap": 0.0,
+   "coverage": 0.577,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_3",
+   "tris": 2400,
+   "overlap": 0.0,
+   "coverage": 0.48,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_4",
+   "tris": 388,
+   "overlap": 0.0,
+   "coverage": 0.614,
+   "in_unit_square": true
+  },
+  {
+   "node": "hill_pines",
+   "tris": 1164,
+   "overlap": 0.0,
+   "coverage": 0.594,
+   "in_unit_square": true
+  },
+  {
+   "node": "Ground",
+   "tris": 2,
+   "overlap": 0.0,
+   "coverage": 0.993,
+   "in_unit_square": true
+  },
+  {
+   "node": "Water",
+   "tris": 40,
+   "overlap": 0.0,
+   "coverage": 0.666,
+   "in_unit_square": true
+  },
+  {
+   "node": "Boats",
+   "tris": 54,
+   "overlap": 0.0,
+   "coverage": 0.649,
+   "in_unit_square": true
+  },
+  {
+   "node": "Ridges",
+   "tris": 5376,
+   "overlap": 0.0,
+   "coverage": 0.595,
+   "in_unit_square": true
+  }
+ ]
+}

@@ -1,0 +1,697 @@
+{
+ "nodes": {
+  "T0": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 721026,
+   "seen": 0.542
+  },
+  "T1": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 671864,
+   "seen": 0.616
+  },
+  "T1_skin": {
+   "group": "terraces",
+   "res": 512,
+   "texels": 176478,
+   "seen": 0.245
+  },
+  "T2": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 731058,
+   "seen": 0.471
+  },
+  "T2_skin": {
+   "group": "terraces",
+   "res": 512,
+   "texels": 219661,
+   "seen": 0.664
+  },
+  "T3": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 738864,
+   "seen": 0.417
+  },
+  "T3_skin": {
+   "group": "terraces",
+   "res": 512,
+   "texels": 159659,
+   "seen": 0.782
+  },
+  "T5": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 817203,
+   "seen": 0.219
+  },
+  "T5_skin": {
+   "group": "terraces",
+   "res": 256,
+   "texels": 44515,
+   "seen": 0.91
+  },
+  "T4": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 809583,
+   "seen": 0.13
+  },
+  "T4_skin": {
+   "group": "terraces",
+   "res": 512,
+   "texels": 159109,
+   "seen": 0.512
+  },
+  "T4a": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 953663,
+   "seen": 0.054
+  },
+  "T4a_skin": {
+   "group": "terraces",
+   "res": 256,
+   "texels": 48725,
+   "seen": 0.472
+  },
+  "S1": {
+   "group": "streets",
+   "res": 64,
+   "texels": 3393,
+   "seen": 0.129
+  },
+  "S2": {
+   "group": "streets",
+   "res": 128,
+   "texels": 12654,
+   "seen": 0.641
+  },
+  "S3": {
+   "group": "streets",
+   "res": 128,
+   "texels": 13092,
+   "seen": 0.691
+  },
+  "S4": {
+   "group": "streets",
+   "res": 128,
+   "texels": 12807,
+   "seen": 0.753
+  },
+  "S5": {
+   "group": "streets",
+   "res": 128,
+   "texels": 12448,
+   "seen": 0.497
+  },
+  "S5b": {
+   "group": "streets",
+   "res": 128,
+   "texels": 13611,
+   "seen": 0.667
+  },
+  "S6": {
+   "group": "streets",
+   "res": 256,
+   "texels": 50997,
+   "seen": 0.793
+  },
+  "S7": {
+   "group": "streets",
+   "res": 256,
+   "texels": 48469,
+   "seen": 0.572
+  },
+  "S7b": {
+   "group": "streets",
+   "res": 256,
+   "texels": 49677,
+   "seen": 0.579
+  },
+  "S10": {
+   "group": "streets",
+   "res": 128,
+   "texels": 12751,
+   "seen": 0.711
+  },
+  "S11a": {
+   "group": "streets",
+   "res": 128,
+   "texels": 12575,
+   "seen": 0.841
+  },
+  "S11b": {
+   "group": "streets",
+   "res": 256,
+   "texels": 53660,
+   "seen": 0.273
+  },
+  "S8": {
+   "group": "streets",
+   "res": 256,
+   "texels": 51669,
+   "seen": 0.564
+  },
+  "S9": {
+   "group": "streets",
+   "res": 128,
+   "texels": 13709,
+   "seen": 1.0
+  },
+  "B_R1_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59274,
+   "seen": 0.526
+  },
+  "B_R1_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58439,
+   "seen": 0.656
+  },
+  "B_R1_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57763,
+   "seen": 0.517
+  },
+  "B_R1_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 60674,
+   "seen": 0.519
+  },
+  "B_R1b_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56356,
+   "seen": 0.573
+  },
+  "B_R1b_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58075,
+   "seen": 0.669
+  },
+  "B_R1b_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57632,
+   "seen": 0.494
+  },
+  "B_R1b_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59415,
+   "seen": 0.625
+  },
+  "B_R1b_04": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58347,
+   "seen": 0.545
+  },
+  "B_R1b_05": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59297,
+   "seen": 0.541
+  },
+  "B_R2_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59382,
+   "seen": 0.631
+  },
+  "B_R2_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58170,
+   "seen": 0.636
+  },
+  "B_R2_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57374,
+   "seen": 0.519
+  },
+  "B_R2_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59970,
+   "seen": 0.589
+  },
+  "B_R2_04": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58964,
+   "seen": 0.798
+  },
+  "B_R2_05": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58940,
+   "seen": 0.697
+  },
+  "B_R2_06": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56485,
+   "seen": 0.697
+  },
+  "B_R2_07": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57616,
+   "seen": 0.766
+  },
+  "B_R2_08": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 60401,
+   "seen": 0.669
+  },
+  "B_R2b_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56378,
+   "seen": 0.739
+  },
+  "B_R2b_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55001,
+   "seen": 0.693
+  },
+  "B_R2b_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 54657,
+   "seen": 0.597
+  },
+  "B_R3_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 60374,
+   "seen": 0.723
+  },
+  "B_R3_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56745,
+   "seen": 0.814
+  },
+  "B_R3_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59991,
+   "seen": 0.586
+  },
+  "B_R3_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57934,
+   "seen": 0.587
+  },
+  "B_R3_04": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57538,
+   "seen": 0.818
+  },
+  "B_R3_05": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58901,
+   "seen": 0.547
+  },
+  "B_R3_06": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56169,
+   "seen": 0.493
+  },
+  "B_R4_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 52011,
+   "seen": 0.779
+  },
+  "B_R4_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56642,
+   "seen": 0.681
+  },
+  "B_R4_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55482,
+   "seen": 0.738
+  },
+  "B_R4_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 54663,
+   "seen": 0.578
+  },
+  "B_R4_04": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55110,
+   "seen": 0.664
+  },
+  "B_R4_05": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55255,
+   "seen": 0.661
+  },
+  "B_R4_06": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 52269,
+   "seen": 0.484
+  },
+  "B_R4_07": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 234591,
+   "seen": 0.229
+  },
+  "B_R4_08": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 53359,
+   "seen": 0.378
+  },
+  "B_R4_09": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 242511,
+   "seen": 0.077
+  },
+  "B_R4_10": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 52445,
+   "seen": 0.624
+  },
+  "B_R4_11": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56228,
+   "seen": 0.627
+  },
+  "B_R5_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55505,
+   "seen": 0.706
+  },
+  "B_R5_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57162,
+   "seen": 0.808
+  },
+  "B_R6_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59722,
+   "seen": 0.0
+  },
+  "B_R6_01": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 248548,
+   "seen": 0.112
+  },
+  "B_R6_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58198,
+   "seen": 0.444
+  },
+  "B_R6_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59582,
+   "seen": 0.424
+  },
+  "B_R6_04": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 242557,
+   "seen": 0.147
+  },
+  "B_R6_05": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 60858,
+   "seen": 0.514
+  },
+  "B_R6_06": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57115,
+   "seen": 0.539
+  },
+  "B_R6_07": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58735,
+   "seen": 0.795
+  },
+  "B_R7_00": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 238378,
+   "seen": 0.216
+  },
+  "B_R7_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55980,
+   "seen": 0.424
+  },
+  "B_R7_02": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 232800,
+   "seen": 0.334
+  },
+  "B_R7_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 50577,
+   "seen": 0.715
+  },
+  "B_R7_04": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58995,
+   "seen": 0.363
+  },
+  "LM_church": {
+   "group": "landmarks",
+   "res": 1024,
+   "texels": 897689,
+   "seen": 0.513
+  },
+  "LM_east_house": {
+   "group": "landmarks",
+   "res": 512,
+   "texels": 211404,
+   "seen": 0.655
+  },
+  "LM_front_house": {
+   "group": "landmarks",
+   "res": 256,
+   "texels": 58511,
+   "seen": 0.268
+  },
+  "veg_0": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 34116,
+   "seen": 0.784
+  },
+  "veg_1": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 38608,
+   "seen": 0.553
+  },
+  "veg_2": {
+   "group": "vegetation",
+   "res": 512,
+   "texels": 152354,
+   "seen": 0.602
+  },
+  "veg_3": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 38435,
+   "seen": 0.697
+  },
+  "veg_4": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 38582,
+   "seen": 0.793
+  },
+  "se_slope_grove": {
+   "group": "vegetation",
+   "res": 512,
+   "texels": 149509,
+   "seen": 0.555
+  },
+  "se_cypress_column": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 36493,
+   "seen": 0.771
+  },
+  "veg_7": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 37689,
+   "seen": 0.501
+  },
+  "veg_9": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 38076,
+   "seen": 0.392
+  },
+  "right_midslope_cypress": {
+   "group": "vegetation",
+   "res": 256,
+   "texels": 35344,
+   "seen": 0.746
+  },
+  "right_slope_spires": {
+   "group": "vegetation",
+   "res": 128,
+   "texels": 9187,
+   "seen": 0.586
+  },
+  "t2_east_spires": {
+   "group": "vegetation",
+   "res": 128,
+   "texels": 9280,
+   "seen": 0.816
+  },
+  "Ground": {
+   "group": "context",
+   "res": 1024,
+   "texels": 1090140,
+   "seen": 0.094
+  },
+  "Ridges": {
+   "group": "context",
+   "res": 1024,
+   "texels": 683250,
+   "seen": 0.089
+  }
+ },
+ "groups": {
+  "terraces": {
+   "texels": 6251408,
+   "seen": 2251032,
+   "coverage": 0.36
+  },
+  "streets": {
+   "texels": 361512,
+   "seen": 216594,
+   "coverage": 0.599
+  },
+  "buildings": {
+   "texels": 4301540,
+   "seen": 1991491,
+   "coverage": 0.463
+  },
+  "landmarks": {
+   "texels": 1167604,
+   "seen": 614754,
+   "coverage": 0.527
+  },
+  "vegetation": {
+   "texels": 617673,
+   "seen": 381427,
+   "coverage": 0.618
+  },
+  "context": {
+   "texels": 1773390,
+   "seen": 163532,
+   "coverage": 0.092
+  }
+ },
+ "camera_share": {
+  "painting": 0.19,
+  "elevated_45": 0.369,
+  "elevated_45_back": 0.292,
+  "walk_0": 0.039,
+  "walk_1": 0.026,
+  "walk_2": 0.03,
+  "walk_3": 0.015,
+  "lookback": 0.04
+ },
+ "cameras": [
+  "painting",
+  "elevated_45",
+  "elevated_45_back",
+  "walk_0",
+  "walk_1",
+  "walk_2",
+  "walk_3",
+  "lookback"
+ ],
+ "coverage_all": 0.388,
+ "cross_view": {
+  "texels_seen_by_2plus": 2246645,
+  "median_rgb_spread": 13.2,
+  "p90_rgb_spread": 36.5
+ },
+ "glb": "export/gardanne/skin/whitebox_skinned.glb",
+ "render_vs_restyle": {
+  "painting": {
+   "mean_abs_diff_vs_restyle": 13.5,
+   "edge_f1_vs_restyle": 0.97
+  },
+  "elevated_45": {
+   "mean_abs_diff_vs_restyle": 11.9,
+   "edge_f1_vs_restyle": 0.979
+  },
+  "elevated_45_back": {
+   "mean_abs_diff_vs_restyle": 15.2,
+   "edge_f1_vs_restyle": 0.968
+  },
+  "walk_0": {
+   "mean_abs_diff_vs_restyle": 28.1,
+   "edge_f1_vs_restyle": 0.862
+  },
+  "walk_1": {
+   "mean_abs_diff_vs_restyle": 24.0,
+   "edge_f1_vs_restyle": 0.894
+  },
+  "walk_2": {
+   "mean_abs_diff_vs_restyle": 25.0,
+   "edge_f1_vs_restyle": 0.913
+  },
+  "walk_3": {
+   "mean_abs_diff_vs_restyle": 21.6,
+   "edge_f1_vs_restyle": 0.92
+  },
+  "lookback": {
+   "mean_abs_diff_vs_restyle": 19.2,
+   "edge_f1_vs_restyle": 0.928
+  }
+ }
+}

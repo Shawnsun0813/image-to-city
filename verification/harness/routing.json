@@ -160,7 +160,8 @@
         "_cam_record",
         "_depth_pass",
         "_apply_depth",
-        "_apply_clay"
+        "_apply_clay",
+        "_apply_ids"
       ],
       "review_keywords": [
         "机位",
@@ -195,7 +196,8 @@
         "coldstart/tools/ink_outline.gdshader",
         "coldstart/tools/texture_pack.py",
         "tools/m2_skin/restyle_views.py",
-        "tools/m2_skin/bake_skin.py"
+        "tools/m2_skin/bake_skin.py",
+        "tools/m2_skin/novel_cams.py"
       ],
       "code_functions": [
         "_environment",

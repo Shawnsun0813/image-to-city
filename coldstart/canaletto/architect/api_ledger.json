@@ -1,0 +1,23 @@
+{
+ "total_usd": 0.042551,
+ "calls": [
+  {
+   "t": "2026-11-30T12:29:06",
+   "job": "blueprint",
+   "model": "claude-sonnet-5-5",
+   "backend": "cli",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1106,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 12595
+   },
+   "usd": 0.042551,
+   "sec": 9.1,
+   "stop": "end_turn",
+   "cli_reported_usd": 0.061444,
+   "model_seen": "claude-sonnet-5-5",
+   "result": "REJECTED"
+  }
+ ]
+}

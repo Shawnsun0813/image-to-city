@@ -1,0 +1,1011 @@
+{
+ "nodes": {
+  "left_bank": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 774106,
+   "observed": 0.468,
+   "observed_head_on": 0.464,
+   "filled": 0.532
+  },
+  "left_bank_skin": {
+   "group": "terraces",
+   "res": 256,
+   "texels": 59849,
+   "observed": 0.08,
+   "observed_head_on": 0.075,
+   "filled": 0.92
+  },
+  "right_bank": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 774082,
+   "observed": 0.545,
+   "observed_head_on": 0.542,
+   "filled": 0.455
+  },
+  "right_bank_skin": {
+   "group": "terraces",
+   "res": 256,
+   "texels": 59852,
+   "observed": 0.071,
+   "observed_head_on": 0.071,
+   "filled": 0.929
+  },
+  "far_town": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 763366,
+   "observed": 0.688,
+   "observed_head_on": 0.688,
+   "filled": 0.312
+  },
+  "left_fondamenta": {
+   "group": "streets",
+   "res": 256,
+   "texels": 46216,
+   "observed": 0.305,
+   "observed_head_on": 0.278,
+   "filled": 0.695
+  },
+  "right_fondamenta": {
+   "group": "streets",
+   "res": 256,
+   "texels": 46926,
+   "observed": 0.246,
+   "observed_head_on": 0.246,
+   "filled": 0.754
+  },
+  "B_left_palazzi_00": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 213887,
+   "observed": 0.199,
+   "observed_head_on": 0.142,
+   "filled": 0.801
+  },
+  "B_left_palazzi_01": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 218058,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0
+  },
+  "B_left_palazzi_02": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 220948,
+   "observed": 0.152,
+   "observed_head_on": 0.137,
+   "filled": 0.848
+  },
+  "B_left_palazzi_03": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 226048,
+   "observed": 0.001,
+   "observed_head_on": 0.001,
+   "filled": 0.999
+  },
+  "B_left_palazzi_04": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 216110,
+   "observed": 0.217,
+   "observed_head_on": 0.217,
+   "filled": 0.783
+  },
+  "B_left_palazzi_05": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 213935,
+   "observed": 0.382,
+   "observed_head_on": 0.322,
+   "filled": 0.618
+  },
+  "B_left_palazzi_06": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 222978,
+   "observed": 0.281,
+   "observed_head_on": 0.212,
+   "filled": 0.719
+  },
+  "B_left_palazzi_07": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 216237,
+   "observed": 0.432,
+   "observed_head_on": 0.429,
+   "filled": 0.568
+  },
+  "B_left_palazzi_08": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 226376,
+   "observed": 0.316,
+   "observed_head_on": 0.308,
+   "filled": 0.684
+  },
+  "B_left_palazzi_09": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 215804,
+   "observed": 0.362,
+   "observed_head_on": 0.36,
+   "filled": 0.638
+  },
+  "B_left_palazzi_10": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 219707,
+   "observed": 0.293,
+   "observed_head_on": 0.29,
+   "filled": 0.707
+  },
+  "B_left_palazzi_11": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 211967,
+   "observed": 0.359,
+   "observed_head_on": 0.353,
+   "filled": 0.641
+  },
+  "B_left_palazzi_12": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 214058,
+   "observed": 0.338,
+   "observed_head_on": 0.331,
+   "filled": 0.662
+  },
+  "B_left_palazzi_13": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 213154,
+   "observed": 0.349,
+   "observed_head_on": 0.349,
+   "filled": 0.651
+  },
+  "B_left_palazzi_14": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 228927,
+   "observed": 0.285,
+   "observed_head_on": 0.284,
+   "filled": 0.715
+  },
+  "B_left_palazzi_15": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 217582,
+   "observed": 0.369,
+   "observed_head_on": 0.369,
+   "filled": 0.631
+  },
+  "B_left_palazzi_16": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 218695,
+   "observed": 0.335,
+   "observed_head_on": 0.335,
+   "filled": 0.665
+  },
+  "B_left_palazzi_17": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 217660,
+   "observed": 0.336,
+   "observed_head_on": 0.336,
+   "filled": 0.664
+  },
+  "B_left_palazzi_18": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 216768,
+   "observed": 0.4,
+   "observed_head_on": 0.4,
+   "filled": 0.6
+  },
+  "B_left_palazzi_19": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 223559,
+   "observed": 0.255,
+   "observed_head_on": 0.247,
+   "filled": 0.745
+  },
+  "B_left_palazzi_20": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 215956,
+   "observed": 0.367,
+   "observed_head_on": 0.351,
+   "filled": 0.633
+  },
+  "B_left_palazzi_21": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 219467,
+   "observed": 0.308,
+   "observed_head_on": 0.267,
+   "filled": 0.692
+  },
+  "B_left_palazzi_22": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 222620,
+   "observed": 0.202,
+   "observed_head_on": 0.191,
+   "filled": 0.798
+  },
+  "B_left_palazzi_23": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 225768,
+   "observed": 0.124,
+   "observed_head_on": 0.078,
+   "filled": 0.876
+  },
+  "B_left_palazzi_24": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 215109,
+   "observed": 0.213,
+   "observed_head_on": 0.151,
+   "filled": 0.787
+  },
+  "B_left_palazzi_25": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 221470,
+   "observed": 0.078,
+   "observed_head_on": 0.029,
+   "filled": 0.922
+  },
+  "B_left_palazzi_26": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 219530,
+   "observed": 0.128,
+   "observed_head_on": 0.108,
+   "filled": 0.872
+  },
+  "B_left_palazzi_27": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 217304,
+   "observed": 0.248,
+   "observed_head_on": 0.169,
+   "filled": 0.752
+  },
+  "B_left_palazzi_28": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 226582,
+   "observed": 0.299,
+   "observed_head_on": 0.299,
+   "filled": 0.701
+  },
+  "B_left_palazzi_29": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 218045,
+   "observed": 0.572,
+   "observed_head_on": 0.549,
+   "filled": 0.428
+  },
+  "B_right_palazzi_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56865,
+   "observed": 0.72,
+   "observed_head_on": 0.706,
+   "filled": 0.28
+  },
+  "B_right_palazzi_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57231,
+   "observed": 0.712,
+   "observed_head_on": 0.706,
+   "filled": 0.288
+  },
+  "B_right_palazzi_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59862,
+   "observed": 0.489,
+   "observed_head_on": 0.478,
+   "filled": 0.511
+  },
+  "B_right_palazzi_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56718,
+   "observed": 0.349,
+   "observed_head_on": 0.341,
+   "filled": 0.651
+  },
+  "B_right_palazzi_04": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59483,
+   "observed": 0.472,
+   "observed_head_on": 0.468,
+   "filled": 0.528
+  },
+  "B_right_palazzi_05": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55850,
+   "observed": 0.53,
+   "observed_head_on": 0.515,
+   "filled": 0.47
+  },
+  "B_right_palazzi_06": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59517,
+   "observed": 0.163,
+   "observed_head_on": 0.156,
+   "filled": 0.837
+  },
+  "B_right_palazzi_07": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59981,
+   "observed": 0.148,
+   "observed_head_on": 0.139,
+   "filled": 0.852
+  },
+  "B_right_palazzi_08": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59990,
+   "observed": 0.092,
+   "observed_head_on": 0.09,
+   "filled": 0.908
+  },
+  "B_right_palazzi_09": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56109,
+   "observed": 0.243,
+   "observed_head_on": 0.22,
+   "filled": 0.757
+  },
+  "B_right_palazzi_10": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57007,
+   "observed": 0.079,
+   "observed_head_on": 0.077,
+   "filled": 0.921
+  },
+  "B_right_palazzi_11": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 60043,
+   "observed": 0.128,
+   "observed_head_on": 0.123,
+   "filled": 0.872
+  },
+  "B_right_palazzi_12": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55564,
+   "observed": 0.215,
+   "observed_head_on": 0.19,
+   "filled": 0.785
+  },
+  "B_right_palazzi_13": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56930,
+   "observed": 0.062,
+   "observed_head_on": 0.061,
+   "filled": 0.938
+  },
+  "B_right_palazzi_14": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57047,
+   "observed": 0.134,
+   "observed_head_on": 0.124,
+   "filled": 0.866
+  },
+  "B_right_palazzi_15": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56130,
+   "observed": 0.189,
+   "observed_head_on": 0.167,
+   "filled": 0.811
+  },
+  "B_right_palazzi_16": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57115,
+   "observed": 0.099,
+   "observed_head_on": 0.09,
+   "filled": 0.901
+  },
+  "B_right_palazzi_17": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57007,
+   "observed": 0.08,
+   "observed_head_on": 0.072,
+   "filled": 0.92
+  },
+  "B_right_palazzi_18": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 60611,
+   "observed": 0.158,
+   "observed_head_on": 0.144,
+   "filled": 0.842
+  },
+  "B_right_palazzi_19": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59901,
+   "observed": 0.128,
+   "observed_head_on": 0.114,
+   "filled": 0.872
+  },
+  "B_right_palazzi_20": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55844,
+   "observed": 0.129,
+   "observed_head_on": 0.115,
+   "filled": 0.871
+  },
+  "B_right_palazzi_21": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56975,
+   "observed": 0.151,
+   "observed_head_on": 0.136,
+   "filled": 0.849
+  },
+  "B_right_palazzi_22": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56312,
+   "observed": 0.112,
+   "observed_head_on": 0.098,
+   "filled": 0.888
+  },
+  "B_right_palazzi_23": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59739,
+   "observed": 0.151,
+   "observed_head_on": 0.135,
+   "filled": 0.849
+  },
+  "B_right_palazzi_24": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57276,
+   "observed": 0.159,
+   "observed_head_on": 0.146,
+   "filled": 0.841
+  },
+  "B_right_palazzi_25": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55940,
+   "observed": 0.164,
+   "observed_head_on": 0.148,
+   "filled": 0.836
+  },
+  "B_right_palazzi_26": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56174,
+   "observed": 0.262,
+   "observed_head_on": 0.26,
+   "filled": 0.738
+  },
+  "B_right_palazzi_27": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56772,
+   "observed": 0.257,
+   "observed_head_on": 0.257,
+   "filled": 0.743
+  },
+  "B_right_palazzi_28": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 60147,
+   "observed": 0.324,
+   "observed_head_on": 0.321,
+   "filled": 0.676
+  },
+  "B_right_palazzi_29": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59975,
+   "observed": 0.274,
+   "observed_head_on": 0.27,
+   "filled": 0.726
+  },
+  "B_right_palazzi_30": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55787,
+   "observed": 0.252,
+   "observed_head_on": 0.249,
+   "filled": 0.748
+  },
+  "B_right_palazzi_31": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56091,
+   "observed": 0.262,
+   "observed_head_on": 0.26,
+   "filled": 0.738
+  },
+  "B_right_palazzi_32": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59845,
+   "observed": 0.315,
+   "observed_head_on": 0.313,
+   "filled": 0.685
+  },
+  "B_right_palazzi_33": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57083,
+   "observed": 0.262,
+   "observed_head_on": 0.257,
+   "filled": 0.738
+  },
+  "B_right_palazzi_34": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56672,
+   "observed": 0.26,
+   "observed_head_on": 0.256,
+   "filled": 0.74
+  },
+  "B_right_palazzi_35": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56065,
+   "observed": 0.252,
+   "observed_head_on": 0.245,
+   "filled": 0.748
+  },
+  "B_right_palazzi_36": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 54970,
+   "observed": 0.244,
+   "observed_head_on": 0.237,
+   "filled": 0.756
+  },
+  "B_right_palazzi_37": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59919,
+   "observed": 0.289,
+   "observed_head_on": 0.285,
+   "filled": 0.711
+  },
+  "B_right_palazzi_38": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57035,
+   "observed": 0.258,
+   "observed_head_on": 0.254,
+   "filled": 0.742
+  },
+  "B_right_palazzi_39": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55933,
+   "observed": 0.232,
+   "observed_head_on": 0.226,
+   "filled": 0.768
+  },
+  "B_right_palazzi_40": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55405,
+   "observed": 0.285,
+   "observed_head_on": 0.282,
+   "filled": 0.715
+  },
+  "B_right_palazzi_41": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55790,
+   "observed": 0.254,
+   "observed_head_on": 0.249,
+   "filled": 0.746
+  },
+  "B_right_palazzi_42": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56518,
+   "observed": 0.289,
+   "observed_head_on": 0.285,
+   "filled": 0.711
+  },
+  "B_right_palazzi_43": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58563,
+   "observed": 0.286,
+   "observed_head_on": 0.283,
+   "filled": 0.714
+  },
+  "B_right_palazzi_44": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57468,
+   "observed": 0.215,
+   "observed_head_on": 0.211,
+   "filled": 0.785
+  },
+  "B_right_palazzi_45": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56977,
+   "observed": 0.236,
+   "observed_head_on": 0.228,
+   "filled": 0.764
+  },
+  "B_right_palazzi_46": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56373,
+   "observed": 0.253,
+   "observed_head_on": 0.25,
+   "filled": 0.747
+  },
+  "B_right_palazzi_47": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55433,
+   "observed": 0.255,
+   "observed_head_on": 0.251,
+   "filled": 0.745
+  },
+  "B_right_palazzi_48": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55897,
+   "observed": 0.199,
+   "observed_head_on": 0.196,
+   "filled": 0.801
+  },
+  "B_right_palazzi_49": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57096,
+   "observed": 0.238,
+   "observed_head_on": 0.233,
+   "filled": 0.762
+  },
+  "B_right_palazzi_50": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59136,
+   "observed": 0.3,
+   "observed_head_on": 0.3,
+   "filled": 0.7
+  },
+  "B_right_palazzi_51": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56228,
+   "observed": 0.188,
+   "observed_head_on": 0.182,
+   "filled": 0.812
+  },
+  "B_right_palazzi_52": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56820,
+   "observed": 0.276,
+   "observed_head_on": 0.268,
+   "filled": 0.724
+  },
+  "B_right_palazzi_53": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55081,
+   "observed": 0.206,
+   "observed_head_on": 0.204,
+   "filled": 0.794
+  },
+  "B_right_palazzi_54": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55072,
+   "observed": 0.239,
+   "observed_head_on": 0.236,
+   "filled": 0.761
+  },
+  "B_right_palazzi_55": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56102,
+   "observed": 0.241,
+   "observed_head_on": 0.238,
+   "filled": 0.759
+  },
+  "B_right_palazzi_56": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57460,
+   "observed": 0.25,
+   "observed_head_on": 0.245,
+   "filled": 0.75
+  },
+  "B_right_palazzi_57": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56146,
+   "observed": 0.136,
+   "observed_head_on": 0.135,
+   "filled": 0.864
+  },
+  "B_right_palazzi_58": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56151,
+   "observed": 0.203,
+   "observed_head_on": 0.201,
+   "filled": 0.797
+  },
+  "B_right_palazzi_59": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55963,
+   "observed": 0.163,
+   "observed_head_on": 0.163,
+   "filled": 0.837
+  },
+  "B_right_palazzi_60": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 59961,
+   "observed": 0.29,
+   "observed_head_on": 0.282,
+   "filled": 0.71
+  },
+  "B_right_palazzi_61": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56398,
+   "observed": 0.238,
+   "observed_head_on": 0.228,
+   "filled": 0.762
+  },
+  "B_right_palazzi_62": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55774,
+   "observed": 0.288,
+   "observed_head_on": 0.286,
+   "filled": 0.712
+  },
+  "B_right_palazzi_63": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56596,
+   "observed": 0.053,
+   "observed_head_on": 0.052,
+   "filled": 0.947
+  },
+  "B_right_palazzi_64": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58750,
+   "observed": 0.037,
+   "observed_head_on": 0.035,
+   "filled": 0.963
+  },
+  "B_right_palazzi_65": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55955,
+   "observed": 0.011,
+   "observed_head_on": 0.011,
+   "filled": 0.989
+  },
+  "B_right_palazzi_66": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56020,
+   "observed": 0.074,
+   "observed_head_on": 0.068,
+   "filled": 0.926
+  },
+  "B_right_palazzi_67": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55666,
+   "observed": 0.035,
+   "observed_head_on": 0.035,
+   "filled": 0.965
+  },
+  "B_right_palazzi_68": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57008,
+   "observed": 0.022,
+   "observed_head_on": 0.02,
+   "filled": 0.978
+  },
+  "B_right_palazzi_69": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 58984,
+   "observed": 0.042,
+   "observed_head_on": 0.039,
+   "filled": 0.958
+  },
+  "B_right_palazzi_70": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56281,
+   "observed": 0.002,
+   "observed_head_on": 0.002,
+   "filled": 0.998
+  },
+  "B_right_palazzi_71": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 55859,
+   "observed": 0.042,
+   "observed_head_on": 0.037,
+   "filled": 0.958
+  },
+  "B_right_palazzi_72": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57066,
+   "observed": 0.008,
+   "observed_head_on": 0.008,
+   "filled": 0.992
+  },
+  "B_right_palazzi_73": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56102,
+   "observed": 0.013,
+   "observed_head_on": 0.012,
+   "filled": 0.987
+  },
+  "Ground": {
+   "group": "context",
+   "res": 1024,
+   "texels": 1090140,
+   "observed": 0.036,
+   "observed_head_on": 0.036,
+   "filled": 0.964
+  },
+  "Water": {
+   "group": "context",
+   "res": 1024,
+   "texels": 1070011,
+   "observed": 0.866,
+   "observed_head_on": 0.866,
+   "filled": 0.134
+  }
+ },
+ "groups": {
+  "terraces": {
+   "texels": 2431255,
+   "seen": 1318650,
+   "head_on": 1312379,
+   "observed": 0.542
+  },
+  "streets": {
+   "texels": 93142,
+   "seen": 25664,
+   "head_on": 24402,
+   "observed": 0.276
+  },
+  "buildings": {
+   "texels": 10803923,
+   "seen": 2687892,
+   "head_on": 2533488,
+   "observed": 0.249
+  },
+  "context": {
+   "texels": 2160151,
+   "seen": 965309,
+   "head_on": 965280,
+   "observed": 0.447
+  }
+ },
+ "camera_share": {
+  "painting": 0.144,
+  "elevated_45": 0.217,
+  "elevated_45_back": 0.22,
+  "walk_0": 0.098,
+  "walk_1": 0.092,
+  "walk_2": 0.073,
+  "walk_3": 0.047,
+  "lookback": 0.11
+ },
+ "cameras": [
+  "painting",
+  "elevated_45",
+  "elevated_45_back",
+  "walk_0",
+  "walk_1",
+  "walk_2",
+  "walk_3",
+  "lookback"
+ ],
+ "observed_uv": 0.323,
+ "observed_head_on_uv": 0.312,
+ "observed_grazing_fallback_uv": 0.011,
+ "filled_uv": 0.677,
+ "fill_method": "push-pull within object; semantic-class mean for never-observed objects",
+ "class_filled_objects": 0,
+ "params": {
+  "max_angle": 72.0,
+  "fallback_angle": 85.0,
+  "power": 6.0,
+  "erode": 3,
+  "edge_px": 3,
+  "hero_weight": 2.0,
+  "px_per_m": 10.0,
+  "res_weight": 2.0,
+  "legacy": false
+ },
+ "cross_view": {
+  "texels_seen_by_2plus": 2036788,
+  "median_rgb_spread": 11.0,
+  "p90_rgb_spread": 31.4
+ },
+ "glb": "export/canaletto/skin/whitebox_skinned.glb",
+ "render_vs_restyle": {
+  "painting": {
+   "diff": 58.7,
+   "edge_f1": 0.826
+  },
+  "elevated_45": {
+   "diff": 14.7,
+   "edge_f1": 0.94
+  },
+  "elevated_45_back": {
+   "diff": 15.1,
+   "edge_f1": 0.927
+  },
+  "walk_0": {
+   "diff": 39.6,
+   "edge_f1": 0.893
+  },
+  "walk_1": {
+   "diff": 44.2,
+   "edge_f1": 0.875
+  },
+  "walk_2": {
+   "diff": 38.6,
+   "edge_f1": 0.898
+  },
+  "walk_3": {
+   "diff": 41.8,
+   "edge_f1": 0.899
+  },
+  "lookback": {
+   "diff": 40.6,
+   "edge_f1": 0.886
+  }
+ }
+}

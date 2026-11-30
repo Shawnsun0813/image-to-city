@@ -1,0 +1,32 @@
+{
+ "errors": [],
+ "warnings": [
+  "机位锚点只有 0 个，未拟合，使用初值",
+  "far_row（cluster）生成 0 栋（禁建/视锥拦截 32 / 避街拦截 0 / 重叠拦截 0）"
+ ],
+ "passes": [
+  "3 块台地，标高 left_bank 0.0、right_bank 0.0、far_town 0.0",
+  "2 条街/梯/桥，0 处交接",
+  "0 个地标",
+  "left_palazzi（row）生成 30 栋",
+  "right_palazzi（row）生成 74 栋",
+  "共 104 栋普通建筑",
+  "路网连通：起点 → None 260 m，爬升 0.0 m"
+ ],
+ "autofix": [],
+ "counts": {
+  "terraces": 3,
+  "ridges": 0,
+  "water": 1,
+  "streets": 2,
+  "buildings": 104,
+  "landmarks": 0,
+  "trees": 0
+ },
+ "diagram_alignment": {
+  "contours": [],
+  "landmarks": [],
+  "max_pct_height": 0.0,
+  "ok": true
+ }
+}

@@ -1,0 +1,18 @@
+{
+  "colliders": 65,
+  "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/hodogaya/whitebox.glb",
+  "nodes": {
+    "buildings": 37,
+    "context": 4,
+    "landmarks": 3,
+    "streets": 12,
+    "terraces": 4,
+    "vegetation": 6
+  },
+  "ok": true,
+  "skipped_ink": 47,
+  "uv": {
+    "grid_fallback": 0,
+    "xatlas": 66
+  }
+}
