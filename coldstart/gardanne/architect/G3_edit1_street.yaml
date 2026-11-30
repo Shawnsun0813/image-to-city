@@ -1,0 +1,3 @@
+schema: architect-patch/1
+ops:
+  - {op: street_width, id: S7, width: street}

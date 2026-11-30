@@ -31,6 +31,8 @@ var outline_mat: ShaderMaterial = null   # screen-width ink silhouette pass (sty
 var tree_spheres: Array = []     # [{c: Vector3, r: float}] for camera clearance guard
 var tree_trunks: Array = []      # [Vector3 base] for near-field walk-camera guard
 var walk_cam_spots: Array = []   # cached clear walk viewpoints for bench
+var export_cols: Array = []      # [{name, mesh} | {name, box: [c, basis, w, h, d, y_base]}] collision geometry for the .glb bundle
+var veg_nodes := {}              # vegetation group id -> true (node names of tree / hedge meshes)
 
 func inb(x: float, z: float) -> bool:
 	return (not has_block) or block.has_point(Vector2(x, z))
@@ -66,7 +68,7 @@ func _ready() -> void:
 		has_block = true
 	geo.name = "City"
 	add_child(geo)
-	if options.has("capture") or options.has("bench"):
+	if options.has("capture") or options.has("bench") or options.has("bundle"):
 		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 
 	_init_material()
@@ -101,6 +103,8 @@ func _ready() -> void:
 		_walk_test.call_deferred()
 	elif options.has("capture"):
 		_capture.call_deferred()
+	elif options.has("bundle"):
+		_bundle.call_deferred(str(options.bundle))
 	elif options.has("bench"):
 		_bench.call_deferred()
 	else:
@@ -281,6 +285,8 @@ func commit(st: SurfaceTool, collide: bool, tag := "terrain", node_name := "", a
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # far terrain: no low-res self-shadow bands
 	geo.add_child(mi)
 	if collide and mesh.get_faces().size() > 0:
+		if node_name != "":
+			export_cols.append({"name": node_name + "_col", "mesh": mesh})
 		var cs := CollisionShape3D.new()
 		var shape := mesh.create_trimesh_shape()
 		shape.backface_collision = true
@@ -462,6 +468,7 @@ func _build_terraces() -> void:
 	var r := Rect2(-big, -big, 2.0 * big, 2.0 * big) if not has_block else block
 	quad(st, Vector3(r.position.x, base_plane_y, r.position.y), Vector3(r.end.x, base_plane_y, r.position.y),
 		Vector3(r.end.x, base_plane_y, r.end.y), Vector3(r.position.x, base_plane_y, r.end.y), vcol(ground.darkened(0.05), 0))
+	commit(st, true, "terrain", "Ground")
 
 	var t_polys: Array = []
 	var t_ys: Array = []
@@ -480,6 +487,12 @@ func _build_terraces() -> void:
 
 	for ti in L.terraces.size():
 		var t: Dictionary = L.terraces[ti]
+		# one mesh per architect_ir terrace id (stable node names for the .glb bundle)
+		st = SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		skin = SurfaceTool.new()
+		skin.begin(Mesh.PRIMITIVE_TRIANGLES)
+		has_skin = false
 		var y := float(t.y)
 		var poly: PackedVector2Array = t_polys[ti]
 		var pieces := [poly]
@@ -689,9 +702,9 @@ func _build_terraces() -> void:
 							var y01 := _outer_skirt_y(q01, t_polys, t_ys, w_polys, base_plane_y)
 							var sk_col := vcol(jitter(ground.darkened(0.02 + 0.022 * float(ri)), 0.015), 0)
 							quad(st, Vector3(q01.x, y01, q01.y), Vector3(q11.x, y11, q11.y), Vector3(q10.x, y10, q10.y), Vector3(q00.x, y00, q00.y), sk_col)
-	commit(st, true, "terrain", "Terrain")
-	if has_skin:
-		commit(skin, false, "hillside", "HillsideSkin")
+		commit(st, true, "terrain", str(t.id))
+		if has_skin:
+			commit(skin, false, "hillside", str(t.id) + "_skin")
 
 func _stepped_edge(skin: SurfaceTool, a: Vector2, b: Vector2, out_e: Vector2, y: float, drop: float, t: Dictionary, stone_c: Color, veg: Color) -> void:
 	# stacked low stone curbs (<= step_max_m) with planted treads; runs shrink near streets / houses (never into them)
@@ -966,7 +979,18 @@ func _build_streets() -> void:
 	if not waters.is_empty():
 		water_y = float(waters[0].get("level_m", -0.5))
 
+	var cur_id := ""
 	for s in L.streets:
+		if cur_id != "":
+			_commit_street(cur_id, st, walk, rail_col_st, has_rails)
+		cur_id = str(s.id)
+		st = SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		walk = SurfaceTool.new()
+		walk.begin(Mesh.PRIMITIVE_TRIANGLES)
+		rail_col_st = SurfaceTool.new()
+		rail_col_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		has_rails = false
 		var pts: Array = s.pts
 		var ys: Array = s.y
 		var gnds: Array = s.get("ground", ys)
@@ -1122,7 +1146,11 @@ func _build_streets() -> void:
 				quad(st, la, lb, Vector3(lb.x, gb, lb.z), Vector3(la.x, ga, la.z), sk)
 				quad(st, rb, ra, Vector3(ra.x, ga, ra.z), Vector3(rb.x, gb, rb.z), sk)
 
-	commit(st, false, "streets", "Streets")   # no ink outline on street meshes (drew dark stripes in walk views)
+	if cur_id != "":
+		_commit_street(cur_id, st, walk, rail_col_st, has_rails)
+
+func _commit_street(sid: String, st: SurfaceTool, walk: SurfaceTool, rails: SurfaceTool, has_rails: bool) -> void:
+	commit(st, false, "streets", sid)   # no ink outline on street meshes (drew dark stripes in walk views)
 	walk.generate_normals()
 	var wmesh := walk.commit()
 	if wmesh.get_faces().size() > 0:
@@ -1132,9 +1160,10 @@ func _build_streets() -> void:
 		cs.shape = wshape
 		cs.set_meta("tag", "streets")
 		static_body.add_child(cs)
+		export_cols.append({"name": sid + "_col", "mesh": wmesh})
 	if has_rails:
-		rail_col_st.generate_normals()
-		var rmesh := rail_col_st.commit()
+		rails.generate_normals()
+		var rmesh := rails.commit()
 		if rmesh.get_faces().size() > 0:
 			var rcs := CollisionShape3D.new()
 			var rshape := rmesh.create_trimesh_shape()
@@ -1142,6 +1171,7 @@ func _build_streets() -> void:
 			rcs.shape = rshape
 			rcs.set_meta("tag", "bridge_railing")
 			static_body.add_child(rcs)
+			export_cols.append({"name": sid + "_rail_col", "mesh": rmesh})
 
 func _bridge_archetype(st: SurfaceTool, walk: SurfaceTool, rails: SurfaceTool, s: Dictionary, paving: Color, rw_col: Color, water_y: float) -> void:
 	# arched_timber: cambered timber deck on two curved ribs, paired posts with angled struts, posts + two rails
@@ -1568,6 +1598,7 @@ func _add_box_collider(c: Vector3, basis: Basis, w: float, h: float, d: float, y
 	cs.transform = Transform3D(basis, Vector3(c.x, y_base + h * 0.5, c.z))
 	cs.set_meta("tag", tag)
 	static_body.add_child(cs)
+	export_cols.append({"name": tag + "_col", "box": [c, basis, w, h, d, y_base]})
 
 func _oquad(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, outward: Vector3, color: Color) -> void:
 	# quad whose face points along `outward` (same winding convention as the house walls: cross = -outward)
@@ -2119,8 +2150,15 @@ func _build_trees() -> void:
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var bark_base := Color("#6e6355")
+	var gsts := {}
 	for t in L.trees:
 		if not inb(t.c[0], t.c[1]): continue
+		var gid := str(t.get("group", "trees"))
+		if not gsts.has(gid):
+			var nst := SurfaceTool.new()
+			nst.begin(Mesh.PRIMITIVE_TRIANGLES)
+			gsts[gid] = nst
+		st = gsts[gid]
 		var base := Vector3(t.c[0], float(t.y), t.c[1])
 		var h := float(t.h)
 		var c := jitter(Color(str(t.color)), 0.032)
@@ -2239,8 +2277,10 @@ func _build_trees() -> void:
 				leaf_c = Color(clampf(leaf_c.r + sh_v * 0.18, 0.0, 1.0), clampf(leaf_c.g + sh_v * 0.12, 0.0, 1.0), clampf(leaf_c.b - sh_v * 0.10, 0.0, 1.0))
 				_add_sph_clump(st, tip_c, float(sc.rx), float(sc.ry), float(sc.rz), leaf_c)
 			tree_spheres.append({"c": base + Vector3(lean_b.x, h * 0.65, lean_b.y), "r": cr * 1.25})
-	_build_hedges(st)
-	commit(st, false, "trees", "Trees", false, false, true)
+	_build_hedges(gsts)
+	for gid in gsts:
+		commit(gsts[gid], false, "trees", str(gid), false, false, true)
+		veg_nodes[str(gid)] = true
 
 # ---------------- foliage archetypes (faceted, non-spherical masses) ----------------
 func _facet_blob(st: SurfaceTool, center: Vector3, rx: float, ry: float, rz: float, base_col: Color, segs := 6, rings := 3, noise := 0.3, set_n := true) -> void:
@@ -2390,9 +2430,15 @@ func _pine_tiers(st: SurfaceTool, base: Vector3, h: float, c: Color, bark: Color
 			_facet_blob(st, pc, tw * 0.36, tw * 0.10, tw * 0.32, pad_c, 7, 3, 0.3)
 		tree_spheres.append({"c": cen, "r": tw * 0.42})
 
-func _build_hedges(st: SurfaceTool) -> void:
+func _build_hedges(gsts: Dictionary) -> void:
 	# continuous low shrub bands (hedgerow_mass): overlapping flattened faceted masses every ~1.1 m along the line
 	for hd in L.get("hedges", []):
+		var hid := str(hd.get("id", "hedge"))
+		if not gsts.has(hid):
+			var nst := SurfaceTool.new()
+			nst.begin(Mesh.PRIMITIVE_TRIANGLES)
+			gsts[hid] = nst
+		var st: SurfaceTool = gsts[hid]
 		var pts: Array = hd.pts
 		var hh := float(hd.h)
 		var bw := float(hd.width)
@@ -3599,6 +3645,483 @@ func _shot(path: String) -> void:
 	await _frames(6)
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(path)
+
+# ---------------- M1 handoff bundle: --bundle=<abs dir> ----------------
+# clay_painting / clay_section / clay_nolli diagnostics, depth passes, cameras.json and a cross-engine whitebox.glb
+const BUNDLE_FAR_M := 600.0
+const DEPTH_SHADER := """
+shader_type spatial;
+render_mode unshaded, cull_disabled, fog_disabled, depth_draw_always;
+uniform float far_m = 600.0;
+uniform bool compensate = true;
+float s2l(float c) { return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
+void fragment() {
+	float d = clamp(-VERTEX.z / far_m, 0.0, 1.0);
+	float v = floor(d * 65535.0 + 0.5);
+	float hi = floor(v / 256.0);
+	float lo = v - hi * 256.0;
+	vec3 enc = vec3(hi / 255.0, lo / 255.0, 128.0 / 255.0);
+	ALBEDO = compensate ? vec3(s2l(enc.r), s2l(enc.g), s2l(enc.b)) : enc;
+}
+"""
+
+func _bundle(dir: String) -> void:
+	DirAccess.make_dir_recursive_absolute(dir)
+	player.set_physics_process(false)
+	var size: Array = L.camera.get("size_px", [768, 960])
+	var pw := int(float(size[0]) * 960.0 / float(size[1]))
+	await _frames(8)
+	if options.has("glb_only"):   # re-export only the whitebox (clay / depth / cameras already written)
+		var rep0 := _export_whitebox(dir + "/whitebox.glb")
+		var f0 := FileAccess.open(dir + "/bundle_report.json", FileAccess.WRITE)
+		f0.store_string(JSON.stringify(rep0, "  "))
+		f0.close()
+		print("bundle OK (glb only) -> ", dir)
+		get_tree().quit(0)
+		return
+	# 1. cameras first (the walk / lookback selectors read the finished scene through physics)
+	var wps: Array = L.walk.get("waypoints", [])
+	var specs := [{"name": "painting", "role": "painting", "w": pw, "h": 960}]
+	specs.append({"name": "elevated_45", "role": "overview", "w": 1280, "h": 720})
+	if wps.size() >= 3:
+		var shot_set := _pick_walk_shot_set(wps, [0.08, 0.30, 0.56, 0.94])
+		for k in shot_set.size():
+			specs.append({"name": "walk_%d" % k, "role": "walk", "w": 1280, "h": 720, "eye": shot_set[k].eye, "tgt": shot_set[k].tgt,
+				"street": str(wps[int(shot_set[k].idx)].get("street", ""))})
+	if wps.size() > 4:
+		var lb := _pick_lookback_cam(wps)
+		specs.append({"name": "lookback", "role": "lookback", "w": 1280, "h": 720, "eye": lb.eye, "tgt": lb.tgt})
+	# 2. clay diagnostics
+	_apply_clay()
+	get_window().size = Vector2i(pw, 960)
+	await _frames(4)
+	painting_view()
+	await _shot(dir + "/clay_painting.png")
+	get_window().size = Vector2i(1600, 800)
+	await _frames(4)
+	var sec := _section_view()
+	await _shot(dir + "/clay_section.png")
+	get_window().size = Vector2i(1024, 1024)
+	await _frames(4)
+	var nolli := _apply_nolli()
+	top_view()
+	await _shot(dir + "/clay_nolli.png")
+	# 3. depth passes + calibrated camera records
+	_apply_depth()
+	var cams := []
+	var depth_mode := ""
+	for c in specs:
+		get_window().size = Vector2i(int(c.w), int(c.h))
+		await _frames(4)
+		_set_bundle_cam(c)
+		var dres: Dictionary = await _depth_pass(dir, str(c.name), depth_mode)
+		depth_mode = str(dres.mode)
+		var rec := _cam_record(c)
+		rec["depth"] = dres.files
+		cams.append(rec)
+	var cj := {"schema": "image-to-city/cameras-1", "glb": "whitebox.glb", "units": "metres",
+		"axes": "Y up, right-handed, camera looks along -Z (glTF / Godot); world_from_camera is row-major 4x4",
+		"depth": {"far_m": BUNDLE_FAR_M, "exr": "linear view-space depth in metres (float); sky = far_m",
+			"png16": "R = high byte, G = low byte of round(depth / far_m * 65535)", "preview": "8-bit disparity (near = white)",
+			"readback": depth_mode},
+		"section": sec, "nolli": nolli, "cameras": cams}
+	var f := FileAccess.open(dir + "/cameras.json", FileAccess.WRITE)
+	f.store_string(JSON.stringify(cj, "  "))
+	f.close()
+	# 4. cross-engine whitebox
+	var rep := _export_whitebox(dir + "/whitebox.glb")
+	var f2 := FileAccess.open(dir + "/bundle_report.json", FileAccess.WRITE)
+	f2.store_string(JSON.stringify(rep, "  "))
+	f2.close()
+	print("bundle OK -> ", dir)
+	get_tree().quit(0)
+
+func _apply_clay() -> void:
+	# uniform matte neutral clay: no textures, no specular, no ink, no sky, no fog
+	var clay := StandardMaterial3D.new()
+	clay.albedo_color = Color("#9c9890")   # mid clay: lit faces stay below white under the 1.0 sun
+	clay.roughness = 1.0
+	clay.metallic = 0.0
+	clay.metallic_specular = 0.0
+	clay.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for ch in geo.get_children():
+		if ch is MeshInstance3D:
+			if str(ch.name).ends_with("_Ink"):
+				ch.visible = false
+			else:
+				ch.material_override = clay
+	for ch in get_children():
+		if ch is MeshInstance3D and str(ch.name) == "SkyDome":
+			ch.visible = false
+	var env: Environment = world_env.environment
+	env.fog_enabled = false
+	env.background_mode = Environment.BG_COLOR
+	env.background_color = Color("#eceae6")
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(1, 1, 1)
+	env.ambient_light_energy = 0.18
+
+func _section_view() -> Dictionary:
+	# orthographic camera standing ON the section line, looking along its normal; the near clip plane is the cut
+	var secs: Array = L.get("sections", [])
+	var a: Vector2
+	var b: Vector2
+	var src := "spec.sections[0]"
+	var lm_c := Vector2.ZERO
+	if not L.landmarks.is_empty():
+		lm_c = Vector2(L.landmarks[0].c[0], L.landmarks[0].c[1])
+	if secs.size() > 0:
+		a = Vector2(secs[0].a[0], secs[0].a[1])
+		b = Vector2(secs[0].b[0], secs[0].b[1])
+	else:
+		var k: Dictionary = L.camera
+		a = Vector2(k.eye[0], k.eye[2])
+		b = lm_c + (lm_c - a).normalized() * 30.0
+		src = "painting eye -> primary landmark"
+	var length := maxf(a.distance_to(b), 10.0)
+	var dir := (b - a) / length
+	var nrm := Vector2(-dir.y, dir.x)
+	var top := 0.0
+	for t in L.terraces:
+		top = maxf(top, float(t.y))
+	for l in L.landmarks:
+		top = maxf(top, float(l.get("apex_y", float(l.base) + float(l.h))))
+	var lo := -6.0
+	var hi := top + 12.0
+	var aspect := 1600.0 / 800.0
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.keep_aspect = Camera3D.KEEP_WIDTH
+	cam.size = maxf(length * 1.08, (hi - lo) * aspect)
+	cam.near = 0.02
+	cam.far = 900.0
+	var mid := (a + b) * 0.5
+	cam.global_position = Vector3(mid.x, (lo + hi) * 0.5, mid.y)
+	cam.look_at(cam.global_position + Vector3(nrm.x, 0.0, nrm.y), Vector3.UP)
+	cam.make_current()
+	return {"source": src, "a_xz": [a.x, a.y], "b_xz": [b.x, b.y], "look_dir_xz": [nrm.x, nrm.y], "y_range": [lo, hi]}
+
+func _apply_nolli() -> Dictionary:
+	# figure-ground: building / landmark solids black, everything walkable or open white; trees / ridges hidden
+	var black := StandardMaterial3D.new()
+	black.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	black.albedo_color = Color.BLACK
+	var white := StandardMaterial3D.new()
+	white.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	white.albedo_color = Color.WHITE
+	var nb := 0
+	for ch in geo.get_children():
+		if not (ch is MeshInstance3D): continue
+		var nm := str(ch.name)
+		if nm.ends_with("_Ink") or veg_nodes.has(nm) or nm in ["Ridges", "Hill"]:
+			ch.visible = false
+		elif nm.begins_with("B_") or nm.begins_with("LM_"):
+			ch.material_override = black
+			nb += 1
+		else:
+			ch.material_override = white
+	world_env.environment.background_color = Color.WHITE
+	return {"solid_nodes": nb, "rule": "black = B_* and LM_* nodes, white = terraces / streets / water / ground"}
+
+func _apply_depth() -> void:
+	var sh := Shader.new()
+	sh.code = DEPTH_SHADER
+	var dm := ShaderMaterial.new()
+	dm.shader = sh
+	dm.set_shader_parameter("far_m", BUNDLE_FAR_M)
+	for ch in geo.get_children():
+		if ch is MeshInstance3D:
+			var nm := str(ch.name)
+			ch.visible = not nm.ends_with("_Ink")
+			ch.material_override = dm
+	world_env.environment.background_color = Color8(255, 255, 128)
+	world_env.environment.ambient_light_energy = 0.0
+
+func _set_bundle_cam(c: Dictionary) -> void:
+	cam.keep_aspect = Camera3D.KEEP_HEIGHT
+	if str(c.role) == "painting":
+		cam.projection = Camera3D.PROJECTION_PERSPECTIVE
+		painting_view()
+		return
+	cam.projection = Camera3D.PROJECTION_PERSPECTIVE
+	cam.near = 0.1
+	cam.far = 2000.0
+	if str(c.role) == "overview":
+		var k: Dictionary = L.camera
+		var yaw := float(k.yaw)
+		var fwd_h := Vector3(sin(yaw), 0.0, -cos(yaw))
+		var e: Array = L.extent_m
+		var top := 0.0
+		for t in L.terraces:
+			top = maxf(top, float(t.y))
+		var centre := Vector3(0.0, top * 0.5, 0.0)
+		cam.fov = 45.0
+		var dist := maxf(float(e[0]), float(e[1])) * 1.15 / tan(deg_to_rad(22.5)) * 0.5
+		cam.global_position = centre - fwd_h * dist * cos(deg_to_rad(45.0)) + Vector3.UP * dist * sin(deg_to_rad(45.0))
+		cam.look_at(centre, Vector3.UP)
+	else:
+		cam.fov = 62.0
+		cam.global_position = c.eye
+		cam.look_at(c.tgt, Vector3.UP)
+	cam.make_current()
+
+func _cam_record(c: Dictionary) -> Dictionary:
+	# calibrated pinhole intrinsics measured from the live camera (exact for the lens-shift painting frustum too)
+	var t := cam.global_transform
+	var fwd := -t.basis.z
+	var p0 := t.origin + fwd * 10.0
+	var pp := cam.unproject_position(p0)
+	var px := cam.unproject_position(p0 + t.basis.x * 1.0)
+	var py := cam.unproject_position(p0 + t.basis.y * 1.0)
+	var fx := (px.x - pp.x) * 10.0
+	var fy := (pp.y - py.y) * 10.0
+	var b := t.basis
+	var m := [[b.x.x, b.y.x, b.z.x, t.origin.x], [b.x.y, b.y.y, b.z.y, t.origin.y], [b.x.z, b.y.z, b.z.z, t.origin.z], [0, 0, 0, 1]]
+	var rec := {"name": c.name, "role": c.role, "width": int(c.w), "height": int(c.h),
+		"intrinsics": {"fx": snappedf(fx, 0.01), "fy": snappedf(fy, 0.01), "cx": snappedf(pp.x, 0.01), "cy": snappedf(pp.y, 0.01)},
+		"fov_y_deg": snappedf(rad_to_deg(2.0 * atan(float(c.h) * 0.5 / maxf(fy, 1e-3))), 0.01),
+		"world_from_camera": m, "eye": [t.origin.x, t.origin.y, t.origin.z], "forward": [fwd.x, fwd.y, fwd.z]}
+	if c.has("street"):
+		rec["street"] = c.street
+	if str(c.role) == "painting":
+		rec["cy_offset"] = float(L.camera.get("cy_offset", 0.0))
+		rec["painting_size_px"] = L.camera.get("size_px", [])
+	return rec
+
+func _depth_pass(dir: String, name: String, mode: String) -> Dictionary:
+	# packed 16-bit depth; the B channel carries a 128 marker that tells whether the output was sRGB-encoded
+	var sh_mat: ShaderMaterial = null
+	for ch in geo.get_children():
+		if ch is MeshInstance3D and ch.material_override is ShaderMaterial:
+			sh_mat = ch.material_override
+			break
+	if sh_mat != null:
+		sh_mat.set_shader_parameter("compensate", mode != "raw")
+	await _frames(6)
+	await RenderingServer.frame_post_draw
+	var img := get_viewport().get_texture().get_image()
+	var w := img.get_width()
+	var h := img.get_height()
+	var mk := img.get_pixel(w / 2, h / 2).b8
+	if mode == "" and absi(mk - 128) > 6:
+		# output was not sRGB-encoded: render again without compensation
+		if sh_mat != null:
+			sh_mat.set_shader_parameter("compensate", false)
+		await _frames(6)
+		await RenderingServer.frame_post_draw
+		img = get_viewport().get_texture().get_image()
+		mode = "raw"
+	elif mode == "":
+		mode = "srgb_compensated"
+	var fimg := Image.create(w, h, false, Image.FORMAT_RF)
+	var p16 := Image.create(w, h, false, Image.FORMAT_RGB8)
+	var zs := PackedFloat32Array()
+	zs.resize(w * h)
+	var zmin := INF
+	for y in h:
+		for x in w:
+			var c := img.get_pixel(x, y)
+			var v := c.r8 * 256 + c.g8
+			var z := float(v) / 65535.0 * BUNDLE_FAR_M
+			zs[y * w + x] = z
+			if v < 65000:
+				zmin = minf(zmin, z)
+			fimg.set_pixel(x, y, Color(z, 0, 0))
+			p16.set_pixel(x, y, Color8(c.r8, c.g8, 0))
+	var prev := Image.create(w, h, false, Image.FORMAT_L8)
+	zmin = maxf(zmin if zmin < INF else 1.0, 0.5)
+	for y in h:
+		for x in w:
+			var z2 := zs[y * w + x]
+			prev.set_pixel(x, y, Color(1, 1, 1) * clampf(zmin / maxf(z2, zmin), 0.0, 1.0) if z2 < BUNDLE_FAR_M * 0.99 else Color.BLACK)
+	var files := {"exr": "depth_%s.exr" % name, "png16": "depth_%s_16.png" % name, "preview": "depth_%s.png" % name}
+	fimg.save_exr(dir + "/" + files.exr, true)
+	p16.save_png(dir + "/" + files.png16)
+	prev.save_png(dir + "/" + files.preview)
+	return {"files": files, "mode": mode}
+
+func _export_whitebox(path: String) -> Dictionary:
+	# Cross-engine whitebox: one node per architect_ir id, non-overlapping UV0 (= xatlas lightmap UV), standard matte
+	# materials (vertex colour, alpha forced to 1), collision as separate *_col meshes, no ink-outline shells.
+	var root := Node3D.new()
+	root.name = "City"
+	var groups := {}
+	for gname in ["terraces", "streets", "buildings", "landmarks", "vegetation", "context", "colliders"]:
+		var g := Node3D.new()
+		g.name = gname
+		root.add_child(g)
+		groups[gname] = g
+	var ter_ids := {}
+	for t in L.terraces:
+		ter_ids[str(t.id)] = true
+	var st_ids := {}
+	for s2 in L.streets:
+		st_ids[str(s2.id)] = true
+	var lm_ids := {}
+	for l in L.landmarks:
+		lm_ids[str(l.id)] = true
+	var mats := {}
+	for gname in groups:
+		var m := StandardMaterial3D.new()
+		m.resource_name = "matte_" + gname
+		m.vertex_color_use_as_albedo = gname != "colliders"
+		m.albedo_color = Color(1, 1, 1) if gname != "colliders" else Color(1.0, 0.2, 0.6)
+		m.roughness = 1.0
+		m.metallic = 0.0
+		m.metallic_specular = 0.0
+		mats[gname] = m
+	var rep := {"nodes": {}, "uv": {"xatlas": 0, "grid_fallback": 0}, "skipped_ink": 0, "colliders": 0}
+	for ch in geo.get_children():
+		if not (ch is MeshInstance3D): continue
+		var nm := str(ch.name)
+		if nm.ends_with("_Ink"):
+			rep.skipped_ink += 1
+			continue
+		var grp := "context"
+		var base_nm := nm.trim_suffix("_skin")
+		if ter_ids.has(base_nm):
+			grp = "terraces"
+		elif st_ids.has(nm):
+			grp = "streets"
+		elif nm.begins_with("B_"):
+			grp = "buildings"
+		elif nm.begins_with("LM_"):
+			grp = "landmarks"
+		elif veg_nodes.has(nm):
+			grp = "vegetation"
+		var em := _export_mesh(ch.mesh, rep)
+		if em == null: continue
+		em.surface_set_material(0, mats[grp])
+		var mi := MeshInstance3D.new()
+		mi.name = nm
+		mi.mesh = em
+		mi.set_meta("architect_id", base_nm.trim_prefix("LM_"))
+		groups[grp].add_child(mi)
+		rep.nodes[grp] = int(rep.nodes.get(grp, 0)) + 1
+	var used := {}
+	for c in export_cols:
+		var cname := str(c.name)
+		var tag := cname.trim_suffix("_col")
+		if lm_ids.has(tag):
+			cname = "LM_" + cname
+		if used.has(cname):
+			used[cname] = int(used[cname]) + 1
+			cname = "%s%d" % [cname.trim_suffix("_col"), int(used[cname])] + "_col"
+		else:
+			used[cname] = 1
+		var cm := _collider_mesh(c)
+		if cm == null: continue
+		cm.surface_set_material(0, mats.colliders)
+		var cmi := MeshInstance3D.new()
+		cmi.name = cname
+		cmi.mesh = cm
+		groups.colliders.add_child(cmi)
+		rep.colliders += 1
+	add_child(root)
+	var doc := GLTFDocument.new()
+	var state := GLTFState.new()
+	var err := doc.append_from_scene(root, state)
+	if err == OK:
+		err = doc.write_to_filesystem(state, path)
+	rep["glb"] = path
+	rep["ok"] = err == OK
+	root.queue_free()
+	return rep
+
+func _export_mesh(src: Mesh, rep: Dictionary) -> ArrayMesh:
+	if src == null or src.get_surface_count() == 0:
+		return null
+	var arr := src.surface_get_arrays(0)
+	var vs: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	if vs.size() < 3:
+		return null
+	if arr[Mesh.ARRAY_COLOR] != null:
+		var cs: PackedColorArray = arr[Mesh.ARRAY_COLOR]
+		for i in cs.size():
+			cs[i].a = 1.0          # alpha carried the surface kind for the Godot shader; other engines read it as opacity
+		arr[Mesh.ARRAY_COLOR] = cs
+	if arr[Mesh.ARRAY_NORMAL] == null:
+		var st := SurfaceTool.new()
+		st.create_from_arrays(arr)
+		st.generate_normals()
+		arr = st.commit_to_arrays()
+	arr[Mesh.ARRAY_TANGENT] = null
+	arr[Mesh.ARRAY_TEX_UV] = null
+	arr[Mesh.ARRAY_TEX_UV2] = null
+	var am := ArrayMesh.new()
+	am.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	# texel size so every mesh lands on roughly a 1024 px atlas
+	var area := 0.0
+	var idx: PackedInt32Array = arr[Mesh.ARRAY_INDEX] if arr[Mesh.ARRAY_INDEX] != null else PackedInt32Array()
+	var tri_n := (idx.size() if idx.size() > 0 else vs.size()) / 3
+	for k in tri_n:
+		var a := vs[idx[k * 3]] if idx.size() > 0 else vs[k * 3]
+		var b := vs[idx[k * 3 + 1]] if idx.size() > 0 else vs[k * 3 + 1]
+		var c := vs[idx[k * 3 + 2]] if idx.size() > 0 else vs[k * 3 + 2]
+		area += (b - a).cross(c - a).length() * 0.5
+	var texel := clampf(sqrt(maxf(area, 1.0) / (1024.0 * 1024.0 * 0.45)), 0.02, 2.0)
+	if am.lightmap_unwrap(Transform3D.IDENTITY, texel) == OK and am.get_surface_count() > 0:
+		var a2 := am.surface_get_arrays(0)
+		a2[Mesh.ARRAY_TEX_UV] = a2[Mesh.ARRAY_TEX_UV2]
+		var out := ArrayMesh.new()
+		out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a2)
+		rep.uv.xatlas += 1
+		return out
+	rep.uv.grid_fallback += 1
+	return _grid_uv_mesh(arr)
+
+func _grid_uv_mesh(arr: Array) -> ArrayMesh:
+	# fallback atlas: every triangle gets its own cell (never overlaps, low quality)
+	var st := SurfaceTool.new()
+	st.create_from_arrays(arr)
+	st.deindex()
+	var a := st.commit_to_arrays()
+	var vs: PackedVector3Array = a[Mesh.ARRAY_VERTEX]
+	var n := vs.size() / 3
+	var k := int(ceil(sqrt(float(maxi(n, 1)))))
+	var cell := 1.0 / float(k)
+	var uv := PackedVector2Array()
+	uv.resize(vs.size())
+	for i in n:
+		var o := Vector2(float(i % k), float(i / k)) * cell
+		uv[i * 3] = o + Vector2(0.05, 0.05) * cell
+		uv[i * 3 + 1] = o + Vector2(0.95, 0.05) * cell
+		uv[i * 3 + 2] = o + Vector2(0.05, 0.95) * cell
+	a[Mesh.ARRAY_TEX_UV] = uv
+	a[Mesh.ARRAY_TEX_UV2] = uv
+	var out := ArrayMesh.new()
+	out.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, a)
+	return out
+
+func _collider_mesh(c: Dictionary) -> ArrayMesh:
+	var verts := PackedVector3Array()
+	if c.has("mesh"):
+		var faces: PackedVector3Array = (c.mesh as Mesh).get_faces()
+		verts = faces
+	else:
+		var bx: Array = c.box
+		var ctr: Vector3 = bx[0]
+		var basis: Basis = bx[1]
+		var hw := float(bx[2]) * 0.5
+		var hh := float(bx[3])
+		var hd := float(bx[4]) * 0.5
+		var y0 := float(bx[5])
+		var P := func(x: float, y: float, z: float) -> Vector3: return Vector3(ctr.x, y0, ctr.z) + basis * Vector3(x, y, z)
+		var q := [[P.call(-hw, 0, -hd), P.call(hw, 0, -hd), P.call(hw, hh, -hd), P.call(-hw, hh, -hd)],
+			[P.call(hw, 0, -hd), P.call(hw, 0, hd), P.call(hw, hh, hd), P.call(hw, hh, -hd)],
+			[P.call(hw, 0, hd), P.call(-hw, 0, hd), P.call(-hw, hh, hd), P.call(hw, hh, hd)],
+			[P.call(-hw, 0, hd), P.call(-hw, 0, -hd), P.call(-hw, hh, -hd), P.call(-hw, hh, hd)],
+			[P.call(-hw, hh, -hd), P.call(hw, hh, -hd), P.call(hw, hh, hd), P.call(-hw, hh, hd)],
+			[P.call(-hw, 0, hd), P.call(hw, 0, hd), P.call(hw, 0, -hd), P.call(-hw, 0, -hd)]]
+		for f in q:
+			verts.append_array(PackedVector3Array([f[0], f[2], f[1], f[0], f[3], f[2]]))
+	if verts.size() < 3:
+		return null
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for v in verts:
+		st.add_vertex(v)
+	st.generate_normals()
+	return st.commit()
 
 func _export_glb(path: String) -> void:
 	var doc := GLTFDocument.new()

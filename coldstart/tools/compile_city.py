@@ -698,6 +698,9 @@ class City:
         self.rule_diagnostics = []
         sid = {st["id"]: st for st in self.streets}
         for rule in self.spec.get("building_rules", []):
+            # one random stream per group, seeded by its id: editing one group never moves the houses of another
+            # (stable B_<rule>_<nn> ids across Patch edits)
+            self.rng = random.Random(f"rule:{rule['id']}")
             n0 = len(self.buildings)
             idx = 0
             rej_nb, rej_st, rej_ov = 0, 0, 0
@@ -1162,7 +1165,9 @@ class City:
 
     def resolve_vegetation(self):
         self.trees = []
-        for v in self.spec.get("vegetation", []):
+        for vi, v in enumerate(self.spec.get("vegetation", [])):
+            gid = v.get("id") or f"veg_{vi}"
+            self.rng = random.Random(f"veg:{gid}")
             vtype = v.get("type", "broadleaf")
             crown = dict(self.CROWN_DEFAULTS.get(vtype, self.CROWN_DEFAULTS["broadleaf"]))
             crown.update(v.get("crown", {}))
@@ -1193,7 +1198,7 @@ class City:
                     if cap_y - yg < max(4.0, h_lo * 0.6):
                         continue
                     th = cap_y - yg
-                self.trees.append({
+                self.trees.append({"group": gid,
                     "type": vtype, "c": [float(pt[0]), float(pt[1])],
                     "y": yg, "h": round(float(th), 2),
                     "color": self.rng.choice(cols),
@@ -1238,7 +1243,7 @@ class City:
                         th = cap_y - yg
                     pts_local.append(pt)
                     placed += 1
-                    self.trees.append({
+                    self.trees.append({"group": gid,
                         "type": vtype, "c": [float(pt[0]), float(pt[1])],
                         "y": yg, "h": round(float(th), 2),
                         "color": self.rng.choice(cols),
@@ -1749,7 +1754,10 @@ class City:
             "enclosure": self.enclosure,
             "buildings": [{k: b[k] for k in b_keys if k in b} for b in self.buildings],
             "landmarks": lm_out,
-            "trees": [{k: t[k] for k in ("type", "c", "y", "h", "color", "crown") if k in t} for t in self.trees],
+            "trees": [{k: t[k] for k in ("group", "type", "c", "y", "h", "color", "crown") if k in t} for t in self.trees],
+            "sections": [{"id": sc.get("id", f"sec_{i}"), "a": [round(float(v), 3) for v in self.xz(sc["from_uv"])],
+                          "b": [round(float(v), 3) for v in self.xz(sc["to_uv"])]}
+                         for i, sc in enumerate(self.spec.get("sections", []) or []) if sc.get("from_uv") and sc.get("to_uv")],
             "style": self.style(),
             "textures": json.loads((self.folder / "textures" / "textures.json").read_text(encoding="utf-8")) if (self.folder / "textures" / "textures.json").exists() else {},
             "camera": self.camera,

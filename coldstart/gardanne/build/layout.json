@@ -121,9 +121,10 @@
      44.225
     ]
    ],
-   "edge": "vegetated_slope",
+   "edge": "stepped",
    "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）",
-   "slope_deg": 30.0,
+   "step_max_m": 1.2,
+   "step_run_m": 1.6,
    "hillside_skin": true
   },
   {
@@ -3192,7 +3193,7 @@
   {
    "id": "S7",
    "kind": "street",
-   "width": 2.6,
+   "width": 4.2,
    "pts": [
     [
      -53.76,
@@ -6341,8 +6342,8 @@
  "enclosure": [
   {
    "street": "S7b",
-   "samples": 14,
-   "dh": 1.03
+   "samples": 16,
+   "dh": 0.99
   }
  ],
  "buildings": [
@@ -6350,24 +6351,24 @@
    "id": "B_R1_00",
    "rule": "R1",
    "c": [
-    -2.607020885500192,
-    38.99952245164351
+    -2.824085406926896,
+    37.9356856466993
    ],
-   "yaw": 3.0334030900685707,
-   "w": 5.10141080133456,
-   "d": 6.150234806029365,
+   "yaw": 3.031193719935737,
+   "w": 5.384191022978087,
+   "d": 6.025258258859114,
    "base": 4.5,
    "foot": -2.2,
-   "h": 4.718,
+   "h": 4.978,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
    "front_face": 2,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#e0c896",
-   "roof_color": "#9e6448",
+   "chimney": false,
+   "wall": "#d8bb82",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6382,15 +6383,15 @@
    "id": "B_R1_01",
    "rule": "R1",
    "c": [
-    -23.585067011224968,
-    37.75646929962221
+    -25.891125043221976,
+    39.34219945563908
    ],
-   "yaw": -3.0704753982980546,
-   "w": 5.814240229127453,
-   "d": 6.294478856496657,
+   "yaw": -3.070897871575975,
+   "w": 6.37637356307989,
+   "d": 5.824271886727599,
    "base": 4.5,
    "foot": 2.3,
-   "h": 5.323,
+   "h": 4.915,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -6398,7 +6399,7 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#ccaa6c",
+   "wall": "#e0c896",
    "roof_color": "#9e6448",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
@@ -6414,15 +6415,15 @@
    "id": "B_R1_02",
    "rule": "R1",
    "c": [
-    -29.13000521355433,
-    36.92580920697688
+    -32.22124916016074,
+    37.53240105747032
    ],
-   "yaw": -2.956698895715565,
-   "w": 5.347797218800569,
-   "d": 5.651673449416401,
+   "yaw": -3.1251545804938368,
+   "w": 6.037020834312576,
+   "d": 6.158550529070785,
    "base": 4.5,
    "foot": 2.3,
-   "h": 6.114,
+   "h": 5.466,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -6430,8 +6431,8 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": true,
-   "wall": "#ccaa6c",
-   "roof_color": "#a9654a",
+   "wall": "#e0c896",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6446,15 +6447,15 @@
    "id": "B_R1_03",
    "rule": "R1",
    "c": [
-    -35.59196703761398,
-    38.6912795732966
+    -46.50092954216455,
+    40.75875737376867
    ],
-   "yaw": 2.821106019259479,
-   "w": 5.212778348524707,
-   "d": 6.084548340666128,
+   "yaw": 3.0597029877500455,
+   "w": 5.692292201670068,
+   "d": 6.546326500524072,
    "base": 4.5,
    "foot": -2.2,
-   "h": 5.76,
+   "h": 6.15,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -6475,54 +6476,22 @@
    "tissue": "contour_terrace"
   },
   {
-   "id": "B_R1_04",
-   "rule": "R1",
+   "id": "B_R1b_00",
+   "rule": "R1b",
    "c": [
-    -41.290142514115274,
-    38.86236812189933
+    -3.5327655833755522,
+    25.82320490666968
    ],
-   "yaw": 3.0739620154966896,
-   "w": 5.638687463821978,
-   "d": 6.575954892717558,
+   "yaw": 3.041928650925751,
+   "w": 5.087148746099366,
+   "d": 5.657681683929737,
    "base": 4.5,
-   "foot": -2.2,
-   "h": 4.645,
+   "foot": 2.3,
+   "h": 5.017,
    "roof": "gable",
-   "pitch": 26.0,
+   "pitch": 25.0,
    "ridge_along_w": true,
-   "front_face": 2,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": false,
-   "wall": "#ccaa6c",
-   "roof_color": "#c08060",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
-   "id": "B_R1_05",
-   "rule": "R1",
-   "c": [
-    -46.705979147133846,
-    40.68390742465448
-   ],
-   "yaw": 2.8428566021041393,
-   "w": 5.646373400819672,
-   "d": 5.635267730469162,
-   "base": 4.5,
-   "foot": -2.2,
-   "h": 4.933,
-   "roof": "gable",
-   "pitch": 26.0,
-   "ridge_along_w": true,
-   "front_face": 2,
+   "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
@@ -6539,59 +6508,27 @@
    "tissue": "contour_terrace"
   },
   {
-   "id": "B_R1b_00",
-   "rule": "R1b",
-   "c": [
-    -3.89056045559374,
-    27.113022506574247
-   ],
-   "yaw": 3.0090333083805505,
-   "w": 5.98313580540289,
-   "d": 6.036781363638219,
-   "base": 4.5,
-   "foot": 2.3,
-   "h": 2.967,
-   "roof": "gable",
-   "pitch": 25.0,
-   "ridge_along_w": true,
-   "front_face": 0,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#d8bb82",
-   "roof_color": "#a9654a",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
    "id": "B_R1b_01",
    "rule": "R1b",
    "c": [
-    -22.90149547028365,
-    27.77501270571047
+    -18.59244417619758,
+    27.753647678628557
    ],
-   "yaw": -3.0626437323627407,
-   "w": 5.472944019170437,
-   "d": 5.577827381798234,
+   "yaw": -3.0135874727790517,
+   "w": 5.93228324552314,
+   "d": 5.657223452304586,
    "base": 4.5,
    "foot": 2.3,
-   "h": 2.723,
+   "h": 5.716,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#e0c896",
-   "roof_color": "#a9654a",
+   "chimney": false,
+   "wall": "#d8bb82",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6606,24 +6543,24 @@
    "id": "B_R1b_02",
    "rule": "R1b",
    "c": [
-    -28.75629037738698,
-    26.47424812350055
+    -28.681854318588567,
+    25.37992790245618
    ],
-   "yaw": -3.1548325971394178,
-   "w": 6.1387385102833205,
-   "d": 5.736484715570517,
+   "yaw": -3.1023195026625285,
+   "w": 5.1927691392480835,
+   "d": 5.710220720256309,
    "base": 4.5,
    "foot": 2.3,
-   "h": 6.286,
+   "h": 5.46,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": false,
+   "chimney": true,
    "wall": "#d8bb82",
-   "roof_color": "#9e6448",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6638,15 +6575,15 @@
    "id": "B_R1b_03",
    "rule": "R1b",
    "c": [
-    -36.4557269147203,
-    26.378875172780816
+    -35.912050860801045,
+    27.02055173910934
    ],
-   "yaw": 2.8341408095788796,
-   "w": 5.5591873509919205,
-   "d": 5.580601587699523,
+   "yaw": 3.007782025709047,
+   "w": 5.916544476742938,
+   "d": 5.748621757908292,
    "base": 4.5,
    "foot": 2.3,
-   "h": 2.6,
+   "h": 4.369,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
@@ -6670,15 +6607,15 @@
    "id": "B_R1b_04",
    "rule": "R1b",
    "c": [
-    -41.96308981173123,
-    27.909542209770013
+    -41.99450219733343,
+    27.379477139965136
    ],
-   "yaw": 2.9576332645248664,
-   "w": 5.651806911058538,
-   "d": 5.032450989706602,
+   "yaw": 2.8695396087246925,
+   "w": 6.123071847084068,
+   "d": 6.160353170113582,
    "base": 4.5,
    "foot": 2.3,
-   "h": 5.365,
+   "h": 4.724,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
@@ -6687,7 +6624,7 @@
    "ground_interface": "wall",
    "chimney": false,
    "wall": "#ccaa6c",
-   "roof_color": "#a9654a",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6702,24 +6639,24 @@
    "id": "B_R1b_05",
    "rule": "R1b",
    "c": [
-    -48.19053701166702,
-    27.509633378617895
+    -48.16925407574412,
+    28.018042407543923
    ],
-   "yaw": 2.8724422726779415,
-   "w": 5.9348658696058125,
-   "d": 5.395597994057315,
+   "yaw": 2.882377147909,
+   "w": 6.044708823682338,
+   "d": 5.814427205028238,
    "base": 4.5,
    "foot": 2.3,
-   "h": 3.112,
+   "h": 5.316,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#ccaa6c",
-   "roof_color": "#c08060",
+   "chimney": false,
+   "wall": "#e0c896",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6734,15 +6671,15 @@
    "id": "B_R2_00",
    "rule": "R2",
    "c": [
-    -25.944023630547605,
-    5.1313425920896005
+    -26.601186726058287,
+    5.804126110764823
    ],
-   "yaw": -2.8158251240246064,
-   "w": 6.344696843646863,
-   "d": 6.071262796766153,
+   "yaw": -2.8334699759119006,
+   "w": 5.824525002354858,
+   "d": 5.55498022614114,
    "base": 9.5,
    "foot": 7.3,
-   "h": 6.578,
+   "h": 5.505,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -6751,7 +6688,7 @@
    "ground_interface": "wall",
    "chimney": false,
    "wall": "#d8bb82",
-   "roof_color": "#9e6448",
+   "roof_color": "#c08060",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6766,24 +6703,24 @@
    "id": "B_R2_01",
    "rule": "R2",
    "c": [
-    -34.52086457435355,
-    5.024547334958235
+    -34.384495251180404,
+    5.160318418053195
    ],
-   "yaw": 3.104989990168063,
-   "w": 5.532027519783376,
-   "d": 6.521152996455367,
+   "yaw": 3.0245541840530743,
+   "w": 5.377666693587196,
+   "d": 5.410714681912525,
    "base": 9.5,
    "foot": 7.3,
-   "h": 6.182,
+   "h": 5.775,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": false,
-   "wall": "#d8bb82",
-   "roof_color": "#a9654a",
+   "chimney": true,
+   "wall": "#e0c896",
+   "roof_color": "#9e6448",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6798,19 +6735,147 @@
    "id": "B_R2_02",
    "rule": "R2",
    "c": [
-    -40.49457663305011,
-    5.504373924732525
+    -40.439709395099804,
+    5.108952328615513
    ],
-   "yaw": 3.0044355814974755,
-   "w": 5.744566211777949,
-   "d": 6.318201465939313,
+   "yaw": 2.99889386864045,
+   "w": 6.109505246690682,
+   "d": 6.0873672099979865,
    "base": 9.5,
    "foot": 7.3,
-   "h": 6.973,
+   "h": 6.82,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
    "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": false,
+   "wall": "#ccaa6c",
+   "roof_color": "#b8734e",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R2_03",
+   "rule": "R2",
+   "c": [
+    -49.42178225398967,
+    7.706415464227171
+   ],
+   "yaw": 2.9869807763317775,
+   "w": 6.149221689853734,
+   "d": 6.484766919101894,
+   "base": 9.5,
+   "foot": 7.3,
+   "h": 6.436,
+   "roof": "gable",
+   "pitch": 26.0,
+   "ridge_along_w": true,
+   "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": true,
+   "wall": "#ccaa6c",
+   "roof_color": "#9e6448",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R2_04",
+   "rule": "R2",
+   "c": [
+    -18.050002169748296,
+    19.39426178320541
+   ],
+   "yaw": -2.7897059791103618,
+   "w": 6.342746987935612,
+   "d": 5.43720885696748,
+   "base": 9.5,
+   "foot": 7.3,
+   "h": 5.797,
+   "roof": "gable",
+   "pitch": 26.0,
+   "ridge_along_w": true,
+   "front_face": 2,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": false,
+   "wall": "#e0c896",
+   "roof_color": "#9e6448",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R2_05",
+   "rule": "R2",
+   "c": [
+    -24.453408046782364,
+    18.55459200826255
+   ],
+   "yaw": -2.7279384970060616,
+   "w": 6.280316365464943,
+   "d": 6.155250473146854,
+   "base": 9.5,
+   "foot": 7.3,
+   "h": 5.865,
+   "roof": "gable",
+   "pitch": 26.0,
+   "ridge_along_w": true,
+   "front_face": 2,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": true,
+   "wall": "#e0c896",
+   "roof_color": "#a9654a",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R2_06",
+   "rule": "R2",
+   "c": [
+    -30.29959427419122,
+    17.8240236575067
+   ],
+   "yaw": -2.9776569074300614,
+   "w": 5.142006486477156,
+   "d": 6.402709238032599,
+   "base": 9.5,
+   "foot": 7.3,
+   "h": 5.479,
+   "roof": "gable",
+   "pitch": 26.0,
+   "ridge_along_w": true,
+   "front_face": 2,
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
@@ -6827,146 +6892,18 @@
    "tissue": "contour_terrace"
   },
   {
-   "id": "B_R2_03",
-   "rule": "R2",
-   "c": [
-    -48.81105380884064,
-    5.785346443269872
-   ],
-   "yaw": 2.84146941078151,
-   "w": 5.311688707186642,
-   "d": 6.62346959334209,
-   "base": 9.5,
-   "foot": 7.3,
-   "h": 6.795,
-   "roof": "gable",
-   "pitch": 26.0,
-   "ridge_along_w": true,
-   "front_face": 0,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": false,
-   "wall": "#d8bb82",
-   "roof_color": "#c08060",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
-   "id": "B_R2_04",
-   "rule": "R2",
-   "c": [
-    -53.624879628227134,
-    6.602317590203531
-   ],
-   "yaw": 2.977958936599325,
-   "w": 6.059959728519305,
-   "d": 6.541065845385309,
-   "base": 9.5,
-   "foot": -2.2,
-   "h": 6.552,
-   "roof": "gable",
-   "pitch": 26.0,
-   "ridge_along_w": true,
-   "front_face": 0,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": false,
-   "wall": "#d8bb82",
-   "roof_color": "#b8734e",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
-   "id": "B_R2_05",
-   "rule": "R2",
-   "c": [
-    -18.207593485984994,
-    20.7459826115445
-   ],
-   "yaw": -2.8534207253151993,
-   "w": 5.890360999843541,
-   "d": 5.85637501146841,
-   "base": 9.5,
-   "foot": 2.3,
-   "h": 6.015,
-   "roof": "gable",
-   "pitch": 26.0,
-   "ridge_along_w": true,
-   "front_face": 2,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#d8bb82",
-   "roof_color": "#b8734e",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
-   "id": "B_R2_06",
-   "rule": "R2",
-   "c": [
-    -23.570338397696194,
-    17.944714913961825
-   ],
-   "yaw": -2.7433562627732666,
-   "w": 5.898767018650362,
-   "d": 6.463990399626024,
-   "base": 9.5,
-   "foot": 7.3,
-   "h": 6.846,
-   "roof": "gable",
-   "pitch": 26.0,
-   "ridge_along_w": true,
-   "front_face": 2,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": false,
-   "wall": "#d8bb82",
-   "roof_color": "#c08060",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
    "id": "B_R2_07",
    "rule": "R2",
    "c": [
-    -32.563049055685475,
-    15.265504946609681
+    -43.562817157776955,
+    17.01374660072335
    ],
-   "yaw": -2.917635664983781,
-   "w": 6.428407906809652,
-   "d": 5.683623938083647,
+   "yaw": 2.8372434160880897,
+   "w": 5.922911997128025,
+   "d": 5.768218489237912,
    "base": 9.5,
    "foot": 7.3,
-   "h": 6.568,
+   "h": 5.817,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -6974,8 +6911,8 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": true,
-   "wall": "#e0c896",
-   "roof_color": "#c08060",
+   "wall": "#d8bb82",
+   "roof_color": "#9e6448",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -6990,15 +6927,15 @@
    "id": "B_R2_08",
    "rule": "R2",
    "c": [
-    -42.68244248721168,
-    18.70660377131276
+    -48.95326117128831,
+    19.516204705971735
    ],
-   "yaw": 2.9448663875885153,
-   "w": 5.351340529283071,
-   "d": 6.73350578048658,
+   "yaw": 2.9942579121710264,
+   "w": 5.348146843361579,
+   "d": 5.821968938511758,
    "base": 9.5,
    "foot": 7.3,
-   "h": 5.843,
+   "h": 5.652,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -7019,50 +6956,18 @@
    "tissue": "contour_terrace"
   },
   {
-   "id": "B_R2_09",
-   "rule": "R2",
-   "c": [
-    -48.73006217906474,
-    17.453979337340456
-   ],
-   "yaw": 2.935845308344035,
-   "w": 5.5705836691680615,
-   "d": 5.5290716365800145,
-   "base": 9.5,
-   "foot": 7.3,
-   "h": 5.168,
-   "roof": "gable",
-   "pitch": 26.0,
-   "ridge_along_w": true,
-   "front_face": 2,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#d8bb82",
-   "roof_color": "#b8734e",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
    "id": "B_R2b_00",
    "rule": "R2b",
    "c": [
-    -2.844202939573076,
-    16.924869451250565
+    -2.34420954996566,
+    17.956396316183124
    ],
-   "yaw": -0.28323841248244497,
-   "w": 6.28684011191648,
-   "d": 5.884713910471905,
+   "yaw": -0.3683757174793811,
+   "w": 6.221193026278886,
+   "d": 5.839823378746935,
    "base": 9.5,
    "foot": 7.3,
-   "h": 6.203,
+   "h": 5.217,
    "roof": "hip",
    "pitch": 25.0,
    "ridge_along_w": true,
@@ -7071,7 +6976,7 @@
    "ground_interface": "wall",
    "chimney": true,
    "wall": "#d8bb82",
-   "roof_color": "#b8734e",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7087,24 +6992,24 @@
    "id": "B_R2b_01",
    "rule": "R2b",
    "c": [
-    -6.585083797613862,
-    6.640730643854163
+    -7.406356643760103,
+    5.941402993708707
    ],
-   "yaw": -0.42592562732309036,
-   "w": 6.026312536805239,
-   "d": 5.861258953613505,
+   "yaw": -0.2987787905454753,
+   "w": 5.092523435570038,
+   "d": 5.904631956416859,
    "base": 9.5,
    "foot": 7.3,
-   "h": 6.541,
+   "h": 6.305,
    "roof": "hip",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 2,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": false,
+   "chimney": true,
    "wall": "#e0c896",
-   "roof_color": "#9e6448",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7120,24 +7025,24 @@
    "id": "B_R2b_02",
    "rule": "R2b",
    "c": [
-    -1.2612596473783673,
-    4.400728331815661
+    -1.4131131694507593,
+    5.503449975143896
    ],
-   "yaw": -0.41472487147780634,
-   "w": 5.43089626999824,
-   "d": 5.458217343531017,
+   "yaw": -0.36295488090542005,
+   "w": 6.171296072579722,
+   "d": 6.0039899036144835,
    "base": 9.5,
    "foot": 7.3,
-   "h": 5.461,
+   "h": 6.089,
    "roof": "hip",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 2,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#e0c896",
-   "roof_color": "#c08060",
+   "chimney": false,
+   "wall": "#ccaa6c",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7153,24 +7058,24 @@
    "id": "B_R3_00",
    "rule": "R3",
    "c": [
-    -51.08940902835403,
-    -2.3005729123745633
+    -50.75069841320174,
+    -1.8443572511761452
    ],
-   "yaw": 0.23375944426588485,
-   "w": 5.802484294820732,
-   "d": 5.768540293796345,
+   "yaw": -0.0018233607438879196,
+   "w": 6.5716403284629,
+   "d": 6.5783161281499805,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.671,
+   "h": 6.151,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
+   "chimney": false,
    "wall": "#d8bb82",
-   "roof_color": "#b8734e",
+   "roof_color": "#c08060",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -7185,22 +7090,22 @@
    "id": "B_R3_01",
    "rule": "R3",
    "c": [
-    -45.402572106562125,
-    -3.192756610981557
+    -44.81323357794543,
+    -1.7883625148758124
    ],
-   "yaw": 0.14837272580172098,
-   "w": 5.15100300948589,
-   "d": 5.790500421105844,
+   "yaw": -0.00469125786470781,
+   "w": 5.065173548377066,
+   "d": 5.7258229511368715,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.045,
+   "h": 6.725,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": false,
+   "chimney": true,
    "wall": "#d8bb82",
    "roof_color": "#9e6448",
    "plinth_color": "#b9ad8e",
@@ -7217,15 +7122,15 @@
    "id": "B_R3_02",
    "rule": "R3",
    "c": [
-    -33.40215330333318,
-    -2.041251865849759
+    -24.080023632159154,
+    -0.9642584772510991
    ],
-   "yaw": -0.015000117267276694,
-   "w": 6.582363248421302,
-   "d": 5.94532305948463,
+   "yaw": 0.04064675425499668,
+   "w": 6.3497173356124375,
+   "d": 6.776047765662585,
    "base": 16.0,
    "foot": 7.3,
-   "h": 6.82,
+   "h": 5.312,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -7233,8 +7138,8 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#e0c896",
-   "roof_color": "#a9654a",
+   "wall": "#ccaa6c",
+   "roof_color": "#c08060",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -7249,15 +7154,15 @@
    "id": "B_R3_03",
    "rule": "R3",
    "c": [
-    -5.631689241787686,
-    -3.5259900349348676
+    -6.891008094229051,
+    -2.776644466919837
    ],
-   "yaw": -0.11582363633642892,
-   "w": 6.129980795338103,
-   "d": 6.276717042505901,
+   "yaw": -0.08263757644103098,
+   "w": 6.254533638057362,
+   "d": 6.315137783023916,
    "base": 16.0,
-   "foot": 13.8,
-   "h": 5.504,
+   "foot": 7.3,
+   "h": 5.414,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -7281,23 +7186,23 @@
    "id": "B_R3_04",
    "rule": "R3",
    "c": [
-    -0.8578901697364752,
-    -3.7216253410747484
+    1.1071853260444975,
+    -2.2797868943770965
    ],
-   "yaw": 0.08829357168484576,
-   "w": 5.134009999953512,
-   "d": 5.771781511073558,
+   "yaw": 0.05400517156028364,
+   "w": 6.21184992328332,
+   "d": 5.961563840164014,
    "base": 16.0,
-   "foot": 13.8,
-   "h": 6.534,
+   "foot": 7.3,
+   "h": 6.325,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#e0c896",
+   "chimney": false,
+   "wall": "#ccaa6c",
    "roof_color": "#c08060",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
@@ -7313,47 +7218,15 @@
    "id": "B_R3_05",
    "rule": "R3",
    "c": [
-    4.936309850833158,
-    -4.275497587706277
+    7.121244243796874,
+    -2.897749186156102
    ],
-   "yaw": -0.05895754190609263,
-   "w": 6.11055322840085,
-   "d": 6.299868165534781,
+   "yaw": 0.09485622623427412,
+   "w": 5.635139412581281,
+   "d": 6.565890315800731,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.538,
-   "roof": "gable",
-   "pitch": 26.0,
-   "ridge_along_w": true,
-   "front_face": 0,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#d8bb82",
-   "roof_color": "#9e6448",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
-   "id": "B_R3_06",
-   "rule": "R3",
-   "c": [
-    11.277452977064861,
-    -2.7482605852095814
-   ],
-   "yaw": 0.10810141912146545,
-   "w": 6.209602841579424,
-   "d": 6.369059241598627,
-   "base": 16.0,
-   "foot": 13.8,
-   "h": 5.623,
+   "h": 5.223,
    "roof": "gable",
    "pitch": 26.0,
    "ridge_along_w": true,
@@ -7362,7 +7235,7 @@
    "ground_interface": "wall",
    "chimney": false,
    "wall": "#e0c896",
-   "roof_color": "#a9654a",
+   "roof_color": "#9e6448",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -7377,15 +7250,15 @@
    "id": "B_R4_00",
    "rule": "R4",
    "c": [
-    23.369653375447758,
-    -2.5536768497460667
+    23.08938699370497,
+    -2.6118356446911006
    ],
-   "yaw": -0.19477061241709082,
-   "w": 5.537134076054249,
-   "d": 6.297766841265289,
+   "yaw": -0.23070884651404489,
+   "w": 5.705950616877631,
+   "d": 5.722263121755928,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.463,
+   "h": 6.304,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7393,8 +7266,8 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#e0c896",
-   "roof_color": "#c08060",
+   "wall": "#d8bb82",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7410,15 +7283,15 @@
    "id": "B_R4_01",
    "rule": "R4",
    "c": [
-    29.235537353025656,
-    -5.657335787831169
+    29.23632290856685,
+    -4.205145177385091
    ],
-   "yaw": -0.22741700299241718,
-   "w": 6.636329112960639,
-   "d": 6.1833687877125785,
+   "yaw": -0.18712290606050413,
+   "w": 6.769244080452115,
+   "d": 6.726918570955316,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.242,
+   "h": 6.31,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7426,8 +7299,8 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#ccaa6c",
-   "roof_color": "#c08060",
+   "wall": "#d8bb82",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7443,15 +7316,15 @@
    "id": "B_R4_02",
    "rule": "R4",
    "c": [
-    39.992319287366485,
-    -8.615099456776173
+    39.3335167947513,
+    -9.357495093172735
    ],
-   "yaw": -1.0311463066543283,
-   "w": 5.730118978044288,
-   "d": 5.98945710436166,
+   "yaw": -0.9668096773228897,
+   "w": 6.414433473007321,
+   "d": 6.734012411954861,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.721,
+   "h": 5.82,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7459,7 +7332,7 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#e0c896",
+   "wall": "#ccaa6c",
    "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
@@ -7476,15 +7349,15 @@
    "id": "B_R4_03",
    "rule": "R4",
    "c": [
-    42.7462222642341,
-    -16.272719060664187
+    44.311798073875224,
+    -16.042604637631577
    ],
-   "yaw": -1.1121308498606715,
-   "w": 5.884884402223306,
-   "d": 5.930186303146975,
+   "yaw": -1.034140751829389,
+   "w": 5.364867245697391,
+   "d": 6.409012529547218,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.38,
+   "h": 6.306,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7492,8 +7365,8 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#ccaa6c",
-   "roof_color": "#c08060",
+   "wall": "#d8bb82",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7509,15 +7382,15 @@
    "id": "B_R4_04",
    "rule": "R4",
    "c": [
-    48.31094832860789,
-    -19.71367228397434
+    47.78550349587629,
+    -21.272650895115838
    ],
-   "yaw": -0.8786760395049269,
-   "w": 5.797358856024059,
-   "d": 6.747398317704328,
+   "yaw": -0.8471315017723243,
+   "w": 6.584264263587771,
+   "d": 6.731443958476108,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.902,
+   "h": 5.12,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7526,7 +7399,7 @@
    "ground_interface": "wall",
    "chimney": false,
    "wall": "#d8bb82",
-   "roof_color": "#9e6448",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7542,15 +7415,15 @@
    "id": "B_R4_05",
    "rule": "R4",
    "c": [
-    47.12155911941752,
-    -32.99463169074583
+    44.13591510648766,
+    -35.31543593748296
    ],
-   "yaw": -2.5100418639335635,
-   "w": 6.404268814785153,
-   "d": 6.373388852502217,
+   "yaw": -2.5074712426921355,
+   "w": 6.0758838078100394,
+   "d": 6.396322077523031,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.812,
+   "h": 6.113,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7559,7 +7432,7 @@
    "ground_interface": "wall",
    "chimney": false,
    "wall": "#ccaa6c",
-   "roof_color": "#c08060",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7575,15 +7448,15 @@
    "id": "B_R4_06",
    "rule": "R4",
    "c": [
-    43.2860940459199,
-    -37.851508632758716
+    40.69192817698272,
+    -40.57474329768015
    ],
-   "yaw": -2.4053100692918004,
-   "w": 5.581864038715795,
-   "d": 6.179818429565326,
+   "yaw": -2.527672272201144,
+   "w": 5.927702519672631,
+   "d": 6.166343953433083,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.279,
+   "h": 5.729,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7608,15 +7481,15 @@
    "id": "B_R4_07",
    "rule": "R4",
    "c": [
-    35.10053663760902,
-    -41.79110645888723
+    27.075835473990278,
+    -45.202399646662
    ],
-   "yaw": -2.4966035660994215,
-   "w": 5.507851353217192,
-   "d": 5.708857409727827,
+   "yaw": 2.760224967683491,
+   "w": 5.614796456465306,
+   "d": 6.446430792537558,
    "base": 16.0,
-   "foot": 13.8,
-   "h": 5.828,
+   "foot": -2.2,
+   "h": 5.337,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7624,8 +7497,8 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#ccaa6c",
-   "roof_color": "#9e6448",
+   "wall": "#d8bb82",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7641,24 +7514,24 @@
    "id": "B_R4_08",
    "rule": "R4",
    "c": [
-    25.184853612586572,
-    -44.359679219388184
+    21.9271868715904,
+    -42.83885364897429
    ],
-   "yaw": 2.752865634902944,
-   "w": 6.038669028401434,
-   "d": 6.052238976391314,
+   "yaw": 2.8208185415188765,
+   "w": 5.442686483116865,
+   "d": 6.335923232011133,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.8,
+   "h": 5.402,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
+   "chimney": false,
    "wall": "#d8bb82",
-   "roof_color": "#9e6448",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -7674,15 +7547,15 @@
    "id": "B_R4_09",
    "rule": "R4",
    "c": [
-    19.468907213871713,
-    -41.5904023404947
+    16.56266930006896,
+    -41.10834283015207
    ],
-   "yaw": 2.895418703925575,
-   "w": 5.913373427770575,
-   "d": 6.7447322903157705,
+   "yaw": 2.9080057653859828,
+   "w": 5.755358546551302,
+   "d": 6.3613507646137615,
    "base": 16.0,
    "foot": -2.2,
-   "h": 5.146,
+   "h": 5.746,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7690,7 +7563,7 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#ccaa6c",
+   "wall": "#e0c896",
    "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
@@ -7707,48 +7580,15 @@
    "id": "B_R4_10",
    "rule": "R4",
    "c": [
-    37.688655348450816,
-    -27.56496712585745
+    35.35792791933964,
+    -26.998321086371593
    ],
-   "yaw": -2.5284704084361715,
-   "w": 6.235469370126913,
-   "d": 5.697310482775475,
+   "yaw": -2.373701355572715,
+   "w": 6.588085337944228,
+   "d": 5.910825963252987,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.014,
-   "roof": "hip",
-   "pitch": 24.0,
-   "ridge_along_w": true,
-   "front_face": 2,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": false,
-   "wall": "#ccaa6c",
-   "roof_color": "#a9654a",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "hip_ratio": 1.0,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
-   "id": "B_R4_11",
-   "rule": "R4",
-   "c": [
-    31.864886693860665,
-    -30.127080804904264
-   ],
-   "yaw": -2.5732647872552015,
-   "w": 5.6673779337302355,
-   "d": 6.614179666383967,
-   "base": 16.0,
-   "foot": 13.8,
-   "h": 6.904,
+   "h": 5.521,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7770,18 +7610,18 @@
    "tissue": "contour_terrace"
   },
   {
-   "id": "B_R4_12",
+   "id": "B_R4_11",
    "rule": "R4",
    "c": [
-    20.74262891494804,
-    -29.423674113616507
+    31.536639409559527,
+    -32.84080740705328
    ],
-   "yaw": 2.750363435765521,
-   "w": 6.796047688476577,
-   "d": 6.7179145976808705,
+   "yaw": -2.4649286876782903,
+   "w": 6.236413712171339,
+   "d": 6.149486988355493,
    "base": 16.0,
    "foot": 13.8,
-   "h": 5.339,
+   "h": 5.843,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -7789,7 +7629,7 @@
    "eave_m": 0.45,
    "ground_interface": "wall",
    "chimney": false,
-   "wall": "#ccaa6c",
+   "wall": "#e0c896",
    "roof_color": "#9e6448",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
@@ -7806,24 +7646,24 @@
    "id": "B_R5_00",
    "rule": "R5",
    "c": [
-    -51.08604808952326,
-    -24.98370209206343
+    -51.5178278033215,
+    -23.64844901067609
    ],
-   "yaw": 0.11969160534659376,
-   "w": 5.588256422711319,
-   "d": 6.462207190308346,
+   "yaw": 0.12457940241259098,
+   "w": 5.002809895466154,
+   "d": 5.627333032568411,
    "base": 21.5,
    "foot": 19.3,
-   "h": 4.991,
+   "h": 8.246,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#e0c896",
-   "roof_color": "#9e6448",
+   "chimney": false,
+   "wall": "#d8bb82",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -7838,24 +7678,24 @@
    "id": "B_R5_01",
    "rule": "R5",
    "c": [
-    -45.21659866079813,
-    -23.971568662521232
+    -46.24355657411331,
+    -21.822806181098642
    ],
-   "yaw": 0.05327980879850605,
-   "w": 5.758140651042082,
-   "d": 5.935616998610135,
+   "yaw": 0.025867449543232945,
+   "w": 5.194115827117221,
+   "d": 5.998926826608411,
    "base": 21.5,
-   "foot": 19.3,
-   "h": 4.725,
+   "foot": 13.8,
+   "h": 8.549,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#d8bb82",
-   "roof_color": "#9e6448",
+   "chimney": false,
+   "wall": "#e0c896",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -7870,15 +7710,47 @@
    "id": "B_R6_00",
    "rule": "R6",
    "c": [
-    -52.86265656177594,
-    -46.59079826709641
+    -54.00852352013496,
+    -45.20439977416065
    ],
-   "yaw": 0.1799722677692428,
-   "w": 5.025498454346843,
-   "d": 5.809087338398051,
+   "yaw": 0.18761262538242018,
+   "w": 6.205215038988172,
+   "d": 6.582780927150457,
    "base": 0.0,
    "foot": -2.2,
-   "h": 5.468,
+   "h": 6.122,
+   "roof": "gable",
+   "pitch": 25.0,
+   "ridge_along_w": true,
+   "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": false,
+   "wall": "#d8bb82",
+   "roof_color": "#a9654a",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R6_01",
+   "rule": "R6",
+   "c": [
+    -47.65186898510349,
+    -45.36117076668678
+   ],
+   "yaw": 0.04803750889783667,
+   "w": 6.1273320722577,
+   "d": 6.4692240835766075,
+   "base": 21.5,
+   "foot": -2.2,
+   "h": 6.423,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
@@ -7899,50 +7771,18 @@
    "tissue": "contour_terrace"
   },
   {
-   "id": "B_R6_01",
-   "rule": "R6",
-   "c": [
-    -47.88520323499092,
-    -45.02431709317267
-   ],
-   "yaw": 0.10185102600011524,
-   "w": 5.15895500889805,
-   "d": 5.127938194032752,
-   "base": 21.5,
-   "foot": -2.2,
-   "h": 5.881,
-   "roof": "gable",
-   "pitch": 25.0,
-   "ridge_along_w": true,
-   "front_face": 0,
-   "eave_m": 0.45,
-   "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#d8bb82",
-   "roof_color": "#a9654a",
-   "plinth_color": "#b9ad8e",
-   "shell_thickness_m": 0.22,
-   "camber": 0.0,
-   "roof_jitter": 0.07,
-   "plinth": "auto",
-   "plinth_h_m": 0.45,
-   "opening_depth_m": 0.18,
-   "opening_frame": "sill",
-   "tissue": "contour_terrace"
-  },
-  {
    "id": "B_R6_02",
    "rule": "R6",
    "c": [
-    -42.45320102284299,
-    -44.44166842336055
+    -41.25628367475192,
+    -45.006951676087766
    ],
-   "yaw": 0.14087266245620886,
-   "w": 5.124643556788641,
-   "d": 5.663556477743194,
+   "yaw": 0.2235252001945777,
+   "w": 6.250673417943963,
+   "d": 5.861275858259248,
    "base": 21.5,
    "foot": 19.3,
-   "h": 6.451,
+   "h": 6.108,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
@@ -7966,24 +7806,24 @@
    "id": "B_R6_03",
    "rule": "R6",
    "c": [
-    -36.99967791253417,
-    -44.13050031579607
+    -30.866490019483315,
+    -43.601082230354905
    ],
-   "yaw": 0.05510820009508735,
-   "w": 5.686713509671227,
-   "d": 5.847519005618773,
+   "yaw": 0.10574641943601087,
+   "w": 6.151148916577677,
+   "d": 6.2687200994312136,
    "base": 21.5,
    "foot": 19.3,
-   "h": 5.229,
+   "h": 5.898,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": false,
+   "chimney": true,
    "wall": "#d8bb82",
-   "roof_color": "#9e6448",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -7998,24 +7838,24 @@
    "id": "B_R6_04",
    "rule": "R6",
    "c": [
-    -27.328170956691466,
-    -42.675321140436225
+    -24.8283071852485,
+    -41.92107270589794
    ],
-   "yaw": 0.04475754434293955,
-   "w": 6.265909185984987,
-   "d": 5.66169122799681,
+   "yaw": 0.11716973371234701,
+   "w": 6.1342556990101915,
+   "d": 6.387047379914775,
    "base": 21.5,
-   "foot": 19.3,
-   "h": 6.258,
+   "foot": -2.2,
+   "h": 5.69,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": false,
+   "chimney": true,
    "wall": "#e0c896",
-   "roof_color": "#a9654a",
+   "roof_color": "#9e6448",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -8030,24 +7870,24 @@
    "id": "B_R6_05",
    "rule": "R6",
    "c": [
-    -55.41296885744001,
-    -38.74667300651294
+    -51.85682314074345,
+    -38.41904972740155
    ],
-   "yaw": 0.13214763121338996,
-   "w": 6.091964847941386,
-   "d": 5.992365848767737,
+   "yaw": 0.04229642551811802,
+   "w": 5.29718114746431,
+   "d": 6.054055403726226,
    "base": 21.5,
-   "foot": -2.2,
-   "h": 5.331,
+   "foot": 19.3,
+   "h": 5.896,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
    "front_face": 0,
    "eave_m": 0.45,
    "ground_interface": "wall",
-   "chimney": true,
-   "wall": "#ccaa6c",
-   "roof_color": "#9e6448",
+   "chimney": false,
+   "wall": "#e0c896",
+   "roof_color": "#b8734e",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "camber": 0.0,
@@ -8062,15 +7902,47 @@
    "id": "B_R6_06",
    "rule": "R6",
    "c": [
-    -43.323655127346406,
-    -38.002629501170915
+    -45.9662329241663,
+    -38.71178957267089
    ],
-   "yaw": 0.2100144586388049,
-   "w": 5.439216189747233,
-   "d": 6.280116388303922,
+   "yaw": 0.22573210155390555,
+   "w": 5.91469567369246,
+   "d": 5.765412279241192,
    "base": 21.5,
    "foot": 19.3,
-   "h": 6.314,
+   "h": 5.764,
+   "roof": "gable",
+   "pitch": 25.0,
+   "ridge_along_w": true,
+   "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": true,
+   "wall": "#ccaa6c",
+   "roof_color": "#a9654a",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R6_07",
+   "rule": "R6",
+   "c": [
+    -40.32454039032914,
+    -36.15566559452774
+   ],
+   "yaw": 0.1527510723117459,
+   "w": 5.718762936829848,
+   "d": 5.2376048712162655,
+   "base": 21.5,
+   "foot": 19.3,
+   "h": 6.511,
    "roof": "gable",
    "pitch": 25.0,
    "ridge_along_w": true,
@@ -8094,15 +7966,114 @@
    "id": "B_R7_00",
    "rule": "R7",
    "c": [
-    52.418617072438465,
-    -10.68887772418036
+    50.07039448497222,
+    -41.42524053738341
    ],
-   "yaw": -0.12305343673531524,
-   "w": 6.4076316543438026,
-   "d": 6.416951365454361,
+   "yaw": -0.22988701272426848,
+   "w": 6.5849745741794425,
+   "d": 6.6114387041465035,
    "base": 16.0,
    "foot": -2.2,
-   "h": 6.663,
+   "h": 5.469,
+   "roof": "hip",
+   "pitch": 24.0,
+   "ridge_along_w": true,
+   "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": true,
+   "wall": "#d8bb82",
+   "roof_color": "#a9654a",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R7_01",
+   "rule": "R7",
+   "c": [
+    23.209949505978873,
+    -30.102176809098076
+   ],
+   "yaw": -0.020240098760157615,
+   "w": 5.81973798002838,
+   "d": 5.548335048470912,
+   "base": 16.0,
+   "foot": 13.8,
+   "h": 5.369,
+   "roof": "hip",
+   "pitch": 24.0,
+   "ridge_along_w": true,
+   "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": true,
+   "wall": "#e0c896",
+   "roof_color": "#b8734e",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R7_02",
+   "rule": "R7",
+   "c": [
+    51.85972901035838,
+    -33.45192430995054
+   ],
+   "yaw": -0.04725219304328285,
+   "w": 5.472567118576544,
+   "d": 6.026322965989459,
+   "base": 16.0,
+   "foot": -2.2,
+   "h": 6.411,
+   "roof": "hip",
+   "pitch": 24.0,
+   "ridge_along_w": true,
+   "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": false,
+   "wall": "#ccaa6c",
+   "roof_color": "#9e6448",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R7_03",
+   "rule": "R7",
+   "c": [
+    43.00027491432797,
+    -2.2963188687716425
+   ],
+   "yaw": -0.17679310735950043,
+   "w": 6.409812115999998,
+   "d": 5.655292100215468,
+   "base": 16.0,
+   "foot": 13.8,
+   "h": 5.226,
    "roof": "hip",
    "pitch": 24.0,
    "ridge_along_w": true,
@@ -8112,6 +8083,39 @@
    "chimney": false,
    "wall": "#e0c896",
    "roof_color": "#b8734e",
+   "plinth_color": "#b9ad8e",
+   "shell_thickness_m": 0.22,
+   "hip_ratio": 1.0,
+   "camber": 0.0,
+   "roof_jitter": 0.07,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill",
+   "tissue": "contour_terrace"
+  },
+  {
+   "id": "B_R7_04",
+   "rule": "R7",
+   "c": [
+    49.186348949020044,
+    -2.057323131759116
+   ],
+   "yaw": -0.191063127304115,
+   "w": 5.2173129077320715,
+   "d": 6.088534879494655,
+   "base": 16.0,
+   "foot": -2.2,
+   "h": 5.298,
+   "roof": "hip",
+   "pitch": 24.0,
+   "ridge_along_w": true,
+   "front_face": 0,
+   "eave_m": 0.45,
+   "ground_interface": "wall",
+   "chimney": false,
+   "wall": "#d8bb82",
+   "roof_color": "#a9654a",
    "plinth_color": "#b9ad8e",
    "shell_thickness_m": 0.22,
    "hip_ratio": 1.0,
@@ -8449,30 +8453,14 @@
  ],
  "trees": [
   {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
-    -5.5195177983319805,
-    21.259107362687992
+    -6.377443487393581,
+    21.01297300829781
    ],
    "y": 9.5,
-   "h": 12.57,
-   "color": "#3a5340",
-   "crown": {
-    "aspect_wh": 0.2,
-    "droop": 0.0,
-    "trunk_exposure": 0.05,
-    "clump_count": 3,
-    "form": "spire"
-   }
-  },
-  {
-   "type": "cypress",
-   "c": [
-    2.019835836032312,
-    15.413560529869871
-   ],
-   "y": 9.5,
-   "h": 11.87,
+   "h": 10.17,
    "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
@@ -8483,14 +8471,33 @@
    }
   },
   {
+   "group": "veg_0",
+   "type": "cypress",
+   "c": [
+    1.2214010482461921,
+    14.365288112477979
+   ],
+   "y": 9.5,
+   "h": 9.7,
+   "color": "#283d2f",
+   "crown": {
+    "aspect_wh": 0.2,
+    "droop": 0.0,
+    "trunk_exposure": 0.05,
+    "clump_count": 3,
+    "form": "spire"
+   }
+  },
+  {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
     3.200000000000003,
     19.575000000000003
    ],
    "y": 9.5,
-   "h": 12.2,
-   "color": "#2f4636",
+   "h": 10.45,
+   "color": "#3a5340",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -8500,13 +8507,14 @@
    }
   },
   {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
     7.040000000000006,
     16.674999999999997
    ],
    "y": 9.5,
-   "h": 12.71,
+   "h": 9.42,
    "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
@@ -8517,13 +8525,14 @@
    }
   },
   {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
     10.239999999999995,
     20.590000000000003
    ],
    "y": 9.5,
-   "h": 9.31,
+   "h": 10.14,
    "color": "#283d2f",
    "crown": {
     "aspect_wh": 0.2,
@@ -8534,13 +8543,14 @@
    }
   },
   {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
     -33.92,
     -19.575000000000003
    ],
    "y": 16.0,
-   "h": 12.47,
+   "h": 9.8,
    "color": "#283d2f",
    "crown": {
     "aspect_wh": 0.2,
@@ -8551,47 +8561,14 @@
    }
   },
   {
-   "type": "cypress",
-   "c": [
-    -15.36,
-    28.999999999999993
-   ],
-   "y": 4.5,
-   "h": 9.56,
-   "color": "#3a5340",
-   "crown": {
-    "aspect_wh": 0.2,
-    "droop": 0.0,
-    "trunk_exposure": 0.05,
-    "clump_count": 3,
-    "form": "spire"
-   }
-  },
-  {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
     -15.872,
     41.760000000000005
    ],
    "y": 4.5,
-   "h": 12.83,
-   "color": "#3a5340",
-   "crown": {
-    "aspect_wh": 0.2,
-    "droop": 0.0,
-    "trunk_exposure": 0.05,
-    "clump_count": 3,
-    "form": "spire"
-   }
-  },
-  {
-   "type": "cypress",
-   "c": [
-    1.0467850532859688,
-    27.66757213747514
-   ],
-   "y": 4.5,
-   "h": 12.37,
+   "h": 9.91,
    "color": "#283d2f",
    "crown": {
     "aspect_wh": 0.2,
@@ -8602,14 +8579,15 @@
    }
   },
   {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
-    -7.539088802228491,
-    39.96207685470881
+    0.7606308030647964,
+    27.921791874544123
    ],
    "y": 4.5,
-   "h": 9.3,
-   "color": "#3a5340",
+   "h": 12.61,
+   "color": "#283d2f",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -8619,13 +8597,14 @@
    }
   },
   {
+   "group": "veg_0",
    "type": "cypress",
    "c": [
-    2.2165588582174016,
-    37.59066356230138
+    -6.818138483118141,
+    40.88105962988548
    ],
    "y": 4.5,
-   "h": 10.29,
+   "h": 9.85,
    "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
@@ -8636,13 +8615,50 @@
    }
   },
   {
+   "group": "veg_0",
+   "type": "cypress",
+   "c": [
+    2.0185014123213705,
+    39.02060074674433
+   ],
+   "y": 4.5,
+   "h": 10.1,
+   "color": "#283d2f",
+   "crown": {
+    "aspect_wh": 0.2,
+    "droop": 0.0,
+    "trunk_exposure": 0.05,
+    "clump_count": 3,
+    "form": "spire"
+   }
+  },
+  {
+   "group": "veg_1",
    "type": "olive",
    "c": [
     -15.011204970566808,
     47.35061315256607
    ],
    "y": 0.0,
-   "h": 6.22,
+   "h": 6.63,
+   "color": "#8fa86c",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.1,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_1",
+   "type": "olive",
+   "c": [
+    -8.704,
+    47.559999999999995
+   ],
+   "y": 0.0,
+   "h": 5.65,
    "color": "#6f8c58",
    "crown": {
     "aspect_wh": 1.2,
@@ -8653,31 +8669,15 @@
    }
   },
   {
-   "type": "olive",
-   "c": [
-    -8.704,
-    47.559999999999995
-   ],
-   "y": 0.0,
-   "h": 5.71,
-   "color": "#8fa86c",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.1,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
+   "group": "veg_1",
    "type": "olive",
    "c": [
     -14.719999999999999,
     44.370000000000005
    ],
    "y": 4.5,
-   "h": 6.6,
-   "color": "#8fa86c",
+   "h": 6.47,
+   "color": "#7d9a62",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.1,
@@ -8687,14 +8687,15 @@
    }
   },
   {
+   "group": "veg_1",
    "type": "olive",
    "c": [
     -10.240000000000002,
     51.04
    ],
    "y": 0.0,
-   "h": 6.57,
-   "color": "#3f5a3f",
+   "h": 5.56,
+   "color": "#9bb077",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.1,
@@ -8704,64 +8705,14 @@
    }
   },
   {
+   "group": "veg_2",
    "type": "broadleaf",
    "c": [
-    -6.673979667052265,
-    21.500518650277833
-   ],
-   "y": 9.5,
-   "h": 7.49,
-   "color": "#36513a",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.05,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -18.353537295487083,
-    28.247608689155534
+    -32.52399135552535,
+    22.345645687036157
    ],
    "y": 4.5,
-   "h": 6.05,
-   "color": "#61804f",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.05,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -12.530593822759943,
-    22.84222279380957
-   ],
-   "y": 9.5,
-   "h": 7.15,
-   "color": "#61804f",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.05,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -33.675493981353924,
-    22.86535547797544
-   ],
-   "y": 4.5,
-   "h": 6.13,
+   "h": 7.4,
    "color": "#4f6a44",
    "crown": {
     "aspect_wh": 1.2,
@@ -8772,14 +8723,15 @@
    }
   },
   {
+   "group": "veg_2",
    "type": "broadleaf",
    "c": [
-    -15.721290155860103,
-    25.41155131664619
+    -22.825590445684092,
+    35.73648281749648
    ],
    "y": 4.5,
-   "h": 6.86,
-   "color": "#3f573a",
+   "h": 7.43,
+   "color": "#2f4a35",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -8789,14 +8741,15 @@
    }
   },
   {
+   "group": "veg_2",
    "type": "broadleaf",
    "c": [
-    -35.37636392224358,
-    18.971930226495783
+    -8.20570144261741,
+    23.439406576812722
    ],
-   "y": 9.5,
-   "h": 5.08,
-   "color": "#4a6240",
+   "y": 4.5,
+   "h": 6.5,
+   "color": "#61804f",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -8806,14 +8759,15 @@
    }
   },
   {
+   "group": "veg_2",
    "type": "broadleaf",
    "c": [
-    -22.204312896363064,
-    7.77732176680388
+    -15.578362708864443,
+    24.53441657669095
    ],
-   "y": 9.5,
-   "h": 5.01,
-   "color": "#6a8456",
+   "y": 4.5,
+   "h": 6.33,
+   "color": "#36513a",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -8823,47 +8777,32 @@
    }
   },
   {
+   "group": "veg_2",
    "type": "broadleaf",
    "c": [
-    -9.978285792090634,
-    0.2781549112577988
+    -27.216463993424554,
+    29.72253004770488
+   ],
+   "y": 4.5,
+   "h": 6.63,
+   "color": "#3f5a3f",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_3",
+   "type": "broadleaf",
+   "c": [
+    -10.570131532143325,
+    0.7835597108893317
    ],
    "y": 16.0,
-   "h": 5.83,
-   "color": "#4a6240",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.05,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -38.12705443425675,
-    1.0839031873011393
-   ],
-   "y": 9.5,
-   "h": 4.77,
-   "color": "#56704a",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.05,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    -10.01468090620022,
-    3.8010475749494184
-   ],
-   "y": 9.5,
-   "h": 4.61,
+   "h": 5.56,
    "color": "#3f5a3f",
    "crown": {
     "aspect_wh": 1.2,
@@ -8874,47 +8813,50 @@
    }
   },
   {
+   "group": "veg_3",
    "type": "broadleaf",
    "c": [
-    -12.064690959912653,
-    -2.069036175112206
+    -38.0413842365633,
+    20.16003283454445
+   ],
+   "y": 9.5,
+   "h": 5.13,
+   "color": "#3f5a3f",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_3",
+   "type": "broadleaf",
+   "c": [
+    -22.987093356323896,
+    7.66429570713931
+   ],
+   "y": 9.5,
+   "h": 5.49,
+   "color": "#3f5a3f",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_3",
+   "type": "broadleaf",
+   "c": [
+    -40.716626285537174,
+    -0.6461840179363509
    ],
    "y": 16.0,
-   "h": 5.29,
-   "color": "#3f5a3f",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.05,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "olive",
-   "c": [
-    40.69633546482821,
-    16.148558272646383
-   ],
-   "y": 0.0,
-   "h": 3.9,
-   "color": "#3f5a3f",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.05,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "olive",
-   "c": [
-    45.64877546267822,
-    32.09259565657626
-   ],
-   "y": 0.0,
-   "h": 3.91,
+   "h": 5.87,
    "color": "#6a8456",
    "crown": {
     "aspect_wh": 1.2,
@@ -8925,14 +8867,15 @@
    }
   },
   {
-   "type": "olive",
+   "group": "veg_3",
+   "type": "broadleaf",
    "c": [
-    18.19648774783545,
-    13.26768084294066
+    -29.69146537733986,
+    3.2692460285616427
    ],
-   "y": 0.0,
-   "h": 4.38,
-   "color": "#3f5a3f",
+   "y": 9.5,
+   "h": 5.32,
+   "color": "#6a8456",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -8942,13 +8885,32 @@
    }
   },
   {
+   "group": "veg_3",
+   "type": "broadleaf",
+   "c": [
+    -32.30628472179683,
+    -1.9190779056478213
+   ],
+   "y": 16.0,
+   "h": 4.74,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_4",
    "type": "olive",
    "c": [
-    39.682942348934034,
-    27.836358777653427
+    43.33757777428469,
+    33.65117893454311
    ],
    "y": 0.0,
-   "h": 3.77,
+   "h": 3.86,
    "color": "#4a6240",
    "crown": {
     "aspect_wh": 1.2,
@@ -8959,14 +8921,15 @@
    }
   },
   {
+   "group": "veg_4",
    "type": "olive",
    "c": [
-    21.002897172982955,
-    33.911982391034066
+    53.63626977419696,
+    24.92200798676822
    ],
    "y": 0.0,
-   "h": 4.27,
-   "color": "#56704a",
+   "h": 3.81,
+   "color": "#6a8456",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -8976,31 +8939,69 @@
    }
   },
   {
+   "group": "veg_4",
    "type": "olive",
    "c": [
-    25.303650719998394,
-    4.757029084144463
+    50.603448838042844,
+    14.8789473862037
    ],
    "y": 0.0,
-   "h": 5.66,
+   "h": 4.05,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_4",
+   "type": "olive",
+   "c": [
+    13.637497659769258,
+    27.664047692022194
+   ],
+   "y": 0.0,
+   "h": 4.34,
    "color": "#6a8456",
    "crown": {
     "aspect_wh": 1.2,
-    "droop": 0.08,
+    "droop": 0.05,
     "trunk_exposure": 0.3,
     "clump_count": 7,
     "form": "cloud"
    }
   },
   {
+   "group": "veg_4",
    "type": "olive",
    "c": [
-    22.369122712245524,
-    11.225862563578655
+    25.632990487013757,
+    28.185455518124684
    ],
    "y": 0.0,
-   "h": 6.29,
-   "color": "#2f4a35",
+   "h": 3.95,
+   "color": "#6a8456",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.05,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "se_slope_grove",
+   "type": "olive",
+   "c": [
+    18.61575591392052,
+    10.21375730235435
+   ],
+   "y": 0.0,
+   "h": 7.96,
+   "color": "#3f5a3f",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.08,
@@ -9010,13 +9011,14 @@
    }
   },
   {
+   "group": "se_slope_grove",
    "type": "olive",
    "c": [
-    1.5672878364736826,
-    22.08394359005198
+    12.74389954657385,
+    6.0285160632852195
    ],
    "y": 9.5,
-   "h": 5.72,
+   "h": 5.7,
    "color": "#56704a",
    "crown": {
     "aspect_wh": 1.2,
@@ -9027,31 +9029,15 @@
    }
   },
   {
+   "group": "se_slope_grove",
    "type": "olive",
    "c": [
-    17.724976513864288,
-    8.887490037744046
-   ],
-   "y": 0.0,
-   "h": 5.58,
-   "color": "#2f4a35",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.08,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "olive",
-   "c": [
-    3.367510407164694,
-    18.371440626983894
+    15.2765351380334,
+    11.411907876711174
    ],
    "y": 9.5,
-   "h": 6.8,
-   "color": "#2f4a35",
+   "h": 7.56,
+   "color": "#56704a",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.08,
@@ -9061,13 +9047,50 @@
    }
   },
   {
+   "group": "se_slope_grove",
+   "type": "olive",
+   "c": [
+    3.1298603312748607,
+    17.269583953478513
+   ],
+   "y": 9.5,
+   "h": 6.74,
+   "color": "#3f5a3f",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.08,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "se_slope_grove",
+   "type": "olive",
+   "c": [
+    9.251794847859083,
+    31.233753055944028
+   ],
+   "y": 0.0,
+   "h": 7.27,
+   "color": "#4a6240",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.08,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "se_cypress_column",
    "type": "cypress",
    "c": [
-    8.063999999999993,
-    1.8850000000000016
+    8.133267219612144,
+    2.2364035698509577
    ],
-   "y": 16.0,
-   "h": 12.13,
+   "y": 9.5,
+   "h": 11.71,
    "color": "#283d2f",
    "crown": {
     "aspect_wh": 0.2,
@@ -9078,14 +9101,15 @@
    }
   },
   {
+   "group": "se_cypress_column",
    "type": "cypress",
    "c": [
     6.1440000000000055,
     25.955000000000005
    ],
    "y": 9.5,
-   "h": 12.12,
-   "color": "#2f4636",
+   "h": 11.15,
+   "color": "#283d2f",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -9095,13 +9119,14 @@
    }
   },
   {
+   "group": "se_cypress_column",
    "type": "cypress",
    "c": [
     5.632000000000005,
     31.754999999999995
    ],
    "y": 4.5,
-   "h": 10.42,
+   "h": 13.33,
    "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
@@ -9112,13 +9137,14 @@
    }
   },
   {
+   "group": "se_cypress_column",
    "type": "cypress",
    "c": [
     0.8960000000000008,
     27.839999999999993
    ],
    "y": 4.5,
-   "h": 12.49,
+   "h": 11.44,
    "color": "#283d2f",
    "crown": {
     "aspect_wh": 0.2,
@@ -9129,14 +9155,15 @@
    }
   },
   {
+   "group": "se_cypress_column",
    "type": "cypress",
    "c": [
-    -7.541463024038743,
-    39.94983066243416
+    -7.259637248261705,
+    40.161346838142
    ],
    "y": 4.5,
-   "h": 11.93,
-   "color": "#283d2f",
+   "h": 10.75,
+   "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -9146,14 +9173,15 @@
    }
   },
   {
+   "group": "veg_7",
    "type": "broadleaf",
    "c": [
     -17.162013895967437,
     45.55008772650681
    ],
    "y": 0.0,
-   "h": 7.21,
-   "color": "#34493a",
+   "h": 6.2,
+   "color": "#3a5238",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -9163,14 +9191,15 @@
    }
   },
   {
+   "group": "veg_7",
    "type": "broadleaf",
    "c": [
     -17.223446039965612,
     52.36969924409015
    ],
    "y": 0.0,
-   "h": 6.33,
-   "color": "#3a5238",
+   "h": 7.37,
+   "color": "#2f4433",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -9180,14 +9209,15 @@
    }
   },
   {
+   "group": "veg_7",
    "type": "broadleaf",
    "c": [
     -17.664,
     45.67499999999999
    ],
    "y": 0.0,
-   "h": 7.28,
-   "color": "#34493a",
+   "h": 6.47,
+   "color": "#2f4433",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -9197,13 +9227,14 @@
    }
   },
   {
+   "group": "veg_7",
    "type": "broadleaf",
    "c": [
     -20.76136958139918,
     44.23849941922694
    ],
    "y": 0.0,
-   "h": 6.63,
+   "h": 6.83,
    "color": "#34493a",
    "crown": {
     "aspect_wh": 1.2,
@@ -9214,14 +9245,15 @@
    }
   },
   {
+   "group": "veg_7",
    "type": "broadleaf",
    "c": [
     -19.200000000000003,
     43.50000000000001
    ],
    "y": 4.5,
-   "h": 6.56,
-   "color": "#3a5238",
+   "h": 6.99,
+   "color": "#2f4433",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.05,
@@ -9231,14 +9263,15 @@
    }
   },
   {
+   "group": "veg_9",
    "type": "broadleaf",
    "c": [
     -3.200000000000003,
     49.3
    ],
    "y": 0.0,
-   "h": 7.17,
-   "color": "#3f5a3f",
+   "h": 6.37,
+   "color": "#9aab88",
    "crown": {
     "aspect_wh": 1.2,
     "droop": 0.15,
@@ -9248,13 +9281,50 @@
    }
   },
   {
+   "group": "veg_9",
    "type": "broadleaf",
    "c": [
     -0.6400000000000006,
     46.39999999999999
    ],
    "y": 0.0,
-   "h": 7.4,
+   "h": 7.45,
+   "color": "#8fa080",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.15,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_9",
+   "type": "broadleaf",
+   "c": [
+    1.9200000000000017,
+    51.474999999999994
+   ],
+   "y": 0.0,
+   "h": 6.1,
+   "color": "#9aab88",
+   "crown": {
+    "aspect_wh": 1.2,
+    "droop": 0.15,
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
+   }
+  },
+  {
+   "group": "veg_9",
+   "type": "broadleaf",
+   "c": [
+    4.480000000000004,
+    47.849999999999994
+   ],
+   "y": 0.0,
+   "h": 7.24,
    "color": "#3f5a3f",
    "crown": {
     "aspect_wh": 1.2,
@@ -9265,47 +9335,32 @@
    }
   },
   {
-   "type": "broadleaf",
-   "c": [
-    1.9200000000000017,
-    51.474999999999994
-   ],
-   "y": 0.0,
-   "h": 6.08,
-   "color": "#9aab88",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.15,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
-   "type": "broadleaf",
-   "c": [
-    4.480000000000004,
-    47.849999999999994
-   ],
-   "y": 0.0,
-   "h": 6.13,
-   "color": "#9aab88",
-   "crown": {
-    "aspect_wh": 1.2,
-    "droop": 0.15,
-    "trunk_exposure": 0.3,
-    "clump_count": 7,
-    "form": "cloud"
-   }
-  },
-  {
+   "group": "right_midslope_cypress",
    "type": "cypress",
    "c": [
-    6.656000000000006,
-    1.7400000000000015
+    6.598913482895321,
+    2.3090622759393797
    ],
-   "y": 16.0,
-   "h": 10.53,
+   "y": 9.5,
+   "h": 12.74,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.2,
+    "droop": 0.0,
+    "trunk_exposure": 0.05,
+    "clump_count": 3,
+    "form": "spire"
+   }
+  },
+  {
+   "group": "right_midslope_cypress",
+   "type": "cypress",
+   "c": [
+    8.447999999999993,
+    2.610000000000002
+   ],
+   "y": 9.5,
+   "h": 11.65,
    "color": "#435c46",
    "crown": {
     "aspect_wh": 0.2,
@@ -9316,23 +9371,7 @@
    }
   },
   {
-   "type": "cypress",
-   "c": [
-    8.447999999999993,
-    2.610000000000002
-   ],
-   "y": 9.5,
-   "h": 10.52,
-   "color": "#2f4636",
-   "crown": {
-    "aspect_wh": 0.2,
-    "droop": 0.0,
-    "trunk_exposure": 0.05,
-    "clump_count": 3,
-    "form": "spire"
-   }
-  },
-  {
+   "group": "right_midslope_cypress",
    "type": "cypress",
    "c": [
     10.751999999999995,
@@ -9350,30 +9389,14 @@
    }
   },
   {
+   "group": "right_midslope_cypress",
    "type": "cypress",
    "c": [
     12.799999999999997,
     2.9000000000000026
    ],
    "y": 16.0,
-   "h": 11.2,
-   "color": "#3a5340",
-   "crown": {
-    "aspect_wh": 0.2,
-    "droop": 0.0,
-    "trunk_exposure": 0.05,
-    "clump_count": 3,
-    "form": "spire"
-   }
-  },
-  {
-   "type": "cypress",
-   "c": [
-    14.591999999999999,
-    3.190000000000003
-   ],
-   "y": 0.0,
-   "h": 13.41,
+   "h": 10.53,
    "color": "#435c46",
    "crown": {
     "aspect_wh": 0.2,
@@ -9384,14 +9407,33 @@
    }
   },
   {
+   "group": "right_midslope_cypress",
+   "type": "cypress",
+   "c": [
+    14.591999999999999,
+    3.190000000000003
+   ],
+   "y": 0.0,
+   "h": 12.82,
+   "color": "#2f4636",
+   "crown": {
+    "aspect_wh": 0.2,
+    "droop": 0.0,
+    "trunk_exposure": 0.05,
+    "clump_count": 3,
+    "form": "spire"
+   }
+  },
+  {
+   "group": "right_midslope_cypress",
    "type": "cypress",
    "c": [
     4.480000000000004,
     24.360000000000007
    ],
    "y": 9.5,
-   "h": 13.08,
-   "color": "#2f4636",
+   "h": 10.04,
+   "color": "#3a5340",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -9401,13 +9443,14 @@
    }
   },
   {
+   "group": "right_midslope_cypress",
    "type": "cypress",
    "c": [
     6.272000000000006,
     26.10000000000001
    ],
    "y": 9.5,
-   "h": 12.08,
+   "h": 13.6,
    "color": "#3a5340",
    "crown": {
     "aspect_wh": 0.2,
@@ -9418,14 +9461,15 @@
    }
   },
   {
+   "group": "right_midslope_cypress",
    "type": "cypress",
    "c": [
     2.5600000000000023,
     23.780000000000005
    ],
    "y": 9.5,
-   "h": 11.58,
-   "color": "#3a5340",
+   "h": 13.46,
+   "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -9435,14 +9479,15 @@
    }
   },
   {
+   "group": "right_slope_spires",
    "type": "cypress",
    "c": [
     4.620800000000003,
     1.5660000000000047
    ],
    "y": 9.5,
-   "h": 10.58,
-   "color": "#36513a",
+   "h": 9.64,
+   "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -9452,13 +9497,14 @@
    }
   },
   {
+   "group": "right_slope_spires",
    "type": "cypress",
    "c": [
     8.038399999999996,
     2.1460000000000052
    ],
    "y": 9.5,
-   "h": 7.26,
+   "h": 11.66,
    "color": "#2f4636",
    "crown": {
     "aspect_wh": 0.2,
@@ -9469,31 +9515,15 @@
    }
   },
   {
-   "type": "cypress",
-   "c": [
-    -3.392000000000003,
-    22.097999999999995
-   ],
-   "y": 9.5,
-   "h": 11.55,
-   "color": "#36513a",
-   "crown": {
-    "aspect_wh": 0.2,
-    "droop": 0.0,
-    "trunk_exposure": 0.05,
-    "clump_count": 3,
-    "form": "spire"
-   }
-  },
-  {
+   "group": "right_slope_spires",
    "type": "cypress",
    "c": [
     0.23040000000000305,
     22.721499999999992
    ],
    "y": 9.5,
-   "h": 7.68,
-   "color": "#283d2f",
+   "h": 9.72,
+   "color": "#34493a",
    "crown": {
     "aspect_wh": 0.2,
     "droop": 0.0,
@@ -9501,23 +9531,41 @@
     "clump_count": 3,
     "form": "spire"
    }
+  }
+ ],
+ "sections": [
+  {
+   "id": "A",
+   "a": [
+    -2.56,
+    60.9
+   ],
+   "b": [
+    -2.56,
+    -52.2
+   ]
   },
   {
-   "type": "cypress",
-   "c": [
-    -2.2401856050530364,
-    21.98234816361673
+   "id": "B",
+   "a": [
+    -53.76,
+    -34.8
    ],
-   "y": 9.5,
-   "h": 10.5,
-   "color": "#2f4636",
-   "crown": {
-    "aspect_wh": 0.2,
-    "droop": 0.0,
-    "trunk_exposure": 0.05,
-    "clump_count": 3,
-    "form": "spire"
-   }
+   "b": [
+    51.2,
+    -34.8
+   ]
+  },
+  {
+   "id": "C",
+   "a": [
+    32.0,
+    58.0
+   ],
+   "b": [
+    19.2,
+    -23.2
+   ]
   }
  ],
  "style": {

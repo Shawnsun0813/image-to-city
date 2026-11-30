@@ -72,7 +72,12 @@
         "_skin_run",
         "_slope_run",
         "_ty",
-        "_flat_normal_mesh"
+        "_flat_normal_mesh",
+        "_commit_street",
+        "_export_whitebox",
+        "_export_mesh",
+        "_grid_uv_mesh",
+        "_collider_mesh"
       ],
       "review_keywords": [
         "形状",
@@ -147,7 +152,15 @@
         "_ray_tree_dist",
         "_side_enclosure",
         "_street_kind",
-        "_water_share"
+        "_water_share",
+        "_bundle",
+        "_section_view",
+        "_apply_nolli",
+        "_set_bundle_cam",
+        "_cam_record",
+        "_depth_pass",
+        "_apply_depth",
+        "_apply_clay"
       ],
       "review_keywords": [
         "机位",

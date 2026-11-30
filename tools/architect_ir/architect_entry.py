@@ -27,6 +27,7 @@ import compile_yaml as cy          # noqa: E402
 import render_schematic as rs      # noqa: E402
 
 MAX_ROUNDS = 2
+DEFAULT_ROUNDS = 0   # M1 economics (SCOPE v2.0): no reflection rounds by default; static-check diagnostics instead
 
 
 def default_agent(logdir: Path):
@@ -63,7 +64,7 @@ def check(ir_path, base_path):
         return False, f"{type(e).__name__}: {e}"
 
 
-def run(city: Path, rounds=MAX_ROUNDS, agent=None, tasks_text="", reuse_y0=False, logdir=None, write_spec=True, checker=None):
+def run(city: Path, rounds=DEFAULT_ROUNDS, agent=None, tasks_text="", reuse_y0=False, logdir=None, write_spec=True, checker=None):
     city = Path(city)
     rel = city.resolve().relative_to(ROOT).as_posix() if city.resolve().is_relative_to(ROOT) else city.as_posix()
     rounds = max(0, min(int(rounds), MAX_ROUNDS))
@@ -233,7 +234,7 @@ def self_test():
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("city", nargs="?")
-    ap.add_argument("--rounds", type=int, default=MAX_ROUNDS)
+    ap.add_argument("--rounds", type=int, default=DEFAULT_ROUNDS)
     ap.add_argument("--tasks", help="markdown file with the reviewer's structural problems")
     ap.add_argument("--reuse-y0", action="store_true")
     ap.add_argument("--self-test", action="store_true")

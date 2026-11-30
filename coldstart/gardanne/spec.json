@@ -507,7 +507,7 @@
     "of": "T0",
     "rise_m": 4.5
    },
-   "edge": "vegetated_slope",
+   "edge": "stepped",
    "provenance": "根据原画推断",
    "evidence": [
     {
@@ -519,7 +519,8 @@
     }
    ],
    "hillside": true,
-   "slope_deg": 30
+   "step_max_m": 1.2,
+   "step_run_m": 1.6
   },
   {
    "id": "T2",
@@ -1341,7 +1342,7 @@
      0.438
     ]
    ],
-   "width_m": 2.6,
+   "width_m": 4.2,
    "provenance": "根据原画推断",
    "evidence": [
     {
@@ -1963,7 +1964,7 @@
    "rule": "row",
    "along": "S11a",
    "side": "left",
-   "setback_m": 0.2,
+   "setback_m": 2.0,
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1974,10 +1975,10 @@
     6.6
    ],
    "storeys": [
-    2,
-    2
+    3,
+    3
    ],
-   "storey_h_m": 2.8,
+   "storey_h_m": 3.0,
    "roof": "gable",
    "roof_pitch_deg": 25,
    "ridge": "parallel",

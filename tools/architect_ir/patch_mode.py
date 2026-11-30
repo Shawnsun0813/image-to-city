@@ -503,7 +503,7 @@ def summarize(spec):
     return "\n".join(lines)
 
 
-def run(city: Path, tasks_text: str, agent, max_fix=2, write_spec=True, use_static=True, checker=None):
+def run(city: Path, tasks_text: str, agent, max_fix=0, write_spec=True, use_static=True, checker=None):
     city = Path(city)
     rel = city.resolve().relative_to(ROOT).as_posix() if city.resolve().is_relative_to(ROOT) else city.as_posix()
     adir = city / "architect"

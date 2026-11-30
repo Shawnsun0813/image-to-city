@@ -1,3 +1,20 @@
+# Image-to-City（当前范围：`SCOPE.md` v2.0）
+
+一张参考图 → 空间正确、可行走、可按 ID 修改、画面忠实的三维城市。两阶段交付：**M1 建筑师骨架与工具核心**（当前主线）→ **M2 视觉皮肤插件**（探针阶段）。下面是 M1 的工作命令；Godot 用 `.local/godot/Godot_v4.5.1-stable_win64.exe`，路径含空格时给 `--walktest=` / `--bundle=` 整体加引号。
+
+| 步骤 | 命令 | 产出 |
+|---|---|---|
+| 编译 | `python coldstart/tools/compile_city.py coldstart/<city>` | `build/layout.json`、`checks.json`（含主街 D/H、对景检查） |
+| 实走测试 | `Godot --headless --path . res://coldstart/tools/city.tscn -- --city=res://coldstart/<city> "--walktest=<abs>/walk.json"` | PASS / FAIL |
+| 交接包 | `Godot --path . res://coldstart/tools/city.tscn -- --city=res://coldstart/<city> "--bundle=<abs>/export/<city>"` | `clay_painting.png`、`clay_section.png`、`clay_nolli.png`、`whitebox.glb`、`cameras.json`、`depth_<camera>.exr / _16.png / .png` |
+| `.glb` 校验 | `python verification/tools/glb_check.py coldstart/<city> export/<city>/whitebox.glb` | ID 覆盖、UV 无重叠、`_col` 碰撞、无描边壳 |
+| 局部修改（手写） | `python tools/architect_ir/patch_mode.py <patch.yaml> --city coldstart/<city>` | 冻结检查 + 静态预检后写入 `spec.json` |
+| 局部修改（单次模型调用） | `python tools/architect_ir/llm_once.py patch coldstart/<city> "任务描述" [--model opus]` | 一次请求（默认 Sonnet 5.5），结果走同一套冻结与预检；费用记入 `architect/api_ledger.json` |
+| 结构蓝图（单次模型调用） | `python tools/architect_ir/llm_once.py blueprint coldstart/<city> [--model opus] [--write]` | 扁平蓝图 → architect-ir/1 → 确定性编译 + 静态预检 |
+| M2 单帧探针（花钱，需批准） | `python verification/tools/restyle_probe.py coldstart/<city> export/<city>` | `restyle_probe_sheet.png` |
+
+以下为早期水彩港城（第一、二代）的说明，保留备查。
+
 # 水彩港城
 
 在 Windows PowerShell 或 PowerShell 7 中进入项目根目录。当前工作副本包含便携 Godot 4.5.1 标准版。引擎、导出模板和启动器均使用项目内的 `.local/`，游戏采用 GDScript 和 OpenGL Compatibility。

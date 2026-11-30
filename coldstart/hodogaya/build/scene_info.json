@@ -216,17 +216,17 @@
     {
       "rule": "R_tokaido_mid",
       "kind": "row",
-      "count": 10,
-      "rej_no_build": 4,
+      "count": 8,
+      "rej_no_build": 6,
       "rej_street": 2,
       "rej_overlap": 0
     },
     {
       "rule": "R_west_loop",
       "kind": "row",
-      "count": 15,
-      "rej_no_build": 3,
-      "rej_street": 6,
+      "count": 12,
+      "rej_no_build": 4,
+      "rej_street": 7,
       "rej_overlap": 3
     },
     {
@@ -251,7 +251,7 @@
     "ridges": 3,
     "water": 1,
     "streets": 12,
-    "buildings": 42,
+    "buildings": 37,
     "landmarks": 3,
     "trees": 23
   },

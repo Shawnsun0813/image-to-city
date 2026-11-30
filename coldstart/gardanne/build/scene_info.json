@@ -149,7 +149,7 @@
       "label": "下城西坡：不规则折曲果园缓坡台地（+4.5m）",
       "y_m": 4.5,
       "area_m2": 1196.6,
-      "edge": "vegetated_slope"
+      "edge": "stepped"
     },
     {
       "id": "T2",
@@ -259,10 +259,10 @@
     {
       "rule": "R1",
       "kind": "row",
-      "count": 6,
+      "count": 4,
       "rej_no_build": 0,
       "rej_street": 2,
-      "rej_overlap": 0
+      "rej_overlap": 1
     },
     {
       "rule": "R1b",
@@ -275,31 +275,31 @@
     {
       "rule": "R2",
       "kind": "row",
-      "count": 10,
+      "count": 9,
       "rej_no_build": 0,
-      "rej_street": 2,
-      "rej_overlap": 1
+      "rej_street": 3,
+      "rej_overlap": 0
     },
     {
       "rule": "R2b",
       "kind": "row",
       "count": 3,
-      "rej_no_build": 3,
+      "rej_no_build": 4,
       "rej_street": 2,
       "rej_overlap": 0
     },
     {
       "rule": "R3",
       "kind": "row",
-      "count": 7,
-      "rej_no_build": 0,
-      "rej_street": 2,
-      "rej_overlap": 1
+      "count": 6,
+      "rej_no_build": 1,
+      "rej_street": 1,
+      "rej_overlap": 2
     },
     {
       "rule": "R4",
       "kind": "row",
-      "count": 13,
+      "count": 12,
       "rej_no_build": 0,
       "rej_street": 4,
       "rej_overlap": 5
@@ -315,18 +315,18 @@
     {
       "rule": "R6",
       "kind": "cluster",
-      "count": 7,
+      "count": 8,
       "rej_no_build": 5,
-      "rej_street": 5,
-      "rej_overlap": 3
+      "rej_street": 6,
+      "rej_overlap": 2
     },
     {
       "rule": "R7",
       "kind": "cluster",
-      "count": 1,
+      "count": 5,
       "rej_no_build": 1,
-      "rej_street": 13,
-      "rej_overlap": 10
+      "rej_street": 15,
+      "rej_overlap": 7
     }
   ],
   "counts": {
@@ -336,7 +336,7 @@
     "streets": 14,
     "buildings": 55,
     "landmarks": 3,
-    "trees": 63
+    "trees": 60
   },
   "walk": {
     "ok": true,

@@ -1,0 +1,730 @@
+{
+ "summary": {
+  "glb": "export/gardanne/whitebox.glb",
+  "nodes": 195,
+  "missing_ids": {},
+  "id_counts": {
+   "terraces": 7,
+   "streets": 14,
+   "buildings": 55,
+   "landmarks": 3,
+   "vegetation": 11
+  },
+  "colliders": 89,
+  "ink_shells": 0,
+  "materials": [
+   "matte_terraces",
+   "matte_streets",
+   "matte_buildings",
+   "matte_landmarks",
+   "matte_vegetation",
+   "matte_context",
+   "matte_colliders"
+  ],
+  "meshes_without_uv": [],
+  "meshes_without_material": [],
+  "alpha_not_opaque": [],
+  "uv_worst_overlap": 0.0,
+  "uv_meshes": 98,
+  "uv_outside_unit": [],
+  "pass": true,
+  "compare": {
+   "only_in_this": [
+    "_Node3D_99"
+   ],
+   "only_in_other": [
+    "B_R3_06",
+    "B_R3_06_col",
+    "_Node3D_100"
+   ]
+  }
+ },
+ "uv": [
+  {
+   "node": "T0",
+   "tris": 253,
+   "overlap": 0.0,
+   "coverage": 0.614,
+   "in_unit_square": true
+  },
+  {
+   "node": "T1",
+   "tris": 43,
+   "overlap": 0.0,
+   "coverage": 0.581,
+   "in_unit_square": true
+  },
+  {
+   "node": "T1_skin",
+   "tris": 2938,
+   "overlap": 0.0,
+   "coverage": 0.589,
+   "in_unit_square": true
+  },
+  {
+   "node": "T2",
+   "tris": 61,
+   "overlap": 0.0,
+   "coverage": 0.636,
+   "in_unit_square": true
+  },
+  {
+   "node": "T2_skin",
+   "tris": 216,
+   "overlap": 0.0,
+   "coverage": 0.751,
+   "in_unit_square": true
+  },
+  {
+   "node": "T3",
+   "tris": 160,
+   "overlap": 0.0,
+   "coverage": 0.637,
+   "in_unit_square": true
+  },
+  {
+   "node": "T3_skin",
+   "tris": 6054,
+   "overlap": 0.0,
+   "coverage": 0.517,
+   "in_unit_square": true
+  },
+  {
+   "node": "T5",
+   "tris": 85,
+   "overlap": 0.0,
+   "coverage": 0.704,
+   "in_unit_square": true
+  },
+  {
+   "node": "T5_skin",
+   "tris": 90,
+   "overlap": 0.0,
+   "coverage": 0.603,
+   "in_unit_square": true
+  },
+  {
+   "node": "T4",
+   "tris": 76,
+   "overlap": 0.0,
+   "coverage": 0.706,
+   "in_unit_square": true
+  },
+  {
+   "node": "T4_skin",
+   "tris": 8318,
+   "overlap": 0.0,
+   "coverage": 0.494,
+   "in_unit_square": true
+  },
+  {
+   "node": "T4a",
+   "tris": 10,
+   "overlap": 0.0,
+   "coverage": 0.864,
+   "in_unit_square": true
+  },
+  {
+   "node": "T4a_skin",
+   "tris": 408,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "S1",
+   "tris": 48,
+   "overlap": 0.0,
+   "coverage": 0.739,
+   "in_unit_square": true
+  },
+  {
+   "node": "S2",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.676,
+   "in_unit_square": true
+  },
+  {
+   "node": "S3",
+   "tris": 206,
+   "overlap": 0.0,
+   "coverage": 0.705,
+   "in_unit_square": true
+  },
+  {
+   "node": "S4",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.7,
+   "in_unit_square": true
+  },
+  {
+   "node": "S5",
+   "tris": 162,
+   "overlap": 0.0,
+   "coverage": 0.677,
+   "in_unit_square": true
+  },
+  {
+   "node": "S5b",
+   "tris": 100,
+   "overlap": 0.0,
+   "coverage": 0.737,
+   "in_unit_square": true
+  },
+  {
+   "node": "S6",
+   "tris": 236,
+   "overlap": 0.0,
+   "coverage": 0.695,
+   "in_unit_square": true
+  },
+  {
+   "node": "S7",
+   "tris": 462,
+   "overlap": 0.0,
+   "coverage": 0.689,
+   "in_unit_square": true
+  },
+  {
+   "node": "S7b",
+   "tris": 478,
+   "overlap": 0.0,
+   "coverage": 0.673,
+   "in_unit_square": true
+  },
+  {
+   "node": "S10",
+   "tris": 240,
+   "overlap": 0.0,
+   "coverage": 0.698,
+   "in_unit_square": true
+  },
+  {
+   "node": "S11a",
+   "tris": 228,
+   "overlap": 0.0,
+   "coverage": 0.687,
+   "in_unit_square": true
+  },
+  {
+   "node": "S11b",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.734,
+   "in_unit_square": true
+  },
+  {
+   "node": "S8",
+   "tris": 292,
+   "overlap": 0.0,
+   "coverage": 0.697,
+   "in_unit_square": true
+  },
+  {
+   "node": "S9",
+   "tris": 110,
+   "overlap": 0.0,
+   "coverage": 0.738,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1_00",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.814,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1_01",
+   "tris": 230,
+   "overlap": 0.0,
+   "coverage": 0.802,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1_02",
+   "tris": 240,
+   "overlap": 0.0,
+   "coverage": 0.795,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1_03",
+   "tris": 296,
+   "overlap": 0.0,
+   "coverage": 0.841,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1b_00",
+   "tris": 158,
+   "overlap": 0.0,
+   "coverage": 0.773,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1b_01",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.793,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1b_02",
+   "tris": 168,
+   "overlap": 0.0,
+   "coverage": 0.791,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1b_03",
+   "tris": 154,
+   "overlap": 0.0,
+   "coverage": 0.815,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1b_04",
+   "tris": 190,
+   "overlap": 0.0,
+   "coverage": 0.8,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R1b_05",
+   "tris": 230,
+   "overlap": 0.0,
+   "coverage": 0.815,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_00",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_01",
+   "tris": 168,
+   "overlap": 0.0,
+   "coverage": 0.798,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_02",
+   "tris": 350,
+   "overlap": 0.0,
+   "coverage": 0.79,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_03",
+   "tris": 360,
+   "overlap": 0.0,
+   "coverage": 0.821,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_04",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.808,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_05",
+   "tris": 360,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_06",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.773,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_07",
+   "tris": 288,
+   "overlap": 0.0,
+   "coverage": 0.793,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2_08",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.831,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2b_00",
+   "tris": 238,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2b_01",
+   "tris": 304,
+   "overlap": 0.0,
+   "coverage": 0.755,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R2b_02",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.747,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R3_00",
+   "tris": 350,
+   "overlap": 0.0,
+   "coverage": 0.823,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R3_01",
+   "tris": 234,
+   "overlap": 0.0,
+   "coverage": 0.775,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R3_02",
+   "tris": 230,
+   "overlap": 0.0,
+   "coverage": 0.836,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R3_03",
+   "tris": 230,
+   "overlap": 0.0,
+   "coverage": 0.825,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R3_04",
+   "tris": 350,
+   "overlap": 0.0,
+   "coverage": 0.846,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R3_05",
+   "tris": 194,
+   "overlap": 0.0,
+   "coverage": 0.753,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_00",
+   "tris": 222,
+   "overlap": 0.0,
+   "coverage": 0.715,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_01",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_02",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.755,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_03",
+   "tris": 294,
+   "overlap": 0.0,
+   "coverage": 0.743,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_04",
+   "tris": 228,
+   "overlap": 0.0,
+   "coverage": 0.757,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_05",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_06",
+   "tris": 228,
+   "overlap": 0.0,
+   "coverage": 0.715,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_07",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.821,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_08",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.732,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_09",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.853,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_10",
+   "tris": 238,
+   "overlap": 0.0,
+   "coverage": 0.72,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R4_11",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.764,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R5_00",
+   "tris": 246,
+   "overlap": 0.0,
+   "coverage": 0.757,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R5_01",
+   "tris": 318,
+   "overlap": 0.0,
+   "coverage": 0.841,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_00",
+   "tris": 350,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_01",
+   "tris": 350,
+   "overlap": 0.0,
+   "coverage": 0.878,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_02",
+   "tris": 350,
+   "overlap": 0.0,
+   "coverage": 0.798,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_03",
+   "tris": 360,
+   "overlap": 0.0,
+   "coverage": 0.815,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_04",
+   "tris": 240,
+   "overlap": 0.0,
+   "coverage": 0.856,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_05",
+   "tris": 296,
+   "overlap": 0.0,
+   "coverage": 0.83,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_06",
+   "tris": 204,
+   "overlap": 0.0,
+   "coverage": 0.782,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R6_07",
+   "tris": 224,
+   "overlap": 0.0,
+   "coverage": 0.804,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R7_00",
+   "tris": 238,
+   "overlap": 0.0,
+   "coverage": 0.84,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R7_01",
+   "tris": 202,
+   "overlap": 0.0,
+   "coverage": 0.762,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R7_02",
+   "tris": 294,
+   "overlap": 0.0,
+   "coverage": 0.815,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R7_03",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.69,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R7_04",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_church",
+   "tris": 448,
+   "overlap": 0.0,
+   "coverage": 0.789,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_east_house",
+   "tris": 160,
+   "overlap": 0.0,
+   "coverage": 0.737,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_front_house",
+   "tris": 70,
+   "overlap": 0.0,
+   "coverage": 0.81,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_0",
+   "tris": 2160,
+   "overlap": 0.0,
+   "coverage": 0.464,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_1",
+   "tris": 848,
+   "overlap": 0.0,
+   "coverage": 0.521,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_2",
+   "tris": 1060,
+   "overlap": 0.0,
+   "coverage": 0.516,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_3",
+   "tris": 1272,
+   "overlap": 0.0,
+   "coverage": 0.504,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_4",
+   "tris": 1060,
+   "overlap": 0.0,
+   "coverage": 0.52,
+   "in_unit_square": true
+  },
+  {
+   "node": "se_slope_grove",
+   "tris": 1060,
+   "overlap": 0.0,
+   "coverage": 0.505,
+   "in_unit_square": true
+  },
+  {
+   "node": "se_cypress_column",
+   "tris": 1080,
+   "overlap": 0.0,
+   "coverage": 0.493,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_7",
+   "tris": 1060,
+   "overlap": 0.0,
+   "coverage": 0.506,
+   "in_unit_square": true
+  },
+  {
+   "node": "veg_9",
+   "tris": 848,
+   "overlap": 0.0,
+   "coverage": 0.516,
+   "in_unit_square": true
+  },
+  {
+   "node": "right_midslope_cypress",
+   "tris": 1728,
+   "overlap": 0.0,
+   "coverage": 0.473,
+   "in_unit_square": true
+  },
+  {
+   "node": "right_slope_spires",
+   "tris": 648,
+   "overlap": 0.0,
+   "coverage": 0.503,
+   "in_unit_square": true
+  },
+  {
+   "node": "Ground",
+   "tris": 2,
+   "overlap": 0.0,
+   "coverage": 0.993,
+   "in_unit_square": true
+  },
+  {
+   "node": "Ridges",
+   "tris": 8064,
+   "overlap": 0.0,
+   "coverage": 0.579,
+   "in_unit_square": true
+  }
+ ]
+}
