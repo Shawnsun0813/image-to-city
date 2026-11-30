@@ -88,3 +88,53 @@ tree_tone:                # which of the city's existing foliage colours a NEW t
   pale:      {rank: high}
   mid:       {rank: mid}
   deep:      {rank: low}
+
+# ---- 2026-11-29 architectural primitive families (batch 1 + 2). Geometry only: metres, degrees, ratios. ----
+tissue_pattern:           # urban morphology / figure-ground of a building group (spec building_rules[].tissue)
+  contour_terrace:   {rules: [row, cluster], gap_m: [0.0, 0.35], stagger_m: 1.8, setback_jitter_m: 1.1, yaw_jitter_deg: 8,
+                      height_jitter_m: 1.0, break_every: [2, 5], break_gap_m: [2.0, 4.5], row_step_m: 1.6}
+  perimeter_block:   {rules: [row, cluster], gap_m: [0.0, 0.05], stagger_m: 0.0, setback_jitter_m: 0.1, yaw_jitter_deg: 1.5,
+                      height_jitter_m: 0.4, courtyard_ratio: 0.35}
+  row_shopfront:     {rules: [row], gap_m: [0.0, 0.06], stagger_m: 0.0, setback_jitter_m: 0.25, yaw_jitter_deg: 2.0,
+                      height_jitter_m: 0.3, bay_m: [3.6, 5.4], ground_interface: eave}
+  scattered_cluster: {rules: [cluster], gap_m: [1.2, 4.0], yaw_jitter_deg: 28, height_jitter_m: 0.8, radius_ratio: 0.5}
+
+building_kit:             # tectonic articulation of ordinary houses
+  slender:    {plinth: auto, plinth_h_m: 0.35, eave_m: 0.30, opening_depth_m: 0.15, opening_frame: sill}
+  standard:   {plinth: auto, plinth_h_m: 0.45, eave_m: 0.45, opening_depth_m: 0.18, opening_frame: sill}
+  deep_eave:  {plinth: auto, plinth_h_m: 0.45, eave_m: 0.70, opening_depth_m: 0.22, opening_frame: frame}
+  masonry:    {plinth: auto, plinth_h_m: 0.60, eave_m: 0.35, opening_depth_m: 0.25, opening_frame: frame}
+
+landmark_kit:             # compound landmark elements; size = [w, d, h] as ratios of the main hall (footprint_m + height_m)
+  main_hall:           {shape: gable, size: [1.0, 1.0, 1.0]}
+  stepped_gables:      {shape: stepped_gable, size: [1.0, 1.0, 1.0], steps: 3, step_drop: 0.14, replaces: main_hall}
+  tower_base:          {shape: box, size: [0.34, 0.52, 1.45], beside: true}
+  open_belfry_lantern: {shape: open_belfry, roof: octagon_lantern, size: [0.32, 0.48, 0.40], on: tower_base}
+  spire:               {shape: spire, size: [0.30, 0.45, 0.95], on: tower_base}
+  pagoda_roof:         {shape: pagoda, size: [1.0, 1.0, 1.0], tiers: 3, replaces: main_hall}
+landmark_scale:           # used only when the base landmark has no footprint / height of its own
+  small:   {footprint_m: [10.0, 7.0], height_m: 8.0}
+  medium:  {footprint_m: [16.0, 11.0], height_m: 13.0}
+  large:   {footprint_m: [22.0, 14.0], height_m: 17.0}
+
+edge_transition:          # how a terrace meets the ground below it (spec terraces[].edge)
+  vegetated_slope:  {edge: vegetated_slope, slope_deg: 30, min_drop_m: 1.5}
+  stepped_terrace:  {edge: stepped, step_max_m: 1.2, step_run_m: 1.6}
+  stone_embankment: {edge: embankment, batter_deg: 62}
+  cliff_outcrop:    {edge: cliff}
+
+foliage_archetype:        # non-spherical crown massing (spec vegetation[].crown.form)
+  painterly_cloud: {form: cloud, type: broadleaf, aspect_wh: 1.2, trunk_exposure: 0.30, clump_count: 7}
+  cypress_spire:   {form: spire, type: cypress, aspect_wh: 0.20, trunk_exposure: 0.05, clump_count: 3}
+  pine_tiers:      {form: tiers, type: cedar, aspect_wh: 1.6, trunk_exposure: 0.45, clump_count: 4, tiers: 4, trunk_curve: 0.18}
+  hedgerow_mass:   {form: hedgerow, type: broadleaf, aspect_wh: 1.0, trunk_exposure: 0.0, clump_count: 3, band_width_m: 1.6}
+
+bridge_archetype:         # structural bridge geometry (spec streets[kind=bridge].bridge_style)
+  arched_timber:   {structure: arched_timber, rise_ratio: 0.10, strut_angle_deg: 35, pier_spacing_m: 4.5}
+  stone_arch:      {structure: stone_arch, rise_ratio: 0.12, arch_span_m: 7.0, parapet_h_m: 0.9}
+  flat_footbridge: {structure: flat_footbridge, rise_ratio: 0.01, pier_spacing_m: 3.0}
+
+street_role:              # enclosure (Sitte / Ashihara D/H) and serial vision; primary streets get the D/H check
+  primary:    {dh: [0.8, 2.0]}
+  secondary:  {dh: [0.5, 3.0]}
+  service:    {}

@@ -46,8 +46,14 @@ FORBIDDEN_TOKENS = ("colour", "color", "hex", "rgb", "hue", "satur", "tint", "sh
                     "paint", "light")
 
 
+# preset LEVEL names that describe geometry but happen to contain a rendering word (exact match only)
+GEOMETRY_LEVEL_NAMES = {"painterly_cloud"}
+
+
 def forbidden_key(k):
     """A key is forbidden when any of its words (split on _ - . and camelCase) starts with a rendering-layer word."""
+    if str(k) in GEOMETRY_LEVEL_NAMES:
+        return False
     words = re.split(r"[_.\s-]+|(?<=[a-z])(?=[A-Z])", str(k))
     return any(w.lower().startswith(t) for w in words if w for t in FORBIDDEN_TOKENS)
 
@@ -114,7 +120,8 @@ def level(presets, family, name, path):
 
 
 # ---------------------------------------------------------------- Level 1: layout
-ZONE_KEYS = {"id", "terrace", "water", "no_build", "inset", "label", "provenance"}
+ZONE_KEYS = {"id", "terrace", "water", "no_build", "inset", "label", "provenance", "edge", "outline"}
+SIDES = ("back", "right", "front", "left")
 NO_BUILD_KINDS = {"plaza", "garden", "foreground_void", "orchard", "view_corridor"}
 PROVENANCE = {"原画可见", "根据原画推断", "新增设计"}
 
@@ -150,6 +157,19 @@ class Layout:
         if "water" in z:
             w = only(z["water"], {"edge"}, f"{path}.water", required=("edge",))
             rec["water"] = {"edge": w["edge"], **level(self.P, "water_edge", w["edge"], f"{path}.water.edge")}
+        if "edge" in z:
+            if "terrace" not in z:
+                raise IRError(f"{path}.edge: only a terrace zone has an edge transition")
+            rec["edge"] = {"level": z["edge"], **level(self.P, "edge_transition", z["edge"], f"{path}.edge")}
+        if "outline" in z:
+            if "terrace" not in z:
+                raise IRError(f"{path}.outline: only terrace zones can have a polyline outline")
+            ol = only(z["outline"], set(SIDES), f"{path}.outline")
+            rec["outline"] = {}
+            for sd, offs in ol.items():
+                if not (isinstance(offs, list) and 2 <= len(offs) <= 12):
+                    raise IRError(f"{path}.outline.{sd}: 2-12 offsets (local fractions of the zone size, + = outward)")
+                rec["outline"][sd] = [frac(o, f"{path}.outline.{sd}", -0.45, 0.45) for o in offs]
         if "no_build" in z:
             nb = only(z["no_build"], {"kind"}, f"{path}.no_build", required=("kind",))
             if nb["kind"] not in NO_BUILD_KINDS:
@@ -263,6 +283,171 @@ def r4(p):
     return [round(float(p[0]), 4), round(float(p[1]), 4)]
 
 
+# ---------------------------------------------------------------- polyline terrace outlines (shared edges stay closed)
+def _side_line(rect, side):
+    """Canonical corner order per side: back L->R, right B->F, front R->L, left F->B."""
+    u0, v0, u1, v1 = rect
+    return {"back": [(u0, v0), (u1, v0)], "right": [(u1, v0), (u1, v1)],
+            "front": [(u1, v1), (u0, v1)], "left": [(u0, v1), (u0, v0)]}[side]
+
+
+def _outline_side(rect, side, offs):
+    """Polyline for one side: len(offs) vertices evenly spaced along the side, pushed outward by off x zone size."""
+    u0, v0, u1, v1 = rect
+    du, dv = u1 - u0, v1 - v0
+    (a0, b0), (a1, b1) = _side_line(rect, side)
+    n = len(offs)
+    out = []
+    for i, o in enumerate(offs):
+        t = i / (n - 1)
+        u, v = a0 + (a1 - a0) * t, b0 + (b1 - b0) * t
+        if side == "back":
+            v -= o * dv
+        elif side == "front":
+            v += o * dv
+        elif side == "left":
+            u -= o * du
+        else:
+            u += o * du
+        out.append((u, v))
+    return out
+
+
+OPPOSITE = {"back": "front", "front": "back", "left": "right", "right": "left"}
+
+
+def build_terrace_polygons(lay, terr_ids, eps=1e-6):
+    """Polygon per terrace zone. A zone's `outline` reshapes its sides into polylines; a neighbouring terrace whose
+    opposite side lies on the same line takes the same polyline over the shared range, so no gap or sliver opens."""
+    sides = {zid: {sd: None for sd in SIDES} for zid in terr_ids}
+    funcs = {}   # (zid, side) -> polyline points (canonical order)
+    for zid in terr_ids:
+        z = lay.zones[zid]
+        for sd, offs in (z.get("outline") or {}).items():
+            funcs[(zid, sd)] = _outline_side(z["rect"], sd, offs)
+    for (zid, sd), pts in funcs.items():
+        sides[zid][sd] = pts
+    # neighbours take the shared polyline
+    for (zid, sd), pts in funcs.items():
+        ra = lay.zones[zid]["rect"]
+        horiz = sd in ("back", "front")
+        line = ra[1] if sd == "back" else ra[3] if sd == "front" else ra[0] if sd == "left" else ra[2]
+        lo_a, hi_a = (ra[0], ra[2]) if horiz else (ra[1], ra[3])
+        key = 0 if horiz else 1          # coordinate running along the side
+        prof = sorted(((p[key], p[1 - key]) for p in pts))   # (along, across)
+        for nid in terr_ids:
+            if nid == zid:
+                continue
+            rb = lay.zones[nid]["rect"]
+            osd = OPPOSITE[sd]
+            oline = rb[1] if osd == "back" else rb[3] if osd == "front" else rb[0] if osd == "left" else rb[2]
+            lo_b, hi_b = (rb[0], rb[2]) if horiz else (rb[1], rb[3])
+            if abs(oline - line) > eps or min(hi_a, hi_b) - max(lo_a, lo_b) <= eps:
+                continue
+            if (nid, osd) in funcs:
+                raise IRError(f"zones '{zid}' and '{nid}' both outline their shared edge; outline it on one side only")
+            al = [lo_b] + [a for a, _ in prof if lo_b + eps < a < hi_b - eps] + [hi_b]
+            al = sorted(set(al))
+
+            def across(a):
+                if a < lo_a - eps or a > hi_a + eps:
+                    return line
+                return float(_interp(a, prof))
+            cur = sides[nid][osd]
+            new = [((a, across(a)) if horiz else (across(a), a)) for a in al]
+            if cur is not None:   # two outlined zones meet on one neighbour side: merge vertices
+                merged = {round(p[key], 9): p for p in cur}
+                for p in new:
+                    if abs(p[1 - key] - line) > eps or round(p[key], 9) not in merged:
+                        merged[round(p[key], 9)] = p
+                new = [merged[k] for k in sorted(merged)]
+            canon = _side_line(rb, osd)
+            if (canon[1][key] - canon[0][key]) < 0:
+                new = new[::-1]
+            sides[nid][osd] = new
+    polys = {}
+    for zid in terr_ids:
+        rect = lay.zones[zid]["rect"]
+        pts = []
+        for sd in SIDES:
+            seg = sides[zid][sd] or _side_line(rect, sd)
+            for p in seg:
+                q = (round(p[0], 4), round(p[1], 4))
+                if not pts or q != pts[-1]:
+                    pts.append(q)
+        if len(pts) > 1 and pts[0] == pts[-1]:
+            pts.pop()
+        if len(pts) < 3 or _poly_area(pts) <= 1e-6:
+            raise IRError(f"zone '{zid}': outline collapses the terrace (offsets too large)")
+        if _self_intersects(pts):
+            raise IRError(f"zone '{zid}': outline makes the terrace polygon cross itself (reduce the offsets)")
+        polys[zid] = [[p[0], p[1]] for p in pts]
+    return polys
+
+
+def _interp(a, prof):
+    xs = [p[0] for p in prof]
+    ys = [p[1] for p in prof]
+    if a <= xs[0]:
+        return ys[0]
+    for i in range(len(xs) - 1):
+        if xs[i] <= a <= xs[i + 1]:
+            t = (a - xs[i]) / ((xs[i + 1] - xs[i]) or 1e-12)
+            return ys[i] + (ys[i + 1] - ys[i]) * t
+    return ys[-1]
+
+
+def _poly_area(pts):
+    return 0.5 * abs(sum(pts[i][0] * pts[i - 1][1] - pts[i - 1][0] * pts[i][1] for i in range(len(pts))))
+
+
+def _self_intersects(pts):
+    n = len(pts)
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+    for i in range(n):
+        a, b = pts[i], pts[(i + 1) % n]
+        for j in range(i + 2, n):
+            if i == 0 and j == n - 1:
+                continue
+            c, d = pts[j], pts[(j + 1) % n]
+            d1, d2, d3, d4 = cross(c, d, a), cross(c, d, b), cross(a, b, c), cross(a, b, d)
+            if ((d1 > 1e-12 and d2 < -1e-12) or (d1 < -1e-12 and d2 > 1e-12)) and                ((d3 > 1e-12 and d4 < -1e-12) or (d3 < -1e-12 and d4 > 1e-12)):
+                return True
+    return False
+
+
+def deflect_polyline(pts_uv, at, angle_deg, side, W, D):
+    """Insert a bend (Cullen deflection) at fraction `at` of the street length, turning by angle_deg."""
+    P = [(p[0] * W, p[1] * D) for p in pts_uv]
+    L = [math.hypot(P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]) for i in range(len(P) - 1)]
+    tot = sum(L)
+    s_t, acc = at * tot, 0.0
+    for i, l in enumerate(L):
+        if acc + l >= s_t - 1e-9:
+            break
+        acc += l
+    t = (s_t - acc) / (L[i] or 1e-9)
+    x = P[i][0] + (P[i + 1][0] - P[i][0]) * t
+    y = P[i][1] + (P[i + 1][1] - P[i][1]) * t
+    dx, dy = (P[i + 1][0] - P[i][0]) / (L[i] or 1), (P[i + 1][1] - P[i][1]) / (L[i] or 1)
+    nx, ny = (-dy, dx) if side == "left" else (dy, -dx)
+    l1, l2 = s_t, tot - s_t
+    a = math.radians(angle_deg)
+    lo, hi = 0.0, max(l1, l2)
+    for _ in range(60):   # bend angle at the new vertex = atan(h/l1) + atan(h/l2)
+        h = (lo + hi) / 2
+        if math.atan2(h, l1) + math.atan2(h, l2) < a:
+            lo = h
+        else:
+            hi = h
+    h = (lo + hi) / 2
+    # the two street ends stay put; the new vertex is pushed sideways so the street turns by angle_deg there
+    newP = P[:i + 1] + [(x + nx * h, y + ny * h)] + P[i + 1:]
+    return [[round(q[0] / W, 4), round(q[1] / D, 4)] for q in newP]
+
+
 # ---------------------------------------------------------------- colour inheritance (rendering-layer fields, base spec only)
 WATER_COLOUR_KEYS = ("color", "shallow_color")
 BRIDGE_KEEP_KEYS = ("deck_color", "railing_color", "bridge_style")
@@ -285,7 +470,7 @@ def inherit(dst, src_list, sid, keys, fallback_pred=None):
 TOP_KEYS = {"schema", "urban_layout", "components", "notes"}
 LAYOUT_KEYS = {"frame", "root", "overlays", "network", "walk"}
 COMP_KEYS = {"buildings", "bridges", "vegetation", "landmarks", "links"}
-RELATIONS = {"fronts", "crosses", "overlooks", "connects", "frames", "screens"}
+RELATIONS = {"fronts", "crosses", "overlooks", "connects", "frames", "screens", "terminates_vista"}
 
 
 def order_like(base_list, new_list):
@@ -293,6 +478,122 @@ def order_like(base_list, new_list):
     pos = {it.get("id"): i for i, it in enumerate(base_list or []) if isinstance(it, dict) and it.get("id")}
     known = sorted((it for it in new_list if it.get("id") in pos), key=lambda it: pos[it["id"]])
     return known + [it for it in new_list if it.get("id") not in pos]
+
+
+KIT_FACE = {"right": "east", "left": "west", "front": "south", "back": "north"}
+
+
+def _part_role(pt, hall_h):
+    sh = pt.get("shape", "box")
+    if sh == "open_belfry":
+        return "open_belfry_lantern"
+    if sh == "spire":
+        return "spire"
+    if pt.get("attach_to") is None and sh in ("gable", "hip", "stepped_gable", "pagoda", "box"):
+        return "hall"
+    if sh in ("box", "cylinder") and float((pt.get("size_m") or [0, 0, 0])[2]) > hall_h:
+        return "tower_base"
+    return None
+
+
+def apply_landmark_kit(lm, ir_lm, P, pth):
+    """Compound landmark from kit elements. Sizes are ratios of the main hall (base footprint_m / height_m, else a
+    landmark_scale level). Part ids and part colour keys of the base landmark are reused by role, so camera anchors
+    that name a part (e.g. '<tower>.top') keep working and colours stay with the rendering layer."""
+    kit = ir_lm["kit"]
+    if not isinstance(kit, list) or not kit:
+        raise IRError(f"{pth}.kit: a non-empty list of landmark_kit elements")
+    els = {k: level(P, "landmark_kit", k, f"{pth}.kit") for k in kit}
+    if "stepped_gables" in els and "pagoda_roof" in els:
+        raise IRError(f"{pth}.kit: stepped_gables and pagoda_roof both replace the main hall; pick one")
+    for k in ("open_belfry_lantern", "spire"):
+        if k in els and "tower_base" not in els and "pagoda_roof" in els:
+            raise IRError(f"{pth}.kit: {k} sits on a tower_base (a pagoda roof has its own finial)")
+    if "scale" in ir_lm:
+        sc = level(P, "landmark_scale", ir_lm["scale"], f"{pth}.scale")
+        fw, fd, fh = sc["footprint_m"][0], sc["footprint_m"][1], sc["height_m"]
+    else:
+        fw, fd = [float(x) for x in (lm.get("footprint_m") or P["landmark_scale"]["medium"]["footprint_m"])]
+        old_hall = next((q for q in lm.get("parts", []) if q.get("attach_to") is None), None)
+        fh = float(old_hall["size_m"][2]) if old_hall and old_hall.get("size_m") else \
+            float(lm.get("height_m", P["landmark_scale"]["medium"]["height_m"]))
+    side = ir_lm.get("tower_side", "right")
+    if side not in KIT_FACE:
+        raise IRError(f"{pth}.tower_side: right | left | front | back")
+    old = lm.get("parts", []) or []
+    roles = {}
+    for q in old:
+        r = _part_role(q, fh)
+        if r and r not in roles:
+            roles[r] = q
+
+    def pid(role, default):
+        return roles[role]["id"] if role in roles else default
+
+    def colours(role):
+        q = roles.get(role)
+        return {k: copy.deepcopy(v) for k, v in (q or {}).items() if k.endswith("_color")}
+
+    def size(el, ref=(fw, fd, fh)):
+        r = els[el]["size"]
+        return [round(ref[0] * r[0], 2), round(ref[1] * r[1], 2), round(ref[2] * r[2], 2)]
+
+    hall_el = "stepped_gables" if "stepped_gables" in els else "pagoda_roof" if "pagoda_roof" in els else "main_hall"
+    hall_def = els.get(hall_el) or level(P, "landmark_kit", "main_hall", f"{pth}.kit")
+    hall = {"id": pid("hall", "main_hall"), "shape": hall_def["shape"],
+            "size_m": [round(fw * hall_def["size"][0], 2), round(fd * hall_def["size"][1], 2), round(fh * hall_def["size"][2], 2)],
+            "attach_to": None, "on_face": "center", "align": "flush_bottom", **colours("hall")}
+    for k in ("steps", "step_drop", "tiers"):
+        if k in hall_def:
+            hall[k] = hall_def[k]
+    parts = [hall]
+    top_id = None
+    if "tower_base" in els:
+        tw = {"id": pid("tower_base", "tower_base"), "shape": "box", "size_m": size("tower_base"), "attach_to": hall["id"],
+              "on_face": KIT_FACE[side], "align": "flush_bottom", "roof": "flat", **colours("tower_base")}
+        parts.append(tw)
+        top_id = tw["id"]
+    if "open_belfry_lantern" in els:
+        bd = els["open_belfry_lantern"]
+        bf = {"id": pid("open_belfry_lantern", "belfry"), "shape": "open_belfry", "size_m": size("open_belfry_lantern"),
+              "attach_to": top_id or hall["id"], "on_face": "top", "roof": bd.get("roof", "lantern"),
+              **colours("open_belfry_lantern")}
+        parts.append(bf)
+        top_id = bf["id"]
+    if "spire" in els:
+        parts.append({"id": pid("spire", "spire"), "shape": "spire", "size_m": size("spire"),
+                      "attach_to": top_id or hall["id"], "on_face": "top", **colours("spire")})
+    lm["parts"] = parts
+    lm["footprint_m"] = [fw, fd]
+    lm["ir_kit"] = list(kit)
+    keep = {q["id"] for q in parts}
+    lm["anchors"] = [a for a in lm.get("anchors", []) if str(a.get("part", "")).split(".")[0] in keep]
+
+
+def enclosure_warnings(spec, P, W, D):
+    """Sitte / Ashihara street enclosure: D/H of primary streets (D = street width + both setbacks, H = eave height of
+    the row houses along it). Streets without a role: the widest street that has row houses counts as primary."""
+    rows = [r for r in spec.get("building_rules", []) if r.get("rule") == "row" and r.get("along")]
+    streets = {s["id"]: s for s in spec.get("streets", []) if s.get("kind") != "bridge"}
+    prim = [s for s in streets.values() if s.get("role") == "primary"]
+    if not prim and not any(s.get("role") for s in streets.values()):
+        lined = [s for s in streets.values() if any(r["along"] == s["id"] for r in rows)]
+        prim = sorted(lined, key=lambda s: -float(s.get("width_m", 0)))[:1]
+    out = []
+    lo, hi = P["street_role"]["primary"]["dh"]
+    for s in prim:
+        rr = [r for r in rows if r["along"] == s["id"]]
+        if not rr:
+            out.append(f"{s['id']}: primary street has no row houses along it (no street wall, D/H undefined)")
+            continue
+        hs = [0.5 * (r["storeys"][0] + r["storeys"][1]) * float(r.get("storey_h_m", 3.0)) for r in rr]
+        sb = sum(float(r.get("setback_m", 0.0)) for r in rr) / len(rr)
+        d = float(s.get("width_m", 3.0)) + 2 * sb
+        dh = d / (sum(hs) / len(hs))
+        if not (lo <= dh <= hi):
+            out.append(f"{s['id']}: primary street enclosure D/H {dh:.2f} outside {lo}-{hi} "
+                       f"({'too wide / walls too low' if dh > hi else 'too narrow / walls too high'})")
+    return out
 
 
 def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = "") -> dict:
@@ -345,14 +646,35 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
 
     # terraces
     base_terr = {t.get("id"): t for t in base.get("terraces", [])}
+    warnings = []
+    polys = build_terrace_polygons(lay, terr_ids)
+    water_rects = [lay.zones[w]["rect"] for w in lay.order if "water" in lay.zones[w]]
     terraces = []
     for zid in terr_ids:
         z = lay.zones[zid]
         t = z["terrace"]
-        item = {"id": zid, "label": z["label"], "polygon_uv": rect_poly(z["rect"]),
+        item = {"id": zid, "label": z["label"], "polygon_uv": polys[zid],
                 "level": {"of": t["above"], "rise_m": t["rise_m"]}, "edge": t["edge"],
                 **{k: t[k] for k in ("slope_run_ratio", "slope_max_run_m") if k in t},
                 "provenance": z["provenance"], "ir_slope": t["slope"]}
+        if "edge" in z:
+            ed = z["edge"]
+            if ed["edge"] == "embankment":
+                u0, v0, u1, v1 = z["rect"]
+                near = any(min(u1, wr[2]) - max(u0, wr[0]) >= -0.02 and min(v1, wr[3]) - max(v0, wr[1]) >= -0.02
+                           for wr in water_rects)
+                if not near:
+                    raise IRError(f"zone '{zid}': edge stone_embankment is a waterfront quay wall but no water zone touches it")
+            if ed["edge"] == "vegetated_slope" and t["rise_m"] < ed.get("min_drop_m", 1.5):
+                warnings.append(f"{zid}: vegetated_slope on a {t['rise_m']} m step (meant for level changes above "
+                                f"{ed.get('min_drop_m', 1.5)} m)")
+            item["edge"] = ed["edge"]
+            item.pop("slope_run_ratio", None)
+            item.pop("slope_max_run_m", None)
+            item.update({k: v for k, v in ed.items() if k not in ("edge", "level", "min_drop_m")})
+            item["ir_edge"] = ed["level"]
+        if z.get("outline"):
+            item["ir_outline"] = sorted(z["outline"])
         if zid in base_terr and base_terr[zid].get("evidence"):
             item["evidence"] = copy.deepcopy(base_terr[zid]["evidence"])
         terraces.append(item)
@@ -389,7 +711,8 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
     streets, street_ids = [], set()
     for i, s in enumerate(ul.get("network", []) or []):
         pth = f"$.urban_layout.network[{i}]"
-        only(s, {"id", "width", "through", "kind", "label", "provenance"}, pth, required=("id", "width", "through"))
+        only(s, {"id", "width", "through", "kind", "label", "provenance", "role", "deflect", "vista"}, pth,
+             required=("id", "width", "through"))
         sid = ident(s["id"], f"{pth}.id")
         if sid in street_ids:
             raise IRError(f"{pth}: duplicate street id '{sid}'")
@@ -401,17 +724,42 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
         if not isinstance(thr, list) or len(thr) < 2:
             raise IRError(f"{pth}.through: at least two anchors")
         pts = [r4(lay.anchor(a, f"{pth}.through[{j}]", base)) for j, a in enumerate(thr)]
-        streets.append({"id": sid, "kind": lv["kind"] if kind == "auto" else kind, "points_uv": pts,
-                        "width_m": lv["width_m"], "provenance": s.get("provenance", "根据原画推断"), "ir_width": s["width"]})
+        for j, dfl in enumerate(s.get("deflect", []) or []):
+            dp = f"{pth}.deflect[{j}]"
+            only(dfl, {"at", "angle_deg", "side"}, dp, required=("at", "angle_deg"))
+            ang = dfl["angle_deg"]
+            if not isinstance(ang, (int, float)) or not (5 <= ang <= 35):
+                raise IRError(f"{dp}.angle_deg: 5-35 degrees (a deflection closes the view without a hard corner)")
+            sd = dfl.get("side", "left")
+            if sd not in ("left", "right"):
+                raise IRError(f"{dp}.side: left | right")
+            pts = deflect_polyline(pts, frac(dfl["at"], f"{dp}.at", 0.1, 0.9), float(ang), sd, W, D)
+        item = {"id": sid, "kind": lv["kind"] if kind == "auto" else kind, "points_uv": pts,
+                "width_m": lv["width_m"], "provenance": s.get("provenance", "根据原画推断"), "ir_width": s["width"]}
+        if "role" in s:
+            level(P, "street_role", s["role"], f"{pth}.role")
+            item["role"] = s["role"]
+        if s.get("deflect"):
+            item["ir_deflect"] = len(s["deflect"])
+        if "vista" in s:
+            vid = str(s["vista"]).split(":", 1)[-1]
+            if vid not in {lm.get("id") for lm in base.get("landmarks", [])}:
+                raise IRError(f"{pth}.vista: landmark '{vid}' not found in the base spec")
+            item["vista_target"] = vid
+        streets.append(item)
         street_ids.add(sid)
 
     comps = only(ir.get("components", {}) or {}, COMP_KEYS, "$.components")
     for i, b in enumerate(comps.get("bridges", []) or []):
         pth = f"$.components.bridges[{i}]"
-        only(b, {"id", "bridge_form", "width", "from", "to", "provenance", "label"}, pth,
-             required=("id", "bridge_form", "width", "from", "to"))
+        only(b, {"id", "bridge_form", "archetype", "width", "from", "to", "provenance", "label"}, pth,
+             required=("id", "width", "from", "to"))
         bid = ident(b["id"], f"{pth}.id")
-        bf = level(P, "bridge_form", b["bridge_form"], f"{pth}.bridge_form")
+        if "bridge_form" not in b and "archetype" not in b:
+            raise IRError(f"{pth}: give bridge_form and / or archetype")
+        arch = level(P, "bridge_archetype", b["archetype"], f"{pth}.archetype") if "archetype" in b else None
+        bf = level(P, "bridge_form", b["bridge_form"], f"{pth}.bridge_form") if "bridge_form" in b else \
+            {"rise_ratio": arch["rise_ratio"]}
         if not bf:
             continue                     # bridge_form: none
         lv = level(P, "street_width", b["width"], f"{pth}.width")
@@ -419,8 +767,12 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
         span = math.hypot((c[0] - a[0]) * W, (c[1] - a[1]) * D)
         item = {"id": bid, "kind": "bridge", "points_uv": [r4(a), r4(c)], "width_m": lv["width_m"],
                 "arch_rise_m": round(bf["rise_ratio"] * span, 2), "provenance": b.get("provenance", "根据原画推断"),
-                "ir_bridge_form": b["bridge_form"]}
+                "ir_bridge_form": b.get("bridge_form", b.get("archetype"))}
         inherit(item, base_streets, bid, BRIDGE_KEEP_KEYS, lambda s: s.get("kind") == "bridge")
+        if arch:
+            item.update({k: v for k, v in arch.items() if k not in ("rise_ratio", "structure")})
+            item["bridge_style"] = arch["structure"]      # existing spec field name
+            item["ir_archetype"] = b["archetype"]
         streets.append(item)
         street_ids.add(bid)
     if not streets:
@@ -432,11 +784,21 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
     rules, comp_ids = [], set(street_ids) | set(lay.zones)
     for i, b in enumerate(comps.get("buildings", []) or []):
         pth = f"$.components.buildings[{i}]"
-        only(b, {"id", "zone", "along", "side", "cluster_layout", "height_class", "roof_form", "roof_pitch",
-                 "plot_width", "count", "ridge_dir_deg", "ridge", "label", "provenance"}, pth,
-             required=("id", "cluster_layout", "height_class", "roof_form", "roof_pitch", "plot_width"))
+        only(b, {"id", "zone", "along", "side", "cluster_layout", "tissue_pattern", "building_kit", "node", "height_class",
+                 "roof_form", "roof_pitch", "plot_width", "count", "ridge_dir_deg", "ridge", "label", "provenance"}, pth,
+             required=("id", "height_class", "roof_form", "roof_pitch", "plot_width"))
         rid = ident(b["id"], f"{pth}.id")
-        cl = level(P, "cluster_layout", b["cluster_layout"], f"{pth}.cluster_layout")
+        if "cluster_layout" not in b and "tissue_pattern" not in b:
+            raise IRError(f"{pth}: give cluster_layout and / or tissue_pattern")
+        tp = level(P, "tissue_pattern", b["tissue_pattern"], f"{pth}.tissue_pattern") if "tissue_pattern" in b else None
+        if "cluster_layout" in b:
+            cl = level(P, "cluster_layout", b["cluster_layout"], f"{pth}.cluster_layout")
+        else:
+            cl = {"rule": "row" if "along" in b else "cluster", "gap_m": tp["gap_m"]}
+        if tp is not None:
+            if cl["rule"] not in tp["rules"]:
+                raise IRError(f"{pth}: tissue_pattern '{b['tissue_pattern']}' works as {tp['rules']}, not as a {cl['rule']} "
+                              f"({'needs along: <street>' if 'row' in tp['rules'] and len(tp['rules']) == 1 else 'needs zone: <zone>'})")
         hc = level(P, "height_class", b["height_class"], f"{pth}.height_class")
         rf = level(P, "roof_form", b["roof_form"], f"{pth}.roof_form")
         pitch = float(level(P, "roof_pitch", b["roof_pitch"], f"{pth}.roof_pitch")["deg"])
@@ -447,7 +809,13 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
                 "storeys": hc["storeys"], "storey_h_m": hc["storey_h_m"], "roof": rf["roof"], "roof_pitch_deg": pitch,
                 **{k: rf[k] for k in ("hip_ratio", "shell_thickness_m", "camber") if k in rf},
                 "provenance": b.get("provenance", "根据原画推断"), "ir_levels": {k: b[k] for k in
-                ("cluster_layout", "height_class", "roof_form", "roof_pitch", "plot_width")}}
+                ("cluster_layout", "tissue_pattern", "building_kit", "height_class", "roof_form", "roof_pitch", "plot_width")
+                if k in b}}
+        if tp is not None:
+            rule["tissue"] = b["tissue_pattern"]
+            rule.update({k: copy.deepcopy(v) for k, v in tp.items() if k not in ("rules", "radius_ratio")})
+        if "building_kit" in b:
+            rule.update(level(P, "building_kit", b["building_kit"], f"{pth}.building_kit"))
         if cl["rule"] == "row":
             if "along" not in b:
                 raise IRError(f"{pth}: cluster_layout '{b['cluster_layout']}' is a row: needs 'along: <street id>'")
@@ -480,6 +848,14 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
                 raise IRError(f"{pth}.ridge_dir_deg: angle −90…90")
             rule.update({"on_terrace": host, "zone_uv": rect_poly(z["rect"]), "count": cnt, "ridge_dir_deg": rd,
                          "ridge_jitter_deg": cl.get("ridge_jitter_deg", 0)})
+            if tp is not None and b["tissue_pattern"] == "scattered_cluster":
+                node = lay.anchor(b["node"], f"{pth}.node", base) if "node" in b else \
+                    [(z["rect"][0] + z["rect"][2]) / 2, (z["rect"][1] + z["rect"][3]) / 2]
+                rule["node_uv"] = r4(node)
+                rule["radius_m"] = round(tp["radius_ratio"] * min((z["rect"][2] - z["rect"][0]) * W,
+                                                                  (z["rect"][3] - z["rect"][1]) * D), 2)
+            elif "node" in b:
+                raise IRError(f"{pth}.node: only a scattered_cluster tissue has a node")
         inherit(rule, base_rules, rid, RULE_COLOUR_KEYS, lambda s: any(k in s for k in RULE_COLOUR_KEYS))
         rules.append(rule)
         comp_ids.add(rid)
@@ -490,15 +866,38 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
     veg = []
     for i, v in enumerate(comps.get("vegetation", []) or []):
         pth = f"$.components.vegetation[{i}]"
-        only(v, {"id", "type", "zone", "points", "canopy_density", "tree_form", "tree_height", "count", "label",
-                 "provenance"}, pth, required=("id", "type", "tree_form", "tree_height"))
+        only(v, {"id", "type", "zone", "points", "along", "canopy_density", "tree_form", "foliage", "tree_height", "count",
+                 "label", "provenance"}, pth, required=("id", "tree_height"))
         vid = ident(v["id"], f"{pth}.id")
-        level(P, "tree_type", v["type"], f"{pth}.type")
-        tf = level(P, "tree_form", v["tree_form"], f"{pth}.tree_form")
+        fa = level(P, "foliage_archetype", v["foliage"], f"{pth}.foliage") if "foliage" in v else None
+        if "tree_form" not in v and fa is None:
+            raise IRError(f"{pth}: give tree_form and / or foliage")
+        vtype = v.get("type") or (fa or {}).get("type")
+        if not vtype:
+            raise IRError(f"{pth}: missing required field 'type'")
+        level(P, "tree_type", vtype, f"{pth}.type")
+        tf = dict(level(P, "tree_form", v["tree_form"], f"{pth}.tree_form")) if "tree_form" in v else {}
+        if fa is not None:
+            tf.update({k: val for k, val in fa.items() if k != "type"})
         th = level(P, "tree_height", v["tree_height"], f"{pth}.tree_height")
-        item = {"id": vid, "type": v["type"], "height_m": th["height_m"], "crown": dict(tf),
+        item = {"id": vid, "type": vtype, "height_m": th["height_m"], "crown": tf,
                 "provenance": v.get("provenance", "根据原画推断"),
-                "ir_levels": {k: v[k] for k in ("tree_form", "tree_height", "canopy_density") if k in v}}
+                "ir_levels": {k: v[k] for k in ("tree_form", "foliage", "tree_height", "canopy_density") if k in v}}
+        if "along" in v:
+            if (fa or {}).get("form") != "hedgerow":
+                raise IRError(f"{pth}.along: only a hedgerow_mass band follows a line; trees use zone / points")
+            if "zone" in v or "points" in v:
+                raise IRError(f"{pth}: give exactly one of zone / points / along")
+            if not isinstance(v["along"], list) or len(v["along"]) < 2:
+                raise IRError(f"{pth}.along: at least two anchors")
+            item["points_uv"] = [r4(lay.anchor(a, f"{pth}.along[{j}]", base)) for j, a in enumerate(v["along"])]
+            item["line"] = True
+            inherit(item, base_veg, vid, ("colors",), lambda s, t=vtype: s.get("type") == t and "colors" in s)
+            veg.append(item)
+            comp_ids.add(vid)
+            continue
+        if (fa or {}).get("form") == "hedgerow":
+            raise IRError(f"{pth}: a hedgerow_mass band needs along: [anchors]")
         if ("zone" in v) == ("points" in v):
             raise IRError(f"{pth}: give exactly one of zone / points")
         if "zone" in v:
@@ -517,7 +916,7 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
             if not isinstance(v["points"], list) or not v["points"]:
                 raise IRError(f"{pth}.points: a non-empty list of anchors")
             item["points_uv"] = [r4(lay.anchor(a, f"{pth}.points[{j}]", base)) for j, a in enumerate(v["points"])]
-        inherit(item, base_veg, vid, ("colors",), lambda s, t=v["type"]: s.get("type") == t and "colors" in s)
+        inherit(item, base_veg, vid, ("colors",), lambda s, t=vtype: s.get("type") == t and "colors" in s)
         veg.append(item)
         comp_ids.add(vid)
     out["vegetation"] = veg
@@ -526,9 +925,13 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
     lms = {lm.get("id"): lm for lm in out.get("landmarks", [])}
     for i, lm in enumerate(comps.get("landmarks", []) or []):
         pth = f"$.components.landmarks[{i}]"
-        only(lm, {"id", "at", "on_terrace"}, pth, required=("id",))
+        only(lm, {"id", "at", "on_terrace", "kit", "scale", "tower_side"}, pth, required=("id",))
         if lm["id"] not in lms:
             raise IRError(f"{pth}.id: landmark '{lm['id']}' is not in the base spec (IR only places existing landmarks)")
+        if "kit" in lm:
+            apply_landmark_kit(lms[lm["id"]], lm, P, pth)
+        elif "scale" in lm or "tower_side" in lm:
+            raise IRError(f"{pth}: scale / tower_side only work together with kit")
         if "at" in lm:
             lms[lm["id"]]["at_uv"] = r4(lay.anchor(lm["at"], f"{pth}.at", base))
         if "on_terrace" in lm:
@@ -547,6 +950,11 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
         for end in ("from", "to"):
             if ln[end] not in comp_ids:
                 raise IRError(f"{pth}.{end}: unknown id '{ln[end]}'")
+        if ln["relation"] == "terminates_vista":
+            st_ = next((x for x in streets if x["id"] == ln["from"]), None)
+            if st_ is None or ln["to"] not in lms:
+                raise IRError(f"{pth}: terminates_vista links a street (from) to a landmark (to)")
+            st_["vista_target"] = ln["to"]
         links.append(dict(ln))
 
     # references the base spec makes to terrace ids must survive
@@ -588,9 +996,12 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
             src = bstreets[i] if i < len(bstreets) and bstreets[i].get("kind") == "bridge" else None
             if src is not None:
                 for k in BRIDGE_KEEP_KEYS:
+                    if k == "bridge_style" and it.get("ir_archetype"):
+                        continue          # structure chose the bridge type; only colours are inherited
                     if k in src:
                         it[k] = copy.deepcopy(src[k])
-    out["architect_ir"] = {"schema": SCHEMA_TAG, "source": source,
+    warnings += enclosure_warnings(out, P, W, D)
+    out["architect_ir"] = {"schema": SCHEMA_TAG, "source": source, "warnings": warnings,
                            "zones": {zid: {"rect": [round(x, 4) for x in lay.zones[zid]["rect"]],
                                            "kind": "terrace" if "terrace" in lay.zones[zid] else
                                            ("water" if "water" in lay.zones[zid] else
@@ -673,6 +1084,59 @@ SAMPLE_BASE = {
     "palette": {"sky": "#e8e0c8"},
     "style": {"ink_outline_strength": 0.5},
 }
+
+# painting-agnostic sample that exercises every 2026-11-29 primitive family
+PRIM_IR = """
+schema: architect-ir/1
+urban_layout:
+  root:
+    split: {axis: v, ratios: [3, 3, 4]}
+    parts:
+      - zone: {id: T_top, terrace: {slope: steep, above: T_mid}, edge: stepped_terrace,
+               outline: {front: [0.0, 0.25, -0.1, 0.15]}}
+      - zone: {id: T_mid, terrace: {slope: terraced, above: T_low}, edge: vegetated_slope}
+      - split: {axis: u, ratios: [3, 1]}
+        parts:
+          - zone: {id: T_low, terrace: {slope: flat, above: ground}, edge: stone_embankment,
+                   outline: {right: [0.0, 0.2]}}
+          - zone: {id: canal, water: {edge: river}}
+  network:
+    - {id: main_street, width: promenade, role: primary, through: [T_low.front@0.4, T_mid.center, T_top.center],
+       deflect: [{at: 0.5, angle_deg: 15, side: right}], vista: tower}
+    - {id: back_lane, width: lane, through: [T_low.left@0.5, T_low.right@0.5]}
+components:
+  buildings:
+    - {id: R_contour, zone: T_top, tissue_pattern: contour_terrace, building_kit: standard, count: 8,
+       height_class: mid_2f, roof_form: gable, roof_pitch: low, plot_width: medium}
+    - {id: R_shops, along: main_street, side: both, tissue_pattern: row_shopfront, building_kit: deep_eave,
+       height_class: mid_2f, roof_form: gable, roof_pitch: medium, plot_width: narrow}
+    - {id: R_block, zone: T_mid, tissue_pattern: perimeter_block, building_kit: masonry, count: 10,
+       height_class: tall_3f, roof_form: hip, roof_pitch: low, plot_width: medium}
+    - {id: R_hamlet, zone: T_low, tissue_pattern: scattered_cluster, building_kit: slender, count: 5,
+       node: "T_low:0.3/0.4", height_class: low_1f, roof_form: gable, roof_pitch: medium, plot_width: wide}
+  bridges:
+    - {id: B_timber, archetype: arched_timber, width: street, from: T_low.right@0.3, to: canal.right@0.3}
+  vegetation:
+    - {id: V_cloud, foliage: painterly_cloud, zone: T_mid, canopy_density: sparse, tree_height: small}
+    - {id: V_spires, foliage: cypress_spire, points: ["T_top:0.8/0.5", "T_top:0.9/0.6"], tree_height: medium}
+    - {id: V_pines, foliage: pine_tiers, points: ["T_mid:0.1/0.5"], tree_height: tall}
+    - {id: V_hedge, foliage: hedgerow_mass, along: [T_mid.front@0.0, T_mid.front@1.0], tree_height: shrub}
+  landmarks:
+    - {id: tower, at: "T_top:0.5/0.4", on_terrace: T_top, kit: [stepped_gables, tower_base, open_belfry_lantern],
+       tower_side: right}
+  links:
+    - {from: back_lane, to: tower, relation: terminates_vista}
+"""
+
+PRIM_BASE = copy.deepcopy(SAMPLE_BASE)
+PRIM_BASE["landmarks"] = [{"id": "tower", "at_uv": [0.5, 0.2], "on": "T_top", "footprint_m": [16.0, 10.0],
+                           "parts": [{"id": "nave", "shape": "gable", "size_m": [16, 10, 12], "attach_to": None,
+                                      "wall_color": "#d0c090"},
+                                     {"id": "shaft", "shape": "box", "size_m": [5, 5, 20], "attach_to": "nave", "on_face": "east"},
+                                     {"id": "bells", "shape": "open_belfry", "size_m": [4.6, 4.6, 5], "attach_to": "shaft",
+                                      "on_face": "top", "roof": "lantern"}],
+                           "anchors": [{"part": "shaft.top", "px": [10, 10]}, {"part": "gone.top", "px": [1, 1]}]}]
+PRIM_BASE["camera"] = {"anchors": [{"uv": [0.5, 0.9], "on": "T_low", "px": [400, 500]}]}
 
 # painting / place names that must never appear in this module (stored reversed so the scan does not find itself)
 _BANNED = [s[::-1] for s in ("ennadrag", "ayagodoh", "ottelanac", "ennazec", "egihsorih", "ecinev", "ikasuko")]
@@ -776,6 +1240,126 @@ def self_test(verbose=True):
             assert json.loads(op.read_text(encoding="utf-8"))["architect_ir"]["schema"] == SCHEMA_TAG
     check("file compile round trip", file_roundtrip)
 
+    # ---------------- 2026-11-29 primitive families
+    prim = yaml.safe_load(PRIM_IR)
+
+    def pc(mut=None, base=None):
+        d = copy.deepcopy(prim)
+        if mut:
+            mut(d)
+        return compile_ir(d, copy.deepcopy(base or PRIM_BASE), P)
+
+    def pexpect(exc, mut, needle=""):
+        def run():
+            try:
+                pc(mut)
+            except exc as e:
+                assert type(e) is exc, f"raised {type(e).__name__}, expected {exc.__name__}: {e}"
+                assert needle in str(e), f"message {e!r} lacks {needle!r}"
+                return
+            raise AssertionError(f"no {exc.__name__} raised")
+        return run
+
+    def tissue():
+        rr = {r["id"]: r for r in pc()["building_rules"]}
+        assert rr["R_contour"]["tissue"] == "contour_terrace" and rr["R_contour"]["rule"] == "cluster"
+        assert rr["R_contour"]["stagger_m"] > 0 and rr["R_contour"]["row_step_m"] > 0
+        assert rr["R_shops"]["rule"] == "row" and rr["R_shops"]["tissue"] == "row_shopfront"
+        assert rr["R_shops"]["bay_m"] == [3.6, 5.4] and rr["R_shops"]["ground_interface"] == "eave"
+        assert rr["R_block"]["tissue"] == "perimeter_block" and rr["R_block"]["courtyard_ratio"] > 0
+        h = rr["R_hamlet"]
+        assert h["tissue"] == "scattered_cluster" and h["radius_m"] > 0 and len(h["node_uv"]) == 2
+    check("tissue_pattern: contour_terrace / perimeter_block / row_shopfront / scattered_cluster", tissue)
+    check("tissue_pattern: row_shopfront rejected on a zone",
+          pexpect(IRError, lambda d: d["components"]["buildings"][2].update(tissue_pattern="row_shopfront"), "row"))
+    check("tissue_pattern: unknown level (exit 4)",
+          pexpect(IRPresetError, lambda d: d["components"]["buildings"][0].update(tissue_pattern="grid_city")))
+
+    def kit():
+        rr = {r["id"]: r for r in pc()["building_rules"]}
+        for rid in rr:
+            r = rr[rid]
+            assert r["plinth"] == "auto" and 0.3 <= r["eave_m"] <= 0.7, (rid, r["eave_m"])
+            assert 0.15 <= r["opening_depth_m"] <= 0.25 and r["opening_frame"] in ("sill", "frame"), rid
+        assert not any(forbidden_key(k) for r in rr.values() for k in r if k not in RULE_COLOUR_KEYS)
+    check("building_kit: auto plinth, eave 0.3-0.7 m, recessed openings 0.15-0.25 m", kit)
+
+    def landmark_kit():
+        lm = pc()["landmarks"][0]
+        sh = [(q["id"], q["shape"]) for q in lm["parts"]]
+        assert sh == [("nave", "stepped_gable"), ("shaft", "box"), ("bells", "open_belfry")], sh
+        assert lm["parts"][2]["roof"] == "octagon_lantern" and lm["parts"][2]["attach_to"] == "shaft"
+        assert lm["parts"][1]["on_face"] == "east" and lm["parts"][0]["wall_color"] == "#d0c090", "part colours by role"
+        assert [a["part"] for a in lm["anchors"]] == ["shaft.top"], lm["anchors"]
+        lm2 = pc(lambda d: d["components"]["landmarks"][0].update(kit=["pagoda_roof"], scale="small"))["landmarks"][0]
+        assert lm2["parts"][0]["shape"] == "pagoda" and lm2["parts"][0]["tiers"] == 3 and lm2["footprint_m"] == [10.0, 7.0]
+        lm3 = pc(lambda d: d["components"]["landmarks"][0].update(kit=["main_hall", "tower_base", "spire"], tower_side="left"))["landmarks"][0]
+        assert [q["shape"] for q in lm3["parts"]] == ["gable", "box", "spire"] and lm3["parts"][1]["on_face"] == "west"
+    check("landmark_kit: stepped gables + tower + open octagonal belfry; pagoda; spire", landmark_kit)
+    check("landmark_kit: stepped_gables with pagoda_roof rejected",
+          pexpect(IRError, lambda d: d["components"]["landmarks"][0].update(kit=["stepped_gables", "pagoda_roof"]), "pick one"))
+
+    def outlines():
+        a = pc()
+        tp = {t["id"]: t for t in a["terraces"]}
+        top, mid = tp["T_top"]["polygon_uv"], tp["T_mid"]["polygon_uv"]
+        assert len(top) >= 6 and len(mid) >= 6, (len(top), len(mid))
+        front = [p for p in top if abs(p[1] - 0.3) > 1e-6 and p[1] > 0.0]
+        assert len(front) >= 3 and all(p in mid for p in front), f"shared edge not closed: {front} vs {mid}"
+        slanted = [p for p in tp["T_low"]["polygon_uv"] if p[0] >= 0.7499]
+        assert len({p[0] for p in slanted}) == 2, f"slanted right edge expected: {slanted}"
+        assert tp["T_top"]["edge"] == "stepped" and tp["T_top"]["step_max_m"] <= 1.2
+        assert tp["T_mid"]["edge"] == "vegetated_slope" and 25 <= tp["T_mid"]["slope_deg"] <= 35
+        assert tp["T_low"]["edge"] == "embankment" and "slope_run_ratio" not in tp["T_low"]
+    check("polyline + slanted terrace outlines, shared edges closed; edge transitions", outlines)
+    check("outline: both neighbours outlining one edge rejected",
+          pexpect(IRError, lambda d: d["urban_layout"]["root"]["parts"][1]["zone"].update(outline={"back": [0.0, 0.1]}), "both outline"))
+    check("outline: offset beyond 0.45 of the zone size rejected",
+          pexpect(IRError, lambda d: d["urban_layout"]["root"]["parts"][0]["zone"].update(outline={"front": [0.0, 0.6]}), "outline.front"))
+
+    def embankment_needs_water():
+        d = copy.deepcopy(prim)
+        d["urban_layout"]["root"]["parts"][0]["zone"]["edge"] = "stone_embankment"
+        try:
+            compile_ir(d, copy.deepcopy(PRIM_BASE), P)
+        except IRError as e:
+            assert "water" in str(e); return
+        raise AssertionError("embankment away from water accepted")
+    check("edge_transition: stone_embankment needs a water zone; cliff only when chosen", embankment_needs_water)
+
+    def foliage():
+        vg = {v["id"]: v for v in pc()["vegetation"]}
+        assert vg["V_cloud"]["crown"]["form"] == "cloud" and vg["V_cloud"]["type"] == "broadleaf"
+        assert vg["V_spires"]["crown"]["form"] == "spire" and vg["V_spires"]["type"] == "cypress"
+        assert vg["V_pines"]["crown"]["form"] == "tiers" and vg["V_pines"]["crown"]["trunk_curve"] > 0
+        assert vg["V_hedge"]["crown"]["form"] == "hedgerow" and vg["V_hedge"]["line"] and len(vg["V_hedge"]["points_uv"]) == 2
+    check("foliage_archetype: painterly_cloud / cypress_spire / pine_tiers / hedgerow_mass", foliage)
+    check("foliage: hedgerow without a line rejected",
+          pexpect(IRError, lambda d: d["components"]["vegetation"][3].pop("along") or d["components"]["vegetation"][3].update(zone="T_mid"), "along"))
+    check("foliage: geometry level name allowed, rendering key still rejected",
+          pexpect(IRPermissionError, lambda d: d["components"]["vegetation"][0].update(paint_mix=0.3)))
+
+    def bridge():
+        st = {x["id"]: x for x in pc()["streets"]}
+        b = st["B_timber"]
+        assert b["bridge_style"] == "arched_timber", "archetype overwritten by inherited bridge_style"
+        assert b["strut_angle_deg"] == 35 and b["arch_rise_m"] > 0 and b["deck_color"] == "#b89b72"
+        for arch in ("stone_arch", "flat_footbridge"):
+            b2 = {x["id"]: x for x in pc(lambda d, a=arch: d["components"]["bridges"][0].update(archetype=a))["streets"]}["B_timber"]
+            assert b2["bridge_style"] == arch
+    check("bridge_archetype: arched_timber / stone_arch / flat_footbridge", bridge)
+
+    def enclosure():
+        a = pc()
+        st = {x["id"]: x for x in a["streets"]}
+        assert len(st["main_street"]["points_uv"]) == 4 and st["main_street"]["ir_deflect"] == 1
+        assert st["main_street"]["vista_target"] == "tower" and st["back_lane"]["vista_target"] == "tower"
+        assert st["main_street"]["role"] == "primary"
+        assert not any("D/H" in w for w in a["architect_ir"]["warnings"]), a["architect_ir"]["warnings"]
+        wide = pc(lambda d: d["components"]["buildings"][1].update(height_class="low_1f"))
+        assert any("D/H" in w and "too wide" in w for w in wide["architect_ir"]["warnings"]), wide["architect_ir"]["warnings"]
+    check("enclosure_and_vistas: deflection, vista targets, D/H 0.8-2.0 warning", enclosure)
+
     ok = all(r[1] for r in results)
     if verbose:
         for name, passed, msg in results:
@@ -810,6 +1394,8 @@ def main(argv=None):
     print(f"[architect_ir] OK: {len(spec['terraces'])} terraces, {len(spec['water'])} water, {len(spec['streets'])} streets, "
           f"{len(spec['building_rules'])} building rules, {len(spec['vegetation'])} vegetation groups, {len(z)} zones"
           + ("" if a.check or not a.out else f" -> {a.out}"))
+    for w in spec["architect_ir"].get("warnings", []):
+        print(f"  WARNING {w}")
     return 0
 
 

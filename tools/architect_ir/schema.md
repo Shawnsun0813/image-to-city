@@ -79,8 +79,26 @@ components:
 ```
 Preset fields and their levels: see `presets.yaml`
 (`terrace_slope`, `street_width`, `water_edge`, `height_class`, `roof_pitch`, `roof_form`, `plot_width`,
-`bridge_form`, `cluster_layout`, `canopy_density`, `tree_form`, `tree_height`, `tree_type`).
-Allowed `relation`: `fronts | crosses | overlooks | connects | frames | screens`.
+`bridge_form`, `cluster_layout`, `canopy_density`, `tree_form`, `tree_height`, `tree_type`, and the primitive families below).
+Allowed `relation`: `fronts | crosses | overlooks | connects | frames | screens | terminates_vista`.
+
+## Architectural primitive families (2026-11-29, batch 1 + 2)
+All levels live in `presets.yaml`; the IR names levels only. Painting-agnostic, geometry only.
+
+| Family | Where in the IR | Levels | Compiles to (spec.json) |
+|---|---|---|---|
+| `tissue_pattern` | `buildings[].tissue_pattern` (replaces or refines `cluster_layout`) | `contour_terrace` (row / zone), `perimeter_block` (row / zone), `row_shopfront` (row only: `along`), `scattered_cluster` (zone only; optional `node: <anchor>`) | `building_rules[].tissue` + gap / stagger / jitter / break / row step / courtyard / node / radius |
+| `building_kit` | `buildings[].building_kit` | `slender`, `standard`, `deep_eave`, `masonry` | `plinth: auto`, `plinth_h_m`, `eave_m` 0.3–0.7, `opening_depth_m` 0.15–0.25, `opening_frame: sill / frame` |
+| `landmark_kit` | `landmarks[].kit: [...]`, optional `tower_side: right/left/front/back`, `scale: <landmark_scale>` | `main_hall`, `stepped_gables`, `tower_base`, `open_belfry_lantern`, `spire`, `pagoda_roof` | `landmarks[].parts[]` sized as ratios of the main hall; base part ids / part colours reused by role |
+| `edge_transition` | terrace zone `edge:` | `vegetated_slope` (25–35°, for steps > 1.5 m), `stepped_terrace` (curbs ≤ 1.2 m), `stone_embankment` (must touch water), `cliff_outcrop` (only when chosen) | `terraces[].edge` = `vegetated_slope / stepped / embankment / cliff` + parameters |
+| polyline outlines | terrace zone `outline: {front / back / left / right: [o0, o1, ...]}` | 2–12 offsets per side, each −0.45…0.45 of the zone size (+ = outward); 2 values = slanted edge | `terraces[].polygon_uv` polyline; the neighbouring terrace on the same line takes the same polyline (no gap); both outlining one shared edge is an error |
+| `foliage_archetype` | `vegetation[].foliage` (`type` / `tree_form` optional) | `painterly_cloud`, `cypress_spire`, `pine_tiers`, `hedgerow_mass` (needs `along: [anchors]`) | `vegetation[].crown.form` = `cloud / spire / tiers / hedgerow` (+ `tiers`, `trunk_curve`, `band_width_m`); hedgerow `line: true` |
+| `bridge_archetype` | `bridges[].archetype` (`bridge_form` optional) | `arched_timber`, `stone_arch`, `flat_footbridge` | `streets[kind=bridge].bridge_style` + `strut_angle_deg / pier_spacing_m / arch_span_m / parapet_h_m`; deck colours still inherited |
+| enclosure & vistas | `network[].role` (`street_role`), `network[].deflect: [{at 0.1–0.9, angle_deg 5–35, side}]`, `network[].vista: <landmark>`, link `relation: terminates_vista` | `primary` (D/H 0.8–2.0), `secondary`, `service` | bent street polyline, `streets[].vista_target`, `streets[].role`; **static warning** when a primary street's D/H (width + 2 × setback over the mean eave height of its row houses) is outside 0.8–2.0 → `architect_ir.warnings` |
+
+Patch Mode (`patch_mode.py`) has the matching ops: `terrace_edge`, `terrace_outline` (any simple polygon), `terrace_add`
+with `polygon:` (no rectangle limit) and `edge:`, `building_tissue`, `building_kit`, `bridge_archetype`, `landmark_kit`,
+`street_vista`, and `tree_group_add` with `foliage:`.
 
 ## Exit codes of `compile_yaml.py`
 `0` ok · `2` structure error (unknown field, bad anchor, missing id) · `3` permission boundary (colour / haze /

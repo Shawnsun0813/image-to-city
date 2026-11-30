@@ -10,11 +10,20 @@ Operations (all tied to existing ids, sizes as preset levels, positions as site-
   street_width       {id, width: <street_width level>}
   street_route       {id, points_uv: [[u, v], ...]}
   building_group     {id, height: <height_class level>?, density: <group_density level>?, setback: <setback level>?}
-  tree_group_add     {id (new), type: <tree_type>, points_uv: [...] | polygon_uv: [...], tree_form, tree_height,
-                      canopy_density? (polygon only), tone: <tree_tone level>}     colours are inherited, never authored
+  tree_group_add     {id (new), type: <tree_type>?, points_uv: [...] | polygon_uv: [...], tree_form? and / or
+                      foliage: <foliage_archetype level>?, tree_height, canopy_density? (polygon only),
+                      tone: <tree_tone level>}     colours are inherited, never authored; hedgerow_mass: points_uv = line
   tree_group_remove  {id}
-  terrace_add        {id (new), within: <terrace id>, rect: [a0, b0, a1, b1] (local fractions of the host's box), slope}
+  terrace_add        {id (new), within: <terrace id>, rect: [a0, b0, a1, b1] | polygon: [[a, b], ...] (local fractions
+                      of the host's box; polygon = any slanted / polyline outline), slope, edge?: <edge_transition>}
   terrace_slope      {id, slope: <terrace_slope level>}        (edge type / slope run only; the terrace height is kept)
+  terrace_edge       {id, edge: <edge_transition level>}       (vegetated_slope / stepped_terrace / stone_embankment / cliff_outcrop)
+  terrace_outline    {id, polygon_uv: [[u, v], ...]}          (slanted / polyline outline; the terrace height is kept)
+  building_tissue    {id, tissue: <tissue_pattern level>, kit?: <building_kit level>}
+  building_kit       {id, kit: <building_kit level>}
+  bridge_archetype   {id, archetype: <bridge_archetype level>}  (on an existing kind=bridge street)
+  landmark_kit       {id, kit: [<landmark_kit element>, ...], tower_side?, scale?}
+  street_vista       {id, vista?: <landmark id>, role?: <street_role level>, deflect?: [{at, angle_deg, side}]}
   landmark_move      {id, to_uv: [u, v]}
 
 Freeze contract: every object not named by an op, every unchanged field of a named object, and every
@@ -48,16 +57,64 @@ OPS = {
     "street_width": ({"op", "id", "width"}, ("id", "width")),
     "street_route": ({"op", "id", "points_uv"}, ("id", "points_uv")),
     "building_group": ({"op", "id", "height", "density", "setback"}, ("id",)),
-    "tree_group_add": ({"op", "id", "type", "points_uv", "polygon_uv", "tree_form", "tree_height", "canopy_density", "tone", "provenance", "note"},
-                       ("id", "type", "tree_form", "tree_height", "tone")),
+    "tree_group_add": ({"op", "id", "type", "points_uv", "polygon_uv", "tree_form", "foliage", "tree_height", "canopy_density", "tone",
+                        "provenance", "note"}, ("id", "tree_height", "tone")),
     "tree_group_remove": ({"op", "id"}, ("id",)),
-    "terrace_add": ({"op", "id", "within", "rect", "slope", "provenance", "note"}, ("id", "within", "rect", "slope")),
+    "terrace_add": ({"op", "id", "within", "rect", "polygon", "slope", "edge", "provenance", "note"}, ("id", "within", "slope")),
     "terrace_slope": ({"op", "id", "slope"}, ("id", "slope")),
+    "terrace_edge": ({"op", "id", "edge"}, ("id", "edge")),
+    "terrace_outline": ({"op", "id", "polygon_uv"}, ("id", "polygon_uv")),
+    "building_tissue": ({"op", "id", "tissue", "kit"}, ("id", "tissue")),
+    "building_kit": ({"op", "id", "kit"}, ("id", "kit")),
+    "bridge_archetype": ({"op", "id", "archetype"}, ("id", "archetype")),
+    "landmark_kit": ({"op", "id", "kit", "tower_side", "scale"}, ("id", "kit")),
+    "street_vista": ({"op", "id", "vista", "role", "deflect"}, ("id",)),
     "landmark_move": ({"op", "id", "to_uv"}, ("id", "to_uv")),
 }
 OP_LIST = {"street_width": "streets", "street_route": "streets", "building_group": "building_rules",
            "tree_group_add": "vegetation", "tree_group_remove": "vegetation", "terrace_add": "terraces",
-           "terrace_slope": "terraces", "landmark_move": "landmarks"}
+           "terrace_slope": "terraces", "terrace_edge": "terraces", "terrace_outline": "terraces",
+           "building_tissue": "building_rules", "building_kit": "building_rules", "bridge_archetype": "streets",
+           "landmark_kit": "landmarks", "street_vista": "streets", "landmark_move": "landmarks"}
+EDGE_PARAM_KEYS = ("slope_run_ratio", "slope_max_run_m", "slope_deg", "step_max_m", "step_run_m", "batter_deg")
+TISSUE_KEYS = ("tissue", "gap_m", "stagger_m", "setback_jitter_m", "yaw_jitter_deg", "height_jitter_m", "break_every",
+               "break_gap_m", "row_step_m", "courtyard_ratio", "ground_interface", "bay_m", "node_uv", "radius_m")
+
+
+def _set_edge(o, lv):
+    for k in EDGE_PARAM_KEYS:
+        o.pop(k, None)
+    o["edge"] = lv["edge"]
+    o.update({k: v for k, v in lv.items() if k not in ("edge", "min_drop_m")})
+
+
+def _apply_tissue(o, name, P, pth):
+    tp = cy.level(P, "tissue_pattern", name, pth)
+    rule = o.get("rule", "cluster")
+    if rule not in tp["rules"]:
+        raise cy.IRError(f"{pth}: tissue_pattern '{name}' works as {tp['rules']}, but group '{o['id']}' is a {rule}")
+    for k in TISSUE_KEYS:
+        if k in ("bay_m", "node_uv", "radius_m"):
+            continue
+        o.pop(k, None)
+    o["tissue"] = name
+    o.update({k: copy.deepcopy(v) for k, v in tp.items() if k not in ("rules", "radius_ratio")})
+    if rule == "row":
+        o["gap_prob"] = 0.0
+    if name == "scattered_cluster":
+        zone = o.get("zone_uv")
+        if not zone:
+            raise cy.IRError(f"{pth}: scattered_cluster needs a group with zone_uv")
+        us, vs = [q[0] for q in zone], [q[1] for q in zone]
+        o["node_uv"] = [round((min(us) + max(us)) / 2, 4), round((min(vs) + max(vs)) / 2, 4)]
+        o["_radius_ratio"] = tp["radius_ratio"]
+
+
+def _simple_poly(poly, path):
+    if len(poly) < 3 or cy._poly_area([tuple(q) for q in poly]) <= 1e-6:
+        raise cy.IRError(f"{path}: polygon has no area")
+    if cy._self_intersects([tuple(q) for q in poly]):
+        raise cy.IRError(f"{path}: polygon crosses itself")
 
 
 class PatchFreezeError(cy.IRError):
@@ -157,9 +214,15 @@ def apply_patch(patch: dict, base: dict, presets: dict | None = None):
                 lv = cy.level(P, "setback", op["setback"], f"{pth}.setback")
                 o["setback_m"] = lv["setback_m"]
         elif name == "tree_group_add":
-            if op["type"] not in P["tree_type"]:
-                raise cy.IRPresetError(f"{pth}.type: unknown tree type {op['type']!r}; allowed {P['tree_type']}")
-            form = cy.level(P, "tree_form", op["tree_form"], f"{pth}.tree_form")
+            fa = cy.level(P, "foliage_archetype", op["foliage"], f"{pth}.foliage") if "foliage" in op else None
+            if "tree_form" not in op and fa is None:
+                raise cy.IRError(f"{pth}: give tree_form and / or foliage")
+            ttype = op.get("type") or (fa or {}).get("type")
+            if ttype not in P["tree_type"]:
+                raise cy.IRPresetError(f"{pth}.type: unknown tree type {ttype!r}; allowed {P['tree_type']}")
+            form = dict(cy.level(P, "tree_form", op["tree_form"], f"{pth}.tree_form")) if "tree_form" in op else {}
+            if fa is not None:
+                form.update({k: v for k, v in fa.items() if k != "type"})
             hgt = cy.level(P, "tree_height", op["tree_height"], f"{pth}.tree_height")
             tone = cy.level(P, "tree_tone", op["tone"], f"{pth}.tone")
             has_pts, has_poly = "points_uv" in op, "polygon_uv" in op
@@ -170,9 +233,14 @@ def apply_patch(patch: dict, base: dict, presets: dict | None = None):
                 raise cy.IRError(f"{pth}: the base city has no foliage colours to inherit")
             k = len(pal)
             pick = pal[: max(1, k // 3)] if tone["rank"] == "low" else pal[-max(1, k // 3):] if tone["rank"] == "high" else pal[k // 3: max(k // 3 + 1, 2 * k // 3)]
-            new = {"id": oid, "type": op["type"], "height_m": list(hgt["height_m"]), "colors": pick, "crown": dict(form),
+            new = {"id": oid, "type": ttype, "height_m": list(hgt["height_m"]), "colors": pick, "crown": dict(form),
                    "provenance": op.get("provenance", "新增设计"), "note": op.get("note", "architect patch")}
-            if has_pts:
+            if form.get("form") == "hedgerow":
+                if not has_pts:
+                    raise cy.IRError(f"{pth}: a hedgerow_mass band follows a line: give points_uv")
+                new["points_uv"] = _uv_list(op["points_uv"], f"{pth}.points_uv", 2)
+                new["line"] = True
+            elif has_pts:
                 new["points_uv"] = _uv_list(op["points_uv"], f"{pth}.points_uv")
             else:
                 new["polygon_uv"] = _uv_list(op["polygon_uv"], f"{pth}.polygon_uv", 3)
@@ -187,21 +255,32 @@ def apply_patch(patch: dict, base: dict, presets: dict | None = None):
             host = hosts.get(op["within"])
             if host is None:
                 raise cy.IRError(f"{pth}.within: no terrace '{op['within']}'")
-            a0, b0, a1, b1 = [cy.frac(x, f"{pth}.rect") for x in op["rect"]] if isinstance(op["rect"], list) and len(op["rect"]) == 4 \
-                else (_ for _ in ()).throw(cy.IRError(f"{pth}.rect: [a0, b0, a1, b1]"))
-            if a1 <= a0 or b1 <= b0:
-                raise cy.IRError(f"{pth}.rect: a1 > a0 and b1 > b0")
+            if ("rect" in op) == ("polygon" in op):
+                raise cy.IRError(f"{pth}: give exactly one of rect / polygon")
+            if "rect" in op:
+                a0, b0, a1, b1 = [cy.frac(x, f"{pth}.rect") for x in op["rect"]] if isinstance(op["rect"], list) and len(op["rect"]) == 4 \
+                    else (_ for _ in ()).throw(cy.IRError(f"{pth}.rect: [a0, b0, a1, b1]"))
+                if a1 <= a0 or b1 <= b0:
+                    raise cy.IRError(f"{pth}.rect: a1 > a0 and b1 > b0")
+                loc = [(a0, b0), (a1, b0), (a1, b1), (a0, b1)]
+            else:
+                if not (isinstance(op["polygon"], list) and len(op["polygon"]) >= 3):
+                    raise cy.IRError(f"{pth}.polygon: >= 3 [a, b] local fractions")
+                loc = [(cy.frac(q[0], f"{pth}.polygon"), cy.frac(q[1], f"{pth}.polygon")) for q in op["polygon"]]
             hp = host["polygon_uv"]
             us, vs = [p[0] for p in hp], [p[1] for p in hp]
             u0, v0, u1, v1 = min(us), min(vs), max(us), max(vs)
-            poly = [[round(u0 + (u1 - u0) * a, 4), round(v0 + (v1 - v0) * b, 4)] for a, b in ((a0, b0), (a1, b0), (a1, b1), (a0, b1))]
+            poly = [[round(u0 + (u1 - u0) * a, 4), round(v0 + (v1 - v0) * b, 4)] for a, b in loc]
+            _simple_poly(poly, f"{pth}.polygon")
             if not all(_point_in_poly(p, hp) for p in poly):
-                raise cy.IRError(f"{pth}.rect: the new terrace must lie inside terrace '{op['within']}' (a corner falls outside it)")
+                raise cy.IRError(f"{pth}: the new terrace must lie inside terrace '{op['within']}' (a corner falls outside it)")
             sl = cy.level(P, "terrace_slope", op["slope"], f"{pth}.slope")
             new = {"id": oid, "label": op.get("note", "architect patch terrace"), "polygon_uv": poly,
                    "level": {"of": op["within"], "rise_m": sl["rise_m"]}, "edge": sl["edge"],
                    **{k2: sl[k2] for k2 in ("slope_run_ratio", "slope_max_run_m") if k2 in sl},
                    "provenance": op.get("provenance", "新增设计")}
+            if "edge" in op:
+                _set_edge(new, cy.level(P, "edge_transition", op["edge"], f"{pth}.edge"))
             out["terraces"].append(new)
         elif name == "terrace_slope":
             sl = cy.level(P, "terrace_slope", op["slope"], f"{pth}.slope")
@@ -211,9 +290,57 @@ def apply_patch(patch: dict, base: dict, presets: dict | None = None):
                     o[k2] = sl[k2]
                 else:
                     o.pop(k2, None)
+        elif name == "terrace_edge":
+            _set_edge(o, cy.level(P, "edge_transition", op["edge"], f"{pth}.edge"))
+        elif name == "terrace_outline":
+            poly = _uv_list(op["polygon_uv"], f"{pth}.polygon_uv", 3)
+            _simple_poly(poly, f"{pth}.polygon_uv")
+            o["polygon_uv"] = poly
+        elif name in ("building_tissue", "building_kit"):
+            if name == "building_tissue":
+                _apply_tissue(o, op["tissue"], P, f"{pth}.tissue")
+            if "kit" in op:
+                o.update(cy.level(P, "building_kit", op["kit"], f"{pth}.kit"))
+        elif name == "bridge_archetype":
+            if o.get("kind") != "bridge":
+                raise cy.IRError(f"{pth}.id: '{oid}' is not a bridge")
+            arch = cy.level(P, "bridge_archetype", op["archetype"], f"{pth}.archetype")
+            span = sum(((o["points_uv"][k + 1][0] - o["points_uv"][k][0]) ** 2 + (o["points_uv"][k + 1][1] - o["points_uv"][k][1]) ** 2) ** 0.5
+                       for k in range(len(o["points_uv"]) - 1))
+            W, D = [float(x) for x in base.get("site", {}).get("extent_m", [100.0, 100.0])]
+            span_m = span * (W + D) / 2
+            for k in ("strut_angle_deg", "pier_spacing_m", "arch_span_m", "parapet_h_m"):
+                o.pop(k, None)
+            o["bridge_style"] = arch["structure"]
+            o.update({k: v for k, v in arch.items() if k not in ("structure", "rise_ratio")})
+            o["arch_rise_m"] = round(arch["rise_ratio"] * span_m, 2)
+        elif name == "landmark_kit":
+            cy.apply_landmark_kit(o, op, P, pth)
+        elif name == "street_vista":
+            if not any(k in op for k in ("vista", "role", "deflect")):
+                raise cy.IRError(f"{pth}: give at least one of vista / role / deflect")
+            if "vista" in op:
+                if op["vista"] not in _by_id(out, "landmarks"):
+                    raise cy.IRError(f"{pth}.vista: no landmark '{op['vista']}'")
+                o["vista_target"] = op["vista"]
+            if "role" in op:
+                cy.level(P, "street_role", op["role"], f"{pth}.role")
+                o["role"] = op["role"]
+            W, D = [float(x) for x in base.get("site", {}).get("extent_m", [100.0, 100.0])]
+            for j, dfl in enumerate(op.get("deflect", []) or []):
+                cy.only(dfl, {"at", "angle_deg", "side"}, f"{pth}.deflect[{j}]", required=("at", "angle_deg"))
+                if not (5 <= float(dfl["angle_deg"]) <= 35):
+                    raise cy.IRError(f"{pth}.deflect[{j}].angle_deg: 5-35 degrees")
+                o["points_uv"] = cy.deflect_polyline(o["points_uv"], cy.frac(dfl["at"], f"{pth}.deflect[{j}].at", 0.1, 0.9),
+                                                     float(dfl["angle_deg"]), dfl.get("side", "left"), W, D)
         elif name == "landmark_move":
             o["at_uv"] = _uv_list([op["to_uv"]], f"{pth}.to_uv")[0]
         touched[key].add(oid)
+    W, D = [float(x) for x in base.get("site", {}).get("extent_m", [100.0, 100.0])]
+    for r in out.get("building_rules", []) or []:
+        if "_radius_ratio" in r:
+            us, vs = [q[0] for q in r["zone_uv"]], [q[1] for q in r["zone_uv"]]
+            r["radius_m"] = round(r.pop("_radius_ratio") * min((max(us) - min(us)) * W, (max(vs) - min(vs)) * D), 2)
     freeze_check(base, out, touched, removed)
     return out, touched, removed
 
@@ -459,6 +586,24 @@ ops:
 """
 
 
+PRIM_PATCH = """
+schema: architect-patch/1
+ops:
+  - {op: terrace_edge, id: T_mid, edge: stepped_terrace}
+  - {op: terrace_outline, id: T_low, polygon_uv: [[0.0, 0.6], [0.75, 0.6], [0.8, 0.8], [0.7, 1.0], [0.0, 1.0]]}
+  - {op: terrace_add, id: T_wedge, within: T_top, polygon: [[0.1, 0.1], [0.6, 0.2], [0.2, 0.6]], slope: gentle, edge: vegetated_slope}
+  - {op: building_tissue, id: R_block, tissue: contour_terrace, kit: deep_eave}
+  - {op: building_kit, id: R_shops, kit: standard}
+  - {op: building_tissue, id: R_contour, tissue: scattered_cluster}
+  - {op: bridge_archetype, id: B_timber, archetype: stone_arch}
+  - {op: landmark_kit, id: tower, kit: [main_hall, tower_base, spire]}
+  - {op: street_vista, id: back_lane, vista: tower, role: secondary, deflect: [{at: 0.5, angle_deg: 12}]}
+  - {op: tree_group_add, id: V_new_spires, foliage: cypress_spire, points_uv: [[0.8, 0.1], [0.85, 0.12]], tree_height: medium, tone: deep}
+  - {op: tree_group_add, id: V_new_pines, foliage: pine_tiers, points_uv: [[0.2, 0.4]], tree_height: tall, tone: mid}
+  - {op: tree_group_add, id: V_new_hedge, foliage: hedgerow_mass, points_uv: [[0.1, 0.55], [0.6, 0.58]], tree_height: shrub, tone: mid}
+"""
+
+
 def self_test(verbose=True):
     results = []
 
@@ -575,6 +720,45 @@ def self_test(verbose=True):
         assert _by_id(sp, "streets")["main_street"]["width_m"] == 4.2
         assert Path(log["sheet"]).exists(), "patch comparison sheet missing"
     check("static pre-check error is fed back and fixed in the same round", static_feedback_loop)
+
+    prim_base = cy.compile_ir(yaml.safe_load(cy.PRIM_IR), copy.deepcopy(cy.PRIM_BASE))
+    ensure_ids(prim_base)
+    prim_patch = yaml.safe_load(PRIM_PATCH)
+
+    def primitives():
+        out, touched, _ = apply_patch(copy.deepcopy(prim_patch), prim_base)
+        tr, rr = _by_id(out, "terraces"), _by_id(out, "building_rules")
+        st, vg, lm = _by_id(out, "streets"), _by_id(out, "vegetation"), _by_id(out, "landmarks")
+        assert tr["T_mid"]["edge"] == "stepped" and "slope_deg" not in tr["T_mid"]
+        assert len(tr["T_low"]["polygon_uv"]) == 5 and tr["T_low"]["level"] == _by_id(prim_base, "terraces")["T_low"]["level"]
+        assert len(tr["T_wedge"]["polygon_uv"]) == 3 and tr["T_wedge"]["edge"] == "vegetated_slope"
+        assert rr["R_block"]["tissue"] == "contour_terrace" and rr["R_block"]["eave_m"] == 0.7
+        assert rr["R_shops"]["opening_frame"] == "sill" and rr["R_shops"]["tissue"] == "row_shopfront"
+        assert rr["R_contour"]["tissue"] == "scattered_cluster" and rr["R_contour"]["radius_m"] > 0
+        assert st["B_timber"]["bridge_style"] == "stone_arch" and st["B_timber"]["parapet_h_m"] == 0.9
+        assert st["B_timber"]["deck_color"] == _by_id(prim_base, "streets")["B_timber"]["deck_color"]
+        assert st["back_lane"]["role"] == "secondary" and len(st["back_lane"]["points_uv"]) == 3
+        assert [q["shape"] for q in lm["tower"]["parts"]] == ["gable", "box", "spire"]
+        assert vg["V_new_spires"]["crown"]["form"] == "spire" and vg["V_new_hedge"]["line"]
+        assert vg["V_new_pines"]["crown"]["form"] == "tiers" and vg["V_new_pines"]["type"] == "cedar"
+    check("new ops: terrace_edge / terrace_outline / polygon terrace_add / tissue / kit / bridge / landmark kit / vista / foliage", primitives)
+
+    def pexpect(exc, op, needle=""):
+        def fn():
+            try:
+                apply_patch({"schema": SCHEMA, "ops": [op]}, prim_base)
+            except exc as e:
+                assert type(e) is exc, f"{type(e).__name__} != {exc.__name__}: {e}"
+                assert needle in str(e), str(e)
+                return
+            raise AssertionError(f"no {exc.__name__}")
+        return fn
+    check("reject self-crossing terrace outline", pexpect(cy.IRError, {"op": "terrace_outline", "id": "T_low",
+          "polygon_uv": [[0, 0.6], [0.7, 1.0], [0.7, 0.75], [0, 1.0]]}, "crosses itself"))
+    check("reject row-only tissue on a cluster", pexpect(cy.IRError, {"op": "building_tissue", "id": "R_block", "tissue": "row_shopfront"}, "works as"))
+    check("reject bridge archetype on a non-bridge", pexpect(cy.IRError, {"op": "bridge_archetype", "id": "back_lane", "archetype": "stone_arch"}, "not a bridge"))
+    check("reject hedgerow without a line", pexpect(cy.IRError, {"op": "tree_group_add", "id": "V_h2", "foliage": "hedgerow_mass",
+          "polygon_uv": [[0.1, 0.1], [0.2, 0.1], [0.2, 0.2]], "tree_height": "shrub", "tone": "mid"}, "line"))
 
     def no_names():
         bad = [s[::-1] for s in ("ennadrag", "ayagodoh", "ottelanac", "ennazec", "egihsorih")]
