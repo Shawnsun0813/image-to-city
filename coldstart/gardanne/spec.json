@@ -517,7 +517,8 @@
      ],
      "note": "下城左中坡民居缓坡台地，右半部（u>0.56）完全退让给自然果园斜坡"
     }
-   ]
+   ],
+   "hillside": true
   },
   {
    "id": "T2",
@@ -584,7 +585,8 @@
     }
    ],
    "slope_run_ratio": 1.6,
-   "slope_max_run_m": 3.4
+   "slope_max_run_m": 3.4,
+   "hillside": true
   },
   {
    "id": "T3",
@@ -727,7 +729,8 @@
     }
    ],
    "slope_run_ratio": 1.6,
-   "slope_max_run_m": 3.4
+   "slope_max_run_m": 3.4,
+   "hillside": true
   },
   {
    "id": "T4",
@@ -768,7 +771,7 @@
    ],
    "level": {
     "of": "T3",
-    "rise_m": 8.0
+    "rise_m": 13.0
    },
    "edge": "retaining_wall",
    "provenance": "原画可见",
@@ -843,18 +846,19 @@
      0.05
     ]
    ],
-   "peak_y_m": 62.0,
+   "peak_y_m": 70.0,
    "width_m": 68.0,
    "end_ratio": 0.72,
-   "color": "#96a078",
-   "crest_color": "#5f6f4e",
+   "color": "#7d8a5c",
+   "crest_color": "#56664a",
    "provenance": "原画可见",
    "crest_noise_m": 4.5,
    "extend_frac": 0.18,
    "note_11-29 阶段1": "盲审：左山未延伸到教堂背后，教堂后露天空；脊线延到 u=0.62",
    "spur_m": 6.0,
    "peak_at": 0.35,
-   "layers": 1
+   "layers": 1,
+   "haze": 0.0
   },
   {
    "id": "ne_valley_fold",
@@ -900,7 +904,7 @@
      -0.86
     ]
    ],
-   "peak_y_m": 82.0,
+   "peak_y_m": 96.0,
    "width_m": 140.0,
    "end_ratio": 0.88,
    "color": "#7e86b0",
@@ -2996,26 +3000,29 @@
   "stair": "#bfb394",
   "hill": "#7f8f5c",
   "ridge_far": "#7e86b0",
-  "shadow_tint": "#5b6190",
+  "shadow_tint": "#67886e",
   "sun_azimuth_deg": -134.0,
   "sun_altitude_deg": 44.0
  },
  "style": {
-  "ink_outline_strength": 0.18,
-  "ink_width_px": 1.0,
-  "ink_color": "#33405a",
+  "ink_outline_strength": 0.45,
+  "ink_width_px": 1.1,
+  "ink_color": "#2e3a4e",
   "shadow_value": 0.56,
-  "shadow_cool": 0.3,
+  "shadow_cool": 0.45,
   "shadow_hue_shift_deg": 18,
   "shade_bands": 0.2,
-  "brush_facet": 0.6,
+  "brush_facet": 0.25,
   "bokashi_band": 0.0,
   "canvas_tooth": 0.45,
-  "edge_reserve": 0.3,
+  "edge_reserve": 0.0,
   "wet_ground_reflect": 0.0,
   "local_warm_glow": 0.0,
   "provenance": "新增设计",
   "note": "构造式块面笔触 + 蓝紫冷暗部 + 画布留白；轮廓线弱；11-29 暗部色相偏移 34°→18°（橙色经品红转向蓝紫，34° 时屋顶暗面发紫红）",
-  "foliage_massing": 0.6
+  "foliage_massing": 0.6,
+  "texture_strength": 0.75,
+  "texture_hue": 0.0,
+  "foliage_ragged": 0.55
  }
 }

@@ -24,9 +24,22 @@ uniform float canvas_tooth = 0.0;           // paper / canvas grain strength (sc
 uniform float edge_reserve = 0.0;           // paper left unpainted at silhouettes (grazing faces)
 uniform float wet_ground_reflect = 0.0;     // reserved: sky reflection on flat ground (rain scenes)
 uniform float local_warm_glow = 0.0;        // reserved: warm emissive glow on walls (night scenes)
-uniform float foliage_massing = 0.0;        // dark inner foliage masses: deeper crown shade + clump-scale dark patches
+uniform float foliage_massing = 0.0;
+// ---- painted texture pack (coldstart/tools/texture_pack.py): 3-variant atlases, world-space triplanar ----
+uniform sampler2D tex_wall : filter_linear_mipmap, repeat_enable;
+uniform sampler2D tex_roof : filter_linear_mipmap, repeat_enable;
+uniform sampler2D tex_ground : filter_linear_mipmap, repeat_enable;
+uniform sampler2D tex_foliage : filter_linear_mipmap, repeat_enable;
+uniform vec3 lum_wall = vec3(0.45);      // per-variant mean luminance (LINEAR light) of each atlas
+uniform vec3 lum_roof = vec3(0.6);
+uniform vec3 lum_ground = vec3(0.6);
+uniform vec3 lum_foliage = vec3(0.4);
+uniform float texture_strength = 0.0;    // 0 = no texture; 1 = full painted value/stroke structure
+uniform float texture_hue = 0.35;        // share of the painted strokes' own hue carried into the surface colour
+uniform float foliage_ragged = 0.0;      // break smooth crown silhouettes using the foliage texture        // dark inner foliage masses: deeper crown shade + clump-scale dark patches
 
 varying vec3 wpos;
+varying vec3 wnrm;
 varying float surf_kind;
 
 float hash21(vec2 p) {
@@ -58,6 +71,30 @@ vec3 hue_toward(vec3 col, vec3 target, float max_deg) {
 	return hsv2rgb(a);
 }
 
+vec3 atlas3(sampler2D t, vec2 uv, float v) {
+	vec2 f = fract(uv);
+	vec2 a = vec2((v + f.x) / 3.0, f.y);
+	// atlases are sampled raw (no source_color: the Compatibility renderer did not decode it) and decoded here
+	return pow(textureGrad(t, a, dFdx(uv) * vec2(1.0 / 3.0, 1.0), dFdy(uv) * vec2(1.0 / 3.0, 1.0)).rgb, vec3(2.2));
+}
+
+vec3 atlas3_lod(sampler2D t, vec2 uv, float v, float lod) {
+	vec2 f = fract(uv);
+	return pow(textureLod(t, vec2((v + f.x) / 3.0, f.y), lod).rgb, vec3(2.2));
+}
+
+vec3 tri_atlas_lod(sampler2D t, vec3 p, vec3 n, float scale, float v, float lod) {
+	vec3 w = pow(abs(n), vec3(4.0));
+	w /= (w.x + w.y + w.z + 1e-5);
+	return w.x * atlas3_lod(t, p.zy * scale, v, lod) + w.y * atlas3_lod(t, p.xz * scale, v, lod) + w.z * atlas3_lod(t, p.xy * scale, v, lod);
+}
+
+vec3 tri_atlas(sampler2D t, vec3 p, vec3 n, float scale, float v) {
+	vec3 w = pow(abs(n), vec3(4.0));
+	w /= (w.x + w.y + w.z + 1e-5);
+	return w.x * atlas3(t, p.zy * scale, v) + w.y * atlas3(t, p.xz * scale, v) + w.z * atlas3(t, p.xy * scale, v);
+}
+
 float vnoise(vec2 p) {
 	vec2 i = floor(p);
 	vec2 f = fract(p);
@@ -71,6 +108,7 @@ float vnoise(vec2 p) {
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wnrm = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 	surf_kind = floor(COLOR.a * 10.0 + 0.5);
 }
 
@@ -134,6 +172,52 @@ void fragment() {
 
 	c = clamp(c * (1.0 + k * 0.65), 0.0, 1.0);
 
+	// Painted texture pack: brightness-normalised painted strokes keep the spec colour (calibration) but carry the
+	// painting's own stroke structure and part of its hue. Variant: per-object hue jitter (walls / roofs),
+	// colour value (foliage light / mid / deep), slope + patches (ground: earth / grass / rock).
+	if (texture_strength > 0.001 && surf_kind < 3.5 || (texture_strength > 0.001 && surf_kind > 4.5)) {
+		vec3 tx = vec3(0.0);
+		vec3 txb = vec3(0.5);
+		float ml = 0.6;
+		float lin_l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+		if (surf_kind < 0.5 || surf_kind > 4.5) {
+			float v = (wnrm.y < 0.72 || surf_kind > 4.5) ? 2.0 : floor(clamp(vnoise(wpos.xz * 0.045 + 3.7) * 2.0, 0.0, 1.999));
+			tx = tri_atlas(tex_ground, wpos, wnrm, 1.0 / 9.0, v);
+			txb = tri_atlas_lod(tex_ground, wpos, wnrm, 1.0 / 9.0, v, 4.5);
+			ml = v < 0.5 ? lum_ground.x : (v < 1.5 ? lum_ground.y : lum_ground.z);
+		} else if (surf_kind < 1.5) {
+			float v = floor(hash21(floor(COLOR.rg * 211.0)) * 2.999);
+			tx = tri_atlas(tex_wall, wpos, wnrm, 1.0 / 3.0, v);
+			txb = tri_atlas_lod(tex_wall, wpos, wnrm, 1.0 / 3.0, v, 5.5);
+			ml = v < 0.5 ? lum_wall.x : (v < 1.5 ? lum_wall.y : lum_wall.z);
+		} else if (surf_kind < 2.5) {
+			float v = floor(hash21(floor(COLOR.rg * 173.0)) * 2.999);
+			tx = tri_atlas(tex_roof, wpos, wnrm, 1.0 / 2.5, v);
+			txb = tri_atlas_lod(tex_roof, wpos, wnrm, 1.0 / 2.5, v, 5.5);
+			ml = v < 0.5 ? lum_roof.x : (v < 1.5 ? lum_roof.y : lum_roof.z);
+		} else {
+			float sl = pow(max(lin_l, 0.0), 1.0 / 2.2);
+			float v = sl > 0.52 ? 0.0 : (sl > 0.36 ? 1.0 : 2.0);
+			tx = tri_atlas(tex_foliage, wpos, wnrm, 1.0 / 2.5, v);
+			txb = tri_atlas_lod(tex_foliage, wpos, wnrm, 1.0 / 2.5, v, 5.5);
+			ml = v < 0.5 ? lum_foliage.x : (v < 1.5 ? lum_foliage.y : lum_foliage.z);
+		}
+		float tl = dot(tx, vec3(0.2126, 0.7152, 0.0722));
+		// far surfaces (distant ridges, hills) show no tile detail: fade with view distance
+		float vd = length((VIEW_MATRIX * vec4(wpos, 1.0)).xyz);
+		float ts = texture_strength * (1.0 - smoothstep(90.0, 200.0, vd));
+		float tlb = dot(txb, vec3(0.2126, 0.7152, 0.0722));
+		float val = tl / max(tlb, 0.01);                      // stroke-scale value structure (local mean 1: no drift)
+		vec3 cc = c * mix(1.0, val, ts);                       // spec colour kept on average (calibration)
+		vec3 carry = tx * (dot(cc, vec3(0.2126, 0.7152, 0.0722)) / max(tl, 0.01));
+		c = clamp(mix(cc, carry, ts * texture_hue), 0.0, 1.0);
+		if (foliage_ragged > 0.001 && surf_kind > 2.5 && surf_kind < 3.5) {
+			float fr = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
+			float tn = tl / max(ml, 0.01);
+			if (fr > 0.45 && tn < smoothstep(0.45, 1.0, fr) * 1.7 * foliage_ragged) { discard; }
+		}
+	}
+
 	// Directional brush facets: oriented stroke cells in world space, faded by screen derivative (no moire)
 	if (brush_facet > 0.001 && surf_kind < 4.5) {
 		// Constructive strokes: small patches (~1.6 m) each with ONE stroke direction (hash), strokes ~0.25 x 0.9 m
@@ -153,7 +237,7 @@ void fragment() {
 		c = mix(c, sky_col, clamp(wet_ground_reflect * (0.15 + 0.6 * fres), 0.0, 0.8));
 	}
 	// Paper reserve at grazing silhouettes
-	if (edge_reserve > 0.001) {
+	if (edge_reserve > 0.001 && (surf_kind < 2.5 || surf_kind > 3.5)) {   // never on foliage: no white rims on crowns
 		float fr = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 		c = mix(c, paper_col, edge_reserve * 0.55 * smoothstep(0.70, 0.98, fr));
 	}

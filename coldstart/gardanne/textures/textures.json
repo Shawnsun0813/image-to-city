@@ -1,0 +1,57 @@
+{
+ "schema": "texture_pack/1",
+ "provenance": "新增设计",
+ "reference": "painting.jpg",
+ "classes": {
+  "wall": {
+   "file": "textures/wall.png",
+   "variants": 3,
+   "tile_px": 512,
+   "source": "google/gemini-nano-banana-2.1 (10s)",
+   "usd": 0.0404,
+   "lum_mean": [
+    0.6882,
+    0.4904,
+    0.4943
+   ]
+  },
+  "roof": {
+   "file": "textures/roof.png",
+   "variants": 3,
+   "tile_px": 512,
+   "source": "google/gemini-nano-banana-2.1 (9s)",
+   "usd": 0.0385,
+   "lum_mean": [
+    0.5159,
+    0.2401,
+    0.1768
+   ]
+  },
+  "ground": {
+   "file": "textures/ground.png",
+   "variants": 3,
+   "tile_px": 512,
+   "source": "google/gemini-nano-banana-2.1 (18s)",
+   "usd": 0.0427,
+   "lum_mean": [
+    0.3952,
+    0.2859,
+    0.2992
+   ]
+  },
+  "foliage": {
+   "file": "textures/foliage.png",
+   "variants": 3,
+   "tile_px": 512,
+   "source": "google/gemini-nano-banana-2.1 (19s)",
+   "usd": 0.0436,
+   "lum_mean": [
+    0.2863,
+    0.1827,
+    0.0415
+   ]
+  }
+ },
+ "usd": 0.1652,
+ "shadow_tint_suggest": "#67886e"
+}

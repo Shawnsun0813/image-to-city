@@ -45,7 +45,8 @@ func _ready() -> void:
 		L = {"palette": {}}
 		if options.has("calib_layout"):
 			var lt: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(str(options.calib_layout)))
-			L = {"palette": {}, "style": lt.get("style", {})}
+			L = {"palette": {}, "style": lt.get("style", {}), "textures": lt.get("textures", {}),
+				"_city_dir": str(options.calib_layout).get_base_dir().get_base_dir()}
 		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 		_init_material()
 		_environment()
@@ -136,6 +137,7 @@ func _init_material() -> void:
 	painterly_mat.set_shader_parameter("wet_ground_reflect", sty("wet_ground_reflect", 0.0))
 	painterly_mat.set_shader_parameter("local_warm_glow", sty("local_warm_glow", 0.0))
 	painterly_mat.set_shader_parameter("foliage_massing", sty("foliage_massing", 0.0))
+	_load_texture_pack()
 	painterly_mat.set_shader_parameter("sky_col", col("sky_zenith", "#d2c8ac", "sky"))
 	var ink := sty("ink_outline_strength", 0.0)
 	if ink > 0.01:
@@ -146,6 +148,28 @@ func _init_material() -> void:
 		var s_d: Dictionary = L.get("style", {})
 		outline_mat.set_shader_parameter("ink_col", Color(str(s_d.get("ink_color", "#2a2622"))))
 		outline_mat.set_shader_parameter("paper_col", col("sky_horizon", "#e8e0c8", "sky"))
+
+func _load_texture_pack() -> void:
+	# painted texture pack (coldstart/tools/texture_pack.py) -> painting-layer shader; absent pack = untextured
+	var tp: Dictionary = L.get("textures", {})
+	var root := str(L.get("_city_dir", city_path))
+	if tp.is_empty() or sty("texture_strength", 0.0) <= 0.0:
+		painterly_mat.set_shader_parameter("texture_strength", 0.0)
+		return
+	var ok := 0
+	for cls in ["wall", "roof", "ground", "foliage"]:
+		var info: Dictionary = tp.get("classes", {}).get(cls, {})
+		if info.is_empty(): continue
+		var img := Image.new()
+		if img.load(ProjectSettings.globalize_path(root + "/" + str(info.file))) != OK: continue
+		img.generate_mipmaps()
+		painterly_mat.set_shader_parameter("tex_" + cls, ImageTexture.create_from_image(img))
+		var lm: Array = info.get("lum_mean", [0.6, 0.6, 0.6])
+		painterly_mat.set_shader_parameter("lum_" + cls, Vector3(float(lm[0]), float(lm[1]), float(lm[2])))
+		ok += 1
+	painterly_mat.set_shader_parameter("texture_strength", sty("texture_strength", 0.0) if ok == 4 else 0.0)
+	painterly_mat.set_shader_parameter("texture_hue", sty("texture_hue", 0.35))
+	painterly_mat.set_shader_parameter("foliage_ragged", sty("foliage_ragged", 0.0))
 
 func _environment() -> void:
 	var pal: Dictionary = L.get("palette", {})
@@ -322,10 +346,21 @@ func _outer_skirt_y(pt: Vector2, t_polys: Array, t_ys: Array, w_polys: Array, ba
 	var und := 0.45 * sin(pt.x * 0.052 + 0.6) * cos(pt.y * 0.047 - 0.3) * clampf(d_min / 10.0, 0.0, 1.0) * clampf(1.0 - d_min / (span * 1.25), 0.0, 1.0)
 	return h_blend * falloff + base_y * (1.0 - falloff) + und
 
+func _ty(t: Dictionary, z: float) -> float:
+	# continuous hillside: tilted plane from the level below (front edge) up to the terrace level (back edge)
+	if not bool(t.get("hillside", false)):
+		return float(t.y)
+	var span := maxf(float(t.z_front) - float(t.z_back), 0.000001)
+	var k := clampf((float(t.z_front) - z) / span, 0.0, 1.0)
+	return float(t.y_front) + (float(t.y) - float(t.y_front)) * k
+
 func _build_terraces() -> void:
 	seed(11)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var skin := SurfaceTool.new()      # continuous-hillside slopes: visual only, no collider (walk colliders unchanged)
+	skin.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var has_skin := false
 	var ground := col("ground", "#959862")
 	var wall := col("retaining_wall", "#a3916b")
 	var e: Array = L.extent_m
@@ -376,7 +411,10 @@ func _build_terraces() -> void:
 			if Geometry2D.is_polygon_clockwise(pc): pc.reverse()
 			var idx := Geometry2D.triangulate_polygon(pc)
 			for i in range(0, idx.size(), 3):
-				tri(st, Vector3(pc[idx[i]].x, y, pc[idx[i]].y), Vector3(pc[idx[i + 1]].x, y, pc[idx[i + 1]].y), Vector3(pc[idx[i + 2]].x, y, pc[idx[i + 2]].y), top_c)
+				var pa: Vector2 = pc[idx[i]]
+				var pb: Vector2 = pc[idx[i + 1]]
+				var pcc: Vector2 = pc[idx[i + 2]]
+				tri(st, Vector3(pa.x, _ty(t, pa.y), pa.y), Vector3(pb.x, _ty(t, pb.y), pb.y), Vector3(pcc.x, _ty(t, pcc.y), pcc.y), top_c)
 
 			var edge_n: Array = []
 			for i in n:
@@ -405,6 +443,7 @@ func _build_terraces() -> void:
 				var a := pc[i]
 				var b := pc[(i + 1) % n]
 				if _on_block_edge(a, b): continue
+				y = _ty(t, (a.y + b.y) * 0.5)
 				var out_e: Vector2 = edge_n[i]
 				var mid := (a + b) * 0.5
 				var probe := mid + out_e * 2.4
@@ -427,7 +466,16 @@ func _build_terraces() -> void:
 					if drop < 0.15:
 						quad(st, Vector3(a.x, WALL_BASE, a.y), Vector3(b.x, WALL_BASE, b.y), Vector3(b.x, y, b.y), Vector3(a.x, y, a.y), side_c)
 						continue
+					var skin_mode := bool(t.get("hillside_skin", false))
 					var run := clampf(drop * float(t.get("slope_run_ratio", 1.8)), 1.6, float(t.get("slope_max_run_m", 3.6)))
+					var tgt: SurfaceTool = st
+					if skin_mode:
+						# continuous hillside: long gentle slope (about 25 deg) drawn as a non-colliding skin, plus a hidden
+						# collider wall at the true edge so walking physics stay exactly as before
+						run = clampf(drop * 2.2, 3.0, 11.0)
+						quad(st, Vector3(a.x, WALL_BASE, a.y), Vector3(b.x, WALL_BASE, b.y), Vector3(b.x, y - 0.05, b.y), Vector3(a.x, y - 0.05, a.y), side_c)
+						tgt = skin
+						has_skin = true
 					var sub_s := maxi(2, int(a.distance_to(b) / 2.2))
 					var prof := [0.0, 0.18, 0.55, 1.0]        # horizontal fraction of run
 					var prof_y := [0.0, 0.10, 0.52, 1.0]      # vertical fraction of drop (rounded lip, eased toe)
@@ -449,7 +497,7 @@ func _build_terraces() -> void:
 							var y1r := y - drop * float(prof_y[ri + 1]) - (0.06 if ri + 1 == prof.size() - 1 else 0.0)
 							var rock := 0.5 + 0.5 * sin(q00.x * 1.3 - q00.y * 0.7)
 							var sc := vcol(jitter(ground.darkened(0.035 + 0.05 * float(ri)).lerp(wall, 0.18 * rock * float(ri)), 0.02), 0)
-							quad(st, Vector3(q00.x, y0r, q00.y), Vector3(q10.x, y0r, q10.y), Vector3(q11.x, y1r, q11.y), Vector3(q01.x, y1r, q01.y), sc)
+							quad(tgt, Vector3(q00.x, y0r, q00.y), Vector3(q10.x, y0r, q10.y), Vector3(q11.x, y1r, q11.y), Vector3(q01.x, y1r, q01.y), sc)
 				elif has_block or touches_water or touches_other_ter:
 					var flare := 2.8 if (is_slope and not touches_water and not has_block) else 0.0
 					var ba := a + out_e * flare
@@ -484,6 +532,8 @@ func _build_terraces() -> void:
 							var sk_col := vcol(jitter(ground.darkened(0.02 + 0.022 * float(ri)), 0.015), 0)
 							quad(st, Vector3(q01.x, y01, q01.y), Vector3(q11.x, y11, q11.y), Vector3(q10.x, y10, q10.y), Vector3(q00.x, y00, q00.y), sk_col)
 	commit(st, true, "terrain", "Terrain")
+	if has_skin:
+		commit(skin, false, "hillside", "HillsideSkin")
 
 func _on_block_edge(a: Vector2, b: Vector2) -> bool:
 	if not has_block: return false

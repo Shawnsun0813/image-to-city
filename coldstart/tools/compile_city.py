@@ -77,8 +77,13 @@ class City:
         self.terraces = []
         for tid, t in ts.items():
             poly = np.array([self.xz(p) for p in t["polygon_uv"]], dtype=float)
+            of = t["level"].get("of", "ground")
+            hill = bool(t.get("hillside_tilt", False))   # experimental: tilts the walkable top (changes street/stair heights)
             self.terraces.append({
                 "id": tid, "label": t.get("label", tid), "y": lv(tid), "poly": poly,
+                "hillside_skin": bool(t.get("hillside", False)),
+                "hillside": hill, "y_front": (0.0 if of in ("ground", None) else lv(of)) if hill else lv(tid),
+                "z_back": float(poly[:, 1].min()), "z_front": float(poly[:, 1].max()),
                 "path": MPath(poly), "edge": t.get("edge", "retaining_wall"), **{k: float(t[k]) for k in ("slope_run_ratio", "slope_max_run_m") if k in t},
                 "provenance": t.get("provenance", ""),
             })
@@ -86,6 +91,7 @@ class City:
         if abs(lo) > 1e-6:
             for t in self.terraces:
                 t["y"] -= lo
+                t["y_front"] -= lo
             self.autofix.append(f"台地标高整体平移 {-lo:+.2f} m，使最低台地 y=0")
         self.terraces.sort(key=lambda t: t["y"])
         self.passes.append(f"{len(self.terraces)} 块台地，标高 " + "、".join(f"{t['id']} {t['y']:.1f}" for t in self.terraces))
@@ -198,12 +204,21 @@ class City:
                 "provenance": rg.get("provenance", ""),
             })
 
+    @staticmethod
+    def terrace_y(t, z):
+        """Surface height of terrace t at depth z (tilted plane for hillside terraces, flat otherwise)."""
+        if not t.get("hillside"):
+            return t["y"]
+        span = max(t["z_front"] - t["z_back"], 1e-6)
+        k = min(max((t["z_front"] - z) / span, 0.0), 1.0)      # 0 at the front edge, 1 at the back edge
+        return t["y_front"] + (t["y"] - t["y_front"]) * k
+
     def ground(self, x, z):
         """Top walkable surface of terraces at (x, z); -inf if outside all terraces."""
         h = -math.inf
         for t in self.terraces:
             if t["path"].contains_point((x, z)):
-                h = max(h, t["y"])
+                h = max(h, self.terrace_y(t, z))
         return h
 
     def ground_or0(self, x, z):
@@ -1467,7 +1482,9 @@ class City:
             "schema": "coldstart-layout-1",
             "extent_m": [self.W, self.D],
             "palette": self.spec.get("palette", {}),
-            "terraces": [{"id": t["id"], "y": t["y"], "poly": clean(t["poly"]), "edge": t["edge"], "label": t["label"], **{k: t[k] for k in ("slope_run_ratio", "slope_max_run_m") if k in t}} for t in self.terraces],
+            "terraces": [{"id": t["id"], "y": t["y"], "poly": clean(t["poly"]), "edge": t["edge"], "label": t["label"], **{k: t[k] for k in ("slope_run_ratio", "slope_max_run_m") if k in t},
+                          **({"hillside": True, "y_front": round(t["y_front"], 3), "z_back": round(t["z_back"], 3), "z_front": round(t["z_front"], 3)} if t.get("hillside") else {}),
+                          **({"hillside_skin": True} if t.get("hillside_skin") else {})} for t in self.terraces],
             "ridges": [{
                 "id": r["id"], "pts": clean(r["pts"]), "peak_y": round(r["peak_y"], 2),
                 "width_m": r["width_m"], "end_ratio": r["end_ratio"],
@@ -1494,6 +1511,7 @@ class City:
             "landmarks": lm_out,
             "trees": [{k: t[k] for k in ("type", "c", "y", "h", "color", "crown") if k in t} for t in self.trees],
             "style": self.style(),
+            "textures": json.loads((self.folder / "textures" / "textures.json").read_text(encoding="utf-8")) if (self.folder / "textures" / "textures.json").exists() else {},
             "camera": self.camera,
             "walk": self.walk,
         }
@@ -1562,7 +1580,7 @@ class City:
         "ink_outline_strength": 0.0, "ink_width_px": 1.2, "ink_color": "#2a2622",
         "shadow_value": 0.64, "shadow_cool": 0.22, "shadow_hue_shift_deg": 0.0,
         "shade_bands": 0.0, "brush_facet": 0.0, "bokashi_band": 0.0,
-        "canvas_tooth": 0.0, "edge_reserve": 0.0, "wet_ground_reflect": 0.0, "local_warm_glow": 0.0, "foliage_massing": 0.0,
+        "canvas_tooth": 0.0, "edge_reserve": 0.0, "wet_ground_reflect": 0.0, "local_warm_glow": 0.0, "foliage_massing": 0.0, "texture_strength": 0.0, "texture_hue": 0.35, "foliage_ragged": 0.0,
     }
 
     def style(self):

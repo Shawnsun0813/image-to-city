@@ -37,6 +37,7 @@
 | **修 5 个循环 bug + 重跑 r02（用户 11-29 晚指示）** | Claude（本会话） | `evolve/**`、`tools/architect_ir/compile_yaml.py`；运行期间 `../12_Image_to_City-evolve` 工作树与 `evolve/*` 分支 | **已止损停机，已释放**（18:0x）：r02 加尔达讷 2 轮 Architect 均回滚（第 2 轮编译失败：S1 入口悬空 0.9 m、步行路线到不了教堂），按用户止损线停，保土谷/盲测/盲审未跑；分支 `evolve/stopped-r02` | 2026-11-29 |
 | **人工示范：加尔达讷下半部植被（用户 11-29 晚指示）**：手改 spec 补前景树团，3×盲审验证能否提分，成功后写成生成 Agent 示范样例 | Claude（12-image-to-city-23） | `coldstart/gardanne/spec.json`、`coldstart/gardanne/LOG.md`、`coldstart/gardanne/build/**` | **完成，已释放**：门禁 FAIL 4→2，3×盲审 2.83 不变（见 gardanne/LOG.md） | 2026-11-29 |
 | **四个管线阻塞 + 加尔达讷单城天花板测试（用户 11-29 晚）**：三层分开评估、解锁画法层、Architect Patch Mode + 编译器预检、加尔达讷 1 轮 patch + 构图/画法升级 + 3×盲审；不推送、不合并、不跑 r02/T1–T4、花费 ≤ $10 | Claude（12-image-to-city-23） | `tools/architect_ir/**`、`evolve/**`、`verification/tools/next_round.py`、`verification/harness/**`、`coldstart/tools/**`、`coldstart/gardanne/**`（已确认 Antigravity 第 26 行为 11-28 旧行，11:45 已移交，加尔达讷近期提交均为 Claude） | **完成，已释放**：自测 39/39；加尔达讷补丁保留、实走 PASS；3×盲审 2.83；花费 $2.28；未推送 | 2026-11-29 |
+| **绘画贴图迁入冷启动画法层 + 加尔达讷复测（用户 11-29 晚）**：去叶冠白边、连续山坡选项、通用贴图包（立面/屋顶/地面/树冠）、冷暗部、3×盲审；不推送、不合并、不跑外循环/保土谷/T1–T4、花费 ≤ $5 | Claude（12-image-to-city-23） | `coldstart/tools/**`、`coldstart/gardanne/**`、新增 `coldstart/tools/texture_pack.py`、`verification/**` | **完成，已释放**：贴图包 $0.165；实走 PASS；3×盲审 2.78；本次花费 $1.54；未推送 | 2026-11-29 |
 
 ## 请求区
 （格式：日期 · 发起方 → 接收方 · 请求 · 回复）
