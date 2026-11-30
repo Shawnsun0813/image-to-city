@@ -36,7 +36,16 @@ uniform vec3 lum_ground = vec3(0.6);
 uniform vec3 lum_foliage = vec3(0.4);
 uniform float texture_strength = 0.0;    // 0 = no texture; 1 = full painted value/stroke structure
 uniform float texture_hue = 0.35;        // share of the painted strokes' own hue carried into the surface colour
-uniform float foliage_ragged = 0.0;      // break smooth crown silhouettes using the foliage texture        // dark inner foliage masses: deeper crown shade + clump-scale dark patches
+uniform float foliage_ragged = 0.0;
+// ---- palette harmonisation (painting layer; spec.style; defaults = no change) ----
+uniform float roof_saturation = 1.0;       // 1 = spec roof colour, 0.7 = 30 % less saturated
+uniform float roof_tone_var = 0.0;         // per-building roof value variation (+-), avoids one uniform roof colour
+uniform vec3 stone_tint : source_color = vec3(0.80, 0.72, 0.55);   // retaining-stone hue (style.stone_tint, "auto" = painting's warm earth midtone)
+uniform float stone_tint_mix = 0.0;
+uniform vec3 foliage_mid : source_color = vec3(0.48, 0.62, 0.45);  // painting's foliage midtone (style.foliage_mid, "auto" = from painting)
+uniform float foliage_lift = 0.0;          // lift dark crowns toward foliage_mid (never darkens)
+uniform float foliage_floor = 0.0;         // minimum on-screen luminance of foliage incl. shadow side (0.30 = 30 %)
+uniform float foliage_tex_contrast = 1.0;  // contrast of painted strokes on foliage (lower = matte, no glossy speckle)      // break smooth crown silhouettes using the foliage texture        // dark inner foliage masses: deeper crown shade + clump-scale dark patches
 
 varying vec3 wpos;
 varying vec3 wnrm;
@@ -212,6 +221,10 @@ void fragment() {
 		float ts = texture_strength * (1.0 - smoothstep(90.0, 200.0, vd));
 		float tlb = dot(txb, vec3(0.2126, 0.7152, 0.0722));
 		float val = tl / max(tlb, 0.01);                      // stroke-scale value structure (local mean 1: no drift)
+		if (surf_kind > 2.5 && surf_kind < 3.5) {
+			// foliage: bright speckles on dark crowns read as wet / glossy; keep the strokes matte
+			val = clamp(1.0 + (val - 1.0) * foliage_tex_contrast, 0.7, 1.25);
+		}
 		vec3 cc = c * mix(1.0, val, ts);                       // spec colour kept on average (calibration)
 		vec3 carry = tx * (dot(cc, vec3(0.2126, 0.7152, 0.0722)) / max(tl, 0.01));
 		c = clamp(mix(cc, carry, ts * texture_hue), 0.0, 1.0);
@@ -219,6 +232,25 @@ void fragment() {
 			float fr = 1.0 - clamp(abs(dot(NORMAL, VIEW)), 0.0, 1.0);
 			float tn = tl / max(ml, 0.01);
 			if (fr > 0.45 && tn < smoothstep(0.45, 1.0, fr) * 1.7 * foliage_ragged) { discard; }
+		}
+	}
+
+	// Palette harmonisation (generic channels, all default to no change)
+	{
+		vec3 LW = vec3(0.2126, 0.7152, 0.0722);
+		float lc = dot(c, LW);
+		if (surf_kind > 1.5 && surf_kind < 2.5) {
+			c = mix(vec3(lc), c, roof_saturation);
+			float tv = (hash21(floor(COLOR.rg * 97.0) + vec2(1.7, 0.3)) - 0.5) * 2.0;
+			c = clamp(c * (1.0 + tv * roof_tone_var), 0.0, 1.0);
+		} else if (surf_kind > 4.5 && stone_tint_mix > 0.001) {
+			vec3 tu = stone_tint / max(dot(stone_tint, LW), 0.02);
+			c = mix(c, clamp(tu * lc, 0.0, 1.0), stone_tint_mix);
+		} else if (surf_kind > 2.5 && surf_kind < 3.5 && foliage_lift > 0.001) {
+			float tf = dot(foliage_mid, LW);
+			vec3 lifted = c * clamp(tf / max(lc, 0.01), 1.0, 2.6);
+			lifted = mix(lifted, foliage_mid * (dot(lifted, LW) / max(tf, 0.01)), 0.35);
+			c = clamp(mix(c, lifted, foliage_lift), 0.0, 1.0);
 		}
 	}
 
@@ -258,8 +290,10 @@ void fragment() {
 	if (local_warm_glow > 0.001 && surf_kind > 0.5 && surf_kind < 1.5) {
 		EMISSION = vec3(1.0, 0.72, 0.38) * local_warm_glow * 0.35 * smoothstep(0.55, 0.85, vnoise(wpos.xz * 0.6 + wpos.y));
 	}
+	// fully matte on every surface kind (foliage, walls, roofs, ground, stone): no specular, no metal
 	ROUGHNESS = 1.0;
 	SPECULAR = 0.0;
+	METALLIC = 0.0;
 }
 
 void light() {
@@ -286,6 +320,12 @@ void light() {
 		lit_amt = mix(lit_amt, q, clamp(shade_bands * 1.4, 0.0, 1.0));
 	}
 	vec3 target_rgb = mix(shadow_col, lit_col, lit_amt);
+	if (foliage_floor > 0.001 && surf_kind > 2.5 && surf_kind < 3.5) {
+		// foreground crowns never crush to black: on-screen luminance >= foliage_floor (sRGB -> linear)
+		float fl = pow(foliage_floor, 2.2);
+		float tl0 = dot(target_rgb, vec3(0.2126, 0.7152, 0.0722));
+		if (tl0 < fl) { target_rgb *= fl / max(tl0, 0.004); }
+	}
 	// Godot 4 Spatial Shader multiplies DIFFUSE_LIGHT * ALBEDO after light(); divide out ALBEDO so colors are never squared.
 	DIFFUSE_LIGHT += target_rgb / max(ALBEDO, vec3(0.025));
 }

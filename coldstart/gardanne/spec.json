@@ -1569,7 +1569,17 @@
    ],
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
-   "camber": 0.0
+   "camber": 0.0,
+   "stagger_m": 1.6,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.5,
+    5.0
+   ],
+   "height_jitter_m": 1.0
   },
   {
    "id": "R1b",
@@ -1623,7 +1633,17 @@
    ],
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
-   "camber": 0.0
+   "camber": 0.0,
+   "stagger_m": 1.6,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.5,
+    5.0
+   ],
+   "height_jitter_m": 1.0
   },
   {
    "id": "R2",
@@ -1677,7 +1697,17 @@
    ],
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
-   "camber": 0.0
+   "camber": 0.0,
+   "stagger_m": 1.6,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.5,
+    5.0
+   ],
+   "height_jitter_m": 1.0
   },
   {
    "id": "R2b",
@@ -1732,7 +1762,17 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "hip_ratio": 1.0
+   "hip_ratio": 1.0,
+   "stagger_m": 1.6,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.5,
+    5.0
+   ],
+   "height_jitter_m": 1.0
   },
   {
    "id": "R3",
@@ -1786,7 +1826,17 @@
    ],
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
-   "camber": 0.0
+   "camber": 0.0,
+   "stagger_m": 1.6,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.5,
+    5.0
+   ],
+   "height_jitter_m": 1.0
   },
   {
    "id": "R4",
@@ -1841,7 +1891,17 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "hip_ratio": 1.0
+   "hip_ratio": 1.0,
+   "stagger_m": 1.6,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.5,
+    5.0
+   ],
+   "height_jitter_m": 1.0
   },
   {
    "id": "R5",
@@ -1895,7 +1955,17 @@
    ],
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
-   "camber": 0.0
+   "camber": 0.0,
+   "stagger_m": 1.6,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.5,
+    5.0
+   ],
+   "height_jitter_m": 1.0
   },
   {
    "id": "R6",
@@ -2058,11 +2128,11 @@
    "parts": [
     {
      "id": "nave",
-     "shape": "gable",
+     "shape": "stepped_gable",
      "size_m": [
       16.2,
       10.6,
-      14.0
+      15.5
      ],
      "attach_to": null,
      "on_face": "center",
@@ -2071,7 +2141,10 @@
      "ridge_along_w": true,
      "buttresses": 3,
      "wall_color": "#d6b77c",
-     "roof_color": "#c0643a"
+     "roof_color": "#c0643a",
+     "steps": 3,
+     "step_drop": 0.12,
+     "step_dir": 1
     },
     {
      "id": "west_facade",
@@ -2140,7 +2213,7 @@
      "attach_to": "bell_tower_shaft",
      "on_face": "top",
      "align": "flush_bottom",
-     "roof": "lantern",
+     "roof": "octagon_lantern",
      "wall_color": "#d6b77c",
      "roof_color": "#c0643a"
     }
@@ -2577,7 +2650,7 @@
     "#3f5a3f"
    ],
    "provenance": "原画可见",
-   "target_screen_coverage": 0.7,
+   "target_screen_coverage": 0.45,
    "crown": {
     "aspect_wh": 1.15,
     "droop": 0.05,
@@ -2688,7 +2761,7 @@
     "#6a8456",
     "#3f5a3f"
    ],
-   "target_screen_coverage": 0.65,
+   "target_screen_coverage": 0.4,
    "allow_in_corridor": true,
    "crown": {
     "aspect_wh": 1.3,
@@ -2863,6 +2936,58 @@
    "provenance": "原画可见",
    "note": "11-29 人工示范：按原画下半部的树团位置逐株摆放（--raycast 换算），取代按覆盖率随机撒：右下留白里的细线疏树（原画 x430–600, y560–760）",
    "id": "veg_9"
+  },
+  {
+   "id": "right_midslope_cypress",
+   "type": "cypress",
+   "height_m": [
+    10.0,
+    14.0
+   ],
+   "colors": [
+    "#3a5340",
+    "#2f4636",
+    "#435c46"
+   ],
+   "crown": {
+    "aspect_wh": 0.2
+   },
+   "points_uv": [
+    [
+     0.552,
+     0.512
+    ],
+    [
+     0.566,
+     0.518
+    ],
+    [
+     0.584,
+     0.516
+    ],
+    [
+     0.6,
+     0.52
+    ],
+    [
+     0.614,
+     0.522
+    ],
+    [
+     0.535,
+     0.668
+    ],
+    [
+     0.549,
+     0.68
+    ],
+    [
+     0.52,
+     0.664
+    ]
+   ],
+   "provenance": "原画可见",
+   "note": "原画右侧中坡竖向丝柏列（px x 440–540, y 345–450，经 --raycast 换算）"
   }
  ],
  "camera": {
@@ -3023,6 +3148,14 @@
   "foliage_massing": 0.6,
   "texture_strength": 0.75,
   "texture_hue": 0.0,
-  "foliage_ragged": 0.55
+  "foliage_ragged": 0.55,
+  "roof_saturation": 0.7,
+  "roof_tone_var": 0.08,
+  "stone_tint": "auto",
+  "stone_tint_mix": 0.8,
+  "foliage_mid": "auto",
+  "foliage_lift": 0.6,
+  "foliage_floor": 0.3,
+  "foliage_tex_contrast": 0.5
  }
 }

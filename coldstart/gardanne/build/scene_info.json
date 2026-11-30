@@ -3,14 +3,14 @@
   "camera": {
     "fitted": true,
     "eye": [
-      -18.1,
+      -18.09,
       13.5,
       81.71
     ],
     "eye_above_guess_ground_m": 13.5,
-    "rms_px": 26.92,
+    "rms_px": 26.9,
     "rms_pct_width": 4.38,
-    "fov_deg": 53.65,
+    "fov_deg": 53.66,
     "cy_offset": -0.36
   },
   "diagram_alignment": {
@@ -42,10 +42,10 @@
         "target_kind": "terrace",
         "target_id": "T2",
         "diagram_y_median_px": 411.1,
-        "projected_y_median_px": 401.7,
+        "projected_y_median_px": 401.8,
         "median_abs_dy_px": 10.5,
         "signed_dy_px": -10.5,
-        "pct_height": 1.37,
+        "pct_height": 1.36,
         "ok": true
       },
       {
@@ -53,10 +53,10 @@
         "target_kind": "terrace",
         "target_id": "T3",
         "diagram_y_median_px": 314.9,
-        "projected_y_median_px": 317.9,
-        "median_abs_dy_px": 5.6,
+        "projected_y_median_px": 318.0,
+        "median_abs_dy_px": 5.7,
         "signed_dy_px": 3.0,
-        "pct_height": 0.73,
+        "pct_height": 0.74,
         "ok": true
       },
       {
@@ -65,9 +65,9 @@
         "target_id": "T4",
         "diagram_y_median_px": 260.4,
         "projected_y_median_px": 226.3,
-        "median_abs_dy_px": 34.3,
-        "signed_dy_px": -34.3,
-        "pct_height": 4.46,
+        "median_abs_dy_px": 34.2,
+        "signed_dy_px": -34.2,
+        "pct_height": 4.45,
         "ok": true
       },
       {
@@ -75,7 +75,7 @@
         "target_kind": "terrace",
         "target_id": "T5",
         "diagram_y_median_px": 276.5,
-        "projected_y_median_px": 280.9,
+        "projected_y_median_px": 281.0,
         "median_abs_dy_px": 8.7,
         "signed_dy_px": 8.7,
         "pct_height": 1.13,
@@ -86,10 +86,10 @@
         "target_kind": "ridge",
         "target_id": "nw_green_hill",
         "diagram_y_median_px": 113.2,
-        "projected_y_median_px": 90.0,
-        "median_abs_dy_px": 23.3,
-        "signed_dy_px": -23.3,
-        "pct_height": 3.03,
+        "projected_y_median_px": 90.1,
+        "median_abs_dy_px": 23.2,
+        "signed_dy_px": -23.2,
+        "pct_height": 3.02,
         "ok": true
       },
       {
@@ -97,10 +97,10 @@
         "target_kind": "ridge",
         "target_id": "ne_blue_ridge",
         "diagram_y_median_px": 126.9,
-        "projected_y_median_px": 141.5,
+        "projected_y_median_px": 141.6,
         "median_abs_dy_px": 14.7,
         "signed_dy_px": 14.7,
-        "pct_height": 1.91,
+        "pct_height": 1.92,
         "ok": true
       }
     ],
@@ -108,19 +108,19 @@
       {
         "id": "church",
         "base_err_px": 21.7,
-        "top_err_px": 10.8,
+        "top_err_px": 10.7,
         "proj_top_px": [
           362.4,
-          60.0
+          60.1
         ]
       },
       {
         "id": "east_house",
         "base_err_px": 31.8,
-        "top_err_px": 42.8,
+        "top_err_px": 42.7,
         "proj_top_px": [
           492.6,
-          222.2
+          222.3
         ]
       },
       {
@@ -203,8 +203,8 @@
         -28.26
       ],
       "projected_px_bbox": [
-        199.9,
-        30.7,
+        200.0,
+        30.8,
         401.7,
         249.0
       ],
@@ -226,9 +226,9 @@
       ],
       "projected_px_bbox": [
         414.9,
-        215.7,
-        591.3,
-        324.8
+        215.8,
+        591.2,
+        324.9
       ],
       "provenance": "原画可见"
     },
@@ -249,7 +249,7 @@
       "projected_px_bbox": [
         -17.2,
         591.2,
-        222.4,
+        222.3,
         782.6
       ],
       "provenance": "原画可见"
@@ -262,20 +262,20 @@
       "count": 6,
       "rej_no_build": 0,
       "rej_street": 2,
-      "rej_overlap": 1
+      "rej_overlap": 0
     },
     {
       "rule": "R1b",
       "kind": "row",
-      "count": 7,
+      "count": 6,
       "rej_no_build": 0,
       "rej_street": 2,
-      "rej_overlap": 1
+      "rej_overlap": 0
     },
     {
       "rule": "R2",
       "kind": "row",
-      "count": 11,
+      "count": 10,
       "rej_no_build": 0,
       "rej_street": 2,
       "rej_overlap": 1
@@ -284,14 +284,14 @@
       "rule": "R2b",
       "kind": "row",
       "count": 3,
-      "rej_no_build": 5,
+      "rej_no_build": 3,
       "rej_street": 2,
       "rej_overlap": 0
     },
     {
       "rule": "R3",
       "kind": "row",
-      "count": 9,
+      "count": 7,
       "rej_no_build": 0,
       "rej_street": 2,
       "rej_overlap": 1
@@ -299,17 +299,17 @@
     {
       "rule": "R4",
       "kind": "row",
-      "count": 14,
+      "count": 13,
       "rej_no_build": 0,
-      "rej_street": 4,
-      "rej_overlap": 6
+      "rej_street": 0,
+      "rej_overlap": 9
     },
     {
       "rule": "R5",
       "kind": "row",
       "count": 2,
-      "rej_no_build": 2,
-      "rej_street": 1,
+      "rej_no_build": 3,
+      "rej_street": 0,
       "rej_overlap": 0
     },
     {
@@ -323,9 +323,9 @@
     {
       "rule": "R7",
       "kind": "cluster",
-      "count": 2,
-      "rej_no_build": 1,
-      "rej_street": 13,
+      "count": 1,
+      "rej_no_build": 2,
+      "rej_street": 14,
       "rej_overlap": 14
     }
   ],
@@ -334,9 +334,9 @@
     "ridges": 5,
     "water": 0,
     "streets": 14,
-    "buildings": 63,
+    "buildings": 57,
     "landmarks": 3,
-    "trees": 52
+    "trees": 58
   },
   "walk": {
     "ok": true,

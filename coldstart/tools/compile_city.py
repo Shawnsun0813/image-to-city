@@ -507,6 +507,9 @@ class City:
             return y1 + float(pr["w"]) * 0.625
         if shape in ("arcade", "chimney"):
             return y1
+        if shape == "stepped_gable":
+            ns = max(2, min(4, int(pr.get("steps", 3))))
+            return y1 + cls.roof_rise_m(float(pr["w"]) / ns, float(pr["d"]), "gable", float(pr.get("pitch", 22)), False)
         return y1 + cls.roof_rise_m(float(pr["w"]), float(pr["d"]), pr.get("roof", "flat"), float(pr.get("pitch", 22)), bool(pr.get("ridge_along_w", True)))
 
     def resolve_landmarks(self):
@@ -584,7 +587,7 @@ class City:
                     shape = p.get("shape", "box")
                     default_roof = p.get("roof")
                     if default_roof is None:
-                        default_roof = shape if shape in ("gable", "hip", "pyramid", "mono") else "flat"
+                        default_roof = shape if shape in ("gable", "hip", "pyramid", "mono") else ("gable" if shape == "stepped_gable" else "flat")
                     p_dict = {
                         "id": f"{lm['id']}.{pid}",
                         "part_id": pid,
@@ -603,6 +606,7 @@ class City:
                         "buttresses": int(p.get("buttresses", 0)),
                         "arch_door": bool(p.get("arch_door", False)),
                         "windows": int(p.get("windows", 0)),
+                        **{k: p[k] for k in ("steps", "step_drop", "step_dir", "lantern_color") if k in p},
                     }
                     p_dict["apex_y"] = round(self._part_apex_y(p_dict), 3)
                     parts_out.append(p_dict)
@@ -695,8 +699,19 @@ class City:
                 yaw_jit_rad = math.radians(max(0.0, min(22.0, float(rule.get("yaw_jitter_deg", 3.5)))))
                 sb_jit_m = max(0.0, min(3.5, float(rule.get("setback_jitter_m", 0.35))))
                 same_row_tol = -min(1.65, 0.42 + math.sin(yaw_jit_rad) * 5.2 + sb_jit_m * 0.45)
+                # contour-following stagger: setback swells and shrinks along the street (wavelength 12-24 m) and the
+                # row breaks into clumps of 2-5 houses, so rows never read as equidistant rectangles from above
+                stagger_m = max(0.0, min(4.0, float(rule.get("stagger_m", 0.0))))
+                brk = rule.get("break_every")
+                brk_gap = rule.get("break_gap_m", [2.5, 5.5])
+                h_jit = max(0.0, min(3.0, float(rule.get("height_jitter_m", 0.0))))
+                if h_jit > 0.0:
+                    same_row_tol = -1.65
                 for side in sides:
                     t = 0.5
+                    wave_l = self.rng.uniform(12.0, 24.0)
+                    wave_p = self.rng.uniform(0.0, 6.283)
+                    run_left = self.rng.randint(int(brk[0]), int(brk[1])) if brk else 10 ** 6
                     front_face = 0 if side == 1 else 2
                     while t < total - 1.0:
                         w = self.rng.uniform(*rule.get("bay_m", [5, 8]))
@@ -713,11 +728,17 @@ class City:
                         street_yaw = math.atan2(tan[1], tan[0])
                         dyaw = self.rng.uniform(-yaw_jit_rad, yaw_jit_rad)
                         dsb = self.rng.uniform(0.0, sb_jit_m) if sb_jit_m > 0.0 else 0.0
+                        if stagger_m > 0.0:
+                            dsb += stagger_m * (0.5 + 0.5 * math.sin(mid * 6.283 / wave_l + wave_p)) + self.rng.uniform(-0.25, 0.25) * stagger_m
                         yaw = street_yaw + offset_rad + dyaw
                         extra = abs(math.sin(offset_rad + dyaw)) * (w * 0.25)
                         setback = max(float(rule.get("setback_m", 0.0)) + dsb, 0.08)
                         center = p + normal * (st["width"] * 0.5 + setback + d * 0.5 + extra)
                         step_gap = self.rng.uniform(*gap_range) if gap_range is not None else 0.05
+                        run_left -= 1
+                        if run_left <= 0 and brk:
+                            step_gap += self.rng.uniform(*brk_gap)
+                            run_left = self.rng.randint(int(brk[0]), int(brk[1]))
                         t += w + step_gap
                         if self.rng.random() < gap_prob:
                             continue
@@ -734,6 +755,8 @@ class City:
                         if b_obj is None:
                             rej_nb += 1
                             continue
+                        if h_jit > 0.0:
+                            b_obj["h"] = round(max(2.6, float(b_obj["h"]) + self.rng.uniform(-h_jit, h_jit)), 3)
                         self.buildings.append(b_obj)
                         idx += 1
             elif rule["rule"] == "cluster":
@@ -1581,7 +1604,28 @@ class City:
         "shadow_value": 0.64, "shadow_cool": 0.22, "shadow_hue_shift_deg": 0.0,
         "shade_bands": 0.0, "brush_facet": 0.0, "bokashi_band": 0.0,
         "canvas_tooth": 0.0, "edge_reserve": 0.0, "wet_ground_reflect": 0.0, "local_warm_glow": 0.0, "foliage_massing": 0.0, "texture_strength": 0.0, "texture_hue": 0.35, "foliage_ragged": 0.0,
+        "roof_saturation": 1.0, "roof_tone_var": 0.0, "stone_tint": "", "stone_tint_mix": 0.0,
+        "foliage_mid": "", "foliage_lift": 0.0, "foliage_floor": 0.0, "foliage_tex_contrast": 1.0,
     }
+
+    def painting_tones(self):
+        """Generic palette probes from the painting itself: warm earth / ochre midtone and foliage midtone (#hex)."""
+        from PIL import Image
+        f = self.folder / self.spec.get("painting", {}).get("file", "painting.jpg")
+        a = np.asarray(Image.open(f).convert("RGB").resize((360, 360)), dtype=np.float32) / 255
+        r, g, b = a[..., 0], a[..., 1], a[..., 2]
+        lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+        out = {}
+        m = (r > g) & (g > b) & ((r - b) > 0.08) & (lum > 0.45) & (lum < 0.72)
+        if m.sum() > 80:
+            out["stone_tint"] = "#%02x%02x%02x" % tuple(int(v * 255) for v in np.median(a[m], 0))
+        fm = (g > r) & (g > b) & ((a.max(-1) - a.min(-1)) > 0.04)
+        if fm.sum() > 80:
+            fl = lum[fm]
+            lo, hi = np.percentile(fl, 35), np.percentile(fl, 75)
+            mm = fm & (lum >= lo) & (lum <= hi)
+            out["foliage_mid"] = "#%02x%02x%02x" % tuple(int(v * 255) for v in np.median(a[mm], 0))
+        return out
 
     def style(self):
         """Rendering-layer style block: defaults <- visual_inventory estimate (if built) <- spec.style."""
@@ -1595,6 +1639,15 @@ class City:
                     st[k] = v; src[k] = "visual_inventory"
         for k, v in self.spec.get("style", {}).items():
             st[k] = v; src[k] = "spec"
+        if "auto" in (st.get("stone_tint"), st.get("foliage_mid")):
+            try:
+                tones = self.painting_tones()
+            except Exception as e:      # no painting / unreadable: keep shader defaults
+                tones = {}
+                self.warnings.append(f"style auto tones unavailable: {type(e).__name__}")
+            for k in ("stone_tint", "foliage_mid"):
+                if st.get(k) == "auto":
+                    st[k] = tones.get(k, ""); src[k] = "painting_auto"
         st["_source"] = src
         return st
 
