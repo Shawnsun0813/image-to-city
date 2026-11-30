@@ -108,7 +108,7 @@ building_kit:             # tectonic articulation of ordinary houses
 landmark_kit:             # compound landmark elements; size = [w, d, h] as ratios of the main hall (footprint_m + height_m)
   main_hall:           {shape: gable, size: [1.0, 1.0, 1.0]}
   stepped_gables:      {shape: stepped_gable, size: [1.0, 1.0, 1.0], steps: 3, step_drop: 0.14, replaces: main_hall}
-  tower_base:          {shape: box, size: [0.34, 0.52, 1.45], beside: true}
+  tower_base:          {shape: box, size: [0.36, 0.55, 1.35], beside: true}
   open_belfry_lantern: {shape: open_belfry, roof: octagon_lantern, size: [0.32, 0.48, 0.40], on: tower_base}
   spire:               {shape: spire, size: [0.30, 0.45, 0.95], on: tower_base}
   pagoda_roof:         {shape: pagoda, size: [1.0, 1.0, 1.0], tiers: 3, replaces: main_hall}
@@ -130,7 +130,7 @@ foliage_archetype:        # non-spherical crown massing (spec vegetation[].crown
   hedgerow_mass:   {form: hedgerow, type: broadleaf, aspect_wh: 1.0, trunk_exposure: 0.0, clump_count: 3, band_width_m: 1.6}
 
 bridge_archetype:         # structural bridge geometry (spec streets[kind=bridge].bridge_style)
-  arched_timber:   {structure: arched_timber, rise_ratio: 0.10, strut_angle_deg: 35, pier_spacing_m: 4.5}
+  arched_timber:   {structure: arched_timber, rise_ratio: 0.10, strut_angle_deg: 35, pier_spacing_m: 7.0}
   stone_arch:      {structure: stone_arch, rise_ratio: 0.12, arch_span_m: 7.0, parapet_h_m: 0.9}
   flat_footbridge: {structure: flat_footbridge, rise_ratio: 0.01, pier_spacing_m: 3.0}
 

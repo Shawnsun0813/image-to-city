@@ -74,12 +74,12 @@
         "contour_id": "C_WEST_RIDGE",
         "target_kind": "ridge",
         "target_id": "west_indigo_ridge",
-        "diagram_y_median_px": 433.6,
-        "projected_y_median_px": 478.0,
-        "median_abs_dy_px": 45.4,
-        "signed_dy_px": 45.4,
-        "pct_height": 3.64,
-        "ok": true
+        "diagram_y_median_px": 433.5,
+        "projected_y_median_px": 522.9,
+        "median_abs_dy_px": 90.2,
+        "signed_dy_px": 90.2,
+        "pct_height": 7.22,
+        "ok": false
       }
     ],
     "landmarks": [
@@ -111,8 +111,8 @@
         ]
       }
     ],
-    "max_pct_height": 3.64,
-    "ok": true
+    "max_pct_height": 7.22,
+    "ok": false
   },
   "terraces": [
     {
@@ -216,26 +216,26 @@
     {
       "rule": "R_tokaido_mid",
       "kind": "row",
-      "count": 9,
+      "count": 10,
       "rej_no_build": 4,
-      "rej_street": 1,
+      "rej_street": 2,
       "rej_overlap": 0
     },
     {
       "rule": "R_west_loop",
       "kind": "row",
-      "count": 8,
-      "rej_no_build": 4,
-      "rej_street": 8,
-      "rej_overlap": 2
+      "count": 15,
+      "rej_no_build": 3,
+      "rej_street": 6,
+      "rej_overlap": 3
     },
     {
       "rule": "R_hill_back",
       "kind": "row",
-      "count": 12,
+      "count": 15,
       "rej_no_build": 0,
-      "rej_street": 10,
-      "rej_overlap": 4
+      "rej_street": 9,
+      "rej_overlap": 6
     },
     {
       "rule": "R_tokaido_east",
@@ -251,14 +251,14 @@
     "ridges": 3,
     "water": 1,
     "streets": 12,
-    "buildings": 31,
+    "buildings": 42,
     "landmarks": 3,
-    "trees": 20
+    "trees": 23
   },
   "walk": {
     "ok": true,
     "length_m": 91.83386988108634,
-    "climb_m": 0.09408996539792325,
+    "climb_m": -0.08316124567474104,
     "goal": "hodogaya_honjin",
     "gap_to_goal_m": 9.760617250642087
   }

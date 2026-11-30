@@ -148,3 +148,20 @@
 | `no_build_zones[]` | `kind: "orchard"` | — | 不建房；穿过 `foreground_void` / `garden` / `orchard` 的台阶自动收窄到 ≤ 2.0 m |
 | `ridges[]` | `crest_noise_m`、`extend_frac`（缺省 0.15）、`haze`（缺省按远近自动 0–0.45） | — | 脊顶起伏、画框外延、空气退晕；顶层 `auto_lookback_ridge`（缺省 true）在画家身后自动生成远谷山脊 |
 | 顶层 `style`（③ 画法层） | `ink_outline_strength` `ink_width_px` `ink_color` `shadow_value` `shadow_cool` `shadow_hue_shift_deg` `shade_bands` `brush_facet` `bokashi_band` `canvas_tooth` `edge_reserve` `wet_ground_reflect` `local_warm_glow` | 见 `compile_city.STYLE_DEFAULTS` | 缺省 ← `visual_inventory.style_estimate`（原画边缘、平涂比例、笔触方向一致性、细纹能量、暗部色相）← spec 覆盖；`layout.style._source` 记录每项来源 |
+
+## 2026-11-29 建筑原语批次 1+2 字段（几何命名，与画无关；建议经 Architect IR / Patch Mode 写入）
+
+| 位置 | 字段 | 取值 | 作用（实现） |
+|---|---|---|---|
+| `building_rules[]` | `tissue` | `contour_terrace` / `perimeter_block` / `row_shopfront` / `scattered_cluster` | 肌理：row 用错落/断开/抖动参数；cluster 走 `compile_city._place_tissue`（等高线错落排、沿边连续围合留内院、围绕 `node_uv` 半径 `radius_m` 的有机组团） |
+| | `row_step_m`、`courtyard_ratio`、`node_uv`、`radius_m` | — | 等高排间距 / 内院比例 / 组团中心与半径 |
+| | `plinth: auto`、`plinth_h_m` | 0.35–0.6 | 下坡侧整段毛石勒脚 + 勒脚线脚（`city.gd:_house`） |
+| | `eave_m` | 编译器夹在 0.3–0.7 | 挑檐，真实檐下阴影线 |
+| | `opening_depth_m`、`opening_frame` | 0.15–0.25；`sill` / `frame` / `none` | 墙面开真洞：暗背面 + 侧/顶/底窗套 + 窗台或窗框（`city.gd:_facade`），墨线改用简单外壳（`_house_hull`），转角保持锐利 |
+| `landmarks[].parts[]` | `shape: spire` / `pagoda`（`tiers`） | — | 八角鼓座尖塔；层层收分 + 上翘四坡檐的塔顶 |
+| `terraces[]` | `edge` | `vegetated_slope`（`slope_deg` 25–35）/ `stepped`（`step_max_m` ≤ 1.2、`step_run_m`）/ `embankment`（`batter_deg`）/ `cliff` | 碰撞仍是竖墙（实走不变），视觉为绿坡 / 种植台阶 / 斜砌石驳岸 / 岩壁（`_stepped_edge` 等） |
+| `vegetation[]` | `crown.form` | `cloud` / `spire` / `tiers`（`tiers`、`trunk_curve`）/ `hedgerow`（`band_width_m`，`points_uv` 为折线，`line: true`） | 非球形块面树冠（`_facet_blob` 等）；树干根部长出地被 |
+| `streets[kind=bridge]` | `bridge_style` | `arched_timber` / `stone_arch` / `flat_footbridge`（旧 `timber_trestle` 保留） | 弧形木拱 + 成对立柱 + 斜撑；石拱券 + 实心栏墙；薄板便桥（`_bridge_archetype`）；参数 `strut_angle_deg` `pier_spacing_m` `arch_span_m` `parapet_h_m` |
+| `streets[]` | `role: primary`、`vista_target` | — | 主街 D/H（立面到立面 / 檐高）超出 0.8–2.0 时警告；街道尽端偏离对景地标 > 30° 时警告（`check_enclosure`） |
+| `ridges[]` | `end_taper` | 0.05–0.45 | 两端收尖；山体两侧边缘现在也落到地面（无 90° 切口） |
+| `style` | `shadow_floor` | 缺省 0.30 | 阴影屏幕明度下限（画法层） |

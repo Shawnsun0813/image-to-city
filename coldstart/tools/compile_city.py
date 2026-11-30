@@ -21,6 +21,9 @@ from scipy.optimize import least_squares
 RAMP_GRADE = 0.15      # max grade for street / ramp / lane
 STAIR_GRADE = 0.56     # stair collision slope (~29 deg, safely below 45 deg floor_max_angle)
 JOIN_TOL_UV = 0.03     # polyline endpoints closer than this are connected
+EDGE_KEYS = ("slope_run_ratio", "slope_max_run_m", "slope_deg", "step_max_m", "step_run_m", "batter_deg")
+BRIDGE_KEYS = ("strut_angle_deg", "pier_spacing_m", "arch_span_m", "parapet_h_m")
+DH_RANGE = (0.8, 2.0)  # Sitte / Ashihara: comfortable street enclosure
 WALL_BASE = -3.0       # terrace prisms extend down to here
 
 PROV_COLORS = {
@@ -49,6 +52,8 @@ class City:
         self.walk = {}
         self.rule_diagnostics = []
         self.diagram_alignment = {"contours": [], "landmarks": [], "max_pct_height": 0.0, "ok": True}
+        self.hedges = []
+        self.enclosure = []
 
     # ---------- coordinates ----------
     def xz(self, uv):
@@ -84,7 +89,7 @@ class City:
                 "hillside_skin": bool(t.get("hillside", False)),
                 "hillside": hill, "y_front": (0.0 if of in ("ground", None) else lv(of)) if hill else lv(tid),
                 "z_back": float(poly[:, 1].min()), "z_front": float(poly[:, 1].max()),
-                "path": MPath(poly), "edge": t.get("edge", "retaining_wall"), **{k: float(t[k]) for k in ("slope_run_ratio", "slope_max_run_m") if k in t},
+                "path": MPath(poly), "edge": t.get("edge", "retaining_wall"), **{k: float(t[k]) for k in EDGE_KEYS if k in t},
                 "provenance": t.get("provenance", ""),
             })
         lo = min(t["y"] for t in self.terraces)
@@ -198,6 +203,7 @@ class City:
                 "crest_noise_m": float(rg.get("crest_noise_m", 0.0)),
                 "spur_m": float(rg.get("spur_m", float(rg.get("crest_noise_m", 0.0)) * 0.9)),
                 "peak_at": float(rg.get("peak_at", 0.5)),
+                "end_taper": float(rg.get("end_taper", 0.32)),
                 "layers": int(rg.get("layers", 1)),
                 "haze": rg.get("haze"),
                 "seed": float(len(self.ridges) * 1.7 + 0.3),
@@ -275,6 +281,8 @@ class City:
                 "deck_color": s.get("deck_color", ""),
                 "railing_color": s.get("railing_color", ""),
                 "provenance": s.get("provenance", ""),
+                **{k: float(s[k]) for k in BRIDGE_KEYS if k in s},
+                **{k: s[k] for k in ("vista_target", "role") if k in s},
             })
         tol = JOIN_TOL_UV * max(self.W, self.D)
         links = []
@@ -505,8 +513,10 @@ class City:
         shape = pr.get("shape", "box")
         if shape == "open_belfry":
             return y1 + float(pr["w"]) * 0.625
-        if shape in ("arcade", "chimney"):
-            return y1
+        if shape in ("arcade", "chimney", "spire"):
+            return y1                       # a spire's height is its own size_m[2]
+        if shape == "pagoda":
+            return y1 + float(pr["w"]) * 0.30 + 0.9   # top roof + finial
         if shape == "stepped_gable":
             ns = max(2, min(4, int(pr.get("steps", 3))))
             return y1 + cls.roof_rise_m(float(pr["w"]) / ns, float(pr["d"]), "gable", float(pr.get("pitch", 22)), False)
@@ -606,7 +616,7 @@ class City:
                         "buttresses": int(p.get("buttresses", 0)),
                         "arch_door": bool(p.get("arch_door", False)),
                         "windows": int(p.get("windows", 0)),
-                        **{k: p[k] for k in ("steps", "step_drop", "step_dir", "lantern_color") if k in p},
+                        **{k: p[k] for k in ("steps", "step_drop", "step_dir", "lantern_color", "tiers") if k in p},
                     }
                     p_dict["apex_y"] = round(self._part_apex_y(p_dict), 3)
                     parts_out.append(p_dict)
@@ -667,7 +677,12 @@ class City:
             "pitch": pitch,
             "ridge_along_w": ridge_along_w,
             "front_face": int(front_face),
-            "eave_m": float(rule.get("eave_m", 0.45)),
+            "eave_m": min(0.7, max(0.3, float(rule.get("eave_m", 0.45)))),
+            "plinth": rule.get("plinth", "auto"),
+            "plinth_h_m": float(rule.get("plinth_h_m", 0.0 if rule.get("plinth") == "none" else 0.4)),
+            "opening_depth_m": min(0.25, max(0.0, float(rule.get("opening_depth_m", 0.0)))),
+            "opening_frame": rule.get("opening_frame", "none"),
+            **({"tissue": rule["tissue"]} if rule.get("tissue") else {}),
             **{k: float(rule[k]) for k in ("shell_thickness_m", "hip_ratio", "camber", "roof_jitter") if k in rule},
             "ground_interface": rule.get("ground_interface", "wall"),
             "chimney": bool(self.rng.random() < chim_prob),
@@ -774,7 +789,12 @@ class City:
                     zone_path = ter["path"]
                     lo, hi = ter["poly"].min(0), ter["poly"].max(0)
                 want = int(rule.get("count", 5))
-                if "ridge_dir_deg" in rule:
+                tissue = rule.get("tissue")
+                if tissue in ("contour_terrace", "perimeter_block", "scattered_cluster"):
+                    zpoly = zone_poly if rule.get("zone_uv") else ter["poly"]
+                    r_nb, r_st, r_ov, idx = self._place_tissue(rule, tissue, zpoly, zone_path, ter, want, idx)
+                    rej_nb, rej_st, rej_ov = rej_nb + r_nb, rej_st + r_st, rej_ov + r_ov
+                elif "ridge_dir_deg" in rule:
                     ang = math.radians(float(rule["ridge_dir_deg"]))
                     u_vec = np.array([math.cos(ang), math.sin(ang)])
                     v_vec = np.array([-math.sin(ang), math.cos(ang)])
@@ -849,6 +869,167 @@ class City:
             else:
                 self.warnings.append(f"{rule['id']}（{rule['rule']}）生成 0 栋（禁建/视锥拦截 {rej_nb} / 避街拦截 {rej_st} / 重叠拦截 {rej_ov}）")
         self.passes.append(f"共 {len(self.buildings)} 栋普通建筑")
+
+    def _place_tissue(self, rule, tissue, zpoly, zone_path, ter, want, idx):
+        """Zone tissues (urban morphology, painting-agnostic):
+        contour_terrace  rows along the contour (ridge_dir_deg), each row offset, houses attached in short runs with
+                         setback waves, height jitter and breaks: a staggered hillside figure-ground, never a grid;
+        perimeter_block  continuous frontage around the zone edge facing out, empty courtyard inside (Nolli);
+        scattered_cluster organic group around a node (node_uv, radius_m), free orientation, garden gaps."""
+        rej = [0, 0, 0]
+        n0 = len(self.buildings)
+        bay, dep = rule.get("bay_m", [5, 8]), rule.get("depth_m", [6, 9])
+        gap = rule.get("gap_m", [0.0, 0.3])
+        yaw_j = math.radians(float(rule.get("yaw_jitter_deg", 6.0)))
+        h_jit = float(rule.get("height_jitter_m", 0.0))
+        sb_j = float(rule.get("setback_jitter_m", 0.6))
+        stag = float(rule.get("stagger_m", 0.0))
+        brk = rule.get("break_every")
+        brk_gap = rule.get("break_gap_m", [2.0, 4.5])
+
+        def place(p, yaw, w, d, tol=-0.3, pad=0.0):
+            nonlocal idx
+            if len(self.buildings) - n0 >= want or not zone_path.contains_point(p):
+                return False
+            if self.in_no_build(p, yaw, w, d):
+                rej[0] += 1; return False
+            if not self.clears_streets(p, yaw, w, d):
+                rej[1] += 1; return False
+            if not self.free(p, yaw, w + pad, d + pad, self.buildings, own_row_rule=rule["id"], same_row_tol=tol):
+                rej[2] += 1; return False
+            b = self.make_building(rule, idx, p, yaw, w, d, 0, self.sightline_cap_at(*p))
+            if b is None:
+                rej[0] += 1; return False
+            if h_jit > 0:
+                b["h"] = round(max(2.6, float(b["h"]) + self.rng.uniform(-h_jit, h_jit)), 3)
+            self.buildings.append(b)
+            idx += 1
+            return True
+
+        lo, hi = zpoly.min(0), zpoly.max(0)
+        if tissue == "contour_terrace":
+            ang = math.radians(float(rule.get("ridge_dir_deg", 0.0)))
+            u_vec, v_vec = np.array([math.cos(ang), math.sin(ang)]), np.array([-math.sin(ang), math.cos(ang)])
+            origin = (lo + hi) * 0.5
+            span = float(np.linalg.norm(hi - lo)) * 0.6
+            row_gap = 0.5 + 0.5 * float(rule.get("row_step_m", 1.6))
+            vv = -span
+            while vv < span and len(self.buildings) - n0 < want:
+                d_row = self.rng.uniform(*dep)
+                uu = -span + self.rng.uniform(0.0, sum(bay) * 0.5)
+                run_left = self.rng.randint(int(brk[0]), int(brk[1])) if brk else 10 ** 6
+                wave_l, wave_p = self.rng.uniform(12.0, 24.0), self.rng.uniform(0, 6.283)
+                while uu < span:
+                    w = self.rng.uniform(*bay)
+                    d = d_row * self.rng.uniform(0.9, 1.08)
+                    off = stag * 0.5 * math.sin(uu * 6.283 / wave_l + wave_p) + self.rng.uniform(-sb_j, sb_j) * 0.5
+                    p = origin + u_vec * (uu + w * 0.5) + v_vec * (vv + d_row * 0.5 + off)
+                    place(p, ang + self.rng.uniform(-yaw_j, yaw_j), w, d)
+                    uu += w + self.rng.uniform(*gap)
+                    run_left -= 1
+                    if run_left <= 0 and brk:
+                        uu += self.rng.uniform(*brk_gap)
+                        run_left = self.rng.randint(int(brk[0]), int(brk[1]))
+                vv += d_row + row_gap + self.rng.uniform(0.0, 0.8)
+        elif tissue == "perimeter_block":
+            poly = zpoly
+            area2 = sum(poly[i - 1][0] * poly[i][1] - poly[i][0] * poly[i - 1][1] for i in range(len(poly)))
+            sgn = 1.0 if area2 > 0 else -1.0
+            sb = float(rule.get("setback_m", 0.2))
+            for i in range(len(poly)):
+                a, b = poly[i - 1], poly[i]
+                L = float(np.linalg.norm(b - a))
+                if L < 4.0:
+                    continue
+                tan = (b - a) / L
+                n_in = np.array([-tan[1], tan[0]]) * sgn
+                yaw = math.atan2(tan[1], tan[0])
+                if np.dot(np.array([-math.sin(yaw), math.cos(yaw)]), n_in) < 0:
+                    yaw += math.pi
+                t = float(dep[0]) * 0.6
+                while t < L - 1.0:
+                    w = self.rng.uniform(*bay)
+                    d = self.rng.uniform(*dep)
+                    if t + w > L - float(dep[0]) * 0.4:
+                        break
+                    p = a + tan * (t + w * 0.5) + n_in * (sb + d * 0.5 + self.rng.uniform(0, sb_j))
+                    place(p, yaw + self.rng.uniform(-yaw_j, yaw_j), w, d, tol=-0.45)
+                    t += w + self.rng.uniform(*gap)
+        else:   # scattered_cluster
+            node = self.xz(rule["node_uv"]) if rule.get("node_uv") else (lo + hi) * 0.5
+            R = float(rule.get("radius_m", 0.5 * min(*(hi - lo))))
+            base_ang = math.radians(float(rule.get("ridge_dir_deg", 0.0)))
+            pad = float(gap[0])
+            tries = 0
+            while len(self.buildings) - n0 < want and tries < want * 80:
+                tries += 1
+                r = min(R, abs(self.rng.gauss(0.0, R * 0.55)))
+                th = self.rng.uniform(0, 6.283)
+                p = node + np.array([math.cos(th), math.sin(th)]) * r
+                yaw = base_ang + self.rng.choice([0.0, math.pi / 2]) + self.rng.uniform(-yaw_j, yaw_j)
+                place(p, yaw, self.rng.uniform(*bay), self.rng.uniform(*dep), tol=-0.06, pad=pad)
+        return rej[0], rej[1], rej[2], idx
+
+    def check_enclosure(self):
+        """Static townscape checks: D/H of primary streets measured on the built houses (D = facade-to-facade distance,
+        H = eave height; Sitte / Ashihara comfortable band 0.8-2.0) and vista termination toward vista_target."""
+        self.enclosure = []
+        rows = {}
+        for b in self.buildings:
+            rows.setdefault(b["rule"], []).append(b)
+        prim = [st for st in self.streets if st.get("role") == "primary"]
+        if not prim and not any(st.get("role") for st in self.streets):
+            lined = [st for st in self.streets if st["kind"] in ("street", "lane") and any(
+                r.get("along") == st["id"] for r in self.spec.get("building_rules", []))]
+            prim = sorted(lined, key=lambda st: -sum(len(rows.get(r["id"], [])) for r in self.spec.get("building_rules", [])
+                                                     if r.get("along") == st["id"]))[:1]
+        for st in prim:
+            vals = []
+            for i in range(0, len(st["pts"]), 4):
+                p = st["pts"][i]
+                j = min(i + 1, len(st["pts"]) - 1)
+                tan = st["pts"][j] - st["pts"][max(i - 1, 0)]
+                tan = tan / (np.linalg.norm(tan) + 1e-9)
+                nrm = np.array([-tan[1], tan[0]])
+                side = {1: [], -1: []}
+                for b in self.buildings:
+                    rel = np.array(b["c"]) - p
+                    ax_w = np.array([math.cos(b["yaw"]), math.sin(b["yaw"])])
+                    ax_d = np.array([-math.sin(b["yaw"]), math.cos(b["yaw"])])
+                    ext = lambda v: abs(float(ax_w @ v)) * b["w"] * 0.5 + abs(float(ax_d @ v)) * b["d"] * 0.5
+                    along = float(rel @ tan)
+                    if abs(along) > ext(tan) + 0.5:
+                        continue
+                    across = float(rel @ nrm)
+                    face = abs(across) - ext(nrm)
+                    if 0.0 < face < st["width"] * 0.5 + 6.0:
+                        side[1 if across > 0 else -1].append((face, b["h"]))
+                if side[1] and side[-1]:
+                    fl, fr = min(side[1]), min(side[-1])
+                    vals.append((fl[0] + fr[0]) / (0.5 * (fl[1] + fr[1])))
+            rec = {"street": st["id"], "samples": len(vals)}
+            if not vals:
+                self.warnings.append(f"{st['id']}: primary street has no two-sided street wall (D/H undefined)")
+            else:
+                dh = float(np.median(vals))
+                rec["dh"] = round(dh, 2)
+                msg = f"{st['id']}: primary street enclosure D/H {dh:.2f} (band {DH_RANGE[0]}-{DH_RANGE[1]}, {len(vals)} sections)"
+                (self.passes if DH_RANGE[0] <= dh <= DH_RANGE[1] else self.warnings).append(msg)
+            self.enclosure.append(rec)
+        lms = {l["id"]: l for l in self.landmarks}
+        for st in self.streets:
+            tgt = st.get("vista_target")
+            if not tgt:
+                continue
+            if tgt not in lms:
+                self.warnings.append(f"{st['id']}: vista_target '{tgt}' is not a landmark"); continue
+            end = st["pts"][-1]
+            k = max(0, len(st["pts"]) - 17)
+            d1 = end - st["pts"][k]
+            d2 = np.array(lms[tgt]["c"]) - end
+            ang = math.degrees(math.acos(max(-1.0, min(1.0, float(d1 @ d2) / ((np.linalg.norm(d1) * np.linalg.norm(d2)) or 1)))))
+            (self.passes if ang <= 30 else self.warnings).append(
+                f"{st['id']}: vista toward {tgt} {'framed' if ang <= 30 else 'NOT framed'} (street end heads {ang:.0f} deg off the landmark)")
 
     # ---------- vegetation ----------
     def _tree_ok(self, x, z, allow_view_corridor=False, crown_pad_m=1.5):
@@ -950,6 +1131,35 @@ class City:
         reach = min(coverage, free * 1.25)
         return int(min(400, math.ceil(reach * area_poly / (crown_px * 0.72)))), cw, round(free, 2)
 
+    def _hedgerow(self, v, crown, h_lo, h_hi, cols):
+        """Continuous low shrub band along a polyline; it breaks where it would cross a street or a house."""
+        pts = np.array([self.xz(p) for p in v.get("points_uv", [])], dtype=float)
+        if len(pts) < 2:
+            self.warnings.append(f"vegetation {v.get('id')}: hedgerow needs >= 2 points"); return
+        bw = float(crown.get("band_width_m", 1.6))
+        run = []
+        runs = []
+        for i in range(len(pts) - 1):
+            a, b = pts[i], pts[i + 1]
+            n = max(1, int(np.linalg.norm(b - a) / 0.9))
+            for k in range(n + (1 if i == len(pts) - 2 else 0)):
+                q = a + (b - a) * (k / n)
+                blocked = any(np.linalg.norm(st["pts"] - q, axis=1).min() < st["width"] * 0.5 + bw * 0.5 + 0.2 for st in self.streets) \
+                    or any(np.linalg.norm(np.array(bd["c"]) - q) < max(bd["w"], bd["d"]) * 0.5 + bw * 0.5 for bd in self.buildings) \
+                    or any(wt["path"].contains_point(q) for wt in self.water)
+                if blocked:
+                    if len(run) >= 2:
+                        runs.append(run)
+                    run = []
+                    continue
+                run.append([round(float(q[0]), 3), round(float(self.walk_height(*q)), 3), round(float(q[1]), 3)])
+        if len(run) >= 2:
+            runs.append(run)
+        for r in runs:
+            self.hedges.append({"id": v.get("id", "hedge"), "pts": r, "h": round(self.rng.uniform(h_lo, h_hi), 2),
+                                "width": bw, "color": self.rng.choice(cols)})
+        self.passes.append(f"vegetation {v.get('id', 'hedge')}: hedgerow {len(runs)} runs, {sum(len(r) for r in runs) * 0.9:.0f} m")
+
     def resolve_vegetation(self):
         self.trees = []
         for v in self.spec.get("vegetation", []):
@@ -960,6 +1170,9 @@ class City:
             h_lo, h_hi = (float(h_spec[0]), float(h_spec[1])) if isinstance(h_spec, list) else (float(h_spec) * 0.88, float(h_spec) * 1.12)
             cols = v.get("colors") or [v.get("color", "#5d7a45")]
             prov = v.get("provenance", "根据原画推断")
+            if crown.get("form") == "hedgerow" or v.get("line"):
+                self._hedgerow(v, crown, h_lo, h_hi, cols)
+                continue
             for p in v.get("points_uv", []):
                 x, z = self.xz(p)
                 pt = np.array([x, z], dtype=float)
@@ -1500,12 +1713,13 @@ class City:
             "id", "rule", "c", "yaw", "w", "d", "base", "foot", "h", "roof", "pitch",
             "ridge_along_w", "front_face", "eave_m", "ground_interface", "chimney",
             "wall", "roof_color", "plinth_color", "shell_thickness_m", "hip_ratio", "camber", "roof_jitter",
+            "plinth", "plinth_h_m", "opening_depth_m", "opening_frame", "tissue",
         )
         layout = {
             "schema": "coldstart-layout-1",
             "extent_m": [self.W, self.D],
             "palette": self.spec.get("palette", {}),
-            "terraces": [{"id": t["id"], "y": t["y"], "poly": clean(t["poly"]), "edge": t["edge"], "label": t["label"], **{k: t[k] for k in ("slope_run_ratio", "slope_max_run_m") if k in t},
+            "terraces": [{"id": t["id"], "y": t["y"], "poly": clean(t["poly"]), "edge": t["edge"], "label": t["label"], **{k: t[k] for k in EDGE_KEYS if k in t},
                           **({"hillside": True, "y_front": round(t["y_front"], 3), "z_back": round(t["z_back"], 3), "z_front": round(t["z_front"], 3)} if t.get("hillside") else {}),
                           **({"hillside_skin": True} if t.get("hillside_skin") else {})} for t in self.terraces],
             "ridges": [{
@@ -1513,7 +1727,7 @@ class City:
                 "width_m": r["width_m"], "end_ratio": r["end_ratio"],
                 "color": r["color"], "crest_color": r["crest_color"],
                 "crest_noise_m": r.get("crest_noise_m", 0.0), "haze": r.get("haze_auto", 0.0), "seed": r.get("seed", 0.0),
-                "spur_m": r.get("spur_m", 0.0), "peak_at": r.get("peak_at", 0.5),
+                "spur_m": r.get("spur_m", 0.0), "peak_at": r.get("peak_at", 0.5), "end_taper": r.get("end_taper", 0.32),
             } for r in self.ridges_with_lookback()],
             "hill": self.hill(),
             "water": [{
@@ -1529,7 +1743,10 @@ class City:
                 "bridge_style": s["bridge_style"],
                 "deck_color": s["deck_color"],
                 "railing_color": s["railing_color"],
+                **{k: s[k] for k in BRIDGE_KEYS + ("vista_target", "role") if k in s},
             } for s in self.streets],
+            "hedges": self.hedges,
+            "enclosure": self.enclosure,
             "buildings": [{k: b[k] for k in b_keys if k in b} for b in self.buildings],
             "landmarks": lm_out,
             "trees": [{k: t[k] for k in ("type", "c", "y", "h", "color", "crown") if k in t} for t in self.trees],
@@ -2063,6 +2280,7 @@ def main():
     c.fit_camera()
     c.resolve_buildings()
     c.resolve_vegetation()
+    c.check_enclosure()
     c.resolve_walk()
     c.check_diagram_alignment()
 

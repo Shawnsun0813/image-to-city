@@ -1,0 +1,42 @@
+schema: architect-patch/1
+target: coldstart/gardanne
+notes: >
+  2026-11-29 primitive batch 1+2: contour_terrace tissue + standard building kit for every house group; the 13 m
+  church-terrace wall and the 6.5 m mid-slope wall become planted stepped terraces, the 4.5 m lower wall a vegetated
+  slope; church plateau front edge becomes a polyline; compound landmark kit (stepped gables + tower + open
+  octagonal belfry lantern, porch and aisle kept); non-spherical foliage archetypes; right-slope cypress spires.
+ops:
+  # tissue + tectonic kit
+  - {op: building_tissue, id: R1, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R1b, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R2, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R2b, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R3, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R4, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R5, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R6, tissue: contour_terrace, kit: standard}
+  - {op: building_tissue, id: R7, tissue: contour_terrace, kit: standard}
+  # edge transitions + polyline outline
+  - {op: terrace_edge, id: T4, edge: stepped_terrace}
+  - {op: terrace_edge, id: T3, edge: stepped_terrace}
+  - {op: terrace_edge, id: T1, edge: vegetated_slope}
+  - {op: terrace_outline, id: T4, polygon_uv: [[0.35, 0.1648], [0.4797, 0.1248], [0.6102, 0.1552], [0.6352, 0.2648],
+      [0.625, 0.3483], [0.5, 0.3448], [0.457, 0.351], [0.418, 0.3483], [0.3797, 0.3352], [0.3297, 0.2648]]}
+  # compound landmark
+  - {op: landmark_kit, id: church, kit: [stepped_gables, tower_base, open_belfry_lantern], tower_side: right,
+     keep_parts: [west_facade, south_aisle]}
+  # foliage archetypes
+  - {op: tree_group_form, id: veg_0, foliage: cypress_spire}
+  - {op: tree_group_form, id: se_cypress_column, foliage: cypress_spire}
+  - {op: tree_group_form, id: right_midslope_cypress, foliage: cypress_spire}
+  - {op: tree_group_form, id: veg_1, foliage: painterly_cloud}
+  - {op: tree_group_form, id: veg_2, foliage: painterly_cloud}
+  - {op: tree_group_form, id: veg_3, foliage: painterly_cloud}
+  - {op: tree_group_form, id: veg_4, foliage: painterly_cloud}
+  - {op: tree_group_form, id: se_slope_grove, foliage: painterly_cloud}
+  - {op: tree_group_form, id: veg_7, foliage: painterly_cloud}
+  - {op: tree_group_form, id: veg_8, foliage: painterly_cloud}
+  - {op: tree_group_form, id: veg_9, foliage: painterly_cloud}
+  - {op: tree_group_add, id: right_slope_spires, foliage: cypress_spire, tree_height: medium, tone: deep,
+     points_uv: [[0.4963, 0.5052], [0.5361, 0.5108], [0.5628, 0.5148], [0.4735, 0.6524], [0.5018, 0.6567], [0.4817, 0.6457]],
+     provenance: 原画可见, note: "right-slope cypress columns (painting x 370-455, y 340-465)"}

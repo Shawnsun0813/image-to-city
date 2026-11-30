@@ -507,7 +507,7 @@
     "of": "T0",
     "rise_m": 4.5
    },
-   "edge": "retaining_wall",
+   "edge": "vegetated_slope",
    "provenance": "根据原画推断",
    "evidence": [
     {
@@ -518,7 +518,8 @@
      "note": "下城左中坡民居缓坡台地，右半部（u>0.56）完全退让给自然果园斜坡"
     }
    ],
-   "hillside": true
+   "hillside": true,
+   "slope_deg": 30
   },
   {
    "id": "T2",
@@ -661,7 +662,7 @@
     "of": "T2",
     "rise_m": 6.5
    },
-   "edge": "retaining_wall",
+   "edge": "stepped",
    "provenance": "根据原画推断",
    "evidence": [
     {
@@ -678,7 +679,9 @@
      ],
      "note": "东侧圆烟囱大宅基座"
     }
-   ]
+   ],
+   "step_max_m": 1.2,
+   "step_run_m": 1.6
   },
   {
    "id": "T5",
@@ -738,42 +741,50 @@
    "polygon_uv": [
     [
      0.35,
-     0.165
+     0.1648
     ],
     [
-     0.48,
-     0.125
+     0.4797,
+     0.1248
     ],
     [
-     0.61,
-     0.155
+     0.6102,
+     0.1552
     ],
     [
-     0.635,
-     0.265
+     0.6352,
+     0.2648
     ],
     [
      0.625,
-     0.348
+     0.3483
     ],
     [
      0.5,
-     0.345
+     0.3448
     ],
     [
-     0.38,
-     0.335
+     0.457,
+     0.351
     ],
     [
-     0.33,
-     0.265
+     0.418,
+     0.3483
+    ],
+    [
+     0.3797,
+     0.3352
+    ],
+    [
+     0.3297,
+     0.2648
     ]
    ],
    "level": {
     "of": "T3",
     "rise_m": 13.0
    },
-   "edge": "retaining_wall",
+   "edge": "stepped",
    "provenance": "原画可见",
    "evidence": [
     {
@@ -790,7 +801,9 @@
      ],
      "note": "四柱钟室顶尖"
     }
-   ]
+   ],
+   "step_max_m": 1.2,
+   "step_run_m": 1.6
   },
   {
    "id": "T4a",
@@ -1523,12 +1536,6 @@
    "along": "S3",
    "side": "right",
    "setback_m": 0.18,
-   "setback_jitter_m": 1.3,
-   "yaw_jitter_deg": 9.0,
-   "gap_m": [
-    0.0,
-    0.18
-   ],
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1570,16 +1577,29 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "stagger_m": 1.6,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
    "break_every": [
     2,
     5
    ],
    "break_gap_m": [
-    2.5,
-    5.0
+    2.0,
+    4.5
    ],
-   "height_jitter_m": 1.0
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R1b",
@@ -1587,12 +1607,6 @@
    "along": "S3",
    "side": "left",
    "setback_m": 0.2,
-   "setback_jitter_m": 1.3,
-   "yaw_jitter_deg": 9.0,
-   "gap_m": [
-    0.05,
-    0.22
-   ],
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1634,16 +1648,29 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "stagger_m": 1.6,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
    "break_every": [
     2,
     5
    ],
    "break_gap_m": [
-    2.5,
-    5.0
+    2.0,
+    4.5
    ],
-   "height_jitter_m": 1.0
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R2",
@@ -1651,12 +1678,6 @@
    "along": "S5",
    "side": "both",
    "setback_m": 0.18,
-   "setback_jitter_m": 1.3,
-   "yaw_jitter_deg": 9.0,
-   "gap_m": [
-    0.0,
-    0.18
-   ],
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1668,9 +1689,9 @@
    ],
    "storeys": [
     2,
-    3
+    2
    ],
-   "storey_h_m": 2.85,
+   "storey_h_m": 3.0,
    "roof": "gable",
    "roof_pitch_deg": 26,
    "ridge": "parallel",
@@ -1698,16 +1719,29 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "stagger_m": 1.6,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
    "break_every": [
     2,
     5
    ],
    "break_gap_m": [
-    2.5,
-    5.0
+    2.0,
+    4.5
    ],
-   "height_jitter_m": 1.0
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R2b",
@@ -1715,12 +1749,6 @@
    "along": "S5b",
    "side": "both",
    "setback_m": 0.2,
-   "setback_jitter_m": 1.2,
-   "yaw_jitter_deg": 9.0,
-   "gap_m": [
-    0.0,
-    0.2
-   ],
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1763,16 +1791,29 @@
    "roof_jitter": 0.07,
    "camber": 0.0,
    "hip_ratio": 1.0,
-   "stagger_m": 1.6,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
    "break_every": [
     2,
     5
    ],
    "break_gap_m": [
-    2.5,
-    5.0
+    2.0,
+    4.5
    ],
-   "height_jitter_m": 1.0
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R3",
@@ -1780,12 +1821,6 @@
    "along": "S7",
    "side": "left",
    "setback_m": 0.18,
-   "setback_jitter_m": 1.3,
-   "yaw_jitter_deg": 9.0,
-   "gap_m": [
-    0.0,
-    0.18
-   ],
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1797,9 +1832,9 @@
    ],
    "storeys": [
     2,
-    3
+    2
    ],
-   "storey_h_m": 2.85,
+   "storey_h_m": 3.0,
    "roof": "gable",
    "roof_pitch_deg": 26,
    "ridge": "parallel",
@@ -1827,16 +1862,29 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "stagger_m": 1.6,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
    "break_every": [
     2,
     5
    ],
    "break_gap_m": [
-    2.5,
-    5.0
+    2.0,
+    4.5
    ],
-   "height_jitter_m": 1.0
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R4",
@@ -1844,12 +1892,6 @@
    "along": "S7b",
    "side": "both",
    "setback_m": 0.2,
-   "setback_jitter_m": 1.3,
-   "yaw_jitter_deg": 9.0,
-   "gap_m": [
-    0.0,
-    0.2
-   ],
    "gap_prob": 0.0,
    "bay_m": [
     5.2,
@@ -1861,9 +1903,9 @@
    ],
    "storeys": [
     2,
-    3
+    2
    ],
-   "storey_h_m": 2.9,
+   "storey_h_m": 3.0,
    "roof": "hip",
    "roof_pitch_deg": 24,
    "ridge": "parallel",
@@ -1892,16 +1934,29 @@
    "roof_jitter": 0.07,
    "camber": 0.0,
    "hip_ratio": 1.0,
-   "stagger_m": 1.6,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
    "break_every": [
     2,
     5
    ],
    "break_gap_m": [
-    2.5,
-    5.0
+    2.0,
+    4.5
    ],
-   "height_jitter_m": 1.0
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R5",
@@ -1909,12 +1964,6 @@
    "along": "S11a",
    "side": "left",
    "setback_m": 0.2,
-   "setback_jitter_m": 1.2,
-   "yaw_jitter_deg": 9.0,
-   "gap_m": [
-    0.0,
-    0.2
-   ],
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1956,16 +2005,29 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "stagger_m": 1.6,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
    "break_every": [
     2,
     5
    ],
    "break_gap_m": [
-    2.5,
-    5.0
+    2.0,
+    4.5
    ],
-   "height_jitter_m": 1.0
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R6",
@@ -1991,10 +2053,6 @@
    ],
    "count": 9,
    "ridge_dir_deg": 8,
-   "gap_m": [
-    0.2,
-    0.5
-   ],
    "bay_m": [
     5.0,
     6.4
@@ -2034,7 +2092,30 @@
    "note": "11-28：原画左上房组贴 T5 前缘（x42–185, y198–265），区域前移至前缘，免被山体遮挡",
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
-   "camber": 0.0
+   "camber": 0.0,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.0,
+    4.5
+   ],
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   },
   {
    "id": "R7",
@@ -2060,10 +2141,6 @@
    ],
    "count": 6,
    "ridge_dir_deg": -9,
-   "gap_m": [
-    0.2,
-    0.5
-   ],
    "bay_m": [
     5.2,
     6.8
@@ -2074,9 +2151,9 @@
    ],
    "storeys": [
     2,
-    3
+    2
    ],
-   "storey_h_m": 2.85,
+   "storey_h_m": 3.0,
    "roof": "hip",
    "roof_pitch_deg": 24,
    "wall_colors": [
@@ -2103,7 +2180,30 @@
    "shell_thickness_m": 0.22,
    "roof_jitter": 0.07,
    "camber": 0.0,
-   "hip_ratio": 1.0
+   "hip_ratio": 1.0,
+   "tissue": "contour_terrace",
+   "gap_m": [
+    0.0,
+    0.35
+   ],
+   "stagger_m": 1.8,
+   "setback_jitter_m": 1.1,
+   "yaw_jitter_deg": 8,
+   "height_jitter_m": 1.0,
+   "break_every": [
+    2,
+    5
+   ],
+   "break_gap_m": [
+    2.0,
+    4.5
+   ],
+   "row_step_m": 1.6,
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "eave_m": 0.45,
+   "opening_depth_m": 0.18,
+   "opening_frame": "sill"
   }
  ],
  "landmarks": [
@@ -2137,14 +2237,39 @@
      "attach_to": null,
      "on_face": "center",
      "align": "flush_bottom",
-     "roof_pitch_deg": 28,
-     "ridge_along_w": true,
-     "buttresses": 3,
      "wall_color": "#d6b77c",
      "roof_color": "#c0643a",
      "steps": 3,
-     "step_drop": 0.12,
-     "step_dir": 1
+     "step_drop": 0.14
+    },
+    {
+     "id": "bell_tower_shaft",
+     "shape": "box",
+     "size_m": [
+      5.83,
+      5.83,
+      20.93
+     ],
+     "attach_to": "nave",
+     "on_face": "east",
+     "align": "flush_bottom",
+     "roof": "flat",
+     "wall_color": "#d6b77c",
+     "roof_color": "#c0643a"
+    },
+    {
+     "id": "bell_chamber",
+     "shape": "open_belfry",
+     "size_m": [
+      5.18,
+      5.09,
+      6.2
+     ],
+     "attach_to": "bell_tower_shaft",
+     "on_face": "top",
+     "roof": "octagon_lantern",
+     "wall_color": "#d6b77c",
+     "roof_color": "#c0643a"
     },
     {
      "id": "west_facade",
@@ -2179,41 +2304,6 @@
      "ridge_along_w": true,
      "buttresses": 4,
      "windows": 3,
-     "wall_color": "#d6b77c",
-     "roof_color": "#c0643a"
-    },
-    {
-     "id": "bell_tower_shaft",
-     "shape": "box",
-     "size_m": [
-      5.6,
-      5.6,
-      21.6
-     ],
-     "attach_to": "nave",
-     "on_face": "east",
-     "align": "flush_bottom",
-     "offset_m": [
-      0.0,
-      0.0,
-      -0.4
-     ],
-     "roof": "flat",
-     "wall_color": "#d6b77c",
-     "roof_color": "#c0643a"
-    },
-    {
-     "id": "bell_chamber",
-     "shape": "open_belfry",
-     "size_m": [
-      5.2,
-      5.2,
-      5.9
-     ],
-     "attach_to": "bell_tower_shaft",
-     "on_face": "top",
-     "align": "flush_bottom",
-     "roof": "octagon_lantern",
      "wall_color": "#d6b77c",
      "roof_color": "#c0643a"
     }
@@ -2271,6 +2361,11 @@
      ],
      "note": "南侧廊 4 道贯通竖向石扶壁与灰赤陶单坡顶"
     }
+   ],
+   "ir_kit": [
+    "stepped_gables",
+    "tower_base",
+    "open_belfry_lantern"
    ]
   },
   {
@@ -2558,7 +2653,10 @@
    ],
    "provenance": "原画可见",
    "crown": {
-    "aspect_wh": 0.22
+    "aspect_wh": 0.2,
+    "form": "spire",
+    "trunk_exposure": 0.05,
+    "clump_count": 3
    },
    "note_1129": "下半幅两组竖向丝柏（原画 x230–280 与 x400–520，经 --raycast 换算 u≈0.38 / 0.47–0.50）",
    "id": "veg_0"
@@ -2607,10 +2705,11 @@
     "#3f5a3f"
    ],
    "crown": {
-    "aspect_wh": 1.35,
+    "aspect_wh": 1.2,
     "droop": 0.1,
-    "trunk_exposure": 0.24,
-    "clump_count": 7
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
    },
    "provenance": "原画可见",
    "note": "11-29 人工示范：按原画下半部的树团位置逐株摆放（--raycast 换算），取代按覆盖率随机撒：中下浅绿橄榄团（原画 x180–450, y480–650）",
@@ -2652,10 +2751,11 @@
    "provenance": "原画可见",
    "target_screen_coverage": 0.45,
    "crown": {
-    "aspect_wh": 1.15,
+    "aspect_wh": 1.2,
     "droop": 0.05,
     "trunk_exposure": 0.3,
-    "clump_count": 6
+    "clump_count": 7,
+    "form": "cloud"
    },
    "id": "veg_2"
   },
@@ -2692,7 +2792,13 @@
     "#3f5a3f"
    ],
    "provenance": "原画可见",
-   "id": "veg_3"
+   "id": "veg_3",
+   "crown": {
+    "form": "cloud",
+    "aspect_wh": 1.2,
+    "trunk_exposure": 0.3,
+    "clump_count": 7
+   }
   },
   {
    "type": "olive",
@@ -2727,7 +2833,13 @@
     "#3f5a3f"
    ],
    "provenance": "原画可见",
-   "id": "veg_4"
+   "id": "veg_4",
+   "crown": {
+    "form": "cloud",
+    "aspect_wh": 1.2,
+    "trunk_exposure": 0.3,
+    "clump_count": 7
+   }
   },
   {
    "id": "se_slope_grove",
@@ -2764,10 +2876,11 @@
    "target_screen_coverage": 0.4,
    "allow_in_corridor": true,
    "crown": {
-    "aspect_wh": 1.3,
+    "aspect_wh": 1.2,
     "droop": 0.08,
-    "trunk_exposure": 0.28,
-    "clump_count": 6
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
    },
    "provenance": "原画可见",
    "note": "11-29 阶段1：原画右下坡（px x 450–600, y 330–560，--raycast 得 u 0.5–0.71, v 0.5–0.75）为橄榄与灌丛，渲染为裸台地 + 直跑楼梯"
@@ -2810,7 +2923,10 @@
     "#283d2f"
    ],
    "crown": {
-    "aspect_wh": 0.22
+    "aspect_wh": 0.2,
+    "form": "spire",
+    "trunk_exposure": 0.05,
+    "clump_count": 3
    },
    "provenance": "原画可见",
    "note": "11-29 阶段1：塔下至右坡的竖向柏树串（原画 px (450,330)…(420,520)，--raycast 换算）"
@@ -2849,10 +2965,11 @@
     "#34493a"
    ],
    "crown": {
-    "aspect_wh": 1.0,
+    "aspect_wh": 1.2,
     "droop": 0.05,
-    "trunk_exposure": 0.22,
-    "clump_count": 7
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
    },
    "provenance": "原画可见",
    "note": "11-29 人工示范：按原画下半部的树团位置逐株摆放（--raycast 换算），取代按覆盖率随机撒：左中下墨绿重树团（原画 x150–300, y460–720）",
@@ -2892,7 +3009,8 @@
     "aspect_wh": 1.2,
     "droop": 0.05,
     "trunk_exposure": 0.3,
-    "clump_count": 6
+    "clump_count": 7,
+    "form": "cloud"
    },
    "provenance": "原画可见",
    "note": "11-29 人工示范：按原画下半部的树团位置逐株摆放（--raycast 换算），取代按覆盖率随机撒：中台后排树",
@@ -2928,10 +3046,11 @@
     "#3f5a3f"
    ],
    "crown": {
-    "aspect_wh": 0.75,
+    "aspect_wh": 1.2,
     "droop": 0.15,
-    "trunk_exposure": 0.62,
-    "clump_count": 4
+    "trunk_exposure": 0.3,
+    "clump_count": 7,
+    "form": "cloud"
    },
    "provenance": "原画可见",
    "note": "11-29 人工示范：按原画下半部的树团位置逐株摆放（--raycast 换算），取代按覆盖率随机撒：右下留白里的细线疏树（原画 x430–600, y560–760）",
@@ -2950,7 +3069,10 @@
     "#435c46"
    ],
    "crown": {
-    "aspect_wh": 0.2
+    "aspect_wh": 0.2,
+    "form": "spire",
+    "trunk_exposure": 0.05,
+    "clump_count": 3
    },
    "points_uv": [
     [
@@ -2988,6 +3110,57 @@
    ],
    "provenance": "原画可见",
    "note": "原画右侧中坡竖向丝柏列（px x 440–540, y 345–450，经 --raycast 换算）"
+  },
+  {
+   "id": "right_slope_spires",
+   "type": "cypress",
+   "height_m": [
+    7.0,
+    12.0
+   ],
+   "colors": [
+    "#283d2f",
+    "#2f4433",
+    "#2f4636",
+    "#2f4a35",
+    "#34493a",
+    "#36513a",
+    "#3a5238"
+   ],
+   "crown": {
+    "form": "spire",
+    "aspect_wh": 0.2,
+    "trunk_exposure": 0.05,
+    "clump_count": 3
+   },
+   "provenance": "原画可见",
+   "note": "right-slope cypress columns (painting x 370-455, y 340-465)",
+   "points_uv": [
+    [
+     0.4963,
+     0.5052
+    ],
+    [
+     0.5361,
+     0.5108
+    ],
+    [
+     0.5628,
+     0.5148
+    ],
+    [
+     0.4735,
+     0.6524
+    ],
+    [
+     0.5018,
+     0.6567
+    ],
+    [
+     0.4817,
+     0.6457
+    ]
+   ]
   }
  ],
  "camera": {
@@ -3125,7 +3298,7 @@
   "stair": "#bfb394",
   "hill": "#7f8f5c",
   "ridge_far": "#7e86b0",
-  "shadow_tint": "#67886e",
+  "shadow_tint": "#7d7fa6",
   "sun_azimuth_deg": -134.0,
   "sun_altitude_deg": 44.0
  },

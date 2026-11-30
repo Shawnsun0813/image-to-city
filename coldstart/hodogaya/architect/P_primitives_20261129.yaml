@@ -1,0 +1,20 @@
+schema: architect-patch/1
+target: coldstart/hodogaya
+notes: >
+  2026-11-29 primitive batch 1+2: arched_timber bridge (curved ribs, paired posts, angled struts); row_shopfront tissue
+  + deep_eave kit along the post-town streets; the post-town main street is the primary street framing the honjin;
+  pine_tiers massing for the hill and the pines behind the houses, plus a pine cluster on the hill terrace.
+ops:
+  - {op: bridge_archetype, id: B1, archetype: arched_timber}
+  - {op: building_tissue, id: R_tokaido_mid, tissue: row_shopfront, kit: deep_eave}
+  - {op: building_tissue, id: R_tokaido_east, tissue: row_shopfront, kit: deep_eave}
+  - {op: building_tissue, id: R_west_loop, tissue: row_shopfront, kit: deep_eave}
+  - {op: building_tissue, id: R_hill_back, tissue: row_shopfront, kit: deep_eave}
+  - {op: street_vista, id: S1_tokaido_mid, role: primary}
+  - {op: street_width, id: S1_tokaido_mid, width: street}
+  - {op: tree_group_form, id: veg_1, foliage: pine_tiers}
+  - {op: tree_group_form, id: veg_2, foliage: pine_tiers}
+  - {op: tree_group_form, id: veg_4, foliage: pine_tiers}
+  - {op: tree_group_add, id: hill_pines, foliage: pine_tiers, tree_height: tall, tone: deep, provenance: 根据原画推断,
+     points_uv: [[0.70, 0.30], [0.76, 0.27], [0.82, 0.33], [0.88, 0.28], [0.74, 0.38], [0.86, 0.40], [0.92, 0.35]],
+     note: "pine cluster on the hill terrace (painting: tiered pine crowns above the roofs)"}

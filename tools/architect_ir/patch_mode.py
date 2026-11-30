@@ -22,7 +22,8 @@ Operations (all tied to existing ids, sizes as preset levels, positions as site-
   building_tissue    {id, tissue: <tissue_pattern level>, kit?: <building_kit level>}
   building_kit       {id, kit: <building_kit level>}
   bridge_archetype   {id, archetype: <bridge_archetype level>}  (on an existing kind=bridge street)
-  landmark_kit       {id, kit: [<landmark_kit element>, ...], tower_side?, scale?}
+  landmark_kit       {id, kit: [<landmark_kit element>, ...], tower_side?, scale?, keep_parts?: [base part ids]}
+  tree_group_form    {id, foliage: <foliage_archetype level>}   (crown massing of an existing group; colours kept)
   street_vista       {id, vista?: <landmark id>, role?: <street_role level>, deflect?: [{at, angle_deg, side}]}
   landmark_move      {id, to_uv: [u, v]}
 
@@ -67,7 +68,8 @@ OPS = {
     "building_tissue": ({"op", "id", "tissue", "kit"}, ("id", "tissue")),
     "building_kit": ({"op", "id", "kit"}, ("id", "kit")),
     "bridge_archetype": ({"op", "id", "archetype"}, ("id", "archetype")),
-    "landmark_kit": ({"op", "id", "kit", "tower_side", "scale"}, ("id", "kit")),
+    "landmark_kit": ({"op", "id", "kit", "tower_side", "scale", "keep_parts"}, ("id", "kit")),
+    "tree_group_form": ({"op", "id", "foliage"}, ("id", "foliage")),
     "street_vista": ({"op", "id", "vista", "role", "deflect"}, ("id",)),
     "landmark_move": ({"op", "id", "to_uv"}, ("id", "to_uv")),
 }
@@ -75,7 +77,8 @@ OP_LIST = {"street_width": "streets", "street_route": "streets", "building_group
            "tree_group_add": "vegetation", "tree_group_remove": "vegetation", "terrace_add": "terraces",
            "terrace_slope": "terraces", "terrace_edge": "terraces", "terrace_outline": "terraces",
            "building_tissue": "building_rules", "building_kit": "building_rules", "bridge_archetype": "streets",
-           "landmark_kit": "landmarks", "street_vista": "streets", "landmark_move": "landmarks"}
+           "landmark_kit": "landmarks", "street_vista": "streets", "landmark_move": "landmarks",
+           "tree_group_form": "vegetation"}
 EDGE_PARAM_KEYS = ("slope_run_ratio", "slope_max_run_m", "slope_deg", "step_max_m", "step_run_m", "batter_deg")
 TISSUE_KEYS = ("tissue", "gap_m", "stagger_m", "setback_jitter_m", "yaw_jitter_deg", "height_jitter_m", "break_every",
                "break_gap_m", "row_step_m", "courtyard_ratio", "ground_interface", "bay_m", "node_uv", "radius_m")
@@ -316,6 +319,15 @@ def apply_patch(patch: dict, base: dict, presets: dict | None = None):
             o["arch_rise_m"] = round(arch["rise_ratio"] * span_m, 2)
         elif name == "landmark_kit":
             cy.apply_landmark_kit(o, op, P, pth)
+        elif name == "tree_group_form":
+            fa = cy.level(P, "foliage_archetype", op["foliage"], f"{pth}.foliage")
+            if fa["form"] == "hedgerow" and not o.get("points_uv"):
+                raise cy.IRError(f"{pth}: a hedgerow_mass band needs a group with points_uv (its line)")
+            crown = dict(o.get("crown") or {})
+            crown.update({k: v for k, v in fa.items() if k != "type"})
+            o["crown"] = crown
+            if fa["form"] == "hedgerow":
+                o["line"] = True
         elif name == "street_vista":
             if not any(k in op for k in ("vista", "role", "deflect")):
                 raise cy.IRError(f"{pth}: give at least one of vista / role / deflect")
@@ -600,6 +612,7 @@ ops:
   - {op: street_vista, id: back_lane, vista: tower, role: secondary, deflect: [{at: 0.5, angle_deg: 12}]}
   - {op: tree_group_add, id: V_new_spires, foliage: cypress_spire, points_uv: [[0.8, 0.1], [0.85, 0.12]], tree_height: medium, tone: deep}
   - {op: tree_group_add, id: V_new_pines, foliage: pine_tiers, points_uv: [[0.2, 0.4]], tree_height: tall, tone: mid}
+  - {op: tree_group_form, id: V_cloud, foliage: cypress_spire}
   - {op: tree_group_add, id: V_new_hedge, foliage: hedgerow_mass, points_uv: [[0.1, 0.55], [0.6, 0.58]], tree_height: shrub, tone: mid}
 """
 
@@ -741,6 +754,7 @@ def self_test(verbose=True):
         assert [q["shape"] for q in lm["tower"]["parts"]] == ["gable", "box", "spire"]
         assert vg["V_new_spires"]["crown"]["form"] == "spire" and vg["V_new_hedge"]["line"]
         assert vg["V_new_pines"]["crown"]["form"] == "tiers" and vg["V_new_pines"]["type"] == "cedar"
+        assert vg["V_cloud"]["crown"]["form"] == "spire" and vg["V_cloud"]["colors"] == _by_id(prim_base, "vegetation")["V_cloud"]["colors"]
     check("new ops: terrace_edge / terrace_outline / polygon terrace_add / tissue / kit / bridge / landmark kit / vista / foliage", primitives)
 
     def pexpect(exc, op, needle=""):

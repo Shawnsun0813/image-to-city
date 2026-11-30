@@ -1,0 +1,3 @@
+schema: architect-patch/1
+ops:
+  - {op: bridge_archetype, id: B1, archetype: arched_timber}

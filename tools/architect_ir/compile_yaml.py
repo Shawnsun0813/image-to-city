@@ -497,9 +497,10 @@ def _part_role(pt, hall_h):
 
 
 def apply_landmark_kit(lm, ir_lm, P, pth):
-    """Compound landmark from kit elements. Sizes are ratios of the main hall (base footprint_m / height_m, else a
-    landmark_scale level). Part ids and part colour keys of the base landmark are reused by role, so camera anchors
-    that name a part (e.g. '<tower>.top') keep working and colours stay with the rendering layer."""
+    """Compound landmark from kit elements. Sizes are ratios of the main hall: the base landmark's existing main hall
+    (size_m), else its footprint_m / height_m, else a landmark_scale level. Part ids and part colour keys of the base
+    landmark are reused by role, so camera anchors that name a part (e.g. '<tower>.top') keep working and colours stay
+    with the rendering layer. keep_parts: extra base parts (porch, aisle, ...) kept as they are."""
     kit = ir_lm["kit"]
     if not isinstance(kit, list) or not kit:
         raise IRError(f"{pth}.kit: a non-empty list of landmark_kit elements")
@@ -513,10 +514,12 @@ def apply_landmark_kit(lm, ir_lm, P, pth):
         sc = level(P, "landmark_scale", ir_lm["scale"], f"{pth}.scale")
         fw, fd, fh = sc["footprint_m"][0], sc["footprint_m"][1], sc["height_m"]
     else:
-        fw, fd = [float(x) for x in (lm.get("footprint_m") or P["landmark_scale"]["medium"]["footprint_m"])]
-        old_hall = next((q for q in lm.get("parts", []) if q.get("attach_to") is None), None)
-        fh = float(old_hall["size_m"][2]) if old_hall and old_hall.get("size_m") else \
-            float(lm.get("height_m", P["landmark_scale"]["medium"]["height_m"]))
+        old_hall = next((q for q in lm.get("parts", []) if q.get("attach_to") is None and q.get("size_m")), None)
+        if old_hall:
+            fw, fd, fh = [float(x) for x in old_hall["size_m"]]
+        else:
+            fw, fd = [float(x) for x in (lm.get("footprint_m") or P["landmark_scale"]["medium"]["footprint_m"])]
+            fh = float(lm.get("height_m", P["landmark_scale"]["medium"]["height_m"]))
     side = ir_lm.get("tower_side", "right")
     if side not in KIT_FACE:
         raise IRError(f"{pth}.tower_side: right | left | front | back")
@@ -563,11 +566,31 @@ def apply_landmark_kit(lm, ir_lm, P, pth):
     if "spire" in els:
         parts.append({"id": pid("spire", "spire"), "shape": "spire", "size_m": size("spire"),
                       "attach_to": top_id or hall["id"], "on_face": "top", **colours("spire")})
+    keep_ids = ir_lm.get("keep_parts", []) or []
+    if not isinstance(keep_ids, list):
+        raise IRError(f"{pth}.keep_parts: a list of base part ids")
+    new_ids = {q["id"] for q in parts}
+    for kid in keep_ids:
+        q = next((x for x in old if x.get("id") == kid), None)
+        if q is None:
+            raise IRError(f"{pth}.keep_parts: base landmark has no part '{kid}'")
+        if kid in new_ids:
+            raise IRError(f"{pth}.keep_parts: '{kid}' is replaced by the kit")
+        if q.get("attach_to") and q["attach_to"] not in new_ids | set(keep_ids):
+            raise IRError(f"{pth}.keep_parts: '{kid}' hangs on '{q['attach_to']}', which the kit removed")
+        parts.append(copy.deepcopy(q))
     lm["parts"] = parts
-    lm["footprint_m"] = [fw, fd]
+    if "scale" in ir_lm or not old_hall_used(lm, fw, fd):
+        lm["footprint_m"] = [fw, fd]
     lm["ir_kit"] = list(kit)
     keep = {q["id"] for q in parts}
     lm["anchors"] = [a for a in lm.get("anchors", []) if str(a.get("part", "")).split(".")[0] in keep]
+
+
+def old_hall_used(lm, fw, fd):
+    """Keep the base footprint when it already encloses the kit hall (the footprint then also covers kept parts)."""
+    fp = lm.get("footprint_m")
+    return bool(fp) and float(fp[0]) >= fw and float(fp[1]) >= fd
 
 
 def enclosure_warnings(spec, P, W, D):
@@ -925,13 +948,13 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
     lms = {lm.get("id"): lm for lm in out.get("landmarks", [])}
     for i, lm in enumerate(comps.get("landmarks", []) or []):
         pth = f"$.components.landmarks[{i}]"
-        only(lm, {"id", "at", "on_terrace", "kit", "scale", "tower_side"}, pth, required=("id",))
+        only(lm, {"id", "at", "on_terrace", "kit", "scale", "tower_side", "keep_parts"}, pth, required=("id",))
         if lm["id"] not in lms:
             raise IRError(f"{pth}.id: landmark '{lm['id']}' is not in the base spec (IR only places existing landmarks)")
         if "kit" in lm:
             apply_landmark_kit(lms[lm["id"]], lm, P, pth)
-        elif "scale" in lm or "tower_side" in lm:
-            raise IRError(f"{pth}: scale / tower_side only work together with kit")
+        elif "scale" in lm or "tower_side" in lm or "keep_parts" in lm:
+            raise IRError(f"{pth}: scale / tower_side / keep_parts only work together with kit")
         if "at" in lm:
             lms[lm["id"]]["at_uv"] = r4(lay.anchor(lm["at"], f"{pth}.at", base))
         if "on_terrace" in lm:
@@ -1294,6 +1317,9 @@ def self_test(verbose=True):
         lm2 = pc(lambda d: d["components"]["landmarks"][0].update(kit=["pagoda_roof"], scale="small"))["landmarks"][0]
         assert lm2["parts"][0]["shape"] == "pagoda" and lm2["parts"][0]["tiers"] == 3 and lm2["footprint_m"] == [10.0, 7.0]
         lm3 = pc(lambda d: d["components"]["landmarks"][0].update(kit=["main_hall", "tower_base", "spire"], tower_side="left"))["landmarks"][0]
+        assert lm["parts"][0]["size_m"] == [16.0, 10.0, 12.0], "hall sized from the base main hall"
+        lm4 = pc(lambda d: d["components"]["landmarks"][0].update(kit=["stepped_gables", "tower_base"], keep_parts=["bells"]))["landmarks"][0]
+        assert [q["id"] for q in lm4["parts"]] == ["nave", "shaft", "bells"], lm4["parts"]
         assert [q["shape"] for q in lm3["parts"]] == ["gable", "box", "spire"] and lm3["parts"][1]["on_face"] == "west"
     check("landmark_kit: stepped gables + tower + open octagonal belfry; pagoda; spire", landmark_kit)
     check("landmark_kit: stepped_gables with pagoda_roof rejected",

@@ -621,7 +621,8 @@
    "crest_color": "#6f7463",
    "provenance": "原画可见",
    "crest_noise_m": 3.0,
-   "extend_frac": 0.15
+   "extend_frac": 0.15,
+   "end_taper": 0.3
   },
   {
    "id": "west_indigo_ridge",
@@ -645,13 +646,15 @@
    ],
    "peak_y_m": 38.0,
    "width_m": 54.0,
-   "end_ratio": 0.88,
+   "end_ratio": 0.45,
    "color": "#6b8096",
    "crest_color": "#5f748a",
    "provenance": "原画可见",
    "crest_noise_m": 1.5,
    "haze": 0.04,
-   "extend_frac": 0.18
+   "extend_frac": 0.18,
+   "layers": 2,
+   "end_taper": 0.38
   },
   {
    "id": "west_foothill",
@@ -675,12 +678,14 @@
    ],
    "peak_y_m": 24.5,
    "width_m": 46.0,
-   "end_ratio": 0.82,
+   "end_ratio": 0.5,
    "color": "#b7bca8",
    "crest_color": "#9ca58f",
    "provenance": "原画可见",
    "crest_noise_m": 1.2,
-   "extend_frac": 0.15
+   "extend_frac": 0.15,
+   "layers": 2,
+   "end_taper": 0.35
   }
  ],
  "water": [
@@ -881,7 +886,7 @@
   {
    "id": "B1",
    "kind": "bridge",
-   "bridge_style": "timber_trestle",
+   "bridge_style": "arched_timber",
    "points_uv": [
     [
      0.64,
@@ -893,7 +898,7 @@
     ]
    ],
    "width_m": 7.0,
-   "arch_rise_m": 4.2,
+   "arch_rise_m": 4.49,
    "deck_color": "#d1c4aa",
    "railing_color": "#baa98d",
    "provenance": "原画可见",
@@ -913,7 +918,9 @@
      "note": "11-28 物理层修复：桥近端前移至机位前约 10 m，右下出画；桥长约 40 m、宽 5.5 m（原画右下前景主角，占画面约 12%）"
     }
    ],
-   "note_11-29 阶段1": "盲审 Top1：桥面读作平直斜板；拱高 2.2→4.2 m（约 10% 跨长，编译器上限 18%）"
+   "note_11-29 阶段1": "盲审 Top1：桥面读作平直斜板；拱高 2.2→4.2 m（约 10% 跨长，编译器上限 18%）",
+   "strut_angle_deg": 35,
+   "pier_spacing_m": 7.0
   },
   {
    "id": "S1_bridge_neck",
@@ -957,7 +964,7 @@
      0.512
     ]
    ],
-   "width_m": 5.2,
+   "width_m": 4.2,
    "provenance": "原画可见",
    "evidence": [
     {
@@ -967,7 +974,8 @@
      ],
      "note": "拓宽至 5.2m 的东北向东海道主街，两侧雁行茅葺旅笼围合且回望直通木桥与水面"
     }
-   ]
+   ],
+   "role": "primary"
   },
   {
    "id": "S1_tokaido_east",
@@ -1209,17 +1217,11 @@
    "along": "S1_tokaido_mid",
    "side": "both",
    "setback_m": 0.18,
-   "setback_jitter_m": 0.55,
-   "yaw_jitter_deg": 3.5,
-   "gap_m": [
-    0.05,
-    0.22
-   ],
    "gap_prob": 0.0,
    "ridge_offset_deg": -10,
    "bay_m": [
-    4.8,
-    5.6
+    3.6,
+    5.4
    ],
    "depth_m": [
     7.0,
@@ -1233,8 +1235,7 @@
    "roof": "gable",
    "roof_pitch_deg": 50,
    "ridge": "parallel",
-   "eave_m": 0.76,
-   "ground_interface": "eave",
+   "eave_m": 0.7,
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
@@ -1262,7 +1263,21 @@
    "hip_ratio": 0.35,
    "camber": 0.06,
    "roof_jitter": 0.06,
-   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则",
+   "tissue": "row_shopfront",
+   "gap_m": [
+    0.0,
+    0.06
+   ],
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.25,
+   "yaw_jitter_deg": 2.0,
+   "height_jitter_m": 0.3,
+   "ground_interface": "eave",
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.22,
+   "opening_frame": "frame"
   },
   {
    "id": "R_west_loop",
@@ -1270,16 +1285,10 @@
    "along": "S3_west_loop",
    "side": "both",
    "setback_m": 0.2,
-   "setback_jitter_m": 0.6,
-   "yaw_jitter_deg": 4.5,
-   "gap_m": [
-    0.05,
-    0.24
-   ],
    "gap_prob": 0.0,
    "bay_m": [
-    4.8,
-    5.6
+    3.6,
+    5.4
    ],
    "depth_m": [
     6.2,
@@ -1293,8 +1302,7 @@
    "roof": "gable",
    "roof_pitch_deg": 48,
    "ridge": "parallel",
-   "eave_m": 0.68,
-   "ground_interface": "eave",
+   "eave_m": 0.7,
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
@@ -1321,7 +1329,21 @@
    "hip_ratio": 0.35,
    "camber": 0.06,
    "roof_jitter": 0.06,
-   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则",
+   "tissue": "row_shopfront",
+   "gap_m": [
+    0.0,
+    0.06
+   ],
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.25,
+   "yaw_jitter_deg": 2.0,
+   "height_jitter_m": 0.3,
+   "ground_interface": "eave",
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.22,
+   "opening_frame": "frame"
   },
   {
    "id": "R_hill_back",
@@ -1329,16 +1351,10 @@
    "along": "S8b_hill_back",
    "side": "both",
    "setback_m": 0.22,
-   "setback_jitter_m": 0.55,
-   "yaw_jitter_deg": 4.0,
-   "gap_m": [
-    0.08,
-    0.24
-   ],
    "gap_prob": 0.0,
    "bay_m": [
-    4.8,
-    5.6
+    3.6,
+    5.4
    ],
    "depth_m": [
     6.0,
@@ -1353,7 +1369,6 @@
    "roof_pitch_deg": 48,
    "ridge": "parallel",
    "eave_m": 0.7,
-   "ground_interface": "eave",
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
@@ -1380,7 +1395,21 @@
    "hip_ratio": 0.35,
    "camber": 0.06,
    "roof_jitter": 0.06,
-   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则",
+   "tissue": "row_shopfront",
+   "gap_m": [
+    0.0,
+    0.06
+   ],
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.25,
+   "yaw_jitter_deg": 2.0,
+   "height_jitter_m": 0.3,
+   "ground_interface": "eave",
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.22,
+   "opening_frame": "frame"
   },
   {
    "id": "R_tokaido_east",
@@ -1388,15 +1417,9 @@
    "along": "S1_tokaido_east",
    "side": "both",
    "setback_m": 0.2,
-   "setback_jitter_m": 0.45,
-   "yaw_jitter_deg": 3.5,
-   "gap_m": [
-    0.05,
-    0.2
-   ],
    "gap_prob": 0.0,
    "bay_m": [
-    4.6,
+    3.6,
     5.4
    ],
    "depth_m": [
@@ -1412,7 +1435,6 @@
    "roof_pitch_deg": 49,
    "ridge": "parallel",
    "eave_m": 0.7,
-   "ground_interface": "eave",
    "chimney_prob": 0.0,
    "plinth_color": "#b4afa0",
    "wall_colors": [
@@ -1439,7 +1461,21 @@
    "hip_ratio": 0.35,
    "camber": 0.06,
    "roof_jitter": 0.06,
-   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则"
+   "note_11-29 阶段1": "墙面明度按原画“建筑 vs 背景”关系校准：原画墙面 #b5a185 (L≈160) 比后山 #8f8877 (L≈137) 亮约 1.17 倍；旧值 #8c7b68 比山体暗，明暗关系相反。仅本画取值，不是通用规则",
+   "tissue": "row_shopfront",
+   "gap_m": [
+    0.0,
+    0.06
+   ],
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.25,
+   "yaw_jitter_deg": 2.0,
+   "height_jitter_m": 0.3,
+   "ground_interface": "eave",
+   "plinth": "auto",
+   "plinth_h_m": 0.45,
+   "opening_depth_m": 0.22,
+   "opening_frame": "frame"
   }
  ],
  "landmarks": [
@@ -1827,7 +1863,8 @@
     "trunk_exposure": 0.3,
     "clump_count": 6
    },
-   "note_1129": "桥左主树：帚状 + 垂枝冠，约 60% 画高"
+   "note_1129": "桥左主树：帚状 + 垂枝冠，约 60% 画高",
+   "id": "veg_0"
   },
   {
    "type": "tall_deciduous",
@@ -1864,11 +1901,15 @@
    ],
    "provenance": "原画可见",
    "crown": {
-    "aspect_wh": 1.45,
+    "aspect_wh": 1.6,
     "droop": 0.05,
-    "trunk_exposure": 0.48,
-    "clump_count": 6
-   }
+    "trunk_exposure": 0.45,
+    "clump_count": 4,
+    "form": "tiers",
+    "tiers": 4,
+    "trunk_curve": 0.18
+   },
+   "id": "veg_1"
   },
   {
    "type": "cedar",
@@ -1901,11 +1942,15 @@
    ],
    "provenance": "原画可见",
    "crown": {
-    "aspect_wh": 1.55,
+    "aspect_wh": 1.6,
     "droop": 0.0,
-    "trunk_exposure": 0.5,
-    "clump_count": 6
-   }
+    "trunk_exposure": 0.45,
+    "clump_count": 4,
+    "form": "tiers",
+    "tiers": 4,
+    "trunk_curve": 0.18
+   },
+   "id": "veg_2"
   },
   {
    "type": "broadleaf",
@@ -1938,7 +1983,8 @@
     "#6e7c5c",
     "#839170"
    ],
-   "provenance": "原画可见"
+   "provenance": "原画可见",
+   "id": "veg_3"
   },
   {
    "type": "cedar",
@@ -1975,9 +2021,68 @@
     "aspect_wh": 1.6,
     "droop": 0.0,
     "trunk_exposure": 0.45,
-    "clump_count": 6
+    "clump_count": 4,
+    "form": "tiers",
+    "tiers": 4,
+    "trunk_curve": 0.18
    },
-   "note_1129": "右后松林：按屏幕覆盖率 0.55 加密的扁平层云冠"
+   "note_1129": "右后松林：按屏幕覆盖率 0.55 加密的扁平层云冠",
+   "id": "veg_4"
+  },
+  {
+   "id": "hill_pines",
+   "type": "cedar",
+   "height_m": [
+    14.0,
+    24.0
+   ],
+   "colors": [
+    "#4b5a44",
+    "#55654c",
+    "#5f6f55",
+    "#637151",
+    "#657353"
+   ],
+   "crown": {
+    "form": "tiers",
+    "aspect_wh": 1.6,
+    "trunk_exposure": 0.45,
+    "clump_count": 4,
+    "tiers": 4,
+    "trunk_curve": 0.18
+   },
+   "provenance": "根据原画推断",
+   "note": "pine cluster on the hill terrace (painting: tiered pine crowns above the roofs)",
+   "points_uv": [
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.76,
+     0.27
+    ],
+    [
+     0.82,
+     0.33
+    ],
+    [
+     0.88,
+     0.28
+    ],
+    [
+     0.74,
+     0.38
+    ],
+    [
+     0.86,
+     0.4
+    ],
+    [
+     0.92,
+     0.35
+    ]
+   ]
   }
  ],
  "camera": {
@@ -2149,6 +2254,10 @@
   "wet_ground_reflect": 0.0,
   "local_warm_glow": 0.0,
   "provenance": "新增设计",
-  "note": "墨线轮廓 + 平涂色阶 + 水岸与天际晕染 + 和纸纹"
+  "note": "墨线轮廓 + 平涂色阶 + 水岸与天际晕染 + 和纸纹",
+  "stone_tint": "auto",
+  "stone_tint_mix": 0.5,
+  "roof_saturation": 0.7,
+  "roof_tone_var": 0.08
  }
 }

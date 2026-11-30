@@ -10,6 +10,7 @@ uniform vec3 shadow_tint : source_color = vec3(0.47, 0.50, 0.58);
 // shadow_value: shadow/lit brightness ratio as seen on screen (watercolour shade step ~0.6-0.7).
 // shadow_cool: 0 = pure darkening, 1 = fully re-hued by shadow_tint.
 uniform float shadow_value = 0.64;
+uniform float shadow_floor = 0.30;      // min on-screen luminance of a shadowed surface (style.shadow_floor)
 uniform float shadow_cool = 0.22;
 uniform float wash_amp = 0.065;
 uniform float grain_amp = 0.028;
@@ -309,6 +310,14 @@ void light() {
 	vec3 sh_base = shadow_hue_shift_deg > 0.01 ? hue_toward(ALBEDO, shadow_tint, shadow_hue_shift_deg) : ALBEDO;
 	vec3 shadow_col = sh_base * mix(vec3(1.0), tint_unit, shadow_cool) * pow(shadow_value, 2.2) * sun_c;
 	vec3 lit_col = ALBEDO * sun_c;
+	{
+		// shadows never sink below shadow_floor on-screen luminance (watercolour darks stay transparent), unless the
+		// surface itself is that dark in light (openings, iron): then they keep 85 % of their lit value
+		vec3 LWs = vec3(0.2126, 0.7152, 0.0722);
+		float fl_s = min(pow(shadow_floor, 2.2), dot(lit_col, LWs) * 0.85);
+		float sl = dot(shadow_col, LWs);
+		if (sl < fl_s) { shadow_col *= fl_s / max(sl, 0.004); }
+	}
 	float lit_amt = clamp(ramp * (0.28 + 0.72 * ATTENUATION), 0.0, 1.0);
 	if (surf_kind > 2.5 && surf_kind < 3.5) {
 		float f_ramp = smoothstep(-0.32, 0.42, ndl);

@@ -54,7 +54,25 @@
         "_roof_jitter",
         "_roof_quad",
         "_roof_tri",
-        "_clustered_crown"
+        "_clustered_crown",
+        "_bridge_archetype",
+        "_bridge_at",
+        "_build_hedges",
+        "_cloud_crown",
+        "_facade",
+        "_facet_blob",
+        "_ground_tuft",
+        "_house_hull",
+        "_in_building",
+        "_oquad",
+        "_pine_tiers",
+        "_spire_crown",
+        "_stepped_edge",
+        "_street_clear",
+        "_skin_run",
+        "_slope_run",
+        "_ty",
+        "_flat_normal_mesh"
       ],
       "review_keywords": [
         "形状",
@@ -120,7 +138,16 @@
         "_trunk_in_near_view",
         "_count_downhill_vista",
         "_center_cone_min_dist",
-        "_view_depth_stats"
+        "_view_depth_stats",
+        "_crown_cover_lower",
+        "_eval_street_cam",
+        "_frame_stats",
+        "_pick_walk_shot_set",
+        "_ray_clear_m",
+        "_ray_tree_dist",
+        "_side_enclosure",
+        "_street_kind",
+        "_water_share"
       ],
       "review_keywords": [
         "机位",
@@ -152,7 +179,8 @@
       "files": [
         "coldstart/tools/painterly.gdshader",
         "config/art_direction.json",
-        "coldstart/tools/ink_outline.gdshader"
+        "coldstart/tools/ink_outline.gdshader",
+        "coldstart/tools/texture_pack.py"
       ],
       "code_functions": [
         "_environment",
@@ -162,7 +190,8 @@
         "jitter",
         "_median_luma",
         "sty",
-        "_add_outline"
+        "_add_outline",
+        "_load_texture_pack"
       ],
       "review_keywords": [
         "雾",

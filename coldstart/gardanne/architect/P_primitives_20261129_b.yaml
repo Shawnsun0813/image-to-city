@@ -1,0 +1,10 @@
+schema: architect-patch/1
+target: coldstart/gardanne
+notes: >
+  Enclosure follow-up: the D/H check measured 0.69 on lane S7b (2-3 storey walls on a 2.6 m lane). The 2-3 storey
+  groups become mid_2f (two storeys), which also matches the low two-storey hillside houses of the painting.
+ops:
+  - {op: building_group, id: R2, height: mid_2f}
+  - {op: building_group, id: R3, height: mid_2f}
+  - {op: building_group, id: R4, height: mid_2f}
+  - {op: building_group, id: R7, height: mid_2f}
