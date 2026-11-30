@@ -181,9 +181,13 @@ void fragment() {
 		float ml = 0.6;
 		float lin_l = dot(c, vec3(0.2126, 0.7152, 0.0722));
 		if (surf_kind < 0.5 || surf_kind > 4.5) {
-			float v = (wnrm.y < 0.72 || surf_kind > 4.5) ? 2.0 : floor(clamp(vnoise(wpos.xz * 0.045 + 3.7) * 2.0, 0.0, 1.999));
-			tx = tri_atlas(tex_ground, wpos, wnrm, 1.0 / 9.0, v);
-			txb = tri_atlas_lod(tex_ground, wpos, wnrm, 1.0 / 9.0, v, 4.5);
+			// rock only on retaining stone; walkable ground, stairs and slopes use earth / grass patches
+			float v = surf_kind > 4.5 ? 2.0 : floor(clamp(vnoise(wpos.xz * 0.045 + 3.7) * 2.0, 0.0, 1.999));
+			// stroke size follows distance: fine tiles near the walker, coarse tiles far away (strokes ~constant on screen)
+			float vdg = length((VIEW_MATRIX * vec4(wpos, 1.0)).xyz);
+			float sc = mix(1.0 / 2.5, 1.0 / 9.0, smoothstep(8.0, 45.0, vdg));
+			tx = tri_atlas(tex_ground, wpos, wnrm, sc, v);
+			txb = tri_atlas_lod(tex_ground, wpos, wnrm, sc, v, 4.5);
 			ml = v < 0.5 ? lum_ground.x : (v < 1.5 ? lum_ground.y : lum_ground.z);
 		} else if (surf_kind < 1.5) {
 			float v = floor(hash21(floor(COLOR.rg * 211.0)) * 2.999);

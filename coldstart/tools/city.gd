@@ -346,6 +346,24 @@ func _outer_skirt_y(pt: Vector2, t_polys: Array, t_ys: Array, w_polys: Array, ba
 	var und := 0.45 * sin(pt.x * 0.052 + 0.6) * cos(pt.y * 0.047 - 0.3) * clampf(d_min / 10.0, 0.0, 1.0) * clampf(1.0 - d_min / (span * 1.25), 0.0, 1.0)
 	return h_blend * falloff + base_y * (1.0 - falloff) + und
 
+func _street_clear(p: Vector2, pad: float) -> bool:
+	for s in L.get("streets", []):
+		var pts: Array = s.pts
+		var hw := float(s.width) * 0.5 + pad
+		for i in pts.size() - 1:
+			var a := Vector2(pts[i][0], pts[i][1])
+			var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+			if Geometry2D.get_closest_point_to_segment(p, a, b).distance_to(p) < hw:
+				return false
+	return true
+
+func _skin_run(p: Vector2, out_e: Vector2, run: float) -> float:
+	# shorten a continuous-hillside slope so it never reaches into a street corridor (keeps walk views clear)
+	var r := run
+	while r > 0.8 and not _street_clear(p + out_e * r, 0.8):
+		r -= 0.6
+	return maxf(r, 0.8)
+
 func _ty(t: Dictionary, z: float) -> float:
 	# continuous hillside: tilted plane from the level below (front edge) up to the terrace level (back edge)
 	if not bool(t.get("hillside", false)):
@@ -489,10 +507,12 @@ func _build_terraces() -> void:
 							var j10 := 1.0 + 0.28 * sin(p1.x * 0.91 + p1.y * 0.53 + float(ri) * 1.7)
 							var j01 := 1.0 + 0.28 * sin(p0.x * 0.91 + p0.y * 0.53 + float(ri + 1) * 1.7)
 							var j11 := 1.0 + 0.28 * sin(p1.x * 0.91 + p1.y * 0.53 + float(ri + 1) * 1.7)
-							var q00 := p0 + out_e * run * float(prof[ri]) * (j00 if ri > 0 else 1.0)
-							var q10 := p1 + out_e * run * float(prof[ri]) * (j10 if ri > 0 else 1.0)
-							var q01 := p0 + out_e * run * float(prof[ri + 1]) * j01
-							var q11 := p1 + out_e * run * float(prof[ri + 1]) * j11
+							var run0 := _skin_run(p0, out_e, run) if skin_mode else run
+							var run1 := _skin_run(p1, out_e, run) if skin_mode else run
+							var q00 := p0 + out_e * run0 * float(prof[ri]) * (j00 if ri > 0 else 1.0)
+							var q10 := p1 + out_e * run1 * float(prof[ri]) * (j10 if ri > 0 else 1.0)
+							var q01 := p0 + out_e * run0 * float(prof[ri + 1]) * j01
+							var q11 := p1 + out_e * run1 * float(prof[ri + 1]) * j11
 							var y0r := y - drop * float(prof_y[ri])
 							var y1r := y - drop * float(prof_y[ri + 1]) - (0.06 if ri + 1 == prof.size() - 1 else 0.0)
 							var rock := 0.5 + 0.5 * sin(q00.x * 1.3 - q00.y * 0.7)
@@ -721,7 +741,7 @@ func _build_ridges() -> void:
 				st.set_color(c00); st.add_vertex(p00)
 				st.set_color(c11); st.add_vertex(p11)
 				st.set_color(c01); st.add_vertex(p01)
-	commit(st, false, "ridges", "Ridges", true, true, true)
+	commit(st, false, "ridges", "Ridges", true, true, false)   # no ink hull on ridges: it cut through near terrain as dark stripes
 
 func _build_hill() -> void:
 	if L.get("hill") == null or has_block or not L.get("ridges", []).is_empty(): return
@@ -928,7 +948,7 @@ func _build_streets() -> void:
 				quad(st, la, lb, Vector3(lb.x, gb, lb.z), Vector3(la.x, ga, la.z), sk)
 				quad(st, rb, ra, Vector3(ra.x, ga, ra.z), Vector3(rb.x, gb, rb.z), sk)
 
-	commit(st, false, "streets", "Streets", true, false, true)
+	commit(st, false, "streets", "Streets")   # no ink outline on street meshes (drew dark stripes in walk views)
 	walk.generate_normals()
 	var wmesh := walk.commit()
 	if wmesh.get_faces().size() > 0:
