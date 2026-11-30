@@ -279,6 +279,63 @@ def call_once(client, model, system_text, user_content, schema, job):
     return json.loads(text), resp, sec
 
 
+class _CliResp:
+    def __init__(self, usage, stop, cli_usd, model_seen):
+        self.usage = usage
+        self.stop_reason = stop
+        self.cli_usd = cli_usd
+        self.model_seen = model_seen
+        self.content = []
+
+
+def call_cli(model, system_text, user_content, schema, job, timeout=600):
+    """Same single request through Claude Code headless on the user's subscription: no tools, no settings / MCP / skills,
+    our system prompt only, structured output via --json-schema, one user turn (images via stream-json).
+    Note: the CLI caches with a 1 h TTL (write = 2x input price); `usd` in the ledger is the 5 min-cache API price."""
+    import subprocess
+    import shutil
+    exe = shutil.which("claude") or "claude"
+    # subscription login: no --bare (it ignores the stored login) and no ANTHROPIC_API_KEY in the child environment;
+    # overhead stays minimal: no settings files, no MCP, no skills / slash commands, no tools
+    cmd = [exe, "-p", "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands", "--tools", "",
+           "--model", model, "--system-prompt", system_text,
+           "--json-schema", json.dumps(schema), "--input-format", "stream-json", "--output-format", "stream-json",
+           "--verbose", "--no-session-persistence", "--max-budget-usd", "1.0"]
+    line = json.dumps({"type": "user", "message": {"role": "user", "content": user_content}})
+    t0 = time.time()
+    import os
+    env = {k: v for k, v in os.environ.items() if k not in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")}
+    p = subprocess.run(cmd, input=line + chr(10), capture_output=True, text=True, encoding="utf-8", errors="replace",
+                       timeout=timeout, env=env)
+    sec = time.time() - t0
+    result = None
+    model_seen = ""
+    for ln in p.stdout.splitlines():
+        try:
+            ev = json.loads(ln)
+        except Exception:
+            continue
+        if ev.get("type") == "assistant":
+            model_seen = (ev.get("message") or {}).get("model", model_seen)
+        if ev.get("type") == "result":
+            result = ev
+    if result is None:
+        raise RuntimeError(f"claude CLI returned no result (exit {p.returncode}): {p.stderr[-600:]}")
+    u = result.get("usage") or {}
+    usage = {k: int(u.get(k, 0) or 0) for k in ("input_tokens", "output_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")}
+    data = result.get("structured_output")
+    if data is None:
+        txt = (result.get("result") or "").strip()
+        if txt.startswith("```"):
+            txt = txt.strip("`").split(chr(10), 1)[-1]
+        try:
+            data = json.loads(txt)
+        except Exception:
+            data = None
+    stop = "end_turn" if (data is not None and not result.get("is_error")) else (result.get("subtype") or "error")
+    return data, _CliResp(usage, stop, float(result.get("total_cost_usd") or 0.0), model_seen), sec
+
+
 def ledger(city, rec):
     p = Path(city) / "architect" / "api_ledger.json"
     p.parent.mkdir(parents=True, exist_ok=True)
@@ -325,7 +382,7 @@ def static_system(job):
 
 
 # ---------------------------------------------------------------- jobs
-def run_patch(city, task, model_key="sonnet", client=None, write=True, use_static=True, checker=None):
+def run_patch(city, task, model_key="sonnet", client=None, write=True, use_static=True, checker=None, backend="api"):
     city = Path(city)
     model = MODELS[model_key]
     base = json.loads((city / "spec.json").read_text(encoding="utf-8"))
@@ -334,11 +391,18 @@ def run_patch(city, task, model_key="sonnet", client=None, write=True, use_stati
     schema = patch_schema(P, base)
     user = [{"type": "text", "text": "## City objects (ids and current values)\n" + pm.summarize(base)
              + f"\n\n## Task\n{task.strip()}\n\nReturn the patch as JSON (ops + one-line notes)."}]
-    client = client or __import__("anthropic").Anthropic()
-    data, resp, sec = call_once(client, model, static_system("patch"), user, schema, "patch")
+    if backend == "cli":
+        data, resp, sec = call_cli(model, static_system("patch"), user, schema, "patch")
+    else:
+        client = client or __import__("anthropic").Anthropic()
+        data, resp, sec = call_once(client, model, static_system("patch"), user, schema, "patch")
     usage = _usage_dict(resp.usage)
     rec = {"t": datetime.datetime.now().isoformat(timespec="seconds"), "job": "patch", "model": model, "task": task,
-           "usage": usage, "usd": round(cost_usd(model, resp.usage), 6), "sec": round(sec, 1), "stop": getattr(resp, "stop_reason", "")}
+           "backend": backend, "usage": usage, "usd": round(cost_usd(model, resp.usage), 6), "sec": round(sec, 1),
+           "stop": getattr(resp, "stop_reason", "")}
+    if backend == "cli":
+        rec["cli_reported_usd"] = round(resp.cli_usd, 6)
+        rec["model_seen"] = resp.model_seen
     out = {"record": rec, "ok": False}
     if data is None:
         out["diagnostics"] = [f"model stopped: {rec['stop']}"]
@@ -374,7 +438,7 @@ def run_patch(city, task, model_key="sonnet", client=None, write=True, use_stati
     return out
 
 
-def run_blueprint(city, model_key="sonnet", client=None, write=False):
+def run_blueprint(city, model_key="sonnet", client=None, write=False, backend="api"):
     city = Path(city)
     model = MODELS[model_key]
     base = json.loads((city / "spec.json").read_text(encoding="utf-8"))
@@ -389,11 +453,17 @@ def run_blueprint(city, model_key="sonnet", client=None, write=False):
             {"type": "text", "text": "Read the painting and write the city's structure as a flat blueprint.\n"
              f"KEEP IDS (terrace zones that must exist with exactly these ids): {keep}\n"
              f"Base facts: {json.dumps(inv, ensure_ascii=False)}\nReturn JSON only."}]
-    client = client or __import__("anthropic").Anthropic()
-    data, resp, sec = call_once(client, model, static_system("blueprint"), user, blueprint_schema(P, base), "blueprint")
+    if backend == "cli":
+        data, resp, sec = call_cli(model, static_system("blueprint"), user, blueprint_schema(P, base), "blueprint", timeout=900)
+    else:
+        client = client or __import__("anthropic").Anthropic()
+        data, resp, sec = call_once(client, model, static_system("blueprint"), user, blueprint_schema(P, base), "blueprint")
     usage = _usage_dict(resp.usage)
-    rec = {"t": datetime.datetime.now().isoformat(timespec="seconds"), "job": "blueprint", "model": model, "usage": usage,
-           "usd": round(cost_usd(model, resp.usage), 6), "sec": round(sec, 1), "stop": getattr(resp, "stop_reason", "")}
+    rec = {"t": datetime.datetime.now().isoformat(timespec="seconds"), "job": "blueprint", "model": model, "backend": backend,
+           "usage": usage, "usd": round(cost_usd(model, resp.usage), 6), "sec": round(sec, 1), "stop": getattr(resp, "stop_reason", "")}
+    if backend == "cli":
+        rec["cli_reported_usd"] = round(resp.cli_usd, 6)
+        rec["model_seen"] = resp.model_seen
     out = {"record": rec, "ok": False}
     if data is not None:
         ir, repairs = blueprint_to_ir(data, base)
@@ -567,6 +637,8 @@ def main(argv=None):
     ap.add_argument("city", nargs="?")
     ap.add_argument("task", nargs="?", default="")
     ap.add_argument("--model", choices=sorted(MODELS), default="sonnet")
+    ap.add_argument("--backend", choices=["api", "cli"], default="api",
+                    help="api = Anthropic Messages API (needs credit); cli = Claude Code headless on the subscription")
     ap.add_argument("--check", action="store_true", help="patch: validate only, do not write spec.json")
     ap.add_argument("--write", action="store_true", help="blueprint: write the compiled spec when the static check passes")
     ap.add_argument("--self-test", action="store_true")
@@ -578,9 +650,9 @@ def main(argv=None):
     if not a.job or not a.city:
         ap.error("job and city are required (or --self-test)")
     if a.job == "patch":
-        out = run_patch(a.city, a.task, a.model, write=not a.check)
+        out = run_patch(a.city, a.task, a.model, write=not a.check, backend=a.backend)
     else:
-        out = run_blueprint(a.city, a.model, write=a.write)
+        out = run_blueprint(a.city, a.model, write=a.write, backend=a.backend)
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0 if out["ok"] else 7
 

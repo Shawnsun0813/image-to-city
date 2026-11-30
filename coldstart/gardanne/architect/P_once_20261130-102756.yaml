@@ -1,0 +1,22 @@
+schema: architect-patch/1
+ops:
+- op: tree_group_add
+  id: t2_east_spires
+  tree_height: medium
+  tone: deep
+  type: cypress
+  foliage: cypress_spire
+  tree_form: column
+  canopy_density: sparse
+  points_uv:
+  - - 0.82
+    - 0.64
+  - - 0.855
+    - 0.62
+  - - 0.885
+    - 0.655
+  provenance: 新增设计
+  note: three cypress spires at east end of T2
+notes: Added one 3-tree cypress_spire group at T2's east end (u≈0.82–0.89, v≈0.62–0.66);
+  T2's exact outline wasn't given, so these coordinates are inferred from the nearby
+  streets and the veg_4 polygon.

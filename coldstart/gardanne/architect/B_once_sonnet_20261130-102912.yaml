@@ -1,0 +1,195 @@
+schema: architect-ir/1
+urban_layout:
+  root:
+    zone:
+      id: site
+      terrace:
+        slope: flat
+        above: ground
+  overlays:
+  - id: T0
+    within: site
+    rect:
+    - 0.0
+    - 0.85
+    - 1.0
+    - 1.0
+    provenance: 原画可见
+    terrace:
+      slope: flat
+      above: ground
+  - id: T1
+    within: site
+    rect:
+    - 0.0
+    - 0.62
+    - 1.0
+    - 0.85
+    provenance: 原画可见
+    terrace:
+      slope: gentle
+      above: T0
+    edge: vegetated_slope
+  - id: T2
+    within: site
+    rect:
+    - 0.0
+    - 0.45
+    - 0.75
+    - 0.62
+    provenance: 原画可见
+    terrace:
+      slope: terraced
+      above: T1
+    edge: stepped_terrace
+  - id: T3
+    within: site
+    rect:
+    - 0.5
+    - 0.3
+    - 1.0
+    - 0.5
+    provenance: 原画可见
+    terrace:
+      slope: terraced
+      above: T1
+    edge: vegetated_slope
+  - id: T4
+    within: site
+    rect:
+    - 0.3
+    - 0.12
+    - 0.7
+    - 0.34
+    provenance: 原画可见
+    terrace:
+      slope: terraced
+      above: T2
+    edge: stepped_terrace
+  - id: T5
+    within: site
+    rect:
+    - 0.0
+    - 0.0
+    - 0.5
+    - 0.3
+    provenance: 根据原画推断
+    terrace:
+      slope: steep
+      above: T2
+    edge: vegetated_slope
+  network:
+  - id: hill_lane
+    width: lane
+    through:
+    - T1.center
+    - T2.center
+    - T4.front@0.5
+    kind: lane
+    role: secondary
+    vista: church
+  - id: east_stair
+    width: alley
+    through:
+    - T1.right@0.3
+    - T3.center
+    kind: stair
+    role: service
+  - id: upper_path
+    width: alley
+    through:
+    - T2.left@0.5
+    - T5.center
+    kind: lane
+    role: service
+  walk:
+    start: T0.center
+components:
+  buildings:
+  - id: church_cluster
+    tissue_pattern: contour_terrace
+    building_kit: masonry
+    height_class: tall_3f
+    roof_form: hip
+    roof_pitch: low
+    plot_width: medium
+    count: 6
+    ridge_dir_deg: 10
+    zone: T4
+  - id: east_houses
+    tissue_pattern: contour_terrace
+    building_kit: masonry
+    height_class: mid_2f
+    roof_form: hip
+    roof_pitch: low
+    plot_width: medium
+    count: 7
+    ridge_dir_deg: 0
+    zone: T3
+  - id: west_houses
+    tissue_pattern: contour_terrace
+    building_kit: standard
+    height_class: mid_2f
+    roof_form: gable
+    roof_pitch: low
+    plot_width: medium
+    count: 9
+    ridge_dir_deg: -8
+    zone: T2
+  - id: hill_houses
+    tissue_pattern: scattered_cluster
+    building_kit: standard
+    height_class: mid_2f
+    roof_form: hip
+    roof_pitch: low
+    plot_width: narrow
+    count: 4
+    zone: T5
+  - id: low_houses
+    tissue_pattern: scattered_cluster
+    building_kit: deep_eave
+    height_class: low_1f
+    roof_form: gable
+    roof_pitch: low
+    plot_width: medium
+    count: 5
+    zone: T1
+  vegetation:
+  - id: front_olives
+    foliage: painterly_cloud
+    tree_height: small
+    zone: T0
+    canopy_density: medium
+  - id: cypress_row
+    foliage: cypress_spire
+    tree_height: medium
+    zone: T1
+    canopy_density: medium
+  - id: mid_trees
+    foliage: painterly_cloud
+    tree_height: medium
+    zone: T2
+    canopy_density: dense
+  - id: hill_scrub
+    foliage: hedgerow_mass
+    tree_height: shrub
+    along:
+    - T5.front@0.2
+    - T5.front@0.8
+  landmarks:
+  - id: church
+    at: T4:0.5/0.4
+    on_terrace: T4
+    kit:
+    - main_hall
+    - tower_base
+    - open_belfry_lantern
+  - id: east_house
+    at: T3:0.4/0.4
+    on_terrace: T3
+  - id: front_house
+    at: T1:0.2/0.8
+    on_terrace: T1
+notes: 'Hillside village stacked in terraces: church with square belfry at the crest,
+  houses stepping down, cypress and olive masses in foreground, open foreground void
+  at the bottom, hill backdrop at the upper left.'

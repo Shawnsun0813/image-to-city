@@ -1,0 +1,7 @@
+schema: architect-patch/1
+ops:
+- op: building_group
+  id: R5
+  height: mid_2f
+  setback: normal
+notes: R5 set to mid_2f (2 storeys) with normal setback (0.6 m); nothing else touched.

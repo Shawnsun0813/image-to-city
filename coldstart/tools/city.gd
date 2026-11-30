@@ -424,6 +424,13 @@ const CURB_H := 1.0
 const WALL_SLOPE_DEG := 30.0
 
 func _in_building(p: Vector2, pad: float) -> bool:
+	# ordinary houses and every landmark part (a stepped / sloped skin must never pass over either)
+	for l in L.get("landmarks", []):
+		for b in (l.parts if l.has("parts") and l.parts.size() > 0 else [l]):
+			var rl := p - Vector2(b.c[0], b.c[1])
+			var lpl := rl.rotated(-float(b.yaw))
+			if absf(lpl.x) < float(b.w) * 0.5 + pad and absf(lpl.y) < float(b.d) * 0.5 + pad:
+				return true
 	for b in L.get("buildings", []):
 		var rel := p - Vector2(b.c[0], b.c[1])
 		var lp := rel.rotated(-float(b.yaw))
@@ -432,11 +439,15 @@ func _in_building(p: Vector2, pad: float) -> bool:
 	return false
 
 func _slope_run(p: Vector2, out_e: Vector2, run: float) -> float:
-	# shorten a wall-replacing slope so it never reaches into a street corridor or a building
-	var r := run
-	while r > 0.8 and (not _street_clear(p + out_e * r, 0.6) or _in_building(p + out_e * r, 0.3)):
-		r -= 0.5
-	return maxf(r, 0.8)
+	# shorten a wall-replacing slope / stepped skin so it never reaches into a street corridor or over a building:
+	# every 0.5 m along the run is checked (an end-point-only test let steps pass over houses standing under the wall)
+	var d := 0.6
+	while d <= run:
+		var q := p + out_e * d
+		if not _street_clear(q, 0.6) or _in_building(q, 0.3):
+			return maxf(d - 0.6, 0.8)
+		d += 0.5
+	return maxf(run, 0.8)
 
 func _ty(t: Dictionary, z: float) -> float:
 	# continuous hillside: tilted plane from the level below (front edge) up to the terrace level (back edge)
@@ -3728,7 +3739,11 @@ func _bundle(dir: String) -> void:
 	var f := FileAccess.open(dir + "/cameras.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(cj, "  "))
 	f.close()
-	# 4. cross-engine whitebox
+	# 4. cross-engine whitebox (skip with --no_glb and run --glb_only separately when memory is tight)
+	if options.has("no_glb"):
+		print("bundle OK (no glb) -> ", dir)
+		get_tree().quit(0)
+		return
 	var rep := _export_whitebox(dir + "/whitebox.glb")
 	var f2 := FileAccess.open(dir + "/bundle_report.json", FileAccess.WRITE)
 	f2.store_string(JSON.stringify(rep, "  "))

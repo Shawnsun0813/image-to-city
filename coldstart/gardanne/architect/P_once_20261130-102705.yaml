@@ -1,0 +1,7 @@
+schema: architect-patch/1
+ops:
+- op: street_width
+  id: S7
+  width: lane
+notes: S7 street width narrowed from street (4.2 m) to lane (2.6 m); nothing else
+  changed.

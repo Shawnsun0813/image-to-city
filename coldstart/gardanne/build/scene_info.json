@@ -291,8 +291,8 @@
     {
       "rule": "R3",
       "kind": "row",
-      "count": 6,
-      "rej_no_build": 1,
+      "count": 7,
+      "rej_no_build": 0,
       "rej_street": 1,
       "rej_overlap": 2
     },
@@ -301,8 +301,8 @@
       "kind": "row",
       "count": 12,
       "rej_no_build": 0,
-      "rej_street": 4,
-      "rej_overlap": 5
+      "rej_street": 3,
+      "rej_overlap": 6
     },
     {
       "rule": "R5",
@@ -334,9 +334,9 @@
     "ridges": 5,
     "water": 0,
     "streets": 14,
-    "buildings": 55,
+    "buildings": 56,
     "landmarks": 3,
-    "trees": 60
+    "trees": 63
   },
   "walk": {
     "ok": true,

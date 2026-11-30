@@ -1,18 +1,18 @@
 {
-  "colliders": 89,
+  "colliders": 90,
   "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/gardanne/whitebox.glb",
   "nodes": {
-    "buildings": 55,
+    "buildings": 56,
     "context": 2,
     "landmarks": 3,
     "streets": 14,
     "terraces": 13,
-    "vegetation": 11
+    "vegetation": 12
   },
   "ok": true,
-  "skipped_ink": 69,
+  "skipped_ink": 71,
   "uv": {
     "grid_fallback": 0,
-    "xatlas": 98
+    "xatlas": 100
   }
 }

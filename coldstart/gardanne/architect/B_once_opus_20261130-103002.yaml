@@ -1,0 +1,279 @@
+schema: architect-ir/1
+urban_layout:
+  root:
+    zone:
+      id: site
+      terrace:
+        slope: flat
+        above: ground
+  overlays:
+  - id: T5
+    within: site
+    rect:
+    - 0.0
+    - 0.82
+    - 1.0
+    - 1.0
+    provenance: 原画可见
+    terrace:
+      slope: gentle
+      above: ground
+    edge: vegetated_slope
+  - id: T4
+    within: site
+    rect:
+    - 0.0
+    - 0.66
+    - 1.0
+    - 0.82
+    provenance: 原画可见
+    terrace:
+      slope: terraced
+      above: T5
+    edge: vegetated_slope
+  - id: T3
+    within: site
+    rect:
+    - 0.0
+    - 0.5
+    - 1.0
+    - 0.66
+    provenance: 原画可见
+    terrace:
+      slope: terraced
+      above: T4
+    edge: stepped_terrace
+  - id: T2
+    within: site
+    rect:
+    - 0.0
+    - 0.34
+    - 1.0
+    - 0.5
+    provenance: 原画可见
+    terrace:
+      slope: terraced
+      above: T3
+    edge: stepped_terrace
+  - id: T1
+    within: site
+    rect:
+    - 0.0
+    - 0.17
+    - 1.0
+    - 0.34
+    provenance: 原画可见
+    terrace:
+      slope: steep
+      above: T2
+    edge: vegetated_slope
+  - id: T0
+    within: site
+    rect:
+    - 0.0
+    - 0.0
+    - 1.0
+    - 0.17
+    provenance: 根据原画推断
+    terrace:
+      slope: steep
+      above: T1
+    edge: cliff_outcrop
+  - id: front_orchard
+    within: site
+    rect:
+    - 0.2
+    - 0.84
+    - 1.0
+    - 1.0
+    provenance: 原画可见
+    no_build:
+      kind: orchard
+  - id: cypress_slope
+    within: site
+    rect:
+    - 0.45
+    - 0.5
+    - 0.85
+    - 0.8
+    provenance: 原画可见
+    no_build:
+      kind: garden
+  - id: church_view
+    within: site
+    rect:
+    - 0.4
+    - 0.34
+    - 0.6
+    - 0.5
+    provenance: 根据原画推断
+    no_build:
+      kind: view_corridor
+  network:
+  - id: main_climb
+    width: street
+    through:
+    - T5.front@0.15
+    - T5.center
+    - T4:0.25/0.5
+    - T3:0.3/0.5
+    - T2:0.4/0.6
+    - T1:0.55/0.8
+    kind: street
+    role: primary
+    vista: church
+  - id: contour_lane_T4
+    width: lane
+    through:
+    - T4.left@0.5
+    - T4:0.4/0.4
+    - T4.right@0.4
+    kind: lane
+    role: secondary
+  - id: contour_lane_T3
+    width: lane
+    through:
+    - T3.left@0.5
+    - T3:0.45/0.5
+    - T3.right@0.5
+    kind: lane
+    role: secondary
+  - id: contour_lane_T2
+    width: lane
+    through:
+    - T2.left@0.6
+    - T2:0.5/0.6
+    - T2.right@0.5
+    kind: lane
+    role: secondary
+    vista: east_house
+  - id: church_stair
+    width: alley
+    through:
+    - T2:0.7/0.4
+    - T1:0.65/0.7
+    - landmark:church
+    kind: stair
+    role: service
+  - id: hill_path
+    width: alley
+    through:
+    - T1.left@0.6
+    - T0:0.2/0.7
+    kind: lane
+    role: service
+  walk:
+    start: T5.front@0.15
+components:
+  buildings:
+  - id: church_quarter
+    tissue_pattern: perimeter_block
+    building_kit: masonry
+    height_class: tall_3f
+    roof_form: hip
+    roof_pitch: low
+    plot_width: medium
+    count: 8
+    ridge_dir_deg: 0
+    zone: T1
+  - id: east_block
+    tissue_pattern: contour_terrace
+    building_kit: masonry
+    height_class: tall_3f
+    roof_form: hip
+    roof_pitch: low
+    plot_width: medium
+    count: 9
+    ridge_dir_deg: 5
+    zone: T2
+  - id: T2_row
+    tissue_pattern: contour_terrace
+    building_kit: masonry
+    height_class: mid_2f
+    roof_form: gable
+    roof_pitch: low
+    plot_width: medium
+    side: both
+    along: contour_lane_T2
+  - id: west_hill_cluster
+    tissue_pattern: scattered_cluster
+    building_kit: masonry
+    height_class: mid_2f
+    roof_form: hip
+    roof_pitch: low
+    plot_width: medium
+    count: 3
+    zone: T1
+  - id: T3_row
+    tissue_pattern: contour_terrace
+    building_kit: standard
+    height_class: mid_2f
+    roof_form: hip
+    roof_pitch: low
+    plot_width: medium
+    side: both
+    along: contour_lane_T3
+  - id: T4_row
+    tissue_pattern: contour_terrace
+    building_kit: standard
+    height_class: mid_2f
+    roof_form: gable
+    roof_pitch: low
+    plot_width: wide
+    side: left
+    along: contour_lane_T4
+  - id: front_left_houses
+    tissue_pattern: scattered_cluster
+    building_kit: standard
+    height_class: low_1f
+    roof_form: gable
+    roof_pitch: low
+    plot_width: wide
+    count: 3
+    zone: T5
+  vegetation:
+  - id: front_orchard_trees
+    foliage: painterly_cloud
+    tree_height: small
+    zone: front_orchard
+    canopy_density: medium
+  - id: cypress_band
+    foliage: cypress_spire
+    tree_height: medium
+    zone: cypress_slope
+    canopy_density: medium
+  - id: west_cypress
+    foliage: cypress_spire
+    tree_height: medium
+    points:
+    - T1:0.08/0.8
+    - T3:0.1/0.9
+  - id: left_grove
+    foliage: painterly_cloud
+    tree_height: small
+    zone: T4
+    canopy_density: sparse
+  - id: hill_scrub
+    foliage: painterly_cloud
+    tree_height: shrub
+    zone: T0
+    canopy_density: sparse
+  landmarks:
+  - id: church
+    at: T1:0.6/0.45
+    on_terrace: T1
+    kit:
+    - main_hall
+    - tower_base
+    - open_belfry_lantern
+  - id: east_house
+    at: T2:0.75/0.35
+    on_terrace: T2
+  - id: front_house
+    at: T5:0.12/0.5
+    on_terrace: T5
+notes: 'Gardanne: hill town climbing back from a foreground orchard on T5 through
+  stacked terraces T4–T2 to the church terrace T1, with a bare hill crest T0 behind
+  on the left. The main climb zigzags up the left-centre and ends with a view of the
+  church tower. A belt of cypresses fills the right-centre slope, and houses stack
+  densely along the left and east sides.'

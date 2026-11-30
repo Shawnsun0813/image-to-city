@@ -10,14 +10,14 @@
   "R1b（row）生成 6 栋",
   "R2（row）生成 9 栋",
   "R2b（row）生成 3 栋",
-  "R3（row）生成 6 栋",
+  "R3（row）生成 7 栋",
   "R4（row）生成 12 栋",
   "R5（row）生成 2 栋",
   "R6（cluster）生成 8 栋",
   "R7（cluster）生成 5 栋",
-  "共 55 栋普通建筑",
+  "共 56 栋普通建筑",
   "vegetation veg_2: target_screen_coverage 0.45 -> 5 trees (free ground 27%)",
-  "vegetation se_slope_grove: target_screen_coverage 0.4 -> 5 trees (free ground 93%)",
+  "vegetation se_slope_grove: target_screen_coverage 0.4 -> 5 trees (free ground 92%)",
   "S7b: primary street enclosure D/H 0.99 (band 0.8-2.0, 16 sections)",
   "路网连通：起点 → church 133 m，爬升 29.0 m",
   "二维图解重投影对齐：8 条边线/山脊最大偏差 5.3% 画高（≤ 7%）"
@@ -30,9 +30,9 @@
   "ridges": 5,
   "water": 0,
   "streets": 14,
-  "buildings": 55,
+  "buildings": 56,
   "landmarks": 3,
-  "trees": 60
+  "trees": 63
  },
  "diagram_alignment": {
   "contours": [

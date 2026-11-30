@@ -1,16 +1,16 @@
 {
  "summary": {
   "glb": "export/gardanne/whitebox.glb",
-  "nodes": 195,
+  "nodes": 198,
   "missing_ids": {},
   "id_counts": {
    "terraces": 7,
    "streets": 14,
-   "buildings": 55,
+   "buildings": 56,
    "landmarks": 3,
-   "vegetation": 11
+   "vegetation": 12
   },
-  "colliders": 89,
+  "colliders": 90,
   "ink_shells": 0,
   "materials": [
    "matte_terraces",
@@ -25,19 +25,9 @@
   "meshes_without_material": [],
   "alpha_not_opaque": [],
   "uv_worst_overlap": 0.0,
-  "uv_meshes": 98,
+  "uv_meshes": 100,
   "uv_outside_unit": [],
-  "pass": true,
-  "compare": {
-   "only_in_this": [
-    "_Node3D_99"
-   ],
-   "only_in_other": [
-    "B_R3_06",
-    "B_R3_06_col",
-    "_Node3D_100"
-   ]
-  }
+  "pass": true
  },
  "uv": [
   {
@@ -56,9 +46,9 @@
   },
   {
    "node": "T1_skin",
-   "tris": 2938,
+   "tris": 2578,
    "overlap": 0.0,
-   "coverage": 0.589,
+   "coverage": 0.598,
    "in_unit_square": true
   },
   {
@@ -84,9 +74,9 @@
   },
   {
    "node": "T3_skin",
-   "tris": 6054,
+   "tris": 4878,
    "overlap": 0.0,
-   "coverage": 0.517,
+   "coverage": 0.541,
    "in_unit_square": true
   },
   {
@@ -100,7 +90,7 @@
    "node": "T5_skin",
    "tris": 90,
    "overlap": 0.0,
-   "coverage": 0.603,
+   "coverage": 0.606,
    "in_unit_square": true
   },
   {
@@ -112,9 +102,9 @@
   },
   {
    "node": "T4_skin",
-   "tris": 8318,
+   "tris": 4190,
    "overlap": 0.0,
-   "coverage": 0.494,
+   "coverage": 0.539,
    "in_unit_square": true
   },
   {
@@ -128,7 +118,7 @@
    "node": "T4a_skin",
    "tris": 408,
    "overlap": 0.0,
-   "coverage": 0.818,
+   "coverage": 0.664,
    "in_unit_square": true
   },
   {
@@ -184,7 +174,7 @@
    "node": "S7",
    "tris": 462,
    "overlap": 0.0,
-   "coverage": 0.689,
+   "coverage": 0.662,
    "in_unit_square": true
   },
   {
@@ -387,42 +377,49 @@
    "node": "B_R3_00",
    "tris": 350,
    "overlap": 0.0,
-   "coverage": 0.823,
+   "coverage": 0.826,
    "in_unit_square": true
   },
   {
    "node": "B_R3_01",
    "tris": 234,
    "overlap": 0.0,
-   "coverage": 0.775,
+   "coverage": 0.779,
    "in_unit_square": true
   },
   {
    "node": "B_R3_02",
-   "tris": 230,
+   "tris": 278,
    "overlap": 0.0,
-   "coverage": 0.836,
+   "coverage": 0.827,
    "in_unit_square": true
   },
   {
    "node": "B_R3_03",
-   "tris": 230,
+   "tris": 204,
    "overlap": 0.0,
-   "coverage": 0.825,
+   "coverage": 0.795,
    "in_unit_square": true
   },
   {
    "node": "B_R3_04",
-   "tris": 350,
+   "tris": 230,
    "overlap": 0.0,
-   "coverage": 0.846,
+   "coverage": 0.785,
    "in_unit_square": true
   },
   {
    "node": "B_R3_05",
+   "tris": 350,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_R3_06",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.753,
+   "coverage": 0.772,
    "in_unit_square": true
   },
   {
@@ -511,16 +508,16 @@
   },
   {
    "node": "B_R5_00",
-   "tris": 246,
+   "tris": 158,
    "overlap": 0.0,
-   "coverage": 0.757,
+   "coverage": 0.761,
    "in_unit_square": true
   },
   {
    "node": "B_R5_01",
-   "tris": 318,
+   "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.841,
+   "coverage": 0.783,
    "in_unit_square": true
   },
   {
@@ -660,7 +657,7 @@
    "node": "veg_3",
    "tris": 1272,
    "overlap": 0.0,
-   "coverage": 0.504,
+   "coverage": 0.51,
    "in_unit_square": true
   },
   {
@@ -681,7 +678,7 @@
    "node": "se_cypress_column",
    "tris": 1080,
    "overlap": 0.0,
-   "coverage": 0.493,
+   "coverage": 0.495,
    "in_unit_square": true
   },
   {
@@ -702,7 +699,7 @@
    "node": "right_midslope_cypress",
    "tris": 1728,
    "overlap": 0.0,
-   "coverage": 0.473,
+   "coverage": 0.48,
    "in_unit_square": true
   },
   {
@@ -710,6 +707,13 @@
    "tris": 648,
    "overlap": 0.0,
    "coverage": 0.503,
+   "in_unit_square": true
+  },
+  {
+   "node": "t2_east_spires",
+   "tris": 648,
+   "overlap": 0.0,
+   "coverage": 0.5,
    "in_unit_square": true
   },
   {

@@ -1342,7 +1342,7 @@
      0.438
     ]
    ],
-   "width_m": 4.2,
+   "width_m": 2.6,
    "provenance": "根据原画推断",
    "evidence": [
     {
@@ -1964,7 +1964,7 @@
    "rule": "row",
    "along": "S11a",
    "side": "left",
-   "setback_m": 2.0,
+   "setback_m": 0.6,
    "gap_prob": 0.0,
    "bay_m": [
     5.0,
@@ -1975,8 +1975,8 @@
     6.6
    ],
    "storeys": [
-    3,
-    3
+    2,
+    2
    ],
    "storey_h_m": 3.0,
    "roof": "gable",
@@ -3160,6 +3160,46 @@
     [
      0.4817,
      0.6457
+    ]
+   ]
+  },
+  {
+   "id": "t2_east_spires",
+   "type": "cypress",
+   "height_m": [
+    7.0,
+    12.0
+   ],
+   "colors": [
+    "#283d2f",
+    "#2f4433",
+    "#2f4636",
+    "#2f4a35",
+    "#34493a",
+    "#36513a",
+    "#3a5238"
+   ],
+   "crown": {
+    "aspect_wh": 0.2,
+    "droop": 0.0,
+    "trunk_exposure": 0.05,
+    "clump_count": 3,
+    "form": "spire"
+   },
+   "provenance": "新增设计",
+   "note": "three cypress spires at east end of T2",
+   "points_uv": [
+    [
+     0.82,
+     0.64
+    ],
+    [
+     0.855,
+     0.62
+    ],
+    [
+     0.885,
+     0.655
     ]
    ]
   }
