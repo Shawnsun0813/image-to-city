@@ -219,7 +219,7 @@ def build_h(F: Path, S) -> Timeline:
     M = 96                       # side safe margin (5 %)
     tl = Timeline(W, H)
     A, B1, B2 = Seq(F / "A_h"), Seq(F / "B1_h"), Seq(F / "B2_h")
-    C0, C1, D1 = Seq(F / "C0_h"), Seq(F / "C1_h"), Seq(F / "D1_h")
+    C0, C1, D1, Wk = Seq(F / "C0_h"), Seq(F / "C1_h"), Seq(F / "D1_h"), Seq(F / "W_h")
     size = (W, H)
 
     # 0 - 1.5 s: painting card
@@ -243,22 +243,28 @@ def build_h(F: Path, S) -> Timeline:
                         ("Same calibrated camera, then a smooth lift  \u00b7  baked M2 skin", en(26), MUTED)], (M, H - 64))
     tl.add("A", len(A), lambda i: over(A[i], capA if i >= 20 else None), xin=15)
 
-    # 5.5 - 11.5 s: clip B, wipe skin -> clay on the identical path
+    # 5.5 - 10.5 s: clip B, wipe skin -> clay on the identical path
     capB = plate(size, [("Same path, two layers", en(40, True), INK),
                         ("M2 baked painting skin  \u2194  M1 matte clay whitebox (.glb)", en(26), MUTED)], (M, H - 64))
     tagS = tag(size, "BAKED PAINTING SKIN", en(24, True), (W - M, 64), anchor="rt")
     tagC = tag(size, "MATTE CLAY WHITEBOX", en(24, True), (M, 64), anchor="lt")
 
     def fB(i):
-        t = (i - 54) / 54.0                      # wipe 1.8 s -> 3.6 s
+        t = (i - 45) / 45.0                      # wipe 1.5 s -> 3.0 s
         if t <= 0:
             return over(B1[i], capB, tagS)
         if t >= 1:
             return over(B2[i], capB, tagC)
         return over(wipe(B1[i], B2[i], t), capB, tagC if t > 0.15 else None, tagS if t < 0.85 else None)
-    tl.add("B", 180, fB)
+    tl.add("B", 150, fB)
 
-    # 11.5 - 14 s: section + Nolli card
+    # 10.5 - 13.5 s: street-level clay walk (eye 1.6 m on the walk-test route, S8 stair toward the belfry)
+    capW = plate(size, [("Walkable: 34/34 Human-Scale Collider Pass", en(40, True), INK),
+                        ("Eye height 1.6 m on the tested route  ·  matte clay whitebox (.glb)", en(26), MUTED)], (M, H - 64))
+    tagW = tag(size, "STREET LEVEL  ·  CLAY", en(24, True), (M, 64))
+    tl.add("W", 90, lambda i: over(Wk[i], capW, tagW), xin=10)
+
+    # 13.5 - 15.5 s: section + Nolli card
     sc = Image.new("RGB", size, BG).convert("RGBA")
     d = ImageDraw.Draw(sc)
     t1 = "Architect IR: Section + Nolli Figure-Ground"
@@ -276,14 +282,14 @@ def build_h(F: Path, S) -> Timeline:
     scard = sc.convert("RGB")
 
     def fSec(i):   # slow 2 % push-in
-        s = 1.0 + 0.02 * ease(i / 74)
+        s = 1.0 + 0.02 * ease(i / 59)
         if s == 1.0:
             return scard
         cw, ch = round(W / s), round(H / s)
         return scard.crop(((W - cw) // 2, (H - ch) // 2, (W - cw) // 2 + cw, (H - ch) // 2 + ch)).resize(size, Image.LANCZOS)
-    tl.add("sec", 75, fSec, xin=10)
+    tl.add("sec", 60, fSec, xin=8)
 
-    # 14 - 18 s: clip C, Patch Mode before / after
+    # 15.5 - 19.5 s: clip C, Patch Mode before / after
     capC = plate(size, [("Patch Mode: 6s Local Rebuild \u00b7 100% Untouched Freeze", en(40, True), INK),
                         ("ops: [{op: street_width, id: S7, width: street}]  \u2014  only S7 and its frontage change", en(26), MUTED)],
                  (M, H - 64))
@@ -299,7 +305,7 @@ def build_h(F: Path, S) -> Timeline:
         return over(wipe(C0[i], C1[i], t), capC, tagB if t < 0.5 else None, tagA if t >= 0.5 else None)
     tl.add("C", 120, fC, xin=10)
 
-    # 18 - 23 s: clip D, two more paintings
+    # 19.5 - 22.5 s: clip D, Hodogaya closing orbit
     capD = plate(size, [("$0.36/city Multi-View Skin \u00b7 Standard .glb Export", en(40, True), INK),
                         ("Same pipeline, zero painting-specific code", en(26), MUTED)], (M, H - 64))
 
@@ -311,9 +317,9 @@ def build_h(F: Path, S) -> Timeline:
         t2 = tag(size, sub, en(22), (M, 116), fill=(250, 247, 240), text=INK)
         return Image.alpha_composite(Image.alpha_composite(ov, t), t2)
     insH = inset(S["hod"], "Hiroshige  \u00b7  Hodogaya", "Ukiyo-e woodblock \u2192 3D")
-    tl.add("D1", len(D1), lambda i: over(D1[i], capD, insH), xin=10)   # Hodogaya only (Canaletto / Moret kept out)
+    tl.add("D1", 90, lambda i: over(D1[30 + i], capD, insH), xin=10)   # Hodogaya only: 3 s middle slice (frames 30-119) of the 5 s orbit
 
-    # 23 - 24.5 s: end card with the credit line
+    # 22.5 - 24 s: end card with the credit line
     ec = Image.new("RGB", size, BG).convert("RGBA")
     d = ImageDraw.Draw(ec)
     for s, f, c, y in [("Image-to-City", en(84, True), INK, 360),
@@ -334,7 +340,7 @@ def build_v(F: Path, S) -> Timeline:
     size = (W, H)
     tl = Timeline(W, H)
     A, B1, B2 = Seq(F / "A_v"), Seq(F / "B1_v"), Seq(F / "B2_v")
-    C0, C1, D1 = Seq(F / "C0_v"), Seq(F / "C1_v"), Seq(F / "D1_v")
+    C0, C1, D1, Wk = Seq(F / "C0_v"), Seq(F / "C1_v"), Seq(F / "D1_v"), Seq(F / "W_v")
 
     # persistent chrome: top title, bottom caption area
     def chrome(cap, sub):
@@ -379,6 +385,10 @@ def build_v(F: Path, S) -> Timeline:
         return over(band(wipe(B1[i], B2[i], t)), chB, tC if t > 0.15 else None, tS if t < 0.85 else None)
     tl.add("B", 150, fB)
 
+    chW = chrome("实测可走：人体尺度碰撞体通过", "1.6 m 视高 · 沿实走路线登上石阶 · 素模白盒")
+    tW = tag(bsize, "街道视角 · 素模", zh(28, True), (48, BAND_Y + 36))
+    tl.add("W", 90, lambda i: over(band(Wk[i]), chW, tW), xin=10)
+
     chS = chrome("建筑师中间层：剖面 + 诺利图底", "地形剖面 · 实体建筑与公共空间")
     sc = Image.new("RGB", size, BG).convert("RGBA")
     secf = framed(fit(S["sec"], 980, 520))
@@ -388,7 +398,7 @@ def build_v(F: Path, S) -> Timeline:
     sc.alpha_composite(secf, ((W - secf.width) // 2, y0))
     sc.alpha_composite(nolf, ((W - nolf.width) // 2, y0 + secf.height + 40))
     scard = over(sc.convert("RGB"), chS)
-    tl.add("sec", 75, lambda i: scard, xin=10)
+    tl.add("sec", 60, lambda i: scard, xin=8)
 
     chC = chrome("局部修改：S7 巷道拓宽，约 6 秒重建", "只改 S7 及沿街一排，其余 100% 冻结")
     tB = tag(bsize, "修改前 · 2.6 m", zh(28, True), (48, BAND_Y + 36))
@@ -411,7 +421,7 @@ def build_v(F: Path, S) -> Timeline:
         ov.alpha_composite(f, (W - 36 - f.width, BAND_Y + 24))
         return Image.alpha_composite(ov, tag(bsize, label, zh(28, True), (48, BAND_Y + 36)))
     iH = inset(S["hod"], "广重《保土谷》")
-    tl.add("D1", len(D1), lambda i: over(band(D1[i]), chD, iH), xin=10)
+    tl.add("D1", 90, lambda i: over(band(D1[30 + i]), chD, iH), xin=10)   # frames 30-119 of the 5 s orbit
 
     ec = Image.new("RGB", size, BG).convert("RGBA")
     d = ImageDraw.Draw(ec)

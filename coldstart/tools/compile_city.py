@@ -25,6 +25,10 @@ EDGE_KEYS = ("slope_run_ratio", "slope_max_run_m", "slope_deg", "step_max_m", "s
 BRIDGE_KEYS = ("strut_angle_deg", "pier_spacing_m", "arch_span_m", "parapet_h_m")
 DH_RANGE = (0.8, 2.0)  # Sitte / Ashihara: comfortable street enclosure
 WALL_BASE = -3.0       # terrace prisms extend down to here
+# --rules_off (ablation only, verification/tools/ablation_rules.py): disable the architectural placement rules —
+# street grade envelope + auto stair, retaining-wall edge dilation, narrow void stairs, street clearance, house overlap,
+# no-build zones, plinth anchoring to the lowest corner. Default (False) = normal compiler.
+RULES_OFF = False
 
 PROV_COLORS = {
     "原画可见": "#d9480f",
@@ -265,7 +269,7 @@ class City:
                 h = (1.0 - t_lin) * y0_g + t_lin * y1_g
             else:
                 h = np.array([max(self.ground_or0(*p), self.ground_or0(*(p + q)), self.ground_or0(*(p - q))) for p, q in zip(samp, nrm)])
-                k = 3 if kind == "stair" else 2   # dilate ~1 m (stairs ~1.5 m) so ramps top out before a retaining-wall edge
+                k = 0 if RULES_OFF else (3 if kind == "stair" else 2)   # dilate ~1 m (stairs ~1.5 m) so ramps top out before a retaining-wall edge
                 h = np.array([h[max(0, i - k):i + k + 1].max() for i in range(len(h))])
             self.streets.append({
                 "id": s["id"],
@@ -318,13 +322,13 @@ class City:
                     st["y"] = (1.0 - t_arr) * y0 + t_arr * y1 + rise * 4.0 * t_arr * (1.0 - t_arr)
                 else:
                     g = STAIR_GRADE if st["kind"] == "stair" else RAMP_GRADE
-                    st["y"] = self.envelope(st["s"], floors[k], g)
+                    st["y"] = floors[k].copy() if RULES_OFF else self.envelope(st["s"], floors[k], g)
         for k, st in enumerate(self.streets):
             if st["kind"] == "bridge":
                 continue
             ends = [i for i in (0, len(st["pts"]) - 1) if (k, i) not in linked_end]
             entry = max([st["y"][i] - st["ground"][i] for i in ends] or [0.0])
-            if entry > 0.35 and st["kind"] != "stair":
+            if entry > 0.35 and st["kind"] != "stair" and not RULES_OFF:
                 self.autofix.append(f"{st['id']}：{st['kind']} 坡度不够爬升（入口悬空 {entry:.1f} m），自动改为台阶")
                 st["kind"] = "stair"
                 st["y"] = self.envelope(st["s"], st["ground"], STAIR_GRADE)
@@ -340,6 +344,8 @@ class City:
     def cap_void_stairs(self):
         """A stair whose midpoints fall inside an unbuilt zone (foreground_void / garden / orchard) is a narrow path:
         width is capped at 2.0 m so wide, straight stair blocks never show in the painting's unbuilt foreground."""
+        if RULES_OFF:
+            return
         voids = [nb for nb in self.no_build_zones if nb["kind"] in ("foreground_void", "garden", "orchard")]
         for st in self.streets:
             if st["kind"] != "stair" or st["width"] <= 2.0 or not voids:
@@ -396,6 +402,8 @@ class City:
 
     def in_no_build(self, center, yaw, w, d):
         """2D ground exclusion check (sightline_cone does NOT clear ground footprints)."""
+        if RULES_OFF:
+            return False
         pts = self.box_corners(center, yaw, w, d) + [np.array(center)]
         for nb in self.no_build_zones:
             if nb["kind"] == "sightline_cone":
@@ -461,6 +469,8 @@ class City:
         return cap
 
     def clears_streets(self, center, yaw, w, d, own=None):
+        if RULES_OFF:
+            return True
         c, s = math.cos(yaw), math.sin(yaw)
         probe = []
         for a in (-0.5, 0, 0.5):
@@ -489,6 +499,8 @@ class City:
         return True
 
     def free(self, center, yaw, w, d, placed, own_row_rule=None, same_row_tol=-0.36):
+        if RULES_OFF:
+            return True
         p = self.box_corners(center, yaw, w, d)
         for b in placed:
             if abs(center[0] - b["c"][0]) > (w + b["w"] + d + b["d"]) * 0.65:
@@ -647,7 +659,7 @@ class City:
         corners = self.box_corners(center, yaw, w, d)
         hs = [self.walk_height(*p) for p in corners] + [self.walk_height(*center)]
         base = float(np.median(hs))
-        foot = float(min(hs))
+        foot = base if RULES_OFF else float(min(hs))   # plinth anchoring: walls run down to the lowest corner
         ridge = rule.get("ridge", "parallel")
         ridge_along_w = ridge == "parallel"
         roof = rule.get("roof", "hip")
@@ -2281,7 +2293,10 @@ def main():
     ap.add_argument("--uv-grid", action="store_true")
     ap.add_argument("--raycast", help="X,Y[,TERRACE_ID]")
     ap.add_argument("--side-by-side", action="store_true")
+    ap.add_argument("--rules_off", action="store_true", help="ablation only: disable architectural placement rules")
     args = ap.parse_args()
+    global RULES_OFF
+    RULES_OFF = bool(args.rules_off)
 
     folder = Path(args.folder)
     c = City(folder)

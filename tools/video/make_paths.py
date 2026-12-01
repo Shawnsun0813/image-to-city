@@ -7,7 +7,8 @@ Clips (30 fps, smooth ease-in-out; every path stays in the high-coverage front s
   A   Gardanne skinned: hold the painting camera 0.5 s, then lift + rotate into the 45-degree diorama (-35 deg)
   B1  Gardanne skinned: 45-degree orbit -35 -> +35 deg          B2  same path, matte clay whitebox.glb
   C0 / C1  Gardanne clay, S7 before / after the G3 street_width patch, close 45-degree view with a slow 12-degree drift
-  D1  Hodogaya skinned 45-degree orbit (-30 -> +30 deg, 5 s); Canaletto / Moret deliberately excluded (user 12-01)
+  W   Gardanne clay street-level walk: S8 stone stair toward the belfry, eye 1.6 m on the route centreline, 3 s
+  D1  Hodogaya skinned 45-degree orbit (-30 -> +30 deg, 5 s; the edit uses the middle 3 s, frames 30-119); Canaletto / Moret deliberately excluded (user 12-01)
   P_clay  one clay frame at the painting camera (cover triptych)
 
 Formats: h = 1920x1080 (16:9 master), v = 1080x1350 (4:5 middle band of the 9:16 edit, same paths).
@@ -151,6 +152,39 @@ def orbit_frames(base: Pose, n: int, a0: float, a1: float) -> list[Pose]:
     return [base.orbit(piv, math.radians(a0 + (a1 - a0) * ease(i / (n - 1)))) for i in range(n)]
 
 
+def walk_frames(L: dict, street: str, n: int, start_m: float, run_m: float, eye_h: float = 1.6,
+                fov_y_deg: float = 70.0, look_mix: float = 0.30, pitch_deg: float = 12.0, shift_y: float = 0.34) -> list[Pose]:
+    """camera on the planned walk route (compiler waypoints of `street`, smoothed), eye_h above the walking surface,
+    looking half along the path and half at the goal landmark's highest part (the belfry); smootherstep speed profile"""
+    wps = [w for w in L["walk"]["waypoints"] if w["street"] == street]
+    P = np.array([[w["x"], w["y"], w["z"]] for w in wps], float)
+    seg = np.linalg.norm(np.diff(P[:, [0, 2]], axis=0), axis=1)
+    cum = np.concatenate([[0], np.cumsum(seg)])
+    at = lambda d: np.array([np.interp(d, cum, P[:, k]) for k in range(3)])
+    goal = next(l for l in L["landmarks"] if l["id"] == L["walk"].get("goal"))
+    top = max((goal.get("parts") or [goal]), key=lambda pr: float(pr["base"]) + float(pr["h"]))
+    focus = np.array([top["c"][0], float(top["base"]) + float(top["h"]) * 0.5, top["c"][1]])
+    out = []
+    for i in range(n):
+        d = start_m + run_m * ease(i / (n - 1))
+        # 1.5 m moving average along the route keeps the eye height smooth over the stair treads
+        eye = np.mean([at(d + o) for o in np.linspace(-0.75, 0.75, 7)], axis=0) + np.array([0, eye_h, 0])
+        ahead = np.mean([at(d + 6.0 + o) for o in np.linspace(-1, 1, 5)], axis=0) + np.array([0, eye_h, 0])
+        # architectural-photo framing: near-level view (pitch_deg) + vertical lens shift instead of tilting up,
+        # so the belfry and house walls stay vertical; heading = mix of the stair direction and the belfry bearing
+        h1 = (ahead - eye)[[0, 2]]
+        h2 = (focus - eye)[[0, 2]]
+        hd = (1 - look_mix) * h1 / np.linalg.norm(h1) + look_mix * h2 / np.linalg.norm(h2)
+        hd /= np.linalg.norm(hd)
+        pr = math.radians(pitch_deg)
+        f = np.array([hd[0] * math.cos(pr), math.sin(pr), hd[1] * math.cos(pr)])
+        right = np.cross(f, [0, 1, 0])
+        right /= np.linalg.norm(right)
+        up = np.cross(right, f)
+        out.append(Pose(eye, np.stack([right, up, -f], 1), math.tan(math.radians(fov_y_deg) * 0.5), 0.0, shift_y, vw=0.5))   # vertical band: half-way widened so the belfry stays in frame
+    return out
+
+
 def build_jobs(work: Path, s7: Path | None, probe: bool = False) -> list[Path]:
     jobs = []
     g = cams("gardanne")
@@ -175,6 +209,9 @@ def build_jobs(work: Path, s7: Path | None, probe: bool = False) -> list[Path]:
         c = [look_pose(tgt, yaw + math.radians(-6 + 12 * ease(i / 119)), 45, 70.0, 40.0) for i in range(120)]
         clips["C0"] = (str(s7 / "glb_before/whitebox.glb"), {"clay": True, **sun, "highlight": {"S7": S7_TINT}}, c)
         clips["C1"] = (str(s7 / "glb_after/whitebox.glb"), {"clay": True, **sun, "highlight": {"S7": S7_TINT}}, c)
+    # W: street-level clay walk on the Gardanne route, last stone stair (S8) toward the belfry, eye 1.6 m, 3 s
+    Lg = layout("gardanne")
+    clips["W"] = ("export/gardanne/whitebox.glb", {"clay": True, **sun}, walk_frames(Lg, "S8", 90, start_m=1.5, run_m=6.0))
     # D: Hodogaya only (user 12-01: Canaletto / Moret skins are not showcase quality yet, keep them out of the cut)
     glb = ROOT / "export/hodogaya/skin/whitebox_skinned.glb"
     if glb.exists():
