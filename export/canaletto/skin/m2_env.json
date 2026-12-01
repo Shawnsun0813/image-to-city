@@ -1,0 +1,63 @@
+{
+ "schema": "image-to-city/m2-env-1",
+ "sky": {
+  "zenith": [
+   111,
+   145,
+   144
+  ],
+  "mid": [
+   145,
+   166,
+   148
+  ],
+  "horizon": [
+   173,
+   184,
+   151
+  ],
+  "source": "zenith = mean(painting top band [96, 123, 126], restyled painting-view top sky [126, 167, 163]); horizon = restyled sky just above the painting-view skyline",
+  "zenith_at_deg": 29.1
+ },
+ "water": {
+  "nodes": [
+   "Water"
+  ],
+  "palette": {
+   "deep": [
+    49,
+    57,
+    41
+   ],
+   "shallow": [
+    176,
+    150,
+    108
+   ],
+   "samples": 1336907
+  }
+ },
+ "detail": {
+  "dir": "tools/m2_skin/detail",
+  "textures": {
+   "wall": "plaster.png",
+   "masonry": "stone.png",
+   "roof": "roof.png",
+   "ground": "ground.png",
+   "foliage": "foliage.png"
+  },
+  "metres_per_tile": {
+   "wall": 2.0,
+   "masonry": 1.6,
+   "roof": 1.2,
+   "ground": 2.5,
+   "foliage": 1.5
+  },
+  "strength_observed": 0.15,
+  "strength_unobserved": 0.9,
+  "near_m": 8.0,
+  "far_m": 45.0,
+  "rule": "albedo = baked * (1 + (detail - 0.5) * 2 * strength); strength from the occlusionTexture observation mask and camera distance; class from node group + world normal"
+ },
+ "mask_slot": "occlusionTexture (R = 1 where the bake had a direct view)"
+}

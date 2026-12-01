@@ -1,0 +1,102 @@
+{
+ "views": {
+  "painting": {
+   "usd": 0.0423,
+   "sec": 10.1,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_painting.png",
+   "edge_f1": 0.802,
+   "edge_precision": 0.756,
+   "edge_recall": 0.853
+  },
+  "elevated_45": {
+   "usd": 0.0447,
+   "sec": 10.5,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_elevated_45.png",
+   "edge_f1": 0.426,
+   "edge_precision": 0.342,
+   "edge_recall": 0.563
+  },
+  "elevated_45_back": {
+   "usd": 0.0477,
+   "sec": 18.3,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_elevated_45_back.png",
+   "edge_f1": 0.75,
+   "edge_precision": 0.618,
+   "edge_recall": 0.955
+  },
+  "walk_0": {
+   "usd": 0.0448,
+   "sec": 9.7,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_walk_0.png",
+   "edge_f1": 0.813,
+   "edge_precision": 0.703,
+   "edge_recall": 0.965
+  },
+  "walk_1": {
+   "usd": 0.0454,
+   "sec": 11.3,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_walk_1.png",
+   "edge_f1": 0.813,
+   "edge_precision": 0.731,
+   "edge_recall": 0.914
+  },
+  "walk_2": {
+   "usd": 0.0443,
+   "sec": 12.1,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_walk_2.png",
+   "edge_f1": 0.812,
+   "edge_precision": 0.698,
+   "edge_recall": 0.972
+  },
+  "walk_3": {
+   "usd": 0.0445,
+   "sec": 9.8,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_walk_3.png",
+   "edge_f1": 0.83,
+   "edge_precision": 0.735,
+   "edge_recall": 0.953
+  },
+  "lookback": {
+   "usd": 0.045,
+   "sec": 10.7,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_lookback.png",
+   "edge_f1": 0.702,
+   "edge_precision": 0.565,
+   "edge_recall": 0.926
+  }
+ },
+ "usd": 0.3587,
+ "model": "google/gemini-nano-banana-2.1"
+}

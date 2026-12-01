@@ -1,0 +1,36 @@
+{
+ "errors": [],
+ "warnings": [
+  "机位锚点只有 0 个，未拟合，使用初值"
+ ],
+ "passes": [
+  "1 块台地，标高 town_bank 0.0",
+  "2 条街/梯/桥，0 处交接",
+  "0 个地标",
+  "quay_row（row）生成 10 栋",
+  "old_town（cluster）生成 7 栋",
+  "left_mills（cluster）生成 4 栋",
+  "共 21 栋普通建筑",
+  "vegetation bank_grass: hedgerow 0 runs, 0 m",
+  "bridge_lane: primary street enclosure D/H 1.54 (band 0.8-2.0, 5 sections)",
+  "路网连通：起点 → None 82 m，爬升 0.0 m"
+ ],
+ "autofix": [
+  "台地标高整体平移 -1.50 m，使最低台地 y=0"
+ ],
+ "counts": {
+  "terraces": 1,
+  "ridges": 0,
+  "water": 1,
+  "streets": 2,
+  "buildings": 21,
+  "landmarks": 0,
+  "trees": 0
+ },
+ "diagram_alignment": {
+  "contours": [],
+  "landmarks": [],
+  "max_pct_height": 0.0,
+  "ok": true
+ }
+}

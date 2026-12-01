@@ -49,6 +49,12 @@ func _ready() -> void:
 		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 		_glb_view.call_deferred(str(options.glbview), str(options.get("cams", "")), str(options.get("out", "")))
 		return
+	if options.has("showcase"):
+		# curated tour of an M2 bundle: <bundle>/skin/showcase_cams.json (written by tools/m2_skin/showcase.py)
+		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+		var bd := str(options.showcase)
+		_glb_view.call_deferred(bd + "/skin/whitebox_skinned.glb", bd + "/skin/showcase_cams.json", bd + "/skin/showcase")
+		return
 	if options.has("calib"):
 		L = {"palette": {}}
 		if options.has("calib_layout"):
@@ -3776,6 +3782,78 @@ func _bundle(dir: String) -> void:
 	print("bundle OK -> ", dir)
 	get_tree().quit(0)
 
+const M2_SKIN_SHADER := """
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform sampler2D albedo_tex : source_color, filter_linear_mipmap;
+uniform sampler2D mask_tex : filter_linear_mipmap;
+uniform bool has_mask = false;
+uniform sampler2D d_wall : filter_linear_mipmap, repeat_enable;
+uniform sampler2D d_masonry : filter_linear_mipmap, repeat_enable;
+uniform sampler2D d_roof : filter_linear_mipmap, repeat_enable;
+uniform sampler2D d_ground : filter_linear_mipmap, repeat_enable;
+uniform sampler2D d_foliage : filter_linear_mipmap, repeat_enable;
+uniform int cls = 0;
+uniform vec4 tiles = vec4(2.0, 1.6, 1.2, 2.5);
+uniform float tile_fol = 1.5;
+uniform float s_obs = 0.35;
+uniform float s_unobs = 0.9;
+uniform float near_m = 8.0;
+uniform float far_m = 45.0;
+varying vec3 wpos;
+varying vec3 wn;
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	wn = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+float tri(sampler2D t, vec3 p, vec3 n, float m) {
+	vec3 w = pow(abs(n), vec3(4.0));
+	w /= (w.x + w.y + w.z + 1e-5);
+	return texture(t, p.zy / m).r * w.x + texture(t, p.xz / m).r * w.y + texture(t, p.xy / m).r * w.z;
+}
+void fragment() {
+	vec3 macro = texture(albedo_tex, UV).rgb;
+	float mask = has_mask ? texture(mask_tex, UV).r : 1.0;
+	vec3 n = normalize(wn);
+	float d = 0.5;
+	if (cls == 2) { d = tri(d_foliage, wpos, n, tile_fol); }
+	else if (cls == 1) { d = abs(n.y) > 0.6 ? tri(d_ground, wpos, n, tiles.w) : tri(d_masonry, wpos, n, tiles.y); }
+	else if (cls == 0) { d = n.y > 0.45 ? tri(d_roof, wpos, n, tiles.z) : tri(d_wall, wpos, n, tiles.x); }
+	float dist = length(CAMERA_POSITION_WORLD - wpos);
+	float fade = 1.0 - smoothstep(near_m, far_m, dist);
+	float st = mix(s_unobs, s_obs, clamp(mask, 0.0, 1.0)) * mix(0.15, 1.0, fade);
+	ALBEDO = clamp(macro * (1.0 + (d - 0.5) * 4.0 * st), 0.0, 1.0);
+}
+"""
+const M2_WATER_SHADER := """
+shader_type spatial;
+render_mode unshaded, cull_disabled;
+uniform vec3 deep : source_color;
+uniform vec3 shallow : source_color;
+uniform vec3 sky_h : source_color;
+uniform vec3 sky_z : source_color;
+varying vec3 wpos;
+void vertex() {
+	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+}
+float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vn(vec2 p) {
+	vec2 i = floor(p); vec2 f = fract(p); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y);
+}
+void fragment() {
+	vec3 v = normalize(CAMERA_POSITION_WORLD - wpos);
+	float t = TIME * 0.25;
+	// soft, irregular ripples (value noise, two drifting octaves stretched across the flow) - no regular grid
+	vec2 q = vec2(wpos.x * 0.35, wpos.z * 1.1);
+	float r = (vn(q + vec2(t, 0.3 * t)) * 0.65 + vn(q * 2.7 - vec2(0.6 * t, t)) * 0.35) * 2.0 - 1.0;
+	float fres = pow(1.0 - clamp(v.y, 0.0, 1.0), 3.0);
+	vec3 base = mix(deep, shallow, clamp(0.18 + 0.12 * r, 0.0, 1.0));
+	vec3 refl = mix(sky_h, sky_z, 0.3);
+	ALBEDO = mix(base, refl, clamp(fres * 0.65 + 0.04 * r, 0.0, 0.85));
+}
+"""
+
 func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 	# Render any whitebox / skinned .glb from the calibrated cameras of a cameras.json (consumer-side check of the
 	# M1 handoff bundle): textures shown unshaded (the painting already carries its light), collision group hidden.
@@ -3788,26 +3866,95 @@ func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 		return
 	var scene := doc.generate_scene(state)
 	add_child(scene)
-	var stack := [scene]
+	# M2 v2 environment (sky / water palettes, detail layer) written by tools/m2_skin/bake_skin.py next to the glb
+	var envp := glb.get_base_dir() + "/m2_env.json"
+	var m2env: Dictionary = {}
+	if FileAccess.file_exists(envp):
+		m2env = JSON.parse_string(FileAccess.get_file_as_string(envp))
+	var skin_sh: Shader = null
+	var water_sh: Shader = null
+	var details := {}
+	if not m2env.is_empty():
+		skin_sh = Shader.new()
+		skin_sh.code = M2_SKIN_SHADER
+		water_sh = Shader.new()
+		water_sh.code = M2_WATER_SHADER
+		var dd: Dictionary = m2env.detail
+		for k in ["wall", "masonry", "roof", "ground", "foliage"]:
+			var img := Image.new()
+			if img.load(ProjectSettings.globalize_path("res://" + str(dd.dir) + "/" + str(dd.textures[k]))) == OK:
+				img.generate_mipmaps()
+				details[k] = ImageTexture.create_from_image(img)
+	var cls_of := {"buildings": 0, "landmarks": 0, "terraces": 1, "streets": 1, "vegetation": 2, "context": 3}
+	var stack := [[scene, 3]]
 	while not stack.is_empty():
-		var cur: Node = stack.pop_back()
-		if str(cur.name) == "colliders" and cur is Node3D:
-			(cur as Node3D).visible = false
+		var item: Array = stack.pop_back()
+		var cur: Node = item[0]
+		var cls: int = item[1]
+		var nm := str(cur.name)
+		if nm == "colliders" and cur is Node3D:
+			(cur as Node3D).visible = false          # *_col collision meshes never render
 			continue
+		if cls_of.has(nm):
+			cls = int(cls_of[nm])
 		if cur is MeshInstance3D:
 			var mi := cur as MeshInstance3D
+			if nm == "Sky" or options.has("debug_nodes"):
+				print("glbview node ", nm, " visible=", mi.is_visible_in_tree(), " aabb=", mi.get_aabb(), " surfaces=", mi.mesh.get_surface_count(), " mat=", mi.mesh.surface_get_material(0))
 			for si in mi.mesh.get_surface_count():
 				var m := mi.mesh.surface_get_material(si)
-				if m is BaseMaterial3D:
-					var m2 := (m as BaseMaterial3D).duplicate() as BaseMaterial3D
+				if not (m is BaseMaterial3D):
+					continue
+				var bm := m as BaseMaterial3D
+				if skin_sh != null and (nm == "Water" or nm.begins_with("Water_") or str(bm.resource_name) == "m2_water"):
+					var wm := ShaderMaterial.new()
+					wm.shader = water_sh
+					var wp = m2env.get("water", {}).get("palette", null)
+					var deep := Color8(40, 60, 64)
+					var shallow := Color8(90, 110, 110)
+					if wp != null:
+						deep = Color8(int(wp.deep[0]), int(wp.deep[1]), int(wp.deep[2]))
+						shallow = Color8(int(wp.shallow[0]), int(wp.shallow[1]), int(wp.shallow[2]))
+					var sk: Dictionary = m2env.sky
+					wm.set_shader_parameter("deep", deep)
+					wm.set_shader_parameter("shallow", shallow)
+					wm.set_shader_parameter("sky_h", Color8(int(sk.horizon[0]), int(sk.horizon[1]), int(sk.horizon[2])))
+					wm.set_shader_parameter("sky_z", Color8(int(sk.zenith[0]), int(sk.zenith[1]), int(sk.zenith[2])))
+					mi.set_surface_override_material(si, wm)
+				elif skin_sh != null and bm.albedo_texture != null and nm != "Sky":
+					var sm := ShaderMaterial.new()
+					sm.shader = skin_sh
+					sm.set_shader_parameter("albedo_tex", bm.albedo_texture)
+					sm.set_shader_parameter("has_mask", bm.ao_texture != null)
+					if bm.ao_texture != null:
+						sm.set_shader_parameter("mask_tex", bm.ao_texture)
+					for k in details:
+						sm.set_shader_parameter("d_" + str(k), details[k])
+					var dd2: Dictionary = m2env.detail
+					var mt: Dictionary = dd2.metres_per_tile
+					sm.set_shader_parameter("tiles", Vector4(float(mt.wall), float(mt.masonry), float(mt.roof), float(mt.ground)))
+					sm.set_shader_parameter("tile_fol", float(mt.foliage))
+					sm.set_shader_parameter("s_obs", float(dd2.strength_observed))
+					sm.set_shader_parameter("s_unobs", float(dd2.strength_unobserved))
+					sm.set_shader_parameter("near_m", float(dd2.near_m))
+					sm.set_shader_parameter("far_m", float(dd2.far_m))
+					sm.set_shader_parameter("cls", cls)
+					mi.set_surface_override_material(si, sm)
+				else:
+					var m2 := bm.duplicate() as BaseMaterial3D
 					m2.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 					m2.cull_mode = BaseMaterial3D.CULL_DISABLED
+					m2.metallic_specular = 0.0
+					m2.roughness = 1.0
 					mi.set_surface_override_material(si, m2)
 		for ch in cur.get_children():
-			stack.append(ch)
+			stack.append([ch, cls])
 	var env := Environment.new()
 	env.background_mode = Environment.BG_COLOR
 	env.background_color = Color("#ece6d8")
+	if not m2env.is_empty():
+		var hz: Array = m2env.sky.horizon
+		env.background_color = Color8(int(hz[0]), int(hz[1]), int(hz[2]))
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)

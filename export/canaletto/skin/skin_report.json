@@ -898,11 +898,7 @@
   },
   "Water": {
    "group": "context",
-   "res": 1024,
-   "texels": 1070011,
-   "observed": 0.866,
-   "observed_head_on": 0.866,
-   "filled": 0.134
+   "excluded": "water: real-time shader, not baked"
   }
  },
  "groups": {
@@ -925,21 +921,21 @@
    "observed": 0.249
   },
   "context": {
-   "texels": 2160151,
-   "seen": 965309,
-   "head_on": 965280,
-   "observed": 0.447
+   "texels": 1090140,
+   "seen": 38757,
+   "head_on": 38728,
+   "observed": 0.036
   }
  },
  "camera_share": {
-  "painting": 0.144,
-  "elevated_45": 0.217,
-  "elevated_45_back": 0.22,
-  "walk_0": 0.098,
-  "walk_1": 0.092,
-  "walk_2": 0.073,
-  "walk_3": 0.047,
-  "lookback": 0.11
+  "painting": 0.172,
+  "elevated_45": 0.163,
+  "elevated_45_back": 0.166,
+  "walk_0": 0.116,
+  "walk_1": 0.11,
+  "walk_2": 0.087,
+  "walk_3": 0.056,
+  "lookback": 0.131
  },
  "cameras": [
   "painting",
@@ -951,10 +947,47 @@
   "walk_3",
   "lookback"
  ],
- "observed_uv": 0.323,
- "observed_head_on_uv": 0.312,
+ "sky": {
+  "zenith": [
+   111,
+   145,
+   144
+  ],
+  "mid": [
+   145,
+   166,
+   148
+  ],
+  "horizon": [
+   173,
+   184,
+   151
+  ],
+  "source": "zenith = mean(painting top band [96, 123, 126], restyled painting-view top sky [126, 167, 163]); horizon = restyled sky just above the painting-view skyline",
+  "zenith_at_deg": 29.1
+ },
+ "water": {
+  "nodes": [
+   "Water"
+  ],
+  "palette": {
+   "deep": [
+    49,
+    57,
+    41
+   ],
+   "shallow": [
+    176,
+    150,
+    108
+   ],
+   "samples": 1336907
+  }
+ },
+ "observed_uv": 0.282,
+ "observed_head_on_uv": 0.271,
  "observed_grazing_fallback_uv": 0.011,
- "filled_uv": 0.677,
+ "filled_uv": 0.718,
  "fill_method": "push-pull within object; semantic-class mean for never-observed objects",
  "class_filled_objects": 0,
  "params": {
@@ -969,43 +1002,43 @@
   "legacy": false
  },
  "cross_view": {
-  "texels_seen_by_2plus": 2036788,
-  "median_rgb_spread": 11.0,
-  "p90_rgb_spread": 31.4
+  "texels_seen_by_2plus": 1379094,
+  "median_rgb_spread": 8.0,
+  "p90_rgb_spread": 32.5
  },
  "glb": "export/canaletto/skin/whitebox_skinned.glb",
  "render_vs_restyle": {
   "painting": {
-   "diff": 58.7,
-   "edge_f1": 0.826
+   "diff": 42.1,
+   "edge_f1": 0.827
   },
   "elevated_45": {
-   "diff": 14.7,
-   "edge_f1": 0.94
+   "diff": 18.3,
+   "edge_f1": 0.921
   },
   "elevated_45_back": {
-   "diff": 15.1,
-   "edge_f1": 0.927
+   "diff": 26.9,
+   "edge_f1": 0.885
   },
   "walk_0": {
-   "diff": 39.6,
-   "edge_f1": 0.893
+   "diff": 17.7,
+   "edge_f1": 0.903
   },
   "walk_1": {
-   "diff": 44.2,
-   "edge_f1": 0.875
+   "diff": 30.1,
+   "edge_f1": 0.896
   },
   "walk_2": {
-   "diff": 38.6,
-   "edge_f1": 0.898
+   "diff": 30.3,
+   "edge_f1": 0.896
   },
   "walk_3": {
-   "diff": 41.8,
-   "edge_f1": 0.899
+   "diff": 38.0,
+   "edge_f1": 0.891
   },
   "lookback": {
-   "diff": 40.6,
-   "edge_f1": 0.886
+   "diff": 25.5,
+   "edge_f1": 0.86
   }
  }
 }

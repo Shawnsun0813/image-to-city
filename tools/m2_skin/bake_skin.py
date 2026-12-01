@@ -1,4 +1,9 @@
-"""M2 visual skin, step 2: project the restyled camera frames onto the whitebox UV atlases ($0, local). v1.
+"""M2 visual skin, step 2: project the restyled camera frames onto the whitebox UV atlases ($0, local). v2.
+
+v2: water meshes are NOT baked (they get a flat palette material + a real-time water shader on the renderer side),
+a painting-matched sky dome is added to the .glb, every baked node carries its observation mask in the standard
+occlusionTexture slot (renderer: more tileable close-up detail where the bake had no direct view), and
+skin/m2_env.json describes sky / water palettes and the detail layer for any engine plug-in.
 
   python tools/m2_skin/bake_skin.py export/<city> [--max-angle 72] [--power 6] [--erode 3] [--edge-px 3] [--legacy]
 
@@ -65,6 +70,11 @@ def node_matrices(js):
     for i in range(len(nodes)):
         g(i)
     return glob, parent
+
+
+def is_water(name):
+    """Water surfaces are named by the M1 exporter (city.gd commits every water body as node 'Water')."""
+    return name == "Water" or name.startswith("Water_") or name.startswith("water")
 
 
 def group_of(js, parent, i):
@@ -147,7 +157,7 @@ def pushpull(img, w):
     return col
 
 
-def add_texture(js, bin_out, samp, prim, name, png):
+def add_texture(js, bin_out, samp, prim, name, png, mask_png=None):
     off = len(bin_out)
     bin_out += png
     while len(bin_out) % 4:
@@ -161,12 +171,166 @@ def add_texture(js, bin_out, samp, prim, name, png):
                                            "extensions": {"KHR_materials_unlit": {}}})
     prim["material"] = len(js["materials"]) - 1
     prim["attributes"].pop("COLOR_0", None)
+    if mask_png is not None:      # observation mask (1 = direct view) in the standard occlusionTexture slot
+        mi = add_image(js, bin_out, mask_png, f"m2_obs_{name}")
+        js["textures"].append({"sampler": samp, "source": mi})
+        js["materials"][-1]["occlusionTexture"] = {"index": len(js["textures"]) - 1, "strength": 1.0}
+
+
+def srgb_to_lin(c):
+    c = np.clip(np.asarray(c, dtype=np.float64) / 255.0, 0, 1)
+    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+
+
+def add_accessor(js, bin_out, arr, ctype, atype, target=None, minmax=False):
+    arr = np.ascontiguousarray(arr)
+    raw = arr.tobytes()
+    off = len(bin_out)
+    bin_out += raw
+    while len(bin_out) % 4:
+        bin_out.append(0)
+    bv = {"buffer": 0, "byteOffset": off, "byteLength": len(raw)}
+    if target:
+        bv["target"] = target
+    js["bufferViews"].append(bv)
+    acc = {"bufferView": len(js["bufferViews"]) - 1, "componentType": ctype, "count": int(arr.shape[0]), "type": atype}
+    if minmax:
+        acc["min"] = arr.min(0).tolist(); acc["max"] = arr.max(0).tolist()
+    js["accessors"].append(acc)
+    return len(js["accessors"]) - 1
+
+
+def add_image(js, bin_out, png, name):
+    off = len(bin_out)
+    bin_out += png
+    while len(bin_out) % 4:
+        bin_out.append(0)
+    js["bufferViews"].append({"buffer": 0, "byteOffset": off, "byteLength": len(png)})
+    js["images"].append({"bufferView": len(js["bufferViews"]) - 1, "mimeType": "image/png", "name": name})
+    return len(js["images"]) - 1
+
+
+def sky_palette(city_painting, restyle_path, id_path, lut, H_axis_row=None):
+    """zenith = input painting's top band; horizon = restyled sky just above the skyline in the painting view."""
+    pim = np.asarray(Image.open(city_painting).convert("RGB"), dtype=np.float64)
+    h = pim.shape[0]
+    zen = np.median(pim[: max(2, int(h * 0.08))].reshape(-1, 3), 0)
+    hor = None
+    src = "painting top band (zenith) + painting 30-38 % band (horizon)"
+    if restyle_path.exists() and id_path.exists() and lut is not None:
+        rs = np.asarray(Image.open(restyle_path).convert("RGB"), dtype=np.float64)
+        raw = np.asarray(Image.open(id_path).convert("RGB")).astype(int)
+        q = np.rint((lut[raw] - 8.0) / 16.0).clip(0, 15).astype(int)
+        idm = q[..., 0] + 16 * q[..., 1] + 256 * q[..., 2]
+        if rs.shape[:2] != idm.shape:
+            rs = np.asarray(Image.open(restyle_path).convert("RGB").resize((idm.shape[1], idm.shape[0])), dtype=np.float64)
+        sky = idm == 0
+        if sky.mean() > 0.03:
+            rows = np.where(sky.any(1))[0]
+            band = []
+            hh = idm.shape[0]
+            for x in range(0, idm.shape[1], 4):
+                col = np.where(sky[:, x])[0]
+                if len(col):
+                    y1 = col.max()
+                    y0 = max(0, y1 - int(hh * 0.06))
+                    band.append(rs[y0:y1 + 1, x])
+            if band:
+                hor = np.median(np.concatenate(band), 0)
+                src = "painting top band (zenith) + restyled sky just above the painting-view skyline (horizon)"
+            top = sky[: max(2, int(idm.shape[0] * 0.10))]
+            if top.mean() > 0.3:
+                rz = np.median(rs[: max(2, int(idm.shape[0] * 0.10))][top], 0)
+                zen_p = zen.copy()
+                zen = 0.5 * zen_p + 0.5 * rz          # painting top band and the restyled frame's top sky, averaged
+                src = ("zenith = mean(painting top band %s, restyled painting-view top sky %s); horizon = restyled sky just "
+                       "above the painting-view skyline" % ([round(float(v)) for v in zen_p], [round(float(v)) for v in rz]))
+    if hor is None:
+        hor = np.median(pim[int(h * 0.30):int(h * 0.38)].reshape(-1, 3), 0)
+    mid = zen * 0.45 + hor * 0.55
+    return {"zenith": [round(float(v)) for v in zen], "mid": [round(float(v)) for v in mid],
+            "horizon": [round(float(v)) for v in hor], "source": src}
+
+
+def water_palette(cams_imgs):
+    """Deep / shallow water colours from restyled pixels that the id pass marks as water."""
+    px = [img[m] for img, m in cams_imgs if m.any()]
+    if not px:
+        return None
+    a = np.concatenate(px)
+    lum = a @ np.array([0.2126, 0.7152, 0.0722])
+    lo, hi = np.percentile(lum, [25, 75])
+    deep = np.median(a[lum <= lo], 0)
+    shallow = np.median(a[lum >= hi], 0)
+    return {"deep": [round(float(v)) for v in deep], "shallow": [round(float(v)) for v in shallow],
+            "samples": int(len(a))}
+
+
+def add_sky_dome(js, bin_out, samp, pal, radius, e_top=30.0):
+    """Inverted hemisphere (+10 deg skirt below the horizon) with an unlit vertical gradient texture.
+    Painting-matched: the zenith colour (the painting's top band) is reached at e_top, the elevation of the painting
+    camera's top image row, so the painting view shows the painting's own horizon-to-top sky transition."""
+    e_top = float(np.clip(e_top, 12.0, 70.0))
+    seg, ring = 48, 24
+    pos, uv = [], []
+    for j in range(ring + 1):
+        e = np.radians(-10 + 100 * j / ring)
+        for i in range(seg + 1):
+            a = 2 * np.pi * i / seg
+            pos.append([radius * np.cos(e) * np.cos(a), radius * np.sin(e), radius * np.cos(e) * np.sin(a)])
+            uv.append([i / seg, 1.0 - j / ring])
+    idx = []
+    for j in range(ring):
+        for i in range(seg):
+            a0, a1 = j * (seg + 1) + i, j * (seg + 1) + i + 1
+            b0, b1 = a0 + seg + 1, a1 + seg + 1
+            idx += [a0, b0, a1, a1, b0, b1]
+    pos = np.array(pos, np.float32); uv = np.array(uv, np.float32); idx = np.array(idx, np.uint32)
+    nrm = (-pos / np.linalg.norm(pos, axis=1, keepdims=True)).astype(np.float32)
+    zen, mid, hor = (np.array(pal[k], np.float64) for k in ("zenith", "mid", "horizon"))
+    g = np.zeros((256, 4, 3))
+    for r in range(256):
+        e = -10 + 100 * (1 - r / 255.0)                          # elevation in degrees (row 0 = top)
+        e_mid = e_top * 0.45
+        if e <= 0:
+            c = hor * (0.94 + 0.06 * (e + 10) / 10)
+        elif e < e_mid:
+            c = hor + (mid - hor) * (e / e_mid)
+        else:
+            c = mid + (zen - mid) * min((e - e_mid) / (e_top - e_mid), 1.0)
+        g[r] = c
+    ii = add_image(js, bin_out, png_bytes(g), "m2_sky_gradient")
+    js["textures"].append({"sampler": samp, "source": ii})
+    js["materials"].append({"name": "m2_sky", "doubleSided": True,
+                            "pbrMetallicRoughness": {"baseColorTexture": {"index": len(js["textures"]) - 1},
+                                                     "metallicFactor": 0.0, "roughnessFactor": 1.0},
+                            "extensions": {"KHR_materials_unlit": {}}})
+    prim = {"attributes": {"POSITION": add_accessor(js, bin_out, pos, 5126, "VEC3", 34962, True),
+                           "NORMAL": add_accessor(js, bin_out, nrm, 5126, "VEC3", 34962),
+                           "TEXCOORD_0": add_accessor(js, bin_out, uv, 5126, "VEC2", 34962)},
+            "indices": add_accessor(js, bin_out, idx, 5125, "SCALAR", 34963), "material": len(js["materials"]) - 1}
+    js["meshes"].append({"name": "m2_sky", "primitives": [prim]})
+    js["nodes"].append({"name": "Sky", "mesh": len(js["meshes"]) - 1})
+    # child of the existing scene root (some importers, e.g. Godot, keep only the first root node of a scene)
+    root = js["scenes"][js.get("scene", 0)]["nodes"][0]
+    js["nodes"][root].setdefault("children", []).append(len(js["nodes"]) - 1)
 
 
 def png_bytes(tex):
     buf = io.BytesIO()
     Image.fromarray(np.clip(tex, 0, 255).astype(np.uint8)).save(buf, "PNG", optimize=True)
     return buf.getvalue()
+
+
+def find_painting(bundle):
+    """export/<city> -> coldstart/<city>/<painting file> (spec.json names the file)."""
+    city = ROOT / "coldstart" / Path(bundle).name
+    sp = city / "spec.json"
+    if sp.exists():
+        f = city / json.loads(sp.read_text(encoding="utf-8")).get("painting", {}).get("file", "painting.jpg")
+        if f.exists():
+            return f
+    return None
 
 
 def main():
@@ -183,6 +347,7 @@ def main():
     ap.add_argument("--edge-px", type=int, default=3)
     ap.add_argument("--res-weight", type=float, default=2.0, help="weight views by (px per metre)^this; 0 = v0 distance falloff")
     ap.add_argument("--legacy", action="store_true")
+    ap.add_argument("--sky-radius", type=float, default=1500.0)
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     bundle = Path(a.bundle)
@@ -225,6 +390,7 @@ def main():
     samp = len(js["samplers"]) - 1
     report = {"nodes": {}, "groups": {}, "camera_share": {c["name"]: 0.0 for c in cams}, "cameras": [c["name"] for c in cams]}
     spread_all, n_multi, pending, done_mesh = [], 0, [], set()
+    water_prims = []
     for ni, n in enumerate(js["nodes"]):
         name = n.get("name", str(ni))
         if "mesh" not in n or name.endswith("_col") or n["mesh"] in done_mesh:
@@ -233,6 +399,10 @@ def main():
         if grp == "colliders":
             continue
         done_mesh.add(n["mesh"])
+        if not a.legacy and is_water(name):
+            water_prims.append((name, js["meshes"][n["mesh"]]["primitives"]))
+            report["nodes"][name] = {"group": grp, "excluded": "water: real-time shader, not baked"}
+            continue
         M = G[ni]
         oid = node_id.get(name)
         for prim in js["meshes"][n["mesh"]]["primitives"]:
@@ -352,8 +522,13 @@ def main():
                 sig = max(1.5, res / 256.0)
                 fused = np.clip(nblur(A, obs, sig) + (B - nblur(B, obs, sig)), 0, 255)   # low = all views, high = best view
                 tex = pushpull(fused, obs)
+            inchart = np.zeros((res, res))
+            inchart[ty, tx] = 1.0
+            # mask = 1 observed / 0 unobserved inside the UV charts; padded outward into empty atlas space only
+            mk = pushpull(np.repeat(obs[..., None], 3, -1), inchart)
+            mk = ndimage.gaussian_filter(mk, (max(1.0, res / 512.0), max(1.0, res / 512.0), 0))
             pending.append({"prim": prim, "name": name, "grp": grp, "tex": tex, "res": res, "base_mean": base.mean(0),
-                            "obs_mean": out[seen].mean(0) if seen.any() else None})
+                            "obs_mean": out[seen].mean(0) if seen.any() else None, "mask": mk * 255.0})
         print(f"{name:28s} {grp:10s} {report['nodes'].get(name, {}).get('res', '-')!s:>5} observed {report['nodes'].get(name, {}).get('observed', '-')}")
     if not a.legacy:
         cls = {}
@@ -370,7 +545,48 @@ def main():
                 kv = (it["base_mean"].mean() + 1.0) / (bm.mean() + 1.0)
                 tex = np.tile(np.clip(om * kv, 0, 255), (it["res"], it["res"], 1))
                 report["nodes"][it["name"]]["class_fill"] = True
-            add_texture(js, bin_out, samp, it["prim"], it["name"], png_bytes(tex))
+            add_texture(js, bin_out, samp, it["prim"], it["name"], png_bytes(tex), png_bytes(it["mask"]))
+        # water: flat palette material for any engine; the renderer plug-in replaces it with a real-time shader
+        wimgs = []
+        for c in cams:
+            if c["id"] is None:
+                continue
+            wids = [node_id[nm] for nm, _ in water_prims if nm in node_id]
+            if wids:
+                wimgs.append((c["img"], np.isin(c["id"], wids)))
+        wpal = water_palette(wimgs) if water_prims else None
+        for nm, prims in water_prims:
+            col = srgb_to_lin(wpal["deep"]) if wpal else np.array([0.12, 0.2, 0.25])
+            js["materials"].append({"name": "m2_water", "pbrMetallicRoughness": {"baseColorFactor": [float(col[0]), float(col[1]), float(col[2]), 1.0],
+                                                                                "metallicFactor": 0.0, "roughnessFactor": 1.0},
+                                    "extras": {"m2_role": "water", "palette": wpal}})
+            for pr in prims:
+                pr["material"] = len(js["materials"]) - 1
+                pr["attributes"].pop("COLOR_0", None)
+        city_dir = Path(cj.get("city_dir", "")) if cj.get("city_dir") else None
+        painting = find_painting(bundle)
+        hero = next((c for c in cj["cameras"] if c["role"] == "painting"), None)
+        spal = sky_palette(painting, skin / f"restyle_{hero['name']}.png", bundle / f"id_{hero['name']}.png", lut) if (painting and hero) else \
+            {"zenith": [205, 205, 200], "mid": [215, 212, 205], "horizon": [228, 222, 210], "source": "default"}
+        e_top = 30.0
+        if hero:
+            Mh = np.array(hero["world_from_camera"], dtype=np.float64)
+            kh = hero["intrinsics"]
+            ray = Mh[:3, :3] @ np.array([0.0, kh["cy"] / kh["fy"], -1.0])
+            e_top = float(np.degrees(np.arcsin(ray[1] / np.linalg.norm(ray))))
+        spal["zenith_at_deg"] = round(e_top, 1)
+        add_sky_dome(js, bin_out, samp, spal, a.sky_radius, e_top)
+        env = {"schema": "image-to-city/m2-env-1", "sky": spal, "water": {"nodes": [nm for nm, _ in water_prims], "palette": wpal},
+               "detail": {"dir": "tools/m2_skin/detail", "textures": {"wall": "plaster.png", "masonry": "stone.png", "roof": "roof.png",
+                                                                      "ground": "ground.png", "foliage": "foliage.png"},
+                          "metres_per_tile": {"wall": 2.0, "masonry": 1.6, "roof": 1.2, "ground": 2.5, "foliage": 1.5},
+                          "strength_observed": 0.15, "strength_unobserved": 0.9, "near_m": 8.0, "far_m": 45.0,
+                          "rule": "albedo = baked * (1 + (detail - 0.5) * 2 * strength); strength from the occlusionTexture "
+                                  "observation mask and camera distance; class from node group + world normal"},
+               "mask_slot": "occlusionTexture (R = 1 where the bake had a direct view)"}
+        (skin / "m2_env.json").write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
+        report["sky"] = spal
+        report["water"] = {"nodes": [nm for nm, _ in water_prims], "palette": wpal}
     js.setdefault("extensionsUsed", [])
     if "KHR_materials_unlit" not in js["extensionsUsed"]:
         js["extensionsUsed"].append("KHR_materials_unlit")

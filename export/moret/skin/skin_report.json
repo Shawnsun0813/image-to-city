@@ -1,0 +1,356 @@
+{
+ "nodes": {
+  "town_bank": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 811915,
+   "observed": 0.619,
+   "observed_head_on": 0.619,
+   "filled": 0.381
+  },
+  "town_bank_skin": {
+   "group": "terraces",
+   "res": 256,
+   "texels": 61173,
+   "observed": 0.166,
+   "observed_head_on": 0.166,
+   "filled": 0.834
+  },
+  "quay_walk": {
+   "group": "streets",
+   "res": 256,
+   "texels": 69731,
+   "observed": 0.596,
+   "observed_head_on": 0.467,
+   "filled": 0.404
+  },
+  "bridge_lane": {
+   "group": "streets",
+   "res": 256,
+   "texels": 49928,
+   "observed": 0.598,
+   "observed_head_on": 0.598,
+   "filled": 0.402
+  },
+  "B_quay_row_00": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 226794,
+   "observed": 0.58,
+   "observed_head_on": 0.543,
+   "filled": 0.42
+  },
+  "B_quay_row_01": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 227195,
+   "observed": 0.515,
+   "observed_head_on": 0.503,
+   "filled": 0.485
+  },
+  "B_quay_row_02": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 224442,
+   "observed": 0.467,
+   "observed_head_on": 0.467,
+   "filled": 0.533
+  },
+  "B_quay_row_03": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 227672,
+   "observed": 0.508,
+   "observed_head_on": 0.496,
+   "filled": 0.492
+  },
+  "B_quay_row_04": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 225946,
+   "observed": 0.472,
+   "observed_head_on": 0.448,
+   "filled": 0.528
+  },
+  "B_quay_row_05": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 227292,
+   "observed": 0.62,
+   "observed_head_on": 0.58,
+   "filled": 0.38
+  },
+  "B_quay_row_06": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 228330,
+   "observed": 0.543,
+   "observed_head_on": 0.531,
+   "filled": 0.457
+  },
+  "B_quay_row_07": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 226437,
+   "observed": 0.55,
+   "observed_head_on": 0.547,
+   "filled": 0.45
+  },
+  "B_quay_row_08": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 226103,
+   "observed": 0.593,
+   "observed_head_on": 0.583,
+   "filled": 0.407
+  },
+  "B_quay_row_09": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 225230,
+   "observed": 0.585,
+   "observed_head_on": 0.58,
+   "filled": 0.415
+  },
+  "B_old_town_00": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56728,
+   "observed": 0.517,
+   "observed_head_on": 0.477,
+   "filled": 0.483
+  },
+  "B_old_town_01": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56204,
+   "observed": 0.532,
+   "observed_head_on": 0.521,
+   "filled": 0.468
+  },
+  "B_old_town_02": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56093,
+   "observed": 0.551,
+   "observed_head_on": 0.513,
+   "filled": 0.449
+  },
+  "B_old_town_03": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56264,
+   "observed": 0.547,
+   "observed_head_on": 0.485,
+   "filled": 0.453
+  },
+  "B_old_town_04": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 57259,
+   "observed": 0.588,
+   "observed_head_on": 0.548,
+   "filled": 0.412
+  },
+  "B_old_town_05": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 49891,
+   "observed": 0.371,
+   "observed_head_on": 0.332,
+   "filled": 0.629
+  },
+  "B_old_town_06": {
+   "group": "buildings",
+   "res": 256,
+   "texels": 56253,
+   "observed": 0.487,
+   "observed_head_on": 0.467,
+   "filled": 0.513
+  },
+  "B_left_mills_00": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 227001,
+   "observed": 0.272,
+   "observed_head_on": 0.204,
+   "filled": 0.728
+  },
+  "B_left_mills_01": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 224347,
+   "observed": 0.391,
+   "observed_head_on": 0.322,
+   "filled": 0.609
+  },
+  "B_left_mills_02": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 228452,
+   "observed": 0.629,
+   "observed_head_on": 0.624,
+   "filled": 0.371
+  },
+  "B_left_mills_03": {
+   "group": "buildings",
+   "res": 512,
+   "texels": 233896,
+   "observed": 0.716,
+   "observed_head_on": 0.706,
+   "filled": 0.284
+  },
+  "Ground": {
+   "group": "context",
+   "res": 1024,
+   "texels": 1090140,
+   "observed": 0.04,
+   "observed_head_on": 0.039,
+   "filled": 0.96
+  },
+  "Water": {
+   "group": "context",
+   "excluded": "water: real-time shader, not baked"
+  }
+ },
+ "groups": {
+  "terraces": {
+   "texels": 873088,
+   "seen": 512728,
+   "head_on": 512485,
+   "observed": 0.587
+  },
+  "streets": {
+   "texels": 119659,
+   "seen": 71427,
+   "head_on": 62399,
+   "observed": 0.597
+  },
+  "buildings": {
+   "texels": 3567829,
+   "seen": 1892362,
+   "head_on": 1808495,
+   "observed": 0.53
+  },
+  "context": {
+   "texels": 1090140,
+   "seen": 43122,
+   "head_on": 42812,
+   "observed": 0.04
+  }
+ },
+ "camera_share": {
+  "painting": 0.252,
+  "elevated_45": 0.074,
+  "elevated_45_back": 0.158,
+  "walk_0": 0.129,
+  "walk_1": 0.149,
+  "walk_2": 0.128,
+  "walk_3": 0.098,
+  "lookback": 0.012
+ },
+ "cameras": [
+  "painting",
+  "elevated_45",
+  "elevated_45_back",
+  "walk_0",
+  "walk_1",
+  "walk_2",
+  "walk_3",
+  "lookback"
+ ],
+ "sky": {
+  "zenith": [
+   210,
+   212,
+   210
+  ],
+  "mid": [
+   210,
+   213,
+   209
+  ],
+  "horizon": [
+   210,
+   213,
+   209
+  ],
+  "source": "zenith = mean(painting top band [221, 223, 222], restyled painting-view top sky [198, 201, 197]); horizon = restyled sky just above the painting-view skyline",
+  "zenith_at_deg": 23.5
+ },
+ "water": {
+  "nodes": [
+   "Water"
+  ],
+  "palette": {
+   "deep": [
+    119,
+    108,
+    66
+   ],
+   "shallow": [
+    211,
+    211,
+    207
+   ],
+   "samples": 2045224
+  }
+ },
+ "observed_uv": 0.446,
+ "observed_head_on_uv": 0.429,
+ "observed_grazing_fallback_uv": 0.017,
+ "filled_uv": 0.554,
+ "fill_method": "push-pull within object; semantic-class mean for never-observed objects",
+ "class_filled_objects": 0,
+ "params": {
+  "max_angle": 72.0,
+  "fallback_angle": 85.0,
+  "power": 6.0,
+  "erode": 3,
+  "edge_px": 3,
+  "hero_weight": 2.0,
+  "px_per_m": 10.0,
+  "res_weight": 2.0,
+  "legacy": false
+ },
+ "cross_view": {
+  "texels_seen_by_2plus": 725484,
+  "median_rgb_spread": 9.1,
+  "p90_rgb_spread": 22.6
+ },
+ "glb": "export/moret/skin/whitebox_skinned.glb",
+ "render_vs_restyle": {
+  "painting": {
+   "diff": 19.9,
+   "edge_f1": 0.857
+  },
+  "elevated_45": {
+   "diff": 35.0,
+   "edge_f1": 0.697
+  },
+  "elevated_45_back": {
+   "diff": 23.2,
+   "edge_f1": 0.874
+  },
+  "walk_0": {
+   "diff": 22.3,
+   "edge_f1": 0.866
+  },
+  "walk_1": {
+   "diff": 23.5,
+   "edge_f1": 0.859
+  },
+  "walk_2": {
+   "diff": 25.4,
+   "edge_f1": 0.894
+  },
+  "walk_3": {
+   "diff": 21.4,
+   "edge_f1": 0.892
+  },
+  "lookback": {
+   "diff": 35.1,
+   "edge_f1": 0.747
+  }
+ }
+}

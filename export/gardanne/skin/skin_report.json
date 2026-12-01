@@ -861,6 +861,29 @@
   "walk_3",
   "lookback"
  ],
+ "sky": {
+  "zenith": [
+   227,
+   218,
+   194
+  ],
+  "mid": [
+   232,
+   226,
+   212
+  ],
+  "horizon": [
+   236,
+   233,
+   228
+  ],
+  "source": "zenith = mean(painting top band [218, 203, 159], restyled painting-view top sky [236, 234, 228]); horizon = restyled sky just above the painting-view skyline",
+  "zenith_at_deg": 25.3
+ },
+ "water": {
+  "nodes": [],
+  "palette": null
+ },
  "observed_uv": 0.225,
  "observed_head_on_uv": 0.208,
  "observed_grazing_fallback_uv": 0.017,
@@ -886,36 +909,36 @@
  "glb": "export/gardanne/skin/whitebox_skinned.glb",
  "render_vs_restyle": {
   "painting": {
-   "diff": 15.6,
-   "edge_f1": 0.96
+   "diff": 17.3,
+   "edge_f1": 0.959
   },
   "elevated_45": {
    "diff": 12.6,
-   "edge_f1": 0.979
+   "edge_f1": 0.98
   },
   "elevated_45_back": {
    "diff": 14.7,
    "edge_f1": 0.964
   },
   "walk_0": {
-   "diff": 25.3,
-   "edge_f1": 0.876
+   "diff": 26.4,
+   "edge_f1": 0.874
   },
   "walk_1": {
-   "diff": 18.5,
-   "edge_f1": 0.931
+   "diff": 20.7,
+   "edge_f1": 0.932
   },
   "walk_2": {
-   "diff": 21.4,
-   "edge_f1": 0.911
+   "diff": 22.5,
+   "edge_f1": 0.909
   },
   "walk_3": {
-   "diff": 16.6,
-   "edge_f1": 0.953
+   "diff": 20.1,
+   "edge_f1": 0.944
   },
   "lookback": {
-   "diff": 19.4,
-   "edge_f1": 0.927
+   "diff": 20.6,
+   "edge_f1": 0.932
   }
  }
 }

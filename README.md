@@ -17,6 +17,8 @@
 | M2 留出机位 | `python tools/m2_skin/novel_cams.py export/<city>` | `skin/cameras_novel.json`（不参与烘焙的环绕俯视 + 街上前移步行机位） |
 | 冷启动蓝图 | `python tools/architect_ir/llm_once.py blueprint coldstart/<city> --init --write [--backend cli]` | 只有画作时自动写最小底稿，同一次调用给出场地尺寸与画家站位；`--recompile <raw.json/ir.yaml>` 零调用重新修复 + 编译 |
 | 任意 `.glb` 按机位渲染 | `Godot --path . res://coldstart/tools/city.tscn -- "--glbview=<glb>" "--cams=<cameras.json>" "--out=<dir>"` | 每个机位一张 PNG（消费端检查交接包） |
+| M2 对比图 + 指标 | `python tools/m2_skin/compare_sheet.py coldstart/<city> export/<city>/` | `skin/m2_sheet.png`、`skin_report.json → render_vs_restyle` |
+| M2 精选机位 | `python tools/m2_skin/showcase.py export/<city>` → `Godot ... -- "--showcase=<export/<city> 绝对路径>"` → `showcase.py export/<city> --sheet` | `skin/showcase_sheet.png`（原画机位 + 3 个 45° 沙盘 + 最佳街景） |
 
 以下为早期水彩港城（第一、二代）的说明，保留备查。
 

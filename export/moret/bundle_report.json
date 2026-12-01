@@ -1,0 +1,16 @@
+{
+  "colliders": 26,
+  "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/moret/whitebox.glb",
+  "nodes": {
+    "buildings": 21,
+    "context": 2,
+    "streets": 2,
+    "terraces": 2
+  },
+  "ok": true,
+  "skipped_ink": 0,
+  "uv": {
+    "grid_fallback": 0,
+    "xatlas": 27
+  }
+}

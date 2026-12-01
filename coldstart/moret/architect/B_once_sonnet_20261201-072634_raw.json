@@ -1,0 +1,167 @@
+{
+ "zones": [
+  {
+   "id": "sky_void",
+   "rect": [
+    0,
+    0,
+    1,
+    0.1
+   ],
+   "kind": "open",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "town_bank",
+   "rect": [
+    0,
+    0.1,
+    1,
+    0.42
+   ],
+   "kind": "terrace",
+   "slope": "gentle",
+   "above": "ground",
+   "edge": "stone_embankment",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "river",
+   "rect": [
+    0,
+    0.42,
+    1,
+    1
+   ],
+   "kind": "water",
+   "water_edge": "wide_harbor",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "foreground_water_void",
+   "rect": [
+    0,
+    0.75,
+    1,
+    1
+   ],
+   "kind": "no_build",
+   "no_build": "foreground_void",
+   "provenance": "根据原画推断"
+  },
+  {
+   "id": "green_bank",
+   "rect": [
+    0.55,
+    0.36,
+    1,
+    0.44
+   ],
+   "kind": "open",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "left_islet",
+   "rect": [
+    0,
+    0.68,
+    0.28,
+    0.76
+   ],
+   "kind": "open",
+   "provenance": "原画可见"
+  }
+ ],
+ "network": [
+  {
+   "id": "quay_walk",
+   "width": "lane",
+   "through": [
+    "town_bank.front@0.05",
+    "town_bank.front@0.5",
+    "town_bank.front@0.95"
+   ],
+   "kind": "lane",
+   "role": "secondary"
+  },
+  {
+   "id": "bridge_lane",
+   "width": "street",
+   "through": [
+    "town_bank.left@0.8",
+    "town_bank.center"
+   ],
+   "kind": "street",
+   "role": "primary"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "quay_row",
+   "along": "quay_walk",
+   "side": "both",
+   "tissue_pattern": "perimeter_block",
+   "building_kit": "masonry",
+   "height_class": "mid_2f",
+   "roof_form": "gable",
+   "roof_pitch": "medium",
+   "plot_width": "wide",
+   "ridge_dir_deg": 0
+  },
+  {
+   "id": "old_town",
+   "zone": "town_bank",
+   "tissue_pattern": "scattered_cluster",
+   "building_kit": "standard",
+   "height_class": "mid_2f",
+   "roof_form": "hip",
+   "roof_pitch": "medium",
+   "plot_width": "medium",
+   "count": 22,
+   "ridge_dir_deg": 5
+  },
+  {
+   "id": "left_mills",
+   "zone": "town_bank",
+   "tissue_pattern": "contour_terrace",
+   "building_kit": "deep_eave",
+   "height_class": "tall_3f",
+   "roof_form": "gable",
+   "roof_pitch": "medium",
+   "plot_width": "wide",
+   "count": 4,
+   "ridge_dir_deg": 80
+  }
+ ],
+ "vegetation": [
+  {
+   "id": "bank_grass",
+   "foliage": "hedgerow_mass",
+   "tree_height": "shrub",
+   "along": [
+    "green_bank.left@0.0",
+    "green_bank.right@1.0"
+   ],
+   "canopy_density": "sparse"
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "none"
+  }
+ ],
+ "camera": {
+  "from_uv": [
+   0.5,
+   1.25
+  ],
+  "eye_rise_m": 2.5,
+  "fov_deg": 50
+ },
+ "site_extent_m": [
+  180,
+  130
+ ],
+ "walk_start": "town_bank.front@0.5",
+ "notes": "Wide calm river fills the foreground; low town wall of houses on the far bank with a gate tower and arched bridge at left; green strip at the bank; big open sky."
+}

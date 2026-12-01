@@ -1,0 +1,314 @@
+{
+ "axes": "Y up, right-handed, camera looks along -Z (glTF / Godot); world_from_camera is row-major 4x4",
+ "cameras": [
+  {
+   "cy_offset": 0.0,
+   "depth": {
+    "exr": "depth_painting.exr",
+    "png16": "depth_painting_16.png",
+    "preview": "depth_painting.png"
+   },
+   "eye": [
+    0.0,
+    3.0,
+    195.0
+   ],
+   "forward": [
+    0.0,
+    -0.0153828244656324,
+    -0.999881684780121
+   ],
+   "fov_y_deg": 60.0,
+   "height": 960,
+   "intrinsics": {
+    "cx": 803.5,
+    "cy": 480.0,
+    "fx": 831.38,
+    "fy": 831.39
+   },
+   "name": "01_painting_view",
+   "painting_size_px": [
+    956.0,
+    571.0
+   ],
+   "role": "painting",
+   "width": 1607,
+   "world_from_camera": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.999881684780121,
+     0.0153828244656324,
+     3.0
+    ],
+    [
+     0.0,
+     -0.0153828244656324,
+     0.999881684780121,
+     195.0
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  },
+  {
+   "depth": {
+    "exr": "depth_elevated_45.exr",
+    "png16": "depth_elevated_45_16.png",
+    "preview": "depth_elevated_45.png"
+   },
+   "eye": [
+    0.0,
+    137.592803955078,
+    137.592803955078
+   ],
+   "forward": [
+    0.0,
+    -0.707106828689575,
+    -0.707106828689575
+   ],
+   "fov_y_deg": 45.0,
+   "height": 720,
+   "intrinsics": {
+    "cx": 640.0,
+    "cy": 360.0,
+    "fx": 869.12,
+    "fy": 869.12
+   },
+   "name": "02_diorama_000",
+   "role": "overview",
+   "width": 1280,
+   "world_from_camera": [
+    [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.707106828689575,
+     0.707106828689575,
+     137.592803955078
+    ],
+    [
+     0.0,
+     -0.707106828689575,
+     0.707106828689575,
+     137.592803955078
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "depth": {
+    "exr": "depth_elevated_45.exr",
+    "png16": "depth_elevated_45_16.png",
+    "preview": "depth_elevated_45.png"
+   },
+   "eye": [
+    0.0,
+    137.592803955078,
+    137.592803955078
+   ],
+   "forward": [
+    0.0,
+    -0.707106828689575,
+    -0.707106828689575
+   ],
+   "fov_y_deg": 45.0,
+   "height": 720,
+   "intrinsics": {
+    "cx": 640.0,
+    "cy": 360.0,
+    "fx": 869.12,
+    "fy": 869.12
+   },
+   "name": "03_diorama_120",
+   "role": "overview",
+   "width": 1280,
+   "world_from_camera": [
+    [
+     -0.4999999999999998,
+     -0.6123724768346231,
+     0.6123724768346231,
+     119.15886360302954
+    ],
+    [
+     0.0,
+     0.707106828689575,
+     0.707106828689575,
+     137.592803955078
+    ],
+    [
+     -0.8660254037844387,
+     0.3535534143447873,
+     -0.3535534143447873,
+     -68.79640197753898
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "depth": {
+    "exr": "depth_elevated_45.exr",
+    "png16": "depth_elevated_45_16.png",
+    "preview": "depth_elevated_45.png"
+   },
+   "eye": [
+    0.0,
+    137.592803955078,
+    137.592803955078
+   ],
+   "forward": [
+    0.0,
+    -0.707106828689575,
+    -0.707106828689575
+   ],
+   "fov_y_deg": 45.0,
+   "height": 720,
+   "intrinsics": {
+    "cx": 640.0,
+    "cy": 360.0,
+    "fx": 869.12,
+    "fy": 869.12
+   },
+   "name": "04_diorama_240",
+   "role": "overview",
+   "width": 1280,
+   "world_from_camera": [
+    [
+     -0.5000000000000004,
+     0.6123724768346229,
+     -0.6123724768346229,
+     -119.15886360302952
+    ],
+    [
+     0.0,
+     0.707106828689575,
+     0.707106828689575,
+     137.592803955078
+    ],
+    [
+     0.8660254037844385,
+     0.3535534143447878,
+     -0.3535534143447878,
+     -68.79640197753906
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   ]
+  },
+  {
+   "depth": {
+    "exr": "depth_walk_2.exr",
+    "png16": "depth_walk_2_16.png",
+    "preview": "depth_walk_2.png"
+   },
+   "eye": [
+    -67.2218933105469,
+    1.60000002384186,
+    -22.0619621276855
+   ],
+   "forward": [
+    0.945638298988342,
+    0.0972021222114563,
+    0.310354739427567
+   ],
+   "fov_y_deg": 62.0,
+   "height": 720,
+   "intrinsics": {
+    "cx": 640.0,
+    "cy": 360.0,
+    "fx": 599.14,
+    "fy": 599.14
+   },
+   "name": "05_street_walk_2",
+   "role": "walk",
+   "street": "left_fondamenta",
+   "width": 1280,
+   "world_from_camera": [
+    [
+     -0.31183135509491,
+     -0.0923553705215454,
+     -0.945638298988342,
+     -67.2218933105469
+    ],
+    [
+     0.0,
+     0.995264649391174,
+     -0.0972021222114563,
+     1.60000002384186
+    ],
+    [
+     0.950137495994568,
+     -0.0303106661885977,
+     -0.310354739427567,
+     -22.0619621276855
+    ],
+    [
+     0,
+     0,
+     0,
+     1
+    ]
+   ]
+  }
+ ],
+ "depth": {
+  "exr": "linear view-space depth in metres (float); sky = far_m",
+  "far_m": 600.0,
+  "png16": "R = high byte, G = low byte of round(depth / far_m * 65535)",
+  "preview": "8-bit disparity (near = white)",
+  "readback": "measured_lut"
+ },
+ "glb": "whitebox.glb",
+ "nolli": {
+  "rule": "black = B_* and LM_* nodes, white = terraces / streets / water / ground",
+  "solid_nodes": 104
+ },
+ "schema": "image-to-city/cameras-1",
+ "section": {
+  "a_xz": [
+   0.0,
+   195.0
+  ],
+  "b_xz": [
+   0.0,
+   -30.0
+  ],
+  "look_dir_xz": [
+   1.0,
+   0.0
+  ],
+  "source": "painting eye -> primary landmark",
+  "y_range": [
+   -6.0,
+   12.0
+  ]
+ },
+ "units": "metres"
+}

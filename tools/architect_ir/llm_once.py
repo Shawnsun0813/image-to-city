@@ -520,8 +520,9 @@ def run_blueprint(city, model_key="sonnet", client=None, write=False, backend="a
             out["static"] = {"ok": ok, "new_errors": srep.get("new_errors", []), "new_warnings": srep.get("new_warnings", [])[:8],
                              "counts": srep.get("counts", {})}
             out["ok"] = True
-            if write and ok:
+            if write and not srep.get("new_errors"):     # warnings (e.g. "no pixel anchors" on a cold start) are reported, not blocking
                 (city / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
+                out["written"] = (city / "spec.json").as_posix()
         except cy.IRError as e:
             out["compile"] = f"FAIL exit {e.code}"
             out["diagnostics"] = [f"{type(e).__name__}: {e}"]
@@ -563,7 +564,7 @@ def recompile(city, src, write=True):
         out.update(compile="PASS", static={"ok": ok, "new_errors": srep.get("new_errors", []),
                                             "new_warnings": srep.get("new_warnings", [])[:10], "counts": srep.get("counts", {})})
         out["ok"] = True
-        if write:
+        if write and not srep.get("new_errors"):
             (city / "spec.json").write_text(json.dumps(spec, ensure_ascii=False, indent=1), encoding="utf-8")
             out["written"] = (city / "spec.json").as_posix()
     except cy.IRError as e:

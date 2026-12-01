@@ -1,0 +1,221 @@
+{
+ "summary": {
+  "glb": "export/moret/whitebox.glb",
+  "nodes": 61,
+  "missing_ids": {},
+  "id_counts": {
+   "terraces": 1,
+   "streets": 2,
+   "buildings": 21,
+   "landmarks": 0,
+   "vegetation": 0
+  },
+  "colliders": 26,
+  "ink_shells": 0,
+  "materials": [
+   "matte_terraces",
+   "matte_streets",
+   "matte_buildings",
+   "matte_context",
+   "matte_colliders"
+  ],
+  "meshes_without_uv": [],
+  "meshes_without_material": [],
+  "alpha_not_opaque": [],
+  "uv_worst_overlap": 0.0,
+  "uv_meshes": 27,
+  "uv_outside_unit": [],
+  "pass": true
+ },
+ "uv": [
+  {
+   "node": "town_bank",
+   "tris": 286,
+   "overlap": 0.0,
+   "coverage": 0.712,
+   "in_unit_square": true
+  },
+  {
+   "node": "town_bank_skin",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.874,
+   "in_unit_square": true
+  },
+  {
+   "node": "quay_walk",
+   "tris": 648,
+   "overlap": 0.0,
+   "coverage": 0.973,
+   "in_unit_square": true
+  },
+  {
+   "node": "bridge_lane",
+   "tris": 362,
+   "overlap": 0.0,
+   "coverage": 0.677,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_00",
+   "tris": 1110,
+   "overlap": 0.0,
+   "coverage": 0.788,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_01",
+   "tris": 980,
+   "overlap": 0.0,
+   "coverage": 0.785,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_02",
+   "tris": 980,
+   "overlap": 0.0,
+   "coverage": 0.778,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_03",
+   "tris": 990,
+   "overlap": 0.0,
+   "coverage": 0.785,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_04",
+   "tris": 990,
+   "overlap": 0.0,
+   "coverage": 0.777,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_05",
+   "tris": 1110,
+   "overlap": 0.0,
+   "coverage": 0.78,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_06",
+   "tris": 980,
+   "overlap": 0.0,
+   "coverage": 0.791,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_07",
+   "tris": 1120,
+   "overlap": 0.0,
+   "coverage": 0.784,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_08",
+   "tris": 1110,
+   "overlap": 0.0,
+   "coverage": 0.78,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_09",
+   "tris": 1120,
+   "overlap": 0.0,
+   "coverage": 0.779,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_old_town_00",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.771,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_old_town_01",
+   "tris": 420,
+   "overlap": 0.0,
+   "coverage": 0.768,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_old_town_02",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.762,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_old_town_03",
+   "tris": 402,
+   "overlap": 0.0,
+   "coverage": 0.771,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_old_town_04",
+   "tris": 420,
+   "overlap": 0.0,
+   "coverage": 0.78,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_old_town_05",
+   "tris": 238,
+   "overlap": 0.0,
+   "coverage": 0.683,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_old_town_06",
+   "tris": 348,
+   "overlap": 0.0,
+   "coverage": 0.765,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_mills_00",
+   "tris": 1110,
+   "overlap": 0.0,
+   "coverage": 0.779,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_mills_01",
+   "tris": 990,
+   "overlap": 0.0,
+   "coverage": 0.774,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_mills_02",
+   "tris": 980,
+   "overlap": 0.0,
+   "coverage": 0.79,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_left_mills_03",
+   "tris": 838,
+   "overlap": 0.0,
+   "coverage": 0.81,
+   "in_unit_square": true
+  },
+  {
+   "node": "Ground",
+   "tris": 2,
+   "overlap": 0.0,
+   "coverage": 0.993,
+   "in_unit_square": true
+  },
+  {
+   "node": "Water",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.96,
+   "in_unit_square": true
+  }
+ ]
+}

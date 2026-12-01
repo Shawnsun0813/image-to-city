@@ -1,0 +1,74 @@
+{
+  "schema": "coldstart-scene-info-1",
+  "camera": {
+    "fitted": false,
+    "eye": [
+      0.0,
+      2.5,
+      97.5
+    ],
+    "eye_above_guess_ground_m": 0.0,
+    "rms_px": 0.0,
+    "rms_pct_width": 0.0,
+    "fov_deg": 50.0,
+    "cy_offset": 0.0
+  },
+  "diagram_alignment": {
+    "contours": [],
+    "landmarks": [],
+    "max_pct_height": 0.0,
+    "ok": true
+  },
+  "terraces": [
+    {
+      "id": "town_bank",
+      "label": "town_bank",
+      "y_m": 0.0,
+      "area_m2": 7488.0,
+      "edge": "embankment"
+    }
+  ],
+  "landmarks": [],
+  "building_rules": [
+    {
+      "rule": "quay_row",
+      "kind": "row",
+      "count": 10,
+      "rej_no_build": 15,
+      "rej_street": 5,
+      "rej_overlap": 0
+    },
+    {
+      "rule": "old_town",
+      "kind": "cluster",
+      "count": 7,
+      "rej_no_build": 52,
+      "rej_street": 1067,
+      "rej_overlap": 634
+    },
+    {
+      "rule": "left_mills",
+      "kind": "cluster",
+      "count": 4,
+      "rej_no_build": 0,
+      "rej_street": 0,
+      "rej_overlap": 3
+    }
+  ],
+  "counts": {
+    "terraces": 1,
+    "ridges": 0,
+    "water": 1,
+    "streets": 2,
+    "buildings": 21,
+    "landmarks": 0,
+    "trees": 0
+  },
+  "walk": {
+    "ok": true,
+    "length_m": 81.99999999999999,
+    "climb_m": 0.0,
+    "goal": null,
+    "gap_to_goal_m": 0.0
+  }
+}

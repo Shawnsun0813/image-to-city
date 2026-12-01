@@ -1,0 +1,3 @@
+schema: architect-patch/1
+ops:
+  - {op: building_group, id: quay_row, height: tall_3f}
