@@ -7,6 +7,11 @@ vegetation groups) has its own node; every visual mesh has UV0 and the UV0 trian
 1024 px, overlap = pixels covered by >1 triangle of the same mesh); collision meshes are separate *_col nodes; no
 *_Ink outline shells; materials are standard PBR (no unnamed / missing materials), COLOR_0 alpha is 1.
 --compare: node-name diff against another export (stable-id check after a Patch).
+Guardrails (verification/tools/guardrails.py): G1 ridge / terrain normals not creased, G2 every vegetation group has an
+alpha-masked '<group>_leaves' card mesh and no green crown blobs in its opaque mesh, G4 matte lock on every lit
+material; with --skinned <whitebox_skinned.glb> also G3 (sky / water / ridges / foliage never baked) and G4 on the skin.
+--fix rewrites only the matte factors in place (exact, safe); leaf-card meshes are exempt from the unique-UV rules
+(cards share one brush texture and are never baked).
 """
 import json
 import struct
@@ -14,6 +19,9 @@ import sys
 from pathlib import Path
 
 import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import guardrails as GR  # noqa: E402
 
 COMP = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}
 NCOMP = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4}
@@ -91,7 +99,7 @@ def check(city, glb, compare=None):
     mats = js.get("materials", [])
     uv_rep, worst, no_uv, alpha_bad, no_mat = [], 0.0, [], [], []
     for n in nodes:
-        if "mesh" not in n or n.get("name", "").endswith("_col"):
+        if "mesh" not in n or n.get("name", "").endswith("_col") or n.get("name", "").endswith("_leaves"):
             continue
         for prim in js["meshes"][n["mesh"]]["primitives"]:
             at = prim["attributes"]
@@ -118,8 +126,53 @@ def check(city, glb, compare=None):
            "meshes_without_uv": no_uv, "meshes_without_material": no_mat, "alpha_not_opaque": alpha_bad,
            "uv_worst_overlap": round(worst, 5), "uv_meshes": len(uv_rep),
            "uv_outside_unit": [u["node"] for u in uv_rep if not u["in_unit_square"]]}
+    # ---- guardrails
+    g = {}
+    crease = {}
+    organic = {t["id"] for t in layout["terraces"] if str(t.get("edge", "")) in ("slope", "vegetated_slope", "natural")}
+    for n in nodes:
+        nm = n.get("name", "")
+        # organic surfaces only: ridges / hill and the hillside skins of slope-edged terraces (stepped curbs and
+        # retaining walls are architecture with intended hard edges)
+        if "mesh" not in n or not (GR.is_never_bake(nm) == "ridge" or (nm.endswith("_skin") and nm[:-5] in organic)):
+            continue
+        for prim in js["meshes"][n["mesh"]]["primitives"]:
+            at = prim["attributes"]
+            if "NORMAL" in at:
+                crease[nm] = round(GR.crease_share(accessor(js, binc, at["POSITION"]).astype(np.float64),
+                                                   accessor(js, binc, at["NORMAL"]).astype(np.float64)), 4)
+    g["G1_creased_share"] = crease
+    g1 = [f"{k}: {v * 100:.1f}% creased vertices" for k, v in crease.items() if v > GR.CREASE_SHARE_MAX]
+    parent = {}
+    for i, n in enumerate(nodes):
+        for c in n.get("children", []):
+            parent[c] = i
+    veg = {}
+    for i, n in enumerate(nodes):
+        if "mesh" not in n or parent.get(i) is None or nodes[parent[i]].get("name") != "vegetation":
+            continue
+        nm = n.get("name", "")
+        alpha_mask, greens, tris = False, 0, 0
+        for prim in js["meshes"][n["mesh"]]["primitives"]:
+            mi = prim.get("material")
+            if mi is not None and mats[mi].get("alphaMode") == "MASK":
+                alpha_mask = True
+            if "COLOR_0" in prim["attributes"] and not nm.endswith("_leaves"):
+                c = accessor(js, binc, prim["attributes"]["COLOR_0"]).astype(np.float64)
+                if c.max() > 1.5:
+                    c = c / (65535.0 if c.max() > 255 else 255.0)
+                idx = accessor(js, binc, prim["indices"]).ravel() if "indices" in prim else np.arange(len(c))
+                tc = c[idx.reshape(-1, 3)].mean(1)
+                greens += int(((tc[:, 1] > tc[:, 0] + 0.02) & (tc[:, 1] > tc[:, 2])).sum())
+                tris += len(tc)
+        veg[nm] = {"is_leaves": nm.endswith("_leaves"), "alpha_mask": alpha_mask, "green_share": greens / tris if tris else 0.0}
+    g2 = GR.foliage_card_check(veg)
+    g4 = GR.matte_check(js, fix=False)
+    g.update(G2_foliage=g2, G4_matte=g4)
+    rep["guardrails"] = g
+    rep["guardrail_fail"] = g1 + g2 + [f"G4 {x}" for x in g4]
     rep["pass"] = (not missing and not ink and not no_uv and not no_mat and not alpha_bad and cols and worst <= 0.001
-                   and not rep["uv_outside_unit"])
+                   and not rep["uv_outside_unit"] and not rep["guardrail_fail"])
     if compare:
         js2, _ = load_glb(compare)
         n2 = {n.get("name", "") for n in js2.get("nodes", [])}
@@ -133,7 +186,31 @@ if __name__ == "__main__":
     cmp_ = sys.argv[sys.argv.index("--compare") + 1] if "--compare" in sys.argv else None
     if cmp_ in args:
         args.remove(cmp_)
+    sk = sys.argv[sys.argv.index("--skinned") + 1] if "--skinned" in sys.argv else None
+    if sk in args:
+        args.remove(sk)
+    if "--fix" in sys.argv:       # G4 auto-fix: rewrite matte factors only, in place
+        for path in [args[1]] + ([sk] if sk else []):
+            js0, bin0 = load_glb(path)
+            fixed = GR.matte_check(js0, fix=True)
+            if fixed:
+                jb = json.dumps(js0, separators=(",", ":")).encode("utf-8")
+                while len(jb) % 4:
+                    jb += b" "
+                with open(path, "wb") as fh:
+                    fh.write(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(jb) + 8 + len(bin0)))
+                    fh.write(struct.pack("<II", len(jb), 0x4E4F534A)); fh.write(jb)
+                    fh.write(struct.pack("<II", len(bin0), 0x004E4942)); fh.write(bin0)
+                print(f"G4 fixed {len(fixed)} materials in {path}")
     rep, uv_rep = check(args[0], args[1], cmp_)
+    if sk:
+        js2, _ = load_glb(sk)
+        g3 = GR.bake_exclusion_check(js2)
+        g4s = GR.matte_check(js2)
+        rep["guardrails"]["G3_bake_exclusion"] = g3
+        rep["guardrails"]["G4_matte_skinned"] = g4s
+        rep["guardrail_fail"] += [f"G3 {x}" for x in g3] + [f"G4 skin {x}" for x in g4s]
+        rep["pass"] = rep["pass"] and not g3 and not g4s
     out = Path(args[1]).with_name("glb_check.json")
     out.write_text(json.dumps({"summary": rep, "uv": uv_rep}, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(rep, ensure_ascii=False, indent=1))

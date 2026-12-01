@@ -3,20 +3,20 @@
  "sky": {
   "zenith": [
    198,
-   181,
+   180,
    152
   ],
   "mid": [
    202,
-   186,
-   158
+   185,
+   157
   ],
   "horizon": [
    205,
-   190,
-   162
+   189,
+   161
   ],
-  "source": "zenith = mean(painting top band [192, 177, 153], restyled painting-view top sky [204, 185, 151]); horizon = restyled sky just above the painting-view skyline",
+  "source": "zenith = mean(painting top band [192, 177, 153], restyled painting-view top sky [204, 184, 151]); horizon = restyled sky just above the painting-view skyline",
   "zenith_at_deg": 23.8
  },
  "water": {
@@ -25,8 +25,8 @@
   ],
   "palette": {
    "deep": [
-    128,
-    124,
+    127,
+    123,
     105
    ],
    "shallow": [
@@ -34,8 +34,22 @@
     177,
     144
    ],
-   "samples": 668778
+   "samples": 665589
   }
+ },
+ "procedural": {
+  "ridges": [
+   "Ridges"
+  ],
+  "foliage": [
+   "veg_0_leaves",
+   "veg_1_leaves",
+   "veg_2_leaves",
+   "veg_3_leaves",
+   "veg_4_leaves",
+   "hill_pines_leaves"
+  ],
+  "rule": "never UV-baked: ridges = vertex colour + haze to sky.horizon by distance; foliage = alpha-clipped brush cards, vertex-colour tonal stops"
  },
  "detail": {
   "dir": "tools/m2_skin/detail",

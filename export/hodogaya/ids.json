@@ -320,10 +320,16 @@
     "T_field": 3,
     "Water": 6,
     "hill_pines": 66,
+    "hill_pines_leaves": 72,
     "veg_0": 61,
+    "veg_0_leaves": 67,
     "veg_1": 62,
+    "veg_1_leaves": 68,
     "veg_2": 63,
+    "veg_2_leaves": 69,
     "veg_3": 64,
-    "veg_4": 65
+    "veg_3_leaves": 70,
+    "veg_4": 65,
+    "veg_4_leaves": 71
   }
 }

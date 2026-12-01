@@ -20,7 +20,9 @@
   "vegetation se_slope_grove: target_screen_coverage 0.4 -> 5 trees (free ground 92%)",
   "S7b: primary street enclosure D/H 0.99 (band 0.8-2.0, 16 sections)",
   "路网连通：起点 → church 133 m，爬升 29.0 m",
-  "二维图解重投影对齐：8 条边线/山脊最大偏差 5.3% 画高（≤ 7%）"
+  "二维图解重投影对齐：8 条边线/山脊最大偏差 5.3% 画高（≤ 7%）",
+  "G5 painting view: foreground crowns cover 24% of mid-ground buildings (max 40%)",
+  "G1 5 ridges taper at both ends; no unmotivated retaining wall over 6 m"
  ],
  "autofix": [
   "S11b: stair inside an unbuilt zone, width 2.1 -> 2.0 m (narrow path rule)"

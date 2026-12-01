@@ -1,0 +1,928 @@
+{
+ "nodes": {
+  "T0": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 2874893,
+   "observed": 0.249,
+   "observed_head_on": 0.248,
+   "filled": 0.751
+  },
+  "T1": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 2672327,
+   "observed": 0.149,
+   "observed_head_on": 0.137,
+   "filled": 0.851
+  },
+  "T1_skin": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 699672,
+   "observed": 0.131,
+   "observed_head_on": 0.107,
+   "filled": 0.869
+  },
+  "T2": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 2904841,
+   "observed": 0.106,
+   "observed_head_on": 0.103,
+   "filled": 0.894
+  },
+  "T2_skin": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 3453915,
+   "observed": 0.48,
+   "observed_head_on": 0.471,
+   "filled": 0.52
+  },
+  "T3": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 2932622,
+   "observed": 0.21,
+   "observed_head_on": 0.186,
+   "filled": 0.79
+  },
+  "T3_skin": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 2518254,
+   "observed": 0.633,
+   "observed_head_on": 0.586,
+   "filled": 0.367
+  },
+  "T5": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 3254270,
+   "observed": 0.132,
+   "observed_head_on": 0.102,
+   "filled": 0.868
+  },
+  "T5_skin": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 709620,
+   "observed": 0.579,
+   "observed_head_on": 0.558,
+   "filled": 0.421
+  },
+  "T4": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 3216019,
+   "observed": 0.052,
+   "observed_head_on": 0.049,
+   "filled": 0.948
+  },
+  "T4_skin": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 2508614,
+   "observed": 0.342,
+   "observed_head_on": 0.316,
+   "filled": 0.658
+  },
+  "T4a": {
+   "group": "terraces",
+   "res": 2048,
+   "texels": 3801064,
+   "observed": 0.023,
+   "observed_head_on": 0.023,
+   "filled": 0.977
+  },
+  "T4a_skin": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 772648,
+   "observed": 0.231,
+   "observed_head_on": 0.228,
+   "filled": 0.769
+  },
+  "S1": {
+   "group": "streets",
+   "res": 256,
+   "texels": 53706,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0,
+   "class_fill": true
+  },
+  "S2": {
+   "group": "streets",
+   "res": 512,
+   "texels": 196214,
+   "observed": 0.262,
+   "observed_head_on": 0.159,
+   "filled": 0.738
+  },
+  "S3": {
+   "group": "streets",
+   "res": 512,
+   "texels": 204887,
+   "observed": 0.531,
+   "observed_head_on": 0.281,
+   "filled": 0.469
+  },
+  "S4": {
+   "group": "streets",
+   "res": 512,
+   "texels": 203409,
+   "observed": 0.868,
+   "observed_head_on": 0.441,
+   "filled": 0.132
+  },
+  "S5": {
+   "group": "streets",
+   "res": 512,
+   "texels": 196177,
+   "observed": 0.183,
+   "observed_head_on": 0.162,
+   "filled": 0.817
+  },
+  "S5b": {
+   "group": "streets",
+   "res": 256,
+   "texels": 53931,
+   "observed": 0.361,
+   "observed_head_on": 0.288,
+   "filled": 0.639
+  },
+  "S6": {
+   "group": "streets",
+   "res": 512,
+   "texels": 202050,
+   "observed": 0.362,
+   "observed_head_on": 0.207,
+   "filled": 0.638
+  },
+  "S7": {
+   "group": "streets",
+   "res": 1024,
+   "texels": 765435,
+   "observed": 0.272,
+   "observed_head_on": 0.233,
+   "filled": 0.728
+  },
+  "S7b": {
+   "group": "streets",
+   "res": 1024,
+   "texels": 780772,
+   "observed": 0.318,
+   "observed_head_on": 0.318,
+   "filled": 0.682
+  },
+  "S10": {
+   "group": "streets",
+   "res": 512,
+   "texels": 203454,
+   "observed": 0.292,
+   "observed_head_on": 0.292,
+   "filled": 0.708
+  },
+  "S11a": {
+   "group": "streets",
+   "res": 512,
+   "texels": 199768,
+   "observed": 0.418,
+   "observed_head_on": 0.418,
+   "filled": 0.582
+  },
+  "S11b": {
+   "group": "streets",
+   "res": 1024,
+   "texels": 844313,
+   "observed": 0.073,
+   "observed_head_on": 0.067,
+   "filled": 0.927
+  },
+  "S8": {
+   "group": "streets",
+   "res": 1024,
+   "texels": 804381,
+   "observed": 0.429,
+   "observed_head_on": 0.428,
+   "filled": 0.571
+  },
+  "S9": {
+   "group": "streets",
+   "res": 512,
+   "texels": 212813,
+   "observed": 0.494,
+   "observed_head_on": 0.494,
+   "filled": 0.506
+  },
+  "B_R1_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 917424,
+   "observed": 0.553,
+   "observed_head_on": 0.53,
+   "filled": 0.447
+  },
+  "B_R1_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 910259,
+   "observed": 0.469,
+   "observed_head_on": 0.425,
+   "filled": 0.531
+  },
+  "B_R1_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 899774,
+   "observed": 0.303,
+   "observed_head_on": 0.246,
+   "filled": 0.697
+  },
+  "B_R1_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 950875,
+   "observed": 0.34,
+   "observed_head_on": 0.297,
+   "filled": 0.66
+  },
+  "B_R1b_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 873789,
+   "observed": 0.489,
+   "observed_head_on": 0.465,
+   "filled": 0.511
+  },
+  "B_R1b_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 898137,
+   "observed": 0.698,
+   "observed_head_on": 0.678,
+   "filled": 0.302
+  },
+  "B_R1b_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 894241,
+   "observed": 0.3,
+   "observed_head_on": 0.259,
+   "filled": 0.7
+  },
+  "B_R1b_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 921584,
+   "observed": 0.408,
+   "observed_head_on": 0.397,
+   "filled": 0.592
+  },
+  "B_R1b_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 905509,
+   "observed": 0.362,
+   "observed_head_on": 0.347,
+   "filled": 0.638
+  },
+  "B_R1b_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 923182,
+   "observed": 0.393,
+   "observed_head_on": 0.363,
+   "filled": 0.607
+  },
+  "B_R2_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 918166,
+   "observed": 0.432,
+   "observed_head_on": 0.431,
+   "filled": 0.568
+  },
+  "B_R2_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 902962,
+   "observed": 0.382,
+   "observed_head_on": 0.345,
+   "filled": 0.618
+  },
+  "B_R2_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 897756,
+   "observed": 0.355,
+   "observed_head_on": 0.33,
+   "filled": 0.645
+  },
+  "B_R2_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 936538,
+   "observed": 0.413,
+   "observed_head_on": 0.357,
+   "filled": 0.587
+  },
+  "B_R2_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 913309,
+   "observed": 0.66,
+   "observed_head_on": 0.648,
+   "filled": 0.34
+  },
+  "B_R2_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 921982,
+   "observed": 0.499,
+   "observed_head_on": 0.498,
+   "filled": 0.501
+  },
+  "B_R2_06": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 874567,
+   "observed": 0.48,
+   "observed_head_on": 0.453,
+   "filled": 0.52
+  },
+  "B_R2_07": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 900862,
+   "observed": 0.598,
+   "observed_head_on": 0.578,
+   "filled": 0.402
+  },
+  "B_R2_08": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 939128,
+   "observed": 0.458,
+   "observed_head_on": 0.432,
+   "filled": 0.542
+  },
+  "B_R2b_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 869965,
+   "observed": 0.596,
+   "observed_head_on": 0.579,
+   "filled": 0.404
+  },
+  "B_R2b_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 861347,
+   "observed": 0.518,
+   "observed_head_on": 0.493,
+   "filled": 0.482
+  },
+  "B_R2b_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 853254,
+   "observed": 0.439,
+   "observed_head_on": 0.435,
+   "filled": 0.561
+  },
+  "B_R3_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 940063,
+   "observed": 0.503,
+   "observed_head_on": 0.495,
+   "filled": 0.497
+  },
+  "B_R3_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 884111,
+   "observed": 0.637,
+   "observed_head_on": 0.62,
+   "filled": 0.363
+  },
+  "B_R3_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 931847,
+   "observed": 0.487,
+   "observed_head_on": 0.461,
+   "filled": 0.513
+  },
+  "B_R3_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 896327,
+   "observed": 0.479,
+   "observed_head_on": 0.452,
+   "filled": 0.521
+  },
+  "B_R3_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 889719,
+   "observed": 0.619,
+   "observed_head_on": 0.57,
+   "filled": 0.381
+  },
+  "B_R3_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 917926,
+   "observed": 0.405,
+   "observed_head_on": 0.356,
+   "filled": 0.595
+  },
+  "B_R3_06": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 871947,
+   "observed": 0.263,
+   "observed_head_on": 0.194,
+   "filled": 0.737
+  },
+  "B_R4_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 813870,
+   "observed": 0.601,
+   "observed_head_on": 0.601,
+   "filled": 0.399
+  },
+  "B_R4_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 881563,
+   "observed": 0.506,
+   "observed_head_on": 0.506,
+   "filled": 0.494
+  },
+  "B_R4_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 861796,
+   "observed": 0.584,
+   "observed_head_on": 0.584,
+   "filled": 0.416
+  },
+  "B_R4_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 848809,
+   "observed": 0.449,
+   "observed_head_on": 0.449,
+   "filled": 0.551
+  },
+  "B_R4_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 861550,
+   "observed": 0.469,
+   "observed_head_on": 0.433,
+   "filled": 0.531
+  },
+  "B_R4_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 867476,
+   "observed": 0.451,
+   "observed_head_on": 0.399,
+   "filled": 0.549
+  },
+  "B_R4_06": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 813630,
+   "observed": 0.301,
+   "observed_head_on": 0.291,
+   "filled": 0.699
+  },
+  "B_R4_07": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 922525,
+   "observed": 0.12,
+   "observed_head_on": 0.095,
+   "filled": 0.88
+  },
+  "B_R4_08": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 830872,
+   "observed": 0.22,
+   "observed_head_on": 0.213,
+   "filled": 0.78
+  },
+  "B_R4_09": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 956042,
+   "observed": 0.053,
+   "observed_head_on": 0.053,
+   "filled": 0.947
+  },
+  "B_R4_10": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 820528,
+   "observed": 0.422,
+   "observed_head_on": 0.34,
+   "filled": 0.578
+  },
+  "B_R4_11": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 871172,
+   "observed": 0.472,
+   "observed_head_on": 0.421,
+   "filled": 0.528
+  },
+  "B_R5_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 860453,
+   "observed": 0.496,
+   "observed_head_on": 0.495,
+   "filled": 0.504
+  },
+  "B_R5_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 886507,
+   "observed": 0.641,
+   "observed_head_on": 0.634,
+   "filled": 0.359
+  },
+  "B_R6_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 929923,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0,
+   "class_fill": true
+  },
+  "B_R6_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 983906,
+   "observed": 0.073,
+   "observed_head_on": 0.073,
+   "filled": 0.927
+  },
+  "B_R6_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 906852,
+   "observed": 0.3,
+   "observed_head_on": 0.3,
+   "filled": 0.7
+  },
+  "B_R6_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 927078,
+   "observed": 0.286,
+   "observed_head_on": 0.271,
+   "filled": 0.714
+  },
+  "B_R6_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 957809,
+   "observed": 0.099,
+   "observed_head_on": 0.095,
+   "filled": 0.901
+  },
+  "B_R6_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 941491,
+   "observed": 0.299,
+   "observed_head_on": 0.298,
+   "filled": 0.701
+  },
+  "B_R6_06": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 887658,
+   "observed": 0.345,
+   "observed_head_on": 0.344,
+   "filled": 0.655
+  },
+  "B_R6_07": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 909156,
+   "observed": 0.641,
+   "observed_head_on": 0.641,
+   "filled": 0.359
+  },
+  "B_R7_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 943637,
+   "observed": 0.128,
+   "observed_head_on": 0.091,
+   "filled": 0.872
+  },
+  "B_R7_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 868151,
+   "observed": 0.299,
+   "observed_head_on": 0.271,
+   "filled": 0.701
+  },
+  "B_R7_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 919226,
+   "observed": 0.264,
+   "observed_head_on": 0.264,
+   "filled": 0.736
+  },
+  "B_R7_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 783528,
+   "observed": 0.519,
+   "observed_head_on": 0.514,
+   "filled": 0.481
+  },
+  "B_R7_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 917737,
+   "observed": 0.252,
+   "observed_head_on": 0.245,
+   "filled": 0.748
+  },
+  "LM_church": {
+   "group": "landmarks",
+   "res": 2048,
+   "texels": 3543365,
+   "observed": 0.44,
+   "observed_head_on": 0.392,
+   "filled": 0.56
+  },
+  "LM_east_house": {
+   "group": "landmarks",
+   "res": 2048,
+   "texels": 3298030,
+   "observed": 0.525,
+   "observed_head_on": 0.48,
+   "filled": 0.475
+  },
+  "LM_front_house": {
+   "group": "landmarks",
+   "res": 512,
+   "texels": 232000,
+   "observed": 0.207,
+   "observed_head_on": 0.169,
+   "filled": 0.793
+  },
+  "veg_0": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 547176,
+   "observed": 0.386,
+   "observed_head_on": 0.34,
+   "filled": 0.614
+  },
+  "veg_1": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 614381,
+   "observed": 0.314,
+   "observed_head_on": 0.259,
+   "filled": 0.686
+  },
+  "veg_2": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 608608,
+   "observed": 0.525,
+   "observed_head_on": 0.454,
+   "filled": 0.475
+  },
+  "veg_3": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 603104,
+   "observed": 0.45,
+   "observed_head_on": 0.415,
+   "filled": 0.55
+  },
+  "veg_4": {
+   "group": "vegetation",
+   "res": 512,
+   "texels": 153486,
+   "observed": 0.477,
+   "observed_head_on": 0.425,
+   "filled": 0.523
+  },
+  "se_slope_grove": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 596468,
+   "observed": 0.344,
+   "observed_head_on": 0.302,
+   "filled": 0.656
+  },
+  "se_cypress_column": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 583397,
+   "observed": 0.303,
+   "observed_head_on": 0.276,
+   "filled": 0.697
+  },
+  "veg_7": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 597194,
+   "observed": 0.305,
+   "observed_head_on": 0.24,
+   "filled": 0.695
+  },
+  "veg_9": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 608704,
+   "observed": 0.136,
+   "observed_head_on": 0.116,
+   "filled": 0.864
+  },
+  "right_midslope_cypress": {
+   "group": "vegetation",
+   "res": 1024,
+   "texels": 566882,
+   "observed": 0.371,
+   "observed_head_on": 0.343,
+   "filled": 0.629
+  },
+  "right_slope_spires": {
+   "group": "vegetation",
+   "res": 512,
+   "texels": 148452,
+   "observed": 0.209,
+   "observed_head_on": 0.19,
+   "filled": 0.791
+  },
+  "t2_east_spires": {
+   "group": "vegetation",
+   "res": 512,
+   "texels": 147760,
+   "observed": 0.293,
+   "observed_head_on": 0.247,
+   "filled": 0.707
+  },
+  "Ground": {
+   "group": "context",
+   "res": 2048,
+   "texels": 4354376,
+   "observed": 0.014,
+   "observed_head_on": 0.013,
+   "filled": 0.986
+  },
+  "Ridges": {
+   "group": "context",
+   "res": 2048,
+   "texels": 2729780,
+   "observed": 0.068,
+   "observed_head_on": 0.057,
+   "filled": 0.932
+  }
+ },
+ "groups": {
+  "terraces": {
+   "texels": 32318759,
+   "seen": 7509002,
+   "head_on": 7040452,
+   "observed": 0.232
+  },
+  "streets": {
+   "texels": 4921310,
+   "seen": 1577177,
+   "head_on": 1343456,
+   "observed": 0.32
+  },
+  "buildings": {
+   "texels": 50189495,
+   "seen": 20320433,
+   "head_on": 19272260,
+   "observed": 0.405
+  },
+  "landmarks": {
+   "texels": 7073395,
+   "seen": 3339534,
+   "head_on": 3012794,
+   "observed": 0.472
+  },
+  "vegetation": {
+   "texels": 5775612,
+   "seen": 1999747,
+   "head_on": 1750844,
+   "observed": 0.346
+  },
+  "context": {
+   "texels": 7084156,
+   "seen": 246110,
+   "head_on": 214835,
+   "observed": 0.035
+  }
+ },
+ "camera_share": {
+  "painting": 0.07,
+  "elevated_45": 0.052,
+  "elevated_45_back": 0.037,
+  "walk_0": 0.024,
+  "walk_1": 0.026,
+  "walk_2": 0.032,
+  "walk_3": 0.071,
+  "lookback": 0.019,
+  "street_0_fwd": 0.017,
+  "street_0_left": 0.067,
+  "street_0_right": 0.084,
+  "street_1_fwd": 0.094,
+  "street_1_left": 0.106,
+  "street_1_right": 0.059,
+  "street_2_fwd": 0.059,
+  "street_2_left": 0.086,
+  "street_2_right": 0.099
+ },
+ "cameras": [
+  "painting",
+  "elevated_45",
+  "elevated_45_back",
+  "walk_0",
+  "walk_1",
+  "walk_2",
+  "walk_3",
+  "lookback",
+  "street_0_fwd",
+  "street_0_left",
+  "street_0_right",
+  "street_1_fwd",
+  "street_1_left",
+  "street_1_right",
+  "street_2_fwd",
+  "street_2_left",
+  "street_2_right"
+ ],
+ "sky": {
+  "zenith": [
+   218,
+   210,
+   178
+  ],
+  "mid": [
+   219,
+   213,
+   188
+  ],
+  "horizon": [
+   219,
+   216,
+   196
+  ],
+  "source": "zenith = mean(painting top band [218, 203, 159], restyled painting-view top sky [219, 216, 196]); horizon = restyled sky just above the painting-view skyline",
+  "zenith_at_deg": 25.3
+ },
+ "water": {
+  "nodes": [],
+  "palette": null
+ },
+ "observed_uv": 0.326,
+ "observed_head_on_uv": 0.304,
+ "observed_grazing_fallback_uv": 0.022,
+ "filled_uv": 0.674,
+ "fill_method": "push-pull within object; semantic-class mean for never-observed objects",
+ "class_filled_objects": 2,
+ "params": {
+  "max_angle": 72.0,
+  "fallback_angle": 85.0,
+  "power": 6.0,
+  "erode": 3,
+  "edge_px": 3,
+  "hero_weight": 2.0,
+  "px_per_m": 32.0,
+  "res_weight": 2.0,
+  "legacy": false
+ },
+ "cross_view": {
+  "texels_seen_by_2plus": 10321022,
+  "median_rgb_spread": 7.4,
+  "p90_rgb_spread": 28.0
+ },
+ "glb": "C:/Users/archi/AppData/Local/Temp/claude/a6880a33f9a57a44/4b11b1bc-89fa-4c62-b835-46426c0fe8db/scratchpad/m3/gardanne/skin/whitebox_skinned.glb"
+}

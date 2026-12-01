@@ -1,7 +1,7 @@
 {
  "summary": {
   "glb": "export/gardanne/whitebox.glb",
-  "nodes": 198,
+  "nodes": 210,
   "missing_ids": {},
   "id_counts": {
    "terraces": 7,
@@ -18,6 +18,18 @@
    "matte_buildings",
    "matte_landmarks",
    "matte_vegetation",
+   "foliage_cards",
+   "foliage_cards2",
+   "foliage_cards3",
+   "foliage_cards4",
+   "foliage_cards5",
+   "foliage_cards6",
+   "foliage_cards7",
+   "foliage_cards8",
+   "foliage_cards9",
+   "foliage_cards10",
+   "foliage_cards11",
+   "foliage_cards12",
    "matte_context",
    "matte_colliders"
   ],
@@ -27,6 +39,18 @@
   "uv_worst_overlap": 0.0,
   "uv_meshes": 100,
   "uv_outside_unit": [],
+  "guardrails": {
+   "G1_creased_share": {
+    "T2_skin": 0.0204,
+    "T5_skin": 0.0492,
+    "Ridges": 0.0
+   },
+   "G2_foliage": [],
+   "G4_matte": [],
+   "G3_bake_exclusion": [],
+   "G4_matte_skinned": []
+  },
+  "guardrail_fail": [],
   "pass": true
  },
  "uv": [
@@ -48,7 +72,7 @@
    "node": "T1_skin",
    "tris": 2578,
    "overlap": 0.0,
-   "coverage": 0.598,
+   "coverage": 0.621,
    "in_unit_square": true
   },
   {
@@ -62,7 +86,7 @@
    "node": "T2_skin",
    "tris": 216,
    "overlap": 0.0,
-   "coverage": 0.751,
+   "coverage": 0.727,
    "in_unit_square": true
   },
   {
@@ -76,7 +100,7 @@
    "node": "T3_skin",
    "tris": 4878,
    "overlap": 0.0,
-   "coverage": 0.541,
+   "coverage": 0.558,
    "in_unit_square": true
   },
   {
@@ -90,7 +114,7 @@
    "node": "T5_skin",
    "tris": 90,
    "overlap": 0.0,
-   "coverage": 0.606,
+   "coverage": 0.614,
    "in_unit_square": true
   },
   {
@@ -104,7 +128,7 @@
    "node": "T4_skin",
    "tris": 4190,
    "overlap": 0.0,
-   "coverage": 0.539,
+   "coverage": 0.548,
    "in_unit_square": true
   },
   {
@@ -118,7 +142,7 @@
    "node": "T4a_skin",
    "tris": 408,
    "overlap": 0.0,
-   "coverage": 0.664,
+   "coverage": 0.751,
    "in_unit_square": true
   },
   {
@@ -634,86 +658,86 @@
   },
   {
    "node": "veg_0",
-   "tris": 2160,
+   "tris": 120,
    "overlap": 0.0,
-   "coverage": 0.464,
+   "coverage": 0.583,
    "in_unit_square": true
   },
   {
    "node": "veg_1",
-   "tris": 848,
+   "tris": 160,
    "overlap": 0.0,
-   "coverage": 0.521,
+   "coverage": 0.623,
    "in_unit_square": true
   },
   {
    "node": "veg_2",
-   "tris": 1060,
+   "tris": 200,
    "overlap": 0.0,
-   "coverage": 0.516,
+   "coverage": 0.582,
    "in_unit_square": true
   },
   {
    "node": "veg_3",
-   "tris": 1272,
+   "tris": 240,
    "overlap": 0.0,
-   "coverage": 0.51,
+   "coverage": 0.58,
    "in_unit_square": true
   },
   {
    "node": "veg_4",
-   "tris": 1060,
+   "tris": 200,
    "overlap": 0.0,
-   "coverage": 0.52,
+   "coverage": 0.531,
    "in_unit_square": true
   },
   {
    "node": "se_slope_grove",
-   "tris": 1060,
+   "tris": 200,
    "overlap": 0.0,
-   "coverage": 0.505,
+   "coverage": 0.582,
    "in_unit_square": true
   },
   {
    "node": "se_cypress_column",
-   "tris": 1080,
+   "tris": 60,
    "overlap": 0.0,
-   "coverage": 0.495,
+   "coverage": 0.6,
    "in_unit_square": true
   },
   {
    "node": "veg_7",
-   "tris": 1060,
+   "tris": 200,
    "overlap": 0.0,
-   "coverage": 0.506,
+   "coverage": 0.584,
    "in_unit_square": true
   },
   {
    "node": "veg_9",
-   "tris": 848,
+   "tris": 160,
    "overlap": 0.0,
-   "coverage": 0.516,
+   "coverage": 0.571,
    "in_unit_square": true
   },
   {
    "node": "right_midslope_cypress",
-   "tris": 1728,
+   "tris": 96,
    "overlap": 0.0,
-   "coverage": 0.48,
+   "coverage": 0.6,
    "in_unit_square": true
   },
   {
    "node": "right_slope_spires",
-   "tris": 648,
+   "tris": 36,
    "overlap": 0.0,
-   "coverage": 0.503,
+   "coverage": 0.587,
    "in_unit_square": true
   },
   {
    "node": "t2_east_spires",
-   "tris": 648,
+   "tris": 36,
    "overlap": 0.0,
-   "coverage": 0.5,
+   "coverage": 0.608,
    "in_unit_square": true
   },
   {
@@ -725,9 +749,9 @@
   },
   {
    "node": "Ridges",
-   "tris": 8064,
+   "tris": 62208,
    "overlap": 0.0,
-   "coverage": 0.579,
+   "coverage": 0.586,
    "in_unit_square": true
   }
  ]

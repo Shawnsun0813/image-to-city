@@ -77,6 +77,27 @@ def is_water(name):
     return name == "Water" or name.startswith("Water_") or name.startswith("water")
 
 
+def is_far_terrain(name):
+    """distant ridges / hill backdrop: shaded procedurally from their painting-derived vertex colours, never baked
+    (low-pixel projection seams would corrupt the mountains)"""
+    return name in ("Ridges", "Hill") or name.startswith("Ridge")
+
+
+def is_foliage_card(js, name, mesh):
+    """leaf-card foliage (alpha-clipped brush cards): never baked; keeps its own matte card material"""
+    if name.endswith("_leaves"):
+        return True
+    for pr in mesh.get("primitives", []):
+        mi = pr.get("material")
+        if mi is not None and js["materials"][mi].get("alphaMode") == "MASK":
+            return True
+    return False
+
+
+# nodes that must never be routed into the UV projection bake (glb_check.py enforces the same list)
+NEVER_BAKE = ("sky", "water", "ridge", "foliage")
+
+
 def group_of(js, parent, i):
     while i in parent:
         i = parent[i]
@@ -391,6 +412,7 @@ def main():
     report = {"nodes": {}, "groups": {}, "camera_share": {c["name"]: 0.0 for c in cams}, "cameras": [c["name"] for c in cams]}
     spread_all, n_multi, pending, done_mesh = [], 0, [], set()
     water_prims = []
+    procedural = {"ridge": [], "foliage": []}
     for ni, n in enumerate(js["nodes"]):
         name = n.get("name", str(ni))
         if "mesh" not in n or name.endswith("_col") or n["mesh"] in done_mesh:
@@ -402,6 +424,23 @@ def main():
         if not a.legacy and is_water(name):
             water_prims.append((name, js["meshes"][n["mesh"]]["primitives"]))
             report["nodes"][name] = {"group": grp, "excluded": "water: real-time shader, not baked"}
+            continue
+        if not a.legacy and is_far_terrain(name):
+            procedural["ridge"].append(name)
+            js["materials"].append({"name": "m2_ridge", "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1],
+                                    "metallicFactor": 0.0, "roughnessFactor": 1.0},
+                                    "extras": {"m2_role": "ridge", "shading": "vertex colour (painting palette stops) + distance haze to sky"}})
+            for pr in js["meshes"][n["mesh"]]["primitives"]:
+                pr["material"] = len(js["materials"]) - 1        # COLOR_0 kept
+            report["nodes"][name] = {"group": grp, "excluded": "ridge: procedural, not baked"}
+            continue
+        if not a.legacy and is_foliage_card(js, name, js["meshes"][n["mesh"]]):
+            procedural["foliage"].append(name)
+            for pr in js["meshes"][n["mesh"]]["primitives"]:
+                mi = pr.get("material")
+                if mi is not None:
+                    js["materials"][mi].setdefault("extras", {})["m2_role"] = "foliage"
+            report["nodes"][name] = {"group": grp, "excluded": "foliage cards: procedural, not baked"}
             continue
         M = G[ni]
         oid = node_id.get(name)
@@ -577,6 +616,9 @@ def main():
         spal["zenith_at_deg"] = round(e_top, 1)
         add_sky_dome(js, bin_out, samp, spal, a.sky_radius, e_top)
         env = {"schema": "image-to-city/m2-env-1", "sky": spal, "water": {"nodes": [nm for nm, _ in water_prims], "palette": wpal},
+               "procedural": {"ridges": procedural["ridge"], "foliage": procedural["foliage"],
+                              "rule": "never UV-baked: ridges = vertex colour + haze to sky.horizon by distance; "
+                                      "foliage = alpha-clipped brush cards, vertex-colour tonal stops"},
                "detail": {"dir": "tools/m2_skin/detail", "textures": {"wall": "plaster.png", "masonry": "stone.png", "roof": "roof.png",
                                                                       "ground": "ground.png", "foliage": "foliage.png"},
                           "metres_per_tile": {"wall": 2.0, "masonry": 1.6, "roof": 1.2, "ground": 2.5, "foliage": 1.5},
@@ -587,6 +629,13 @@ def main():
         (skin / "m2_env.json").write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
         report["sky"] = spal
         report["water"] = {"nodes": [nm for nm, _ in water_prims], "palette": wpal}
+    for m in js.get("materials", []):     # matte lock: no metal, no gloss anywhere in the skinned bundle
+        pbr = m.setdefault("pbrMetallicRoughness", {})
+        pbr["metallicFactor"] = 0.0
+        pbr["roughnessFactor"] = 1.0
+        if "KHR_materials_specular" in m.get("extensions", {}):
+            m["extensions"]["KHR_materials_specular"]["specularFactor"] = 0.0
+    report["procedural"] = procedural
     js.setdefault("extensionsUsed", [])
     if "KHR_materials_unlit" not in js["extensionsUsed"]:
         js["extensionsUsed"].append("KHR_materials_unlit")

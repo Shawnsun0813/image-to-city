@@ -1,13 +1,14 @@
 {
   "colliders": 65,
-  "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/hodogaya/whitebox.glb",
+  "glb": "C:/Users/archi/AppData/Local/Temp/claude/a6880a33f9a57a44/4b11b1bc-89fa-4c62-b835-46426c0fe8db/scratchpad/m5/h_keep_test/whitebox.glb",
+  "leaf_nodes": 6,
   "nodes": {
     "buildings": 37,
     "context": 4,
     "landmarks": 3,
     "streets": 12,
     "terraces": 4,
-    "vegetation": 6
+    "vegetation": 12
   },
   "ok": true,
   "skipped_ink": 47,

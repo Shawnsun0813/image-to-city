@@ -23,6 +23,26 @@
   "nodes": [],
   "palette": null
  },
+ "procedural": {
+  "ridges": [
+   "Ridges"
+  ],
+  "foliage": [
+   "veg_0_leaves",
+   "veg_1_leaves",
+   "veg_2_leaves",
+   "veg_3_leaves",
+   "veg_4_leaves",
+   "se_slope_grove_leaves",
+   "se_cypress_column_leaves",
+   "veg_7_leaves",
+   "veg_9_leaves",
+   "right_midslope_cypress_leaves",
+   "right_slope_spires_leaves",
+   "t2_east_spires_leaves"
+  ],
+  "rule": "never UV-baked: ridges = vertex colour + haze to sky.horizon by distance; foliage = alpha-clipped brush cards, vertex-colour tonal stops"
+ },
  "detail": {
   "dir": "tools/m2_skin/detail",
   "textures": {

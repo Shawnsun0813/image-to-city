@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "verification" / "tools"))
 import concept_image as CI  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import style_lock as SL  # noqa: E402
 from restyle_probe import edge_f1  # noqa: E402
 
 HERO_PROMPT = ("Paint over image 1 (a clay render of a 3D city model) so it looks like image 3 (the reference painting), "
@@ -117,6 +119,9 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--only", default="", help="comma list of camera names (the painting camera is regenerated only if named)")
     ap.add_argument("--faithful", action="store_true", help="M2 v3: original painting is the style authority (swatch + surface crop)")
+    ap.add_argument("--style_lock", action="store_true",
+                    help="M2 v3.1 (implies --faithful): style profile conditioning, 2 close-up brushwork crops, soft clay input, "
+                         "post-restyle LAB tone lock + drift gate (rejected views go to skin/rejected_style/)")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     city, bundle = Path(a.city), Path(a.bundle)
@@ -139,10 +144,22 @@ def main():
     spent = 0.0
     hero = out / "restyle_painting.png"
     keep = set(a.only.split(",")) if a.only else None
+    a.faithful = a.faithful or a.style_lock
+    if a.style_lock:
+        prof, _ = SL.city_profile(city)
+        prof["prompt_conditioning"] = SL.style_prompt(prof)
+        (out / "style_profile.json").write_text(json.dumps(prof, indent=1, ensure_ascii=False), encoding="utf-8")
+        bw = []
+        for i, im in enumerate(SL.brushwork_crops(painting), 1):
+            im.save(out / f"brushwork_{i}.png")
+            bw.append(out / f"brushwork_{i}.png")
+        (out / "restyle_raw").mkdir(exist_ok=True)
+        (out / "rejected_style").mkdir(exist_ok=True)
+        log["mode"] = "style_lock"
     if a.faithful:
         swatch = palette_swatch(painting, out / "palette_swatch.png")
         crop = surface_crop(painting, out / "painting_surface.png")
-        log["mode"] = "faithful"
+        log["mode"] = log.get("mode") if a.style_lock else "faithful"
     for c in cams:
         name = c["name"]
         dst = out / f"restyle_{name}.png"
@@ -159,15 +176,23 @@ def main():
         depth = bundle / f"depth_{name}.png"
         is_hero = c["role"] == "painting"
         prompt = (FAITHFUL_HERO if is_hero else FAITHFUL_VIEW) if a.faithful else (HERO_PROMPT if is_hero else VIEW_PROMPT)
+        clay_in = clay
+        if a.style_lock:
+            prompt += " " + prof["prompt_conditioning"]
+            clay_in = bundle / f"soft_clay_view_{name}.png"
+            SL.soft_clay(Image.open(clay)).save(clay_in)
         content = [{"type": "text", "text": prompt},
-                   {"type": "text", "text": "Image 1 (clay render, geometry):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(clay), 1024)}},
+                   {"type": "text", "text": "Image 1 (clay render, geometry):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(clay_in), 1024)}},
                    {"type": "text", "text": "Image 2 (depth):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(depth), 1024)}},
                    {"type": "text", "text": "Image 3 (reference painting):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(painting), 1024)}}]
         if a.faithful:
             content += [{"type": "text", "text": "Image 4 (palette swatch of image 3, bar width = how much of each colour):"},
                         {"type": "image_url", "image_url": {"url": CI.data_url(str(swatch), 800)}},
                         {"type": "text", "text": "Image 5 (close-up of image 3's surface: medium, ground, line work):"},
-                        {"type": "image_url", "image_url": {"url": CI.data_url(str(crop), 1024)}}]
+                        {"type": "image_url", "image_url": {"url": CI.data_url(str(bw[0] if a.style_lock else crop), 1024)}}]
+            if a.style_lock and len(bw) > 1:
+                content += [{"type": "text", "text": "Image 5b (a second close-up of image 3's brushwork, same scale):"},
+                            {"type": "image_url", "image_url": {"url": CI.data_url(str(bw[1]), 1024)}}]
         if not is_hero:
             if not hero.exists():
                 raise SystemExit("hero (painting camera) restyle missing")
@@ -190,7 +215,20 @@ def main():
             im = Image.open(io.BytesIO(raw)).convert("RGB")
             rec["model_size"] = list(im.size)
             im = im.resize((int(c["width"]), int(c["height"])), Image.LANCZOS)
-            im.save(dst)
+            if a.style_lock:
+                im.save(out / "restyle_raw" / dst.name)
+                locked = SL.tone_lock(im, prof)
+                g = SL.gate(im, prof, locked=locked)
+                rec["gate"] = {"ok": g["ok"], "why": g["why"], "raw": g["raw"], "locked": g["locked"]}
+                if g["ok"]:
+                    locked.save(dst)
+                else:
+                    locked.save(out / "rejected_style" / dst.name)
+                    if dst.exists():
+                        dst.replace(out / "rejected_style" / ("previous_" + dst.name))   # never bake a stale view
+                im = locked
+            else:
+                im.save(dst)
             f1, prec, rcl = edge_f1(Image.open(clay).convert("RGB"), im)
             rec.update(file=dst.name, edge_f1=f1, edge_precision=prec, edge_recall=rcl)
         else:

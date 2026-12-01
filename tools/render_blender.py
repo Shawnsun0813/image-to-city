@@ -135,6 +135,169 @@ def flat_emission(name, rgba):
     return m
 
 
+def is_leaf(name):
+    return name.split(".")[0].endswith("_leaves")
+
+
+def is_far_terrain(name):
+    n = name.split(".")[0]
+    return n in ("Ridges", "Hill") or n.startswith("Ridge")
+
+
+def is_ground(name):
+    n = name.split(".")[0]
+    return is_far_terrain(name) or n.endswith("_skin") or (n.startswith("T") and n[1:2].isdigit())
+
+
+def _alpha_clip(nt, tex, threshold=0.5):
+    gt = nt.nodes.new("ShaderNodeMath")
+    gt.operation = "GREATER_THAN"
+    gt.inputs[1].default_value = threshold
+    nt.links.new(tex.outputs["Alpha"], gt.inputs[0])
+    return gt.outputs[0]
+
+
+def vc_linear(nt):
+    """M1 vertex colours carry sRGB values (Godot exports them unconverted); decode to linear for shading"""
+    vc = nt.nodes.new("ShaderNodeVertexColor")
+    gm = nt.nodes.new("ShaderNodeGamma")
+    gm.inputs["Gamma"].default_value = 2.2
+    nt.links.new(vc.outputs["Color"], gm.inputs["Color"])
+    return gm.outputs["Color"]
+
+
+def has_vc(obj):
+    return bool(getattr(obj.data, "color_attributes", None)) and len(obj.data.color_attributes) > 0
+
+
+def leaf_material(img, mode, clay_rgba=None, ao_strength=0.2):
+    """foliage brush cards: alpha-clipped (binary), matte; clay = clay colour, skin = vertex colour x card shading x AO"""
+    m = bpy.data.materials.new(("leafclay_" if mode == "clay" else "leafskin_") + img.name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.interpolation = "Linear"
+    alpha = _alpha_clip(nt, tex)
+    transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    if mode == "clay":
+        b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        b.inputs["Base Color"].default_value = clay_rgba
+        b.inputs["Roughness"].default_value = 1.0
+        for k in ("Specular IOR Level", "Specular"):
+            if k in b.inputs:
+                b.inputs[k].default_value = 0.0
+        tr = nt.nodes.new("ShaderNodeBsdfTranslucent")   # light passes through thin leaf clusters: no black backfaces
+        tr.inputs["Color"].default_value = clay_rgba
+        tm = nt.nodes.new("ShaderNodeMixShader")
+        tm.inputs["Fac"].default_value = 0.5
+        nt.links.new(b.outputs["BSDF"], tm.inputs[1])
+        nt.links.new(tr.outputs["BSDF"], tm.inputs[2])
+        fill = nt.nodes.new("ShaderNodeEmission")      # small self-fill: dense clusters read as clay, not black holes
+        fill.inputs["Color"].default_value = clay_rgba
+        fill.inputs["Strength"].default_value = 0.22
+        ad = nt.nodes.new("ShaderNodeAddShader")
+        nt.links.new(tm.outputs["Shader"], ad.inputs[0])
+        nt.links.new(fill.outputs["Emission"], ad.inputs[1])
+        surf = ad.outputs["Shader"]
+    else:
+        vcl = vc_linear(nt)
+        mul = nt.nodes.new("ShaderNodeMix")
+        mul.data_type = "RGBA"
+        mul.blend_type = "MULTIPLY"
+        mul.inputs["Factor"].default_value = 1.0
+        nt.links.new(vcl, mul.inputs[6])
+        nt.links.new(tex.outputs["Color"], mul.inputs[7])
+        col = mul.outputs[2]
+        if ao_strength > 0:
+            ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+            ao.inputs["Distance"].default_value = 1.0
+            am = nt.nodes.new("ShaderNodeMix")
+            am.data_type = "RGBA"
+            am.blend_type = "MULTIPLY"
+            am.inputs["Factor"].default_value = ao_strength
+            nt.links.new(col, am.inputs[6])
+            nt.links.new(ao.outputs["AO"], am.inputs[7])
+            col = am.outputs[2]
+        em = nt.nodes.new("ShaderNodeEmission")
+        nt.links.new(col, em.inputs["Color"])
+        surf = em.outputs["Emission"]
+    nt.links.new(alpha, mix.inputs["Fac"])
+    nt.links.new(transp.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(surf, mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    for attr, val in (("blend_method", "CLIP"), ("surface_render_method", "DITHERED"), ("alpha_threshold", 0.5)):
+        if hasattr(m, attr):
+            try:
+                setattr(m, attr, val)
+            except Exception:
+                pass
+    return m
+
+
+def ridge_material(sky_rgba, ao_strength=0.0, sun_dir=(0.45, -0.35, 0.82)):
+    """distant ridges / hills, not baked: painting-derived vertex colour (2-3 tonal stops written by the M1 builder),
+    matte, a subtle paper grain, and distance haze blending into the sky colour"""
+    m = bpy.data.materials.new("m2_ridge")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    vcl = vc_linear(nt)
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = 0.08                   # broad brush patches across the flanks
+    noise.inputs["Detail"].default_value = 4.0
+    grain = nt.nodes.new("ShaderNodeMapRange")
+    grain.inputs["To Min"].default_value = 0.88
+    grain.inputs["To Max"].default_value = 1.10
+    nt.links.new(noise.outputs["Fac"], grain.inputs["Value"])
+    gm = nt.nodes.new("ShaderNodeMix")
+    gm.data_type = "RGBA"
+    gm.blend_type = "MULTIPLY"
+    gm.inputs["Factor"].default_value = 1.0
+    nt.links.new(vcl, gm.inputs[6])
+    nt.links.new(grain.outputs["Result"], gm.inputs[7])
+    # slope tone stop: sun-facing flanks lighter, turned-away flanks cooler / darker (matte, no specular)
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    dot = nt.nodes.new("ShaderNodeVectorMath")
+    dot.operation = "DOT_PRODUCT"
+    dot.inputs[1].default_value = sun_dir
+    nt.links.new(geo.outputs["Normal"], dot.inputs[0])
+    lit = nt.nodes.new("ShaderNodeMapRange")
+    lit.inputs["From Min"].default_value = -0.3
+    lit.inputs["From Max"].default_value = 0.9
+    lit.inputs["To Min"].default_value = 0.78
+    lit.inputs["To Max"].default_value = 1.12
+    nt.links.new(dot.outputs["Value"], lit.inputs["Value"])
+    sl = nt.nodes.new("ShaderNodeMix")
+    sl.data_type = "RGBA"
+    sl.blend_type = "MULTIPLY"
+    sl.inputs["Factor"].default_value = 1.0
+    nt.links.new(gm.outputs[2], sl.inputs[6])
+    nt.links.new(lit.outputs["Result"], sl.inputs[7])
+    gm = sl
+    camd = nt.nodes.new("ShaderNodeCameraData")
+    haze = nt.nodes.new("ShaderNodeMapRange")
+    haze.inputs["From Min"].default_value = 120.0
+    haze.inputs["From Max"].default_value = 900.0
+    haze.inputs["To Min"].default_value = 0.0
+    haze.inputs["To Max"].default_value = 0.35
+    haze.interpolation_type = "SMOOTHSTEP"
+    nt.links.new(camd.outputs["View Distance"], haze.inputs["Value"])
+    hm = nt.nodes.new("ShaderNodeMix")
+    hm.data_type = "RGBA"
+    nt.links.new(haze.outputs["Result"], hm.inputs["Factor"])
+    nt.links.new(gm.outputs[2], hm.inputs[6])
+    hm.inputs[7].default_value = sky_rgba
+    em = nt.nodes.new("ShaderNodeEmission")
+    nt.links.new(hm.outputs[2], em.inputs["Color"])
+    nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
+    return m
+
+
 def setup_world(rgba, strength):
     """camera rays see the exact background colour; everything else (sky fill light) gets it at `strength`"""
     w = bpy.data.worlds.new("bg")
@@ -166,16 +329,30 @@ def main():
     sc = bpy.context.scene
     objs, hidden = import_glb(glb)
     meshes = [x for x in objs if x.type == "MESH" and not x.hide_render]
+    for x in meshes:   # terrain / ridges / hillsides: smooth shading (imported normals are already averaged)
+        if is_ground(x.name):
+            for poly in x.data.polygons:
+                poly.use_smooth = True
     env = {}
     envp = glb.parent / "m2_env.json"
     if mode == "skin" and envp.exists():
         env = json.loads(envp.read_text(encoding="utf-8"))
     hi = job.get("highlight", {})
     if mode == "clay":
-        clay = clay_material("clay", srgb(job.get("blender_clay", "#b4ad9f")))
+        clay_rgba = srgb(job.get("blender_clay", "#b4ad9f"))
+        clay = clay_material("clay", clay_rgba)
+        leaf_cache = {}
         for x in meshes:
-            x.data.materials.clear()
             nm = x.name.split(".")[0]
+            if is_leaf(x.name):
+                img = base_texture(x.material_slots[0].material) if x.material_slots else None
+                if img is not None:
+                    if img.name not in leaf_cache:
+                        leaf_cache[img.name] = leaf_material(img, "clay", clay_rgba)
+                    x.data.materials.clear()
+                    x.data.materials.append(leaf_cache[img.name])
+                    continue
+            x.data.materials.clear()
             x.data.materials.append(clay_material("hi_" + nm, srgb(hi[nm])) if nm in hi else clay)
         bg = job.get("background", "#e9e4da")
         setup_world(srgb(bg), 0.35)
@@ -193,12 +370,25 @@ def main():
         cache = {}
         wp = env.get("water", {}).get("palette") if env else None
         water = flat_emission("water", srgb("#%02x%02x%02x" % tuple(int(v) for v in wp["shallow"])) if wp else srgb("#5a6e6e"))
+        hz0 = env.get("sky", {}).get("horizon") if env else None
+        ridge = ridge_material(srgb("#%02x%02x%02x" % tuple(int(v) for v in hz0)) if hz0 else srgb("#ece6d8"))
         for x in meshes:
             nm = x.name.split(".")[0]
             for i, slot in enumerate(x.material_slots):
                 mat = slot.material
                 if nm == "Water" or nm.startswith("Water_") or (mat and mat.name.startswith("m2_water")):
                     slot.material = water
+                    continue
+                if is_far_terrain(x.name) and has_vc(x):   # procedural ridges (older bakes without COLOR_0 keep their texture)
+                    slot.material = ridge
+                    continue
+                if is_leaf(x.name) and has_vc(x):
+                    img = base_texture(mat)
+                    if img is not None:
+                        key = ("leaf", img.name)
+                        if key not in cache:
+                            cache[key] = leaf_material(img, "skin", ao_strength=ao_strength)
+                        slot.material = cache[key]
                     continue
                 img = base_texture(mat)
                 if img is None:

@@ -18,6 +18,9 @@ import numpy as np
 from matplotlib.path import Path as MPath
 from scipy.optimize import least_squares
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "verification" / "tools"))
+import guardrails as GR  # noqa: E402  (deterministic terrain / foliage / view guardrails)
+
 RAMP_GRADE = 0.15      # max grade for street / ramp / lane
 STAIR_GRADE = 0.56     # stair collision slope (~29 deg, safely below 45 deg floor_max_angle)
 JOIN_TOL_UV = 0.03     # polyline endpoints closer than this are connected
@@ -1328,6 +1331,48 @@ class City:
         if self.walk["gap_to_goal_m"] > 15:
             self.warnings.append(f"路网最近点离目标地标还有 {self.walk['gap_to_goal_m']:.0f} m")
 
+    # ---------- deterministic guardrails (verification/tools/guardrails.py) ----------
+    def run_guardrails(self):
+        self.guard = {}
+        # G1: ridge ends taper; no unmotivated retaining walls
+        rid = [r for r in (self.ridges or []) if isinstance(r, dict)]
+        bad_ends = GR.ridge_end_check(rid)
+        for b in bad_ends:
+            self.errors.append(f"G1 ridge {b['ridge']} {b['end']} cut off: end height {b['ratio'] * 100:.0f}% of peak (max 15%)")
+
+        walls = GR.wall_check([{"id": t["id"], "y": t["y"], "edge": t.get("edge", "wall"), "poly": t["poly"]}
+                               for t in self.terraces if "poly" in t], self.ground_or0)
+        for w in walls:
+            self.errors.append(f"G1 terrace {w['terrace']}: {w['wall_m']:.1f} m retaining wall ({w['edge']}) over "
+                               f"{GR.WALL_LIMIT_M:.0f} m without cliff_outcrop")
+        self.guard["G1"] = {"ridge_end_cutoffs": bad_ends, "unmotivated_walls": walls}
+        # G2: trunk roots on the walking surface and outside street corridors (auto-fix, logged)
+        kept, log = GR.tree_grounding(self.trees, [{"kind": st["kind"], "width": st["width"], "pts": st["pts"]} for st in self.streets],
+                                      self.walk_height)
+        for e in log:
+            self.autofix.append(f"G2 tree {e['group']} at {e['c']}: {e['action']}" + (f" (dy {e['dy']:+.2f} m)" if "dy" in e else ""))
+        self.trees = kept
+        self.guard["G2"] = {"trees": len(kept), "fixes": log}
+        # G5: painting-view foreground foliage vs mid-ground buildings and the primary landmark
+        if self.camera and self.camera.get("eye") is not None:
+            Wp, Hp = self.spec["painting"]["size_px"]
+            fwd, right, up = self._cam_basis(self.camera["yaw"], self.camera["pitch"])
+            f = (Hp / 2.0) / math.tan(math.radians(self.camera["fov"]) / 2.0)
+            rays = GR.frame_rays(fwd, right, up, f, Wp, Hp, float(self.camera.get("cy_offset", 0.0)), 32, 40)
+            top = None
+            parts = [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])]
+            if parts:
+                pr = max(parts, key=lambda q: float(q["base"]) + float(q["h"]))
+                top = [pr["c"][0], float(pr["base"]) + float(pr["h"]) * 0.9, pr["c"][1]]
+            occ = GR.view_occlusion(self.camera["eye"], rays, self.buildings, self.trees, top)
+            self.guard["G5"] = occ
+            if occ["landmark_hidden"]:   # warning, not error: crowns are approximated by spheres
+                self.warnings.append("G5 painting view: a foreground crown (sphere approximation) covers the top of the primary landmark")
+            msg = f"G5 painting view: foreground crowns cover {occ['blocked_share'] * 100:.0f}% of mid-ground buildings (max 40%)"
+            (self.warnings if occ["blocked_share"] > GR.OCCLUSION_MAX else self.passes).append(msg)
+        if not bad_ends and not walls:
+            self.passes.append(f"G1 {len(rid)} ridges taper at both ends; no unmotivated retaining wall over {GR.WALL_LIMIT_M:.0f} m")
+
     # ---------- human-level shift-lens camera fit & diagram reprojection check ----------
     def anchor_points(self):
         pts = []
@@ -2310,6 +2355,7 @@ def main():
     c.check_enclosure()
     c.resolve_walk()
     c.check_diagram_alignment()
+    c.run_guardrails()
 
     if args.raycast:
         parts = [s.strip() for s in args.raycast.split(",")]

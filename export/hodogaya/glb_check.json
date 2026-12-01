@@ -1,7 +1,7 @@
 {
  "summary": {
   "glb": "export/hodogaya/whitebox.glb",
-  "nodes": 139,
+  "nodes": 145,
   "missing_ids": {},
   "id_counts": {
    "terraces": 4,
@@ -18,6 +18,12 @@
    "matte_buildings",
    "matte_landmarks",
    "matte_vegetation",
+   "foliage_cards",
+   "foliage_cards2",
+   "foliage_cards3",
+   "foliage_cards4",
+   "foliage_cards5",
+   "foliage_cards6",
    "matte_context",
    "matte_colliders"
   ],
@@ -27,6 +33,16 @@
   "uv_worst_overlap": 0.0,
   "uv_meshes": 66,
   "uv_outside_unit": [],
+  "guardrails": {
+   "G1_creased_share": {
+    "Ridges": 0.0
+   },
+   "G2_foliage": [],
+   "G4_matte": [],
+   "G3_bake_exclusion": [],
+   "G4_matte_skinned": []
+  },
+  "guardrail_fail": [],
   "pass": true
  },
  "uv": [
@@ -424,44 +440,44 @@
   },
   {
    "node": "veg_0",
-   "tris": 3590,
+   "tris": 440,
    "overlap": 0.0,
-   "coverage": 0.42,
+   "coverage": 0.561,
    "in_unit_square": true
   },
   {
    "node": "veg_1",
-   "tris": 1164,
+   "tris": 120,
    "overlap": 0.0,
-   "coverage": 0.586,
+   "coverage": 0.682,
    "in_unit_square": true
   },
   {
    "node": "veg_2",
-   "tris": 1164,
+   "tris": 120,
    "overlap": 0.0,
-   "coverage": 0.577,
+   "coverage": 0.662,
    "in_unit_square": true
   },
   {
    "node": "veg_3",
-   "tris": 2400,
+   "tris": 384,
    "overlap": 0.0,
-   "coverage": 0.48,
+   "coverage": 0.518,
    "in_unit_square": true
   },
   {
    "node": "veg_4",
-   "tris": 388,
+   "tris": 40,
    "overlap": 0.0,
-   "coverage": 0.614,
+   "coverage": 0.69,
    "in_unit_square": true
   },
   {
    "node": "hill_pines",
-   "tris": 1164,
+   "tris": 120,
    "overlap": 0.0,
-   "coverage": 0.594,
+   "coverage": 0.678,
    "in_unit_square": true
   },
   {
@@ -487,9 +503,9 @@
   },
   {
    "node": "Ridges",
-   "tris": 5376,
+   "tris": 41472,
    "overlap": 0.0,
-   "coverage": 0.595,
+   "coverage": 0.623,
    "in_unit_square": true
   }
  ]

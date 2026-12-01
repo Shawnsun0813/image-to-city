@@ -1,0 +1,26 @@
+{
+ "L_p5": 20.4,
+ "L_p50": 55.16,
+ "L_p95": 86.5,
+ "L_mean": 55.08,
+ "L_std": 19.82,
+ "C_p50": 22.61,
+ "C_p90": 33.5,
+ "a_mean": -4.17,
+ "b_mean": 19.5,
+ "dark_pct": 0.081,
+ "paper_tint_rgb": [
+  216,
+  204,
+  167
+ ],
+ "paper_tint_lab": [
+  82.01,
+  -1.67,
+  19.83
+ ],
+ "dark_edge_ratio": 0.01366,
+ "has_ink_outlines": true,
+ "ink_threshold": 0.004,
+ "prompt_conditioning": "Tone and contrast rule: keep the value range of image 3 - its darkest marks are only as dark as a mid-dark (no area darker than about 20% lightness) and its lights about 86%; shadows stay soft and translucent, never black. Saturation stays as low as image 3's. Never use architectural marker hatching, hard digital cel-shading, comic or anime rendering, or invented high-contrast cast shadows. Outlines: image 3 has thin outlines; draw lines only with the same thin, low-contrast weight and colour as image 3's lines, never thick or pure black. "
+}

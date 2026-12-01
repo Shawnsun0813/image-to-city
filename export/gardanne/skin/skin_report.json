@@ -4,57 +4,57 @@
    "group": "terraces",
    "res": 2048,
    "texels": 2874893,
-   "observed": 0.249,
-   "observed_head_on": 0.248,
-   "filled": 0.751
+   "observed": 0.254,
+   "observed_head_on": 0.253,
+   "filled": 0.746
   },
   "T1": {
    "group": "terraces",
    "res": 2048,
    "texels": 2672327,
-   "observed": 0.149,
-   "observed_head_on": 0.137,
-   "filled": 0.851
+   "observed": 0.15,
+   "observed_head_on": 0.139,
+   "filled": 0.85
   },
   "T1_skin": {
    "group": "terraces",
    "res": 1024,
-   "texels": 699672,
-   "observed": 0.131,
-   "observed_head_on": 0.107,
-   "filled": 0.869
+   "texels": 726225,
+   "observed": 0.142,
+   "observed_head_on": 0.115,
+   "filled": 0.858
   },
   "T2": {
    "group": "terraces",
    "res": 2048,
    "texels": 2904841,
-   "observed": 0.106,
-   "observed_head_on": 0.103,
-   "filled": 0.894
+   "observed": 0.108,
+   "observed_head_on": 0.104,
+   "filled": 0.892
   },
   "T2_skin": {
    "group": "terraces",
    "res": 2048,
-   "texels": 3453915,
-   "observed": 0.48,
-   "observed_head_on": 0.471,
-   "filled": 0.52
+   "texels": 3357031,
+   "observed": 0.491,
+   "observed_head_on": 0.481,
+   "filled": 0.509
   },
   "T3": {
    "group": "terraces",
    "res": 2048,
    "texels": 2932622,
-   "observed": 0.21,
-   "observed_head_on": 0.186,
-   "filled": 0.79
+   "observed": 0.211,
+   "observed_head_on": 0.187,
+   "filled": 0.789
   },
   "T3_skin": {
    "group": "terraces",
    "res": 2048,
-   "texels": 2518254,
-   "observed": 0.633,
-   "observed_head_on": 0.586,
-   "filled": 0.367
+   "texels": 2604665,
+   "observed": 0.635,
+   "observed_head_on": 0.589,
+   "filled": 0.365
   },
   "T5": {
    "group": "terraces",
@@ -67,10 +67,10 @@
   "T5_skin": {
    "group": "terraces",
    "res": 1024,
-   "texels": 709620,
-   "observed": 0.579,
+   "texels": 719621,
+   "observed": 0.58,
    "observed_head_on": 0.558,
-   "filled": 0.421
+   "filled": 0.42
   },
   "T4": {
    "group": "terraces",
@@ -83,10 +83,10 @@
   "T4_skin": {
    "group": "terraces",
    "res": 2048,
-   "texels": 2508614,
-   "observed": 0.342,
-   "observed_head_on": 0.316,
-   "filled": 0.658
+   "texels": 2549488,
+   "observed": 0.339,
+   "observed_head_on": 0.314,
+   "filled": 0.661
   },
   "T4a": {
    "group": "terraces",
@@ -99,75 +99,74 @@
   "T4a_skin": {
    "group": "terraces",
    "res": 1024,
-   "texels": 772648,
+   "texels": 872707,
    "observed": 0.231,
-   "observed_head_on": 0.228,
+   "observed_head_on": 0.227,
    "filled": 0.769
   },
   "S1": {
    "group": "streets",
    "res": 256,
    "texels": 53706,
-   "observed": 0.0,
-   "observed_head_on": 0.0,
-   "filled": 1.0,
-   "class_fill": true
+   "observed": 0.004,
+   "observed_head_on": 0.004,
+   "filled": 0.996
   },
   "S2": {
    "group": "streets",
    "res": 512,
    "texels": 196214,
-   "observed": 0.262,
-   "observed_head_on": 0.159,
-   "filled": 0.738
+   "observed": 0.306,
+   "observed_head_on": 0.165,
+   "filled": 0.694
   },
   "S3": {
    "group": "streets",
    "res": 512,
    "texels": 204887,
-   "observed": 0.531,
-   "observed_head_on": 0.281,
-   "filled": 0.469
+   "observed": 0.518,
+   "observed_head_on": 0.314,
+   "filled": 0.482
   },
   "S4": {
    "group": "streets",
    "res": 512,
    "texels": 203409,
-   "observed": 0.868,
-   "observed_head_on": 0.441,
-   "filled": 0.132
+   "observed": 0.881,
+   "observed_head_on": 0.38,
+   "filled": 0.119
   },
   "S5": {
    "group": "streets",
    "res": 512,
    "texels": 196177,
-   "observed": 0.183,
-   "observed_head_on": 0.162,
-   "filled": 0.817
+   "observed": 0.178,
+   "observed_head_on": 0.158,
+   "filled": 0.822
   },
   "S5b": {
    "group": "streets",
    "res": 256,
    "texels": 53931,
-   "observed": 0.361,
-   "observed_head_on": 0.288,
-   "filled": 0.639
+   "observed": 0.358,
+   "observed_head_on": 0.285,
+   "filled": 0.642
   },
   "S6": {
    "group": "streets",
    "res": 512,
    "texels": 202050,
-   "observed": 0.362,
-   "observed_head_on": 0.207,
-   "filled": 0.638
+   "observed": 0.358,
+   "observed_head_on": 0.206,
+   "filled": 0.642
   },
   "S7": {
    "group": "streets",
    "res": 1024,
    "texels": 765435,
-   "observed": 0.272,
-   "observed_head_on": 0.233,
-   "filled": 0.728
+   "observed": 0.287,
+   "observed_head_on": 0.247,
+   "filled": 0.713
   },
   "S7b": {
    "group": "streets",
@@ -221,25 +220,25 @@
    "group": "buildings",
    "res": 1024,
    "texels": 917424,
-   "observed": 0.553,
-   "observed_head_on": 0.53,
-   "filled": 0.447
+   "observed": 0.485,
+   "observed_head_on": 0.455,
+   "filled": 0.515
   },
   "B_R1_01": {
    "group": "buildings",
    "res": 1024,
    "texels": 910259,
-   "observed": 0.469,
-   "observed_head_on": 0.425,
-   "filled": 0.531
+   "observed": 0.483,
+   "observed_head_on": 0.446,
+   "filled": 0.517
   },
   "B_R1_02": {
    "group": "buildings",
    "res": 1024,
    "texels": 899774,
-   "observed": 0.303,
-   "observed_head_on": 0.246,
-   "filled": 0.697
+   "observed": 0.323,
+   "observed_head_on": 0.262,
+   "filled": 0.677
   },
   "B_R1_03": {
    "group": "buildings",
@@ -253,41 +252,41 @@
    "group": "buildings",
    "res": 1024,
    "texels": 873789,
-   "observed": 0.489,
-   "observed_head_on": 0.465,
-   "filled": 0.511
+   "observed": 0.505,
+   "observed_head_on": 0.48,
+   "filled": 0.495
   },
   "B_R1b_01": {
    "group": "buildings",
    "res": 1024,
    "texels": 898137,
-   "observed": 0.698,
-   "observed_head_on": 0.678,
-   "filled": 0.302
+   "observed": 0.533,
+   "observed_head_on": 0.508,
+   "filled": 0.467
   },
   "B_R1b_02": {
    "group": "buildings",
    "res": 1024,
    "texels": 894241,
-   "observed": 0.3,
-   "observed_head_on": 0.259,
-   "filled": 0.7
+   "observed": 0.327,
+   "observed_head_on": 0.285,
+   "filled": 0.673
   },
   "B_R1b_03": {
    "group": "buildings",
    "res": 1024,
    "texels": 921584,
-   "observed": 0.408,
-   "observed_head_on": 0.397,
-   "filled": 0.592
+   "observed": 0.404,
+   "observed_head_on": 0.386,
+   "filled": 0.596
   },
   "B_R1b_04": {
    "group": "buildings",
    "res": 1024,
    "texels": 905509,
-   "observed": 0.362,
-   "observed_head_on": 0.347,
-   "filled": 0.638
+   "observed": 0.361,
+   "observed_head_on": 0.346,
+   "filled": 0.639
   },
   "B_R1b_05": {
    "group": "buildings",
@@ -301,9 +300,9 @@
    "group": "buildings",
    "res": 1024,
    "texels": 918166,
-   "observed": 0.432,
-   "observed_head_on": 0.431,
-   "filled": 0.568
+   "observed": 0.438,
+   "observed_head_on": 0.436,
+   "filled": 0.562
   },
   "B_R2_01": {
    "group": "buildings",
@@ -333,65 +332,65 @@
    "group": "buildings",
    "res": 1024,
    "texels": 913309,
-   "observed": 0.66,
-   "observed_head_on": 0.648,
-   "filled": 0.34
+   "observed": 0.666,
+   "observed_head_on": 0.652,
+   "filled": 0.334
   },
   "B_R2_05": {
    "group": "buildings",
    "res": 1024,
    "texels": 921982,
-   "observed": 0.499,
-   "observed_head_on": 0.498,
-   "filled": 0.501
+   "observed": 0.505,
+   "observed_head_on": 0.503,
+   "filled": 0.495
   },
   "B_R2_06": {
    "group": "buildings",
    "res": 1024,
    "texels": 874567,
-   "observed": 0.48,
-   "observed_head_on": 0.453,
-   "filled": 0.52
+   "observed": 0.479,
+   "observed_head_on": 0.452,
+   "filled": 0.521
   },
   "B_R2_07": {
    "group": "buildings",
    "res": 1024,
    "texels": 900862,
-   "observed": 0.598,
-   "observed_head_on": 0.578,
-   "filled": 0.402
+   "observed": 0.6,
+   "observed_head_on": 0.582,
+   "filled": 0.4
   },
   "B_R2_08": {
    "group": "buildings",
    "res": 1024,
    "texels": 939128,
    "observed": 0.458,
-   "observed_head_on": 0.432,
+   "observed_head_on": 0.436,
    "filled": 0.542
   },
   "B_R2b_00": {
    "group": "buildings",
    "res": 1024,
    "texels": 869965,
-   "observed": 0.596,
-   "observed_head_on": 0.579,
-   "filled": 0.404
+   "observed": 0.631,
+   "observed_head_on": 0.617,
+   "filled": 0.369
   },
   "B_R2b_01": {
    "group": "buildings",
    "res": 1024,
    "texels": 861347,
    "observed": 0.518,
-   "observed_head_on": 0.493,
+   "observed_head_on": 0.492,
    "filled": 0.482
   },
   "B_R2b_02": {
    "group": "buildings",
    "res": 1024,
    "texels": 853254,
-   "observed": 0.439,
-   "observed_head_on": 0.435,
-   "filled": 0.561
+   "observed": 0.438,
+   "observed_head_on": 0.434,
+   "filled": 0.562
   },
   "B_R3_00": {
    "group": "buildings",
@@ -405,17 +404,17 @@
    "group": "buildings",
    "res": 1024,
    "texels": 884111,
-   "observed": 0.637,
-   "observed_head_on": 0.62,
-   "filled": 0.363
+   "observed": 0.642,
+   "observed_head_on": 0.627,
+   "filled": 0.358
   },
   "B_R3_02": {
    "group": "buildings",
    "res": 1024,
    "texels": 931847,
-   "observed": 0.487,
-   "observed_head_on": 0.461,
-   "filled": 0.513
+   "observed": 0.49,
+   "observed_head_on": 0.47,
+   "filled": 0.51
   },
   "B_R3_03": {
    "group": "buildings",
@@ -429,25 +428,25 @@
    "group": "buildings",
    "res": 1024,
    "texels": 889719,
-   "observed": 0.619,
-   "observed_head_on": 0.57,
-   "filled": 0.381
+   "observed": 0.616,
+   "observed_head_on": 0.566,
+   "filled": 0.384
   },
   "B_R3_05": {
    "group": "buildings",
    "res": 1024,
    "texels": 917926,
    "observed": 0.405,
-   "observed_head_on": 0.356,
+   "observed_head_on": 0.357,
    "filled": 0.595
   },
   "B_R3_06": {
    "group": "buildings",
    "res": 1024,
    "texels": 871947,
-   "observed": 0.263,
-   "observed_head_on": 0.194,
-   "filled": 0.737
+   "observed": 0.265,
+   "observed_head_on": 0.208,
+   "filled": 0.735
   },
   "B_R4_00": {
    "group": "buildings",
@@ -590,25 +589,25 @@
    "group": "buildings",
    "res": 1024,
    "texels": 927078,
-   "observed": 0.286,
-   "observed_head_on": 0.271,
-   "filled": 0.714
+   "observed": 0.29,
+   "observed_head_on": 0.274,
+   "filled": 0.71
   },
   "B_R6_04": {
    "group": "buildings",
    "res": 1024,
    "texels": 957809,
-   "observed": 0.099,
-   "observed_head_on": 0.095,
-   "filled": 0.901
+   "observed": 0.102,
+   "observed_head_on": 0.097,
+   "filled": 0.898
   },
   "B_R6_05": {
    "group": "buildings",
    "res": 1024,
    "texels": 941491,
-   "observed": 0.299,
-   "observed_head_on": 0.298,
-   "filled": 0.701
+   "observed": 0.301,
+   "observed_head_on": 0.299,
+   "filled": 0.699
   },
   "B_R6_06": {
    "group": "buildings",
@@ -679,112 +678,163 @@
    "res": 2048,
    "texels": 3298030,
    "observed": 0.525,
-   "observed_head_on": 0.48,
+   "observed_head_on": 0.481,
    "filled": 0.475
   },
   "LM_front_house": {
    "group": "landmarks",
    "res": 512,
    "texels": 232000,
-   "observed": 0.207,
-   "observed_head_on": 0.169,
-   "filled": 0.793
+   "observed": 0.223,
+   "observed_head_on": 0.189,
+   "filled": 0.777
   },
   "veg_0": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 547176,
-   "observed": 0.386,
-   "observed_head_on": 0.34,
-   "filled": 0.614
+   "res": 128,
+   "texels": 10766,
+   "observed": 0.073,
+   "observed_head_on": 0.071,
+   "filled": 0.927
   },
   "veg_1": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 614381,
-   "observed": 0.314,
-   "observed_head_on": 0.259,
-   "filled": 0.686
+   "res": 128,
+   "texels": 11460,
+   "observed": 0.034,
+   "observed_head_on": 0.021,
+   "filled": 0.966
   },
   "veg_2": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 608608,
-   "observed": 0.525,
-   "observed_head_on": 0.454,
-   "filled": 0.475
+   "res": 256,
+   "texels": 42388,
+   "observed": 0.05,
+   "observed_head_on": 0.046,
+   "filled": 0.95
   },
   "veg_3": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 603104,
-   "observed": 0.45,
-   "observed_head_on": 0.415,
-   "filled": 0.55
+   "res": 256,
+   "texels": 42180,
+   "observed": 0.014,
+   "observed_head_on": 0.011,
+   "filled": 0.986
   },
   "veg_4": {
    "group": "vegetation",
-   "res": 512,
-   "texels": 153486,
-   "observed": 0.477,
-   "observed_head_on": 0.425,
-   "filled": 0.523
+   "res": 128,
+   "texels": 9692,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0,
+   "class_fill": true
   },
   "se_slope_grove": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 596468,
-   "observed": 0.344,
-   "observed_head_on": 0.302,
-   "filled": 0.656
+   "res": 256,
+   "texels": 42751,
+   "observed": 0.007,
+   "observed_head_on": 0.004,
+   "filled": 0.993
   },
   "se_cypress_column": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 583397,
-   "observed": 0.303,
-   "observed_head_on": 0.276,
-   "filled": 0.697
+   "res": 128,
+   "texels": 10988,
+   "observed": 0.011,
+   "observed_head_on": 0.002,
+   "filled": 0.989
   },
   "veg_7": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 597194,
-   "observed": 0.305,
-   "observed_head_on": 0.24,
-   "filled": 0.695
+   "res": 256,
+   "texels": 42421,
+   "observed": 0.049,
+   "observed_head_on": 0.042,
+   "filled": 0.951
   },
   "veg_9": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 608704,
-   "observed": 0.136,
-   "observed_head_on": 0.116,
-   "filled": 0.864
+   "res": 256,
+   "texels": 41225,
+   "observed": 0.058,
+   "observed_head_on": 0.05,
+   "filled": 0.942
   },
   "right_midslope_cypress": {
    "group": "vegetation",
-   "res": 1024,
-   "texels": 566882,
-   "observed": 0.371,
-   "observed_head_on": 0.343,
-   "filled": 0.629
+   "res": 128,
+   "texels": 11079,
+   "observed": 0.003,
+   "observed_head_on": 0.002,
+   "filled": 0.997
   },
   "right_slope_spires": {
    "group": "vegetation",
-   "res": 512,
-   "texels": 148452,
-   "observed": 0.209,
-   "observed_head_on": 0.19,
-   "filled": 0.791
+   "res": 64,
+   "texels": 2671,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0,
+   "class_fill": true
   },
   "t2_east_spires": {
    "group": "vegetation",
-   "res": 512,
-   "texels": 147760,
-   "observed": 0.293,
-   "observed_head_on": 0.247,
-   "filled": 0.707
+   "res": 64,
+   "texels": 2765,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0,
+   "class_fill": true
+  },
+  "veg_0_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "veg_1_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "veg_2_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "veg_3_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "veg_4_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "se_slope_grove_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "se_cypress_column_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "veg_7_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "veg_9_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "right_midslope_cypress_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "right_slope_spires_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "t2_east_spires_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
   },
   "Ground": {
    "group": "context",
@@ -796,69 +846,63 @@
   },
   "Ridges": {
    "group": "context",
-   "res": 2048,
-   "texels": 2729780,
-   "observed": 0.068,
-   "observed_head_on": 0.057,
-   "filled": 0.932
+   "excluded": "ridge: procedural, not baked"
   }
  },
  "groups": {
   "terraces": {
-   "texels": 32318759,
-   "seen": 7509002,
-   "head_on": 7040452,
-   "observed": 0.232
+   "texels": 32485773,
+   "seen": 7633647,
+   "head_on": 7159801,
+   "observed": 0.235
   },
   "streets": {
    "texels": 4921310,
-   "seen": 1577177,
-   "head_on": 1343456,
-   "observed": 0.32
+   "seen": 1594923,
+   "head_on": 1348636,
+   "observed": 0.324
   },
   "buildings": {
    "texels": 50189495,
-   "seen": 20320433,
-   "head_on": 19272260,
-   "observed": 0.405
+   "seen": 20234017,
+   "head_on": 19192220,
+   "observed": 0.403
   },
   "landmarks": {
    "texels": 7073395,
-   "seen": 3339534,
-   "head_on": 3012794,
+   "seen": 3340883,
+   "head_on": 3016357,
    "observed": 0.472
   },
   "vegetation": {
-   "texels": 5775612,
-   "seen": 1999747,
-   "head_on": 1750844,
-   "observed": 0.346
+   "texels": 270386,
+   "seen": 8823,
+   "head_on": 7488,
+   "observed": 0.033
   },
   "context": {
-   "texels": 7084156,
-   "seen": 246110,
-   "head_on": 214835,
-   "observed": 0.035
+   "texels": 4354376,
+   "seen": 62206,
+   "head_on": 58747,
+   "observed": 0.014
   }
  },
  "camera_share": {
-  "painting": 0.07,
-  "elevated_45": 0.052,
-  "elevated_45_back": 0.037,
-  "walk_0": 0.024,
-  "walk_1": 0.026,
-  "walk_2": 0.032,
-  "walk_3": 0.071,
-  "lookback": 0.019,
-  "street_0_fwd": 0.017,
+  "painting": 0.075,
+  "elevated_45": 0.067,
+  "elevated_45_back": 0.049,
+  "walk_0": 0.031,
+  "walk_1": 0.035,
+  "walk_2": 0.043,
+  "walk_3": 0.098,
+  "lookback": 0.023,
+  "street_0_fwd": 0.021,
   "street_0_left": 0.067,
-  "street_0_right": 0.084,
-  "street_1_fwd": 0.094,
-  "street_1_left": 0.106,
-  "street_1_right": 0.059,
-  "street_2_fwd": 0.059,
-  "street_2_left": 0.086,
-  "street_2_right": 0.099
+  "street_1_fwd": 0.122,
+  "street_1_right": 0.074,
+  "street_2_fwd": 0.06,
+  "street_2_left": 0.111,
+  "street_2_right": 0.123
  },
  "cameras": [
   "painting",
@@ -871,9 +915,7 @@
   "lookback",
   "street_0_fwd",
   "street_0_left",
-  "street_0_right",
   "street_1_fwd",
-  "street_1_left",
   "street_1_right",
   "street_2_fwd",
   "street_2_left",
@@ -902,12 +944,31 @@
   "nodes": [],
   "palette": null
  },
- "observed_uv": 0.326,
- "observed_head_on_uv": 0.304,
- "observed_grazing_fallback_uv": 0.022,
- "filled_uv": 0.674,
+ "procedural": {
+  "ridge": [
+   "Ridges"
+  ],
+  "foliage": [
+   "veg_0_leaves",
+   "veg_1_leaves",
+   "veg_2_leaves",
+   "veg_3_leaves",
+   "veg_4_leaves",
+   "se_slope_grove_leaves",
+   "se_cypress_column_leaves",
+   "veg_7_leaves",
+   "veg_9_leaves",
+   "right_midslope_cypress_leaves",
+   "right_slope_spires_leaves",
+   "t2_east_spires_leaves"
+  ]
+ },
+ "observed_uv": 0.331,
+ "observed_head_on_uv": 0.31,
+ "observed_grazing_fallback_uv": 0.021,
+ "filled_uv": 0.669,
  "fill_method": "push-pull within object; semantic-class mean for never-observed objects",
- "class_filled_objects": 2,
+ "class_filled_objects": 4,
  "params": {
   "max_angle": 72.0,
   "fallback_angle": 85.0,
@@ -920,9 +981,9 @@
   "legacy": false
  },
  "cross_view": {
-  "texels_seen_by_2plus": 10321022,
-  "median_rgb_spread": 7.4,
-  "p90_rgb_spread": 28.0
+  "texels_seen_by_2plus": 9767158,
+  "median_rgb_spread": 7.1,
+  "p90_rgb_spread": 27.0
  },
- "glb": "C:/Users/archi/AppData/Local/Temp/claude/a6880a33f9a57a44/4b11b1bc-89fa-4c62-b835-46426c0fe8db/scratchpad/m3/gardanne/skin/whitebox_skinned.glb"
+ "glb": "C:/Users/archi/AppData/Local/Temp/claude/a6880a33f9a57a44/4b11b1bc-89fa-4c62-b835-46426c0fe8db/scratchpad/m5/gardanne/skin/whitebox_skinned.glb"
 }

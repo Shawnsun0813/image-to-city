@@ -1,13 +1,14 @@
 {
   "colliders": 90,
   "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/gardanne/whitebox.glb",
+  "leaf_nodes": 12,
   "nodes": {
     "buildings": 56,
     "context": 2,
     "landmarks": 3,
     "streets": 14,
     "terraces": 13,
-    "vegetation": 12
+    "vegetation": 24
   },
   "ok": true,
   "skipped_ink": 71,
