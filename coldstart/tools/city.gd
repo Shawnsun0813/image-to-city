@@ -49,6 +49,11 @@ func _ready() -> void:
 		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 		_glb_view.call_deferred(str(options.glbview), str(options.get("cams", "")), str(options.get("out", "")))
 		return
+	if options.has("video_frames"):
+		# smooth camera-path PNG sequence of a .glb (job json written by tools/video/make_paths.py)
+		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+		_video_frames.call_deferred(str(options.video_frames))
+		return
 	if options.has("showcase"):
 		# curated tour of an M2 bundle: <bundle>/skin/showcase_cams.json (written by tools/m2_skin/showcase.py)
 		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
@@ -3858,18 +3863,80 @@ func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 	# Render any whitebox / skinned .glb from the calibrated cameras of a cameras.json (consumer-side check of the
 	# M1 handoff bundle): textures shown unshaded (the painting already carries its light), collision group hidden.
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	if not _glb_load(glb, {}):
+		get_tree().quit(1)
+		return
+	var cj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(cams_path))
+	for c in cj.cameras:
+		var w := int(c.width)
+		var h := int(c.height)
+		get_window().size = Vector2i(w, h)
+		await _frames(4)
+		_glb_cam(c, w, h)
+		await _shot(out_dir + "/%s.png" % str(c.name))
+	print("glbview OK -> ", out_dir)
+	get_tree().quit(0)
+
+func _glb_cam(c: Dictionary, w: int, h: int) -> void:
+	# calibrated pinhole from a cameras.json record (row-major world_from_camera + pixel intrinsics, any principal point)
+	var m: Array = c.world_from_camera
+	var basis := Basis(Vector3(m[0][0], m[1][0], m[2][0]), Vector3(m[0][1], m[1][1], m[2][1]), Vector3(m[0][2], m[1][2], m[2][2]))
+	cam.global_transform = Transform3D(basis, Vector3(m[0][3], m[1][3], m[2][3]))
+	var k: Dictionary = c.intrinsics
+	var near := 0.1
+	cam.keep_aspect = Camera3D.KEEP_HEIGHT
+	cam.set_frustum(float(h) / float(k.fy) * near, Vector2((w * 0.5 - float(k.cx)) / float(k.fx) * near, (float(k.cy) - h * 0.5) / float(k.fy) * near), near, 2000.0)
+	cam.make_current()
+
+func _video_frames(job_path: String) -> void:
+	# --video_frames=<job.json>: {glb, out, width, height, clay?, sun_az_deg?, sun_alt_deg?, frames: [cameras.json records]}
+	# One window size for the whole sequence, 4x MSAA, two settle frames per shot -> clean 30 fps PNG sequences.
+	var job: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(job_path))
+	var out_dir := str(job.out)
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	if not _glb_load(str(job.glb), job):
+		get_tree().quit(1)
+		return
+	var w := int(job.width)
+	var h := int(job.height)
+	get_window().size = Vector2i(w, h)
+	get_viewport().msaa_3d = Viewport.MSAA_4X
+	await _frames(8)
+	var fr: Array = job.frames
+	for i in fr.size():
+		_glb_cam(fr[i], w, h)
+		await _frames(2)
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		if img.get_width() != w or img.get_height() != h:
+			print("video_frames FAILED size ", img.get_size(), " != ", Vector2i(w, h))
+			get_tree().quit(2)
+			return
+		img.save_png(out_dir + "/f_%04d.png" % i)
+	print("video_frames OK ", fr.size(), " -> ", out_dir)
+	get_tree().quit(0)
+
+func _glb_load(glb: String, job: Dictionary) -> bool:
+	# shared by --glbview / --video_frames: load the .glb, apply M2 skin / water shaders (or lit matte clay when
+	# job.clay is true), hide colliders, set the background, add the camera
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	if doc.append_from_file(glb, state) != OK:
 		print("glbview FAILED load ", glb)
-		get_tree().quit(1)
-		return
+		return false
 	var scene := doc.generate_scene(state)
 	add_child(scene)
+	var clay := bool(job.get("clay", false))
+	var clay_mat := StandardMaterial3D.new()
+	clay_mat.albedo_color = Color(str(job.get("clay_color", "#9c9890")))
+	clay_mat.roughness = 1.0
+	clay_mat.metallic_specular = 0.0
+	clay_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var hi: Dictionary = job.get("highlight", {})
 	# M2 v2 environment (sky / water palettes, detail layer) written by tools/m2_skin/bake_skin.py next to the glb
 	var envp := glb.get_base_dir() + "/m2_env.json"
 	var m2env: Dictionary = {}
-	if FileAccess.file_exists(envp):
+	if FileAccess.file_exists(envp) and not clay:
 		m2env = JSON.parse_string(FileAccess.get_file_as_string(envp))
 	var skin_sh: Shader = null
 	var water_sh: Shader = null
@@ -3899,9 +3966,15 @@ func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 			cls = int(cls_of[nm])
 		if cur is MeshInstance3D:
 			var mi := cur as MeshInstance3D
+			if clay:
+				mi.material_override = clay_mat   # every surface, including ones without a material
+				if hi.has(nm):   # job.highlight {node name: colour}: tint one object (e.g. the street a patch edited)
+					var hm := clay_mat.duplicate() as StandardMaterial3D
+					hm.albedo_color = Color(str(hi[nm]))
+					mi.material_override = hm
 			if nm == "Sky" or options.has("debug_nodes"):
 				print("glbview node ", nm, " visible=", mi.is_visible_in_tree(), " aabb=", mi.get_aabb(), " surfaces=", mi.mesh.get_surface_count(), " mat=", mi.mesh.surface_get_material(0))
-			for si in mi.mesh.get_surface_count():
+			for si in (0 if clay else mi.mesh.get_surface_count()):
 				var m := mi.mesh.surface_get_material(si)
 				if not (m is BaseMaterial3D):
 					continue
@@ -3958,24 +4031,28 @@ func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	if clay:
+		# lit matte clay (same recipe as _apply_clay / _environment): white ambient 0.18, linear tonemap, one sun
+		env.background_color = Color(str(job.get("background", "#eceae6")))
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(1, 1, 1)
+		env.ambient_light_energy = float(job.get("ambient_energy", 0.18))
+		env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+		env.tonemap_white = 2.4
+		var az := deg_to_rad(float(job.get("sun_az_deg", -140.0)))
+		var alt := deg_to_rad(float(job.get("sun_alt_deg", 44.0)))
+		var sun := DirectionalLight3D.new()
+		sun.light_color = Color(1.0, 0.985, 0.955)
+		sun.light_energy = float(job.get("sun_energy", 1.0))
+		sun.shadow_enabled = true
+		sun.shadow_bias = 0.12
+		sun.shadow_normal_bias = 2.0
+		sun.shadow_blur = 1.6
+		sun.directional_shadow_max_distance = 280.0
+		add_child(sun)
+		sun.look_at_from_position(Vector3(cos(alt) * sin(az), sin(alt), -cos(alt) * cos(az)) * 100.0, Vector3.ZERO, Vector3.UP)
 	add_child(cam)
-	var cj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(cams_path))
-	for c in cj.cameras:
-		var w := int(c.width)
-		var h := int(c.height)
-		get_window().size = Vector2i(w, h)
-		await _frames(4)
-		var m: Array = c.world_from_camera
-		var basis := Basis(Vector3(m[0][0], m[1][0], m[2][0]), Vector3(m[0][1], m[1][1], m[2][1]), Vector3(m[0][2], m[1][2], m[2][2]))
-		cam.global_transform = Transform3D(basis, Vector3(m[0][3], m[1][3], m[2][3]))
-		var k: Dictionary = c.intrinsics
-		var near := 0.1
-		cam.keep_aspect = Camera3D.KEEP_HEIGHT
-		cam.set_frustum(float(h) / float(k.fy) * near, Vector2((w * 0.5 - float(k.cx)) / float(k.fx) * near, (float(k.cy) - h * 0.5) / float(k.fy) * near), near, 2000.0)
-		cam.make_current()
-		await _shot(out_dir + "/%s.png" % str(c.name))
-	print("glbview OK -> ", out_dir)
-	get_tree().quit(0)
+	return true
 
 func _apply_clay() -> void:
 	# uniform matte neutral clay: no textures, no specular, no ink, no sky, no fog
