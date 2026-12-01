@@ -34,9 +34,70 @@ HERO_PROMPT = ("Paint over image 1 (a clay render of a 3D city model) so it look
 VIEW_PROMPT = ("Paint over image 1 (a clay render of a 3D city model from a new viewpoint) in the style of image 3 (the "
                "reference painting). Image 4 is the SAME city already painted in this style from another viewpoint: give "
                "every roof, wall, terrace, tree and hill the same colours and brushwork it has in image 4, so the two "
-               "views look like one painted world. Image 2 (depth, white = near) tells you what is in front. Strict rule: "
+               "views look like one painted world. Keep image 4's light direction and colour temperature: lit and shadowed "
+               "faces follow the shading of image 1; no new light source, sunset glow or haze. "
+               "Image 2 (depth, white = near) tells you what is in front. Strict rule: "
                "outlines in image 1 stay pixel for pixel; only colour, light and brush texture change. Do not add objects, "
                "windows, doors or arcades. No text, no frame. Same aspect ratio as image 1.")
+
+
+# --faithful (M2 v3): the ORIGINAL painting is the style authority. Image 4 = palette swatch extracted from the painting,
+# image 5 = a close-up crop of the painting's surface (medium, ground, line work); the hero restyle (image 6) is used only
+# for which object gets which colour, never for brushwork. Painting-agnostic: swatch and crop are computed per painting.
+FAITHFUL_RULES = ("Match the MEDIUM of image 3 exactly, as seen in its close-up image 5: the same ground or paper showing "
+                  "through, the same line work, the same amount of unpainted or sketchy surface, the same stroke size and "
+                  "the same saturation and value range. Use only colours from the palette swatch image 4. Never make it "
+                  "cleaner, smoother, more saturated, more contrasty or more finished than image 3; no digital-illustration "
+                  "look, no gradients the painting does not have. ")
+FAITHFUL_HERO = ("Paint over image 1 (a clay render of a 3D city model) so it looks like a part of image 3 (the reference "
+                 "painting), as if the painter of image 3 had painted exactly the scene in image 1. Image 2 (depth, white = "
+                 "near) tells you what is in front. " + FAITHFUL_RULES +
+                 "Strict rule: outlines of buildings, roofs, terraces, trees and hills must line up with image 1 pixel for "
+                 "pixel; only colour, light and mark-making change. Do not add objects, windows, doors or arcades that are "
+                 "not in image 1. No text, no frame. Same aspect ratio as image 1.")
+FAITHFUL_VIEW = ("Paint over image 1 (a clay render of a 3D city model from a new viewpoint) as if the painter of image 3 "
+                 "had painted it. Image 2 (depth, white = near) tells you what is in front. " + FAITHFUL_RULES +
+                 "Image 6 shows the same city from another viewpoint: use it ONLY to know which roof, wall, terrace, tree "
+                 "and hill gets which colour from the swatch; take every brush mark and texture from image 3 / image 5, "
+                 "not from image 6. Strict rule: outlines in image 1 stay pixel for pixel; only colour, light and "
+                 "mark-making change. Do not add objects, windows, doors or arcades. No text, no frame. Same aspect "
+                 "ratio as image 1.")
+
+
+def palette_swatch(painting: Path, out: Path, k: int = 8) -> Path:
+    """k dominant colours of the painting (inner 80 % so mounts / captions do not count), bar widths by frequency"""
+    im = Image.open(painting).convert("RGB")
+    w, h = im.size
+    im = im.crop((int(w * 0.1), int(h * 0.1), int(w * 0.9), int(h * 0.9)))
+    im.thumbnail((400, 400))
+    q = im.quantize(colors=k, method=Image.Quantize.MEDIANCUT)
+    pal = q.getpalette()[:3 * k]
+    counts = sorted(q.getcolors(), reverse=True)
+    sw = Image.new("RGB", (800, 160), (255, 255, 255))
+    x, total = 0, sum(c for c, _ in counts)
+    for c, idx in counts:
+        wpx = max(24, round(800 * c / total))
+        sw.paste(tuple(pal[3 * idx:3 * idx + 3]), (x, 0, min(800, x + wpx), 160))
+        x += wpx
+    sw.save(out)
+    return out
+
+
+def surface_crop(painting: Path, out: Path) -> Path:
+    """the painting's busiest 40 % window at native resolution: shows the medium, not the composition"""
+    im = Image.open(painting).convert("RGB")
+    w, h = im.size
+    cw, ch = int(w * 0.4), int(h * 0.4)
+    g = im.convert("L").filter(__import__("PIL.ImageFilter", fromlist=["FIND_EDGES"]).FIND_EDGES)
+    best, box = -1.0, (0, 0, cw, ch)
+    for fx in (0.15, 0.3, 0.45):
+        for fy in (0.15, 0.3, 0.45):
+            b = (int(w * fx), int(h * fy), int(w * fx) + cw, int(h * fy) + ch)
+            v = sum(g.crop(b).getdata()) / (cw * ch)
+            if v > best:
+                best, box = v, b
+    im.crop(box).save(out)
+    return out
 
 
 def ratio_name(w, h):
@@ -54,7 +115,8 @@ def main():
     ap.add_argument("--max-usd", type=float, default=1.0)
     ap.add_argument("--per-call-max", type=float, default=0.30)
     ap.add_argument("--force", action="store_true")
-    ap.add_argument("--only", default="", help="comma list of camera names")
+    ap.add_argument("--only", default="", help="comma list of camera names (the painting camera is regenerated only if named)")
+    ap.add_argument("--faithful", action="store_true", help="M2 v3: original painting is the style authority (swatch + surface crop)")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     city, bundle = Path(a.city), Path(a.bundle)
@@ -76,9 +138,16 @@ def main():
     log["model"] = model
     spent = 0.0
     hero = out / "restyle_painting.png"
+    keep = set(a.only.split(",")) if a.only else None
+    if a.faithful:
+        swatch = palette_swatch(painting, out / "palette_swatch.png")
+        crop = surface_crop(painting, out / "painting_surface.png")
+        log["mode"] = "faithful"
     for c in cams:
         name = c["name"]
         dst = out / f"restyle_{name}.png"
+        if keep is not None and name not in keep and dst.exists():
+            continue
         if dst.exists() and not a.force:
             print(f"{name}: kept existing")
             continue
@@ -89,14 +158,21 @@ def main():
         clay = bundle / f"clay_view_{name}.png"
         depth = bundle / f"depth_{name}.png"
         is_hero = c["role"] == "painting"
-        content = [{"type": "text", "text": HERO_PROMPT if is_hero else VIEW_PROMPT},
+        prompt = (FAITHFUL_HERO if is_hero else FAITHFUL_VIEW) if a.faithful else (HERO_PROMPT if is_hero else VIEW_PROMPT)
+        content = [{"type": "text", "text": prompt},
                    {"type": "text", "text": "Image 1 (clay render, geometry):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(clay), 1024)}},
                    {"type": "text", "text": "Image 2 (depth):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(depth), 1024)}},
                    {"type": "text", "text": "Image 3 (reference painting):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(painting), 1024)}}]
+        if a.faithful:
+            content += [{"type": "text", "text": "Image 4 (palette swatch of image 3, bar width = how much of each colour):"},
+                        {"type": "image_url", "image_url": {"url": CI.data_url(str(swatch), 800)}},
+                        {"type": "text", "text": "Image 5 (close-up of image 3's surface: medium, ground, line work):"},
+                        {"type": "image_url", "image_url": {"url": CI.data_url(str(crop), 1024)}}]
         if not is_hero:
             if not hero.exists():
                 raise SystemExit("hero (painting camera) restyle missing")
-            content += [{"type": "text", "text": "Image 4 (same city, already painted in the target style):"},
+            label = "Image 6 (same city, other viewpoint - colour per object only):" if a.faithful else                 "Image 4 (same city, already painted in the target style):"
+            content += [{"type": "text", "text": label},
                         {"type": "image_url", "image_url": {"url": CI.data_url(str(hero), 1024)}}]
         body = {"model": model, "messages": [{"role": "user", "content": content}], "modalities": ["image", "text"],
                 "image_config": {"aspect_ratio": ratio_name(c["width"], c["height"])}}

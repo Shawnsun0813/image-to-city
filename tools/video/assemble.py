@@ -200,133 +200,121 @@ def encode(tl: Timeline, path: Path):
     print(f"wrote {path} ({k} frames, {k / FPS:.2f} s)")
 
 
-# ---------------------------------------------------------------- shared stills
+# ---------------------------------------------------------------- cases
+def nolli_ink(path):
+    nol = crop_content(Image.open(path).convert("RGB"), pad=40)
+    return Image.merge("RGB", [c.point(lambda v, lo=lo, hi=hi: lo + (hi - lo) * v // 255) for c, lo, hi in
+                               zip(nol.split(), INK, (250, 247, 240))])
+
+
+CASES = [
+    {"city": "gardanne", "pre": "", "walk": "GW", "case_en": "Case 1", "case_zh": "案例 1",
+     "artist_en": "Paul Cézanne", "work_en": "Gardanne, 1885–86", "card_zh": "塞尚《加尔达讷》1885–86",
+     "b_en": ("Same path, two layers", "M2 baked painting skin  ↔  M1 matte clay whitebox (.glb)"),
+     "b_zh": ("同一路径：油画皮肤 vs 素模白盒", "M2 烘焙皮肤 · M1 可行走 .glb 骨架"),
+     "w_en": ("Walkable: 34/34 Human-Scale Collider Pass", "Eye height 1.6 m along the walk-test route  ·  up the stone steps"),
+     "w_zh": ("实测可走：人体尺度碰撞体通过 34/34", "1.6 m 视高 · 沿实走路线登上石阶"),
+     "c_en": ("Patch Mode: 6s Local Rebuild · 100% Untouched Freeze",
+              "ops: [{op: street_width, id: S7, width: street}]  —  only S7 and its frontage change"),
+     "c_zh": ("局部修改：S7 巷道拓宽，约 6 秒重建", "只改 S7 及沿街一排，其余 100% 冻结"),
+     "c_tags_en": ("BEFORE  ·  S7 lane 2.6 m", "AFTER  ·  S7 street 4.2 m"), "c_tags_zh": ("修改前 · 2.6 m", "修改后 · 4.2 m")},
+    {"city": "hodogaya", "pre": "H", "walk": "HW", "case_en": "Case 2", "case_zh": "案例 2",
+     "artist_en": "Utagawa Hiroshige", "work_en": "Hodogaya (Tōkaidō)", "card_zh": "歌川广重《东海道五十三次·保土谷》",
+     "b_en": ("Same pipeline, a woodblock print", "< $1/city Multi-View Skin · Standard .glb Export"),
+     "b_zh": ("换一幅浮世绘，同一条管线", "多视角皮肤每城 < $1 · 标准 .glb 导出"),
+     "w_en": ("Walkable: 25/25 Human-Scale Collider Pass", "Off the Shinmachi bridge into the Tōkaidō post town"),
+     "w_zh": ("实测可走：人体尺度碰撞体通过 25/25", "走下新町桥，进入东海道宿场"),
+     "c_en": ("D/H Enclosure Guardrail Active · 6.1s Local Rebuild (37 → 39 Buildings)",
+              "S3 lane 3.0 m → 4.2 m accepted  ·  a 7 m Tōkaidō widening was rejected (D/H 2.59)"),
+     "c_zh": ("D/H 街巷规则校验通过 · 6.1秒局部重排（37→39栋）", "S3 小巷 3.0 m → 4.2 m；东海道拓到 7 m 被规则拒绝"),
+     "c_tags_en": ("BEFORE  ·  S3 lane 3.0 m", "AFTER  ·  S3 street 4.2 m"), "c_tags_zh": ("修改前 · 3.0 m", "修改后 · 4.2 m")},
+]
+N_B, N_W = 135, 165
+
+
 def stills():
-    g = Image.open(ROOT / "coldstart/gardanne/painting.jpg").convert("RGB")
-    sec = crop_content(Image.open(ROOT / "export/gardanne/clay_section.png").convert("RGB"))
-    nol = crop_content(Image.open(ROOT / "export/gardanne/clay_nolli.png").convert("RGB"), pad=40)
-    # nolli: black figure on white ground -> warm ink on paper
-    nol = Image.eval(nol, lambda v: v)
-    nol = Image.merge("RGB", [c.point(lambda v, lo=lo, hi=hi: lo + (hi - lo) * v // 255) for c, lo, hi in
-                              zip(nol.split(), INK, (250, 247, 240))])
-    hod = Image.open(ROOT / "coldstart/hodogaya/painting.jpg").convert("RGB")
-    return {"g": g, "sec": sec, "nol": nol, "hod": hod}
+    S = {}
+    for c in CASES:
+        city = c["city"]
+        S[city] = {"paint": Image.open(ROOT / f"coldstart/{city}/painting.jpg").convert("RGB"),
+                   "sec": crop_content(Image.open(ROOT / f"export/{city}/clay_section.png").convert("RGB")),
+                   "nol": nolli_ink(ROOT / f"export/{city}/clay_nolli.png")}
+    return S
+
+
+def wipe_fn(a, b, f0, n, finish, ov_a, ov_b, common):
+    def f(i):
+        t = (i - f0) / n
+        if t <= 0:
+            return over(finish(a[i]), common, ov_a)
+        if t >= 1:
+            return over(finish(b[i]), common, ov_b)
+        return over(finish(wipe(a[i], b[i], t)), common, ov_b if t > 0.5 else ov_a)
+    return f
 
 
 # ---------------------------------------------------------------- 16:9
 def build_h(F: Path, S) -> Timeline:
     W, H = 1920, 1080
     M = 96                       # side safe margin (5 %)
-    tl = Timeline(W, H)
-    A, B1, B2 = Seq(F / "A_h"), Seq(F / "B1_h"), Seq(F / "B2_h")
-    C0, C1, D1, Wk = Seq(F / "C0_h"), Seq(F / "C1_h"), Seq(F / "D1_h"), Seq(F / "W_h")
     size = (W, H)
-
-    # 0 - 1.5 s: painting card
-    card = Image.new("RGB", size, BG)
-    pf = framed(fit(S["g"], 600, 750))
-    card = over(card, None)
-    c = card.convert("RGBA")
-    c.alpha_composite(pf, ((W - pf.width) // 2, 236))
-    d = ImageDraw.Draw(c)
-    t1, f1 = "1 Painting \u2192 Walkable, Editable 3D City", en(64, True)
-    d.text(((W - text_w(d, t1, f1)) // 2, 92), t1, font=f1, fill=INK)
-    t2, f2 = "Paul C\u00e9zanne, Gardanne (1885\u201386)  \u00b7  Image-to-City", en(28)
-    px1 = (W + pf.width) // 2
-    d.text((px1 + 8, 236 + pf.height - 70), "Paul C\u00e9zanne", font=en(28, True), fill=INK)
-    d.text((px1 + 8, 236 + pf.height - 34), "Gardanne, 1885\u201386", font=en(26), fill=MUTED)
-    card = c.convert("RGB")
-    tl.add("card", 45, lambda i: card)
-
-    # 1.5 - 5.5 s: clip A (crossfade from the card into the painting-camera render)
-    capA = plate(size, [("From the painter\u2019s eye to a 45\u00b0 diorama", en(40, True), INK),
-                        ("Same calibrated camera, then a smooth lift  \u00b7  baked M2 skin", en(26), MUTED)], (M, H - 64))
-    tl.add("A", len(A), lambda i: over(A[i], capA if i >= 20 else None), xin=15)
-
-    # 5.5 - 10.5 s: clip B, wipe skin -> clay on the identical path
-    capB = plate(size, [("Same path, two layers", en(40, True), INK),
-                        ("M2 baked painting skin  \u2194  M1 matte clay whitebox (.glb)", en(26), MUTED)], (M, H - 64))
-    tagS = tag(size, "BAKED PAINTING SKIN", en(24, True), (W - M, 64), anchor="rt")
-    tagC = tag(size, "MATTE CLAY WHITEBOX", en(24, True), (M, 64), anchor="lt")
-
-    def fB(i):
-        t = (i - 45) / 45.0                      # wipe 1.5 s -> 3.0 s
-        if t <= 0:
-            return over(B1[i], capB, tagS)
-        if t >= 1:
-            return over(B2[i], capB, tagC)
-        return over(wipe(B1[i], B2[i], t), capB, tagC if t > 0.15 else None, tagS if t < 0.85 else None)
-    tl.add("B", 150, fB)
-
-    # 10.5 - 13.5 s: street-level clay walk (eye 1.6 m on the walk-test route, S8 stair toward the belfry)
-    capW = plate(size, [("Walkable: 34/34 Human-Scale Collider Pass", en(40, True), INK),
-                        ("Eye height 1.6 m on the tested route  ·  matte clay whitebox (.glb)", en(26), MUTED)], (M, H - 64))
-    tagW = tag(size, "STREET LEVEL  ·  CLAY", en(24, True), (M, 64))
-    tl.add("W", 90, lambda i: over(Wk[i], capW, tagW), xin=10)
-
-    # 13.5 - 15.5 s: section + Nolli card
-    sc = Image.new("RGB", size, BG).convert("RGBA")
-    d = ImageDraw.Draw(sc)
-    t1 = "Architect IR: Section + Nolli Figure-Ground"
-    d.text(((W - text_w(d, t1, en(56, True))) // 2, 84), t1, font=en(56, True), fill=INK)
-    secf = framed(fit(S["sec"], 1060, 620))
-    nolf = framed(fit(S["nol"], 560, 620))
-    gap = 60
-    x0 = (W - secf.width - nolf.width - gap) // 2
-    ytop = 220
-    sc.alpha_composite(secf, (x0, ytop + (nolf.height - secf.height) // 2 if nolf.height > secf.height else ytop))
-    sc.alpha_composite(nolf, (x0 + secf.width + gap, ytop))
-    yl = ytop + max(secf.height, nolf.height) + 8
-    d.text((x0 + 28, yl), "Terrain section through the hill town", font=en(28), fill=MUTED)
-    d.text((x0 + secf.width + gap + 28, yl), "Nolli plan: built mass vs. public void", font=en(28), fill=MUTED)
-    scard = sc.convert("RGB")
-
-    def fSec(i):   # slow 2 % push-in
-        s = 1.0 + 0.02 * ease(i / 59)
-        if s == 1.0:
-            return scard
-        cw, ch = round(W / s), round(H / s)
-        return scard.crop(((W - cw) // 2, (H - ch) // 2, (W - cw) // 2 + cw, (H - ch) // 2 + ch)).resize(size, Image.LANCZOS)
-    tl.add("sec", 60, fSec, xin=8)
-
-    # 15.5 - 19.5 s: clip C, Patch Mode before / after
-    capC = plate(size, [("Patch Mode: 6s Local Rebuild \u00b7 100% Untouched Freeze", en(40, True), INK),
-                        ("ops: [{op: street_width, id: S7, width: street}]  \u2014  only S7 and its frontage change", en(26), MUTED)],
-                 (M, H - 64))
-    tagB = tag(size, "BEFORE  \u00b7  S7 lane 2.6 m", en(26, True), (M, 64), fill=INK)
-    tagA = tag(size, "AFTER  \u00b7  S7 street 4.2 m", en(26, True), (W - M, 64), fill=ACCENT, anchor="rt")
-
-    def fC(i):
-        t = (i - 40) / 36.0                     # wipe 1.33 s -> 2.53 s
-        if t <= 0:
-            return over(C0[i], capC, tagB)
-        if t >= 1:
-            return over(C1[i], capC, tagA)
-        return over(wipe(C0[i], C1[i], t), capC, tagB if t < 0.5 else None, tagA if t >= 0.5 else None)
-    tl.add("C", 120, fC, xin=10)
-
-    # 19.5 - 22.5 s: clip D, Hodogaya closing orbit
-    capD = plate(size, [("$0.36/city Multi-View Skin \u00b7 Standard .glb Export", en(40, True), INK),
-                        ("Same pipeline, zero painting-specific code", en(26), MUTED)], (M, H - 64))
-
-    def inset(src, label, sub):
-        f = framed(fit(src, 340, 230), border=6, shadow=12)
-        ov = Image.new("RGBA", size, (0, 0, 0, 0))
-        ov.alpha_composite(f, (W - M - f.width + 12, 44))
-        t = tag(size, label, en(26, True), (M, 64))
-        t2 = tag(size, sub, en(22), (M, 116), fill=(250, 247, 240), text=INK)
-        return Image.alpha_composite(Image.alpha_composite(ov, t), t2)
-    insH = inset(S["hod"], "Hiroshige  \u00b7  Hodogaya", "Ukiyo-e woodblock \u2192 3D")
-    tl.add("D1", 90, lambda i: over(D1[30 + i], capD, insH), xin=10)   # Hodogaya only: 3 s middle slice (frames 30-119) of the 5 s orbit
-
-    # 22.5 - 24 s: end card with the credit line
+    tl = Timeline(W, H)
+    ident = lambda im: im
+    for ci, c in enumerate(CASES):
+        city, p = c["city"], c["pre"]
+        A, B1, B2 = Seq(F / f"{p}A_h"), Seq(F / f"{p}B1_h"), Seq(F / f"{p}B2_h")
+        Wk, C0, C1 = Seq(F / f"{c['walk']}_h"), Seq(F / f"{p}C0_h"), Seq(F / f"{p}C1_h")
+        st = S[city]
+        cv = Image.new("RGB", size, BG).convert("RGBA")
+        d = ImageDraw.Draw(cv)
+        if ci == 0:
+            t1 = "1 Painting → Walkable, Editable 3D City"
+            d.text(((W - text_w(d, t1, en(64, True))) // 2, 84), t1, font=en(64, True), fill=INK)
+        landscape = st["paint"].width > st["paint"].height
+        pf = framed(fit(st["paint"], 1100 if landscape else 600, 720))
+        y0 = 210
+        px0 = (W - pf.width) // 2 - (180 if landscape else 0)
+        cv.alpha_composite(pf, (px0, y0))
+        px1 = px0 + pf.width
+        d.text((px1 + 8, y0 + pf.height - 108), c["case_en"].upper(), font=en(24, True), fill=ACCENT)
+        d.text((px1 + 8, y0 + pf.height - 72), c["artist_en"], font=en(28, True), fill=INK)
+        d.text((px1 + 8, y0 + pf.height - 36), c["work_en"], font=en(24), fill=MUTED)
+        card = cv.convert("RGB")
+        tl.add(f"{city}-card", 45, lambda i, card=card: card, xin=0 if ci == 0 else 12)
+        capA = plate(size, [("From the painter’s eye to a 45° diorama", en(40, True), INK),
+                            ("Same calibrated camera, then a smooth lift  ·  baked M2 skin", en(26), MUTED)], (M, H - 64))
+        tl.add(f"{city}-A", 120, lambda i, A=A, capA=capA: over(A[i], capA if i >= 20 else None), xin=15)
+        capB = plate(size, [(c["b_en"][0], en(40, True), INK), (c["b_en"][1], en(26), MUTED)], (M, H - 64))
+        tS = tag(size, "BAKED PAINTING SKIN", en(24, True), (W - M, 64), anchor="rt")
+        tC = tag(size, "MATTE CLAY  ·  BLENDER AO", en(24, True), (M, 64), anchor="lt")
+        tl.add(f"{city}-B", N_B, wipe_fn(B1, B2, 40, 40, ident, tS, tC, capB))
+        capW = plate(size, [(c["w_en"][0], en(40, True), INK), (c["w_en"][1], en(26), MUTED)], (M, H - 64))
+        tW = tag(size, "STREET LEVEL  ·  EYE 1.6 m", en(24, True), (M, 64))
+        tl.add(f"{city}-W", N_W, lambda i, Wk=Wk, capW=capW, tW=tW: over(Wk[i], capW, tW), xin=10)
+        sc = Image.new("RGB", size, BG).convert("RGBA")
+        d = ImageDraw.Draw(sc)
+        t1 = "Architect IR: Section + Nolli Figure-Ground"
+        d.text(((W - text_w(d, t1, en(56, True))) // 2, 84), t1, font=en(56, True), fill=INK)
+        secf, nolf = framed(fit(st["sec"], 1060, 620)), framed(fit(st["nol"], 560, 620))
+        x0 = (W - secf.width - nolf.width - 60) // 2
+        sc.alpha_composite(secf, (x0, 220 + max(0, (nolf.height - secf.height) // 2)))
+        sc.alpha_composite(nolf, (x0 + secf.width + 60, 220))
+        yl = 220 + max(secf.height, nolf.height) + 8
+        d.text((x0 + 28, yl), "Terrain section through the town", font=en(28), fill=MUTED)
+        d.text((x0 + secf.width + 88, yl), "Nolli plan: built mass vs. public void", font=en(28), fill=MUTED)
+        scard = sc.convert("RGB")
+        tl.add(f"{city}-sec", 60, lambda i, scard=scard: scard, xin=15)
+        capC = plate(size, [(c["c_en"][0], en(38, True), INK), (c["c_en"][1], en(24), MUTED)], (M, H - 64))
+        tB = tag(size, c["c_tags_en"][0], en(26, True), (M, 64), fill=INK)
+        tA = tag(size, c["c_tags_en"][1], en(26, True), (W - M, 64), fill=ACCENT, anchor="rt")
+        tl.add(f"{city}-C", 120, wipe_fn(C0, C1, 40, 36, ident, tB, tA, capC), xin=10)
     ec = Image.new("RGB", size, BG).convert("RGBA")
     d = ImageDraw.Draw(ec)
-    for s, f, c, y in [("Image-to-City", en(84, True), INK, 360),
-                       ("Painting \u2192 architect IR \u2192 walkable .glb \u2192 painterly skin", en(36), MUTED, 490),
-                       ("$0 API spent to make this video  \u00b7  rendered in Godot, cut with FFmpeg", en(26), MUTED, 560),
-                       (CREDIT, en(24), MUTED, 960)]:
-        d.text(((W - text_w(d, s, f)) // 2, y), s, font=f, fill=c)
+    for s_, f, col, y in [("Image-to-City", en(84, True), INK, 360),
+                          ("Painting → architect IR → walkable .glb → painterly skin", en(36), MUTED, 490),
+                          ("Godot: compile + walk test + .glb  ·  Blender: render  ·  FFmpeg: cut", en(26), MUTED, 560),
+                          (CREDIT, en(24), MUTED, 960)]:
+        d.text(((W - text_w(d, s_, f)) // 2, y), s_, font=f, fill=col)
     d.rectangle(((W - 120) // 2, 460, (W + 120) // 2, 464), fill=ACCENT)
     endc = ec.convert("RGB")
     tl.add("end", 45, lambda i: endc, xin=12)
@@ -339,22 +327,22 @@ def build_v(F: Path, S) -> Timeline:
     BAND_Y, BAND_H = 285, 1350
     size = (W, H)
     tl = Timeline(W, H)
-    A, B1, B2 = Seq(F / "A_v"), Seq(F / "B1_v"), Seq(F / "B2_v")
-    C0, C1, D1, Wk = Seq(F / "C0_v"), Seq(F / "C1_v"), Seq(F / "D1_v"), Seq(F / "W_v")
 
-    # persistent chrome: top title, bottom caption area
-    def chrome(cap, sub):
+    def chrome(cap, sub, case=None):
         ov = Image.new("RGBA", size, BG + (255,))
         ImageDraw.Draw(ov).rectangle((0, BAND_Y, W, BAND_Y + BAND_H), fill=(0, 0, 0, 0))
         d = ImageDraw.Draw(ov)
-        s0 = "IMAGE-TO-CITY"
-        d.text(((W - text_w(d, s0, en(28, True))) // 2, 78), s0, font=en(28, True), fill=ACCENT)
+        s0 = "IMAGE-TO-CITY" + (f"  ·  {case}" if case else "")
+        f0 = zh(28, True)
+        d.text(((W - text_w(d, s0, f0)) // 2, 78), s0, font=f0, fill=ACCENT)
         s1 = "1 幅画 → 可行走、可编辑的 3D 小镇"
         d.text(((W - text_w(d, s1, zh(54, True))) // 2, 132), s1, font=zh(54, True), fill=INK)
         if cap:
-            d.text(((W - text_w(d, cap, zh(42, True))) // 2, BAND_Y + BAND_H + 40), cap, font=zh(42, True), fill=INK)
+            fc = zh(42, True) if text_w(d, cap, zh(42, True)) < W - 80 else zh(34, True)
+            d.text(((W - text_w(d, cap, fc)) // 2, BAND_Y + BAND_H + 40), cap, font=fc, fill=INK)
         if sub:
-            d.text(((W - text_w(d, sub, zh(30))) // 2, BAND_Y + BAND_H + 104), sub, font=zh(30), fill=MUTED)
+            fs = zh(30) if text_w(d, sub, zh(30)) < W - 80 else zh(25)
+            d.text(((W - text_w(d, sub, fs)) // 2, BAND_Y + BAND_H + 104), sub, font=fs, fill=MUTED)
         return ov
 
     def band(img):
@@ -362,75 +350,47 @@ def build_v(F: Path, S) -> Timeline:
         canvas.paste(img, (0, BAND_Y))
         return canvas
 
-    bsize = size
-    # 0 - 1.5 s: the painting fills the band exactly (614x768 = 4:5 = the band)
-    ch0 = chrome("保罗·塞尚《加尔达讷》1885–86", "输入：只有这一幅画")
-    p = S["g"].resize((W, BAND_H), Image.LANCZOS)
-    card = over(band(p), ch0)
-    tl.add("card", 45, lambda i: card)
-
-    chA = chrome("从画家视角升起，进入 45° 立体沙盘", "同一标定机位 · 烘焙油画皮肤")
-    tl.add("A", len(A), lambda i: over(band(A[i]), chA), xin=15)
-
-    chB = chrome("同一路径：油画皮肤 vs 素模白盒", "M2 烘焙皮肤  ·  M1 可行走 .glb 骨架")
-    tS = tag(bsize, "油画皮肤", zh(28, True), (W - 48, BAND_Y + 36), anchor="rt")
-    tC = tag(bsize, "素模白盒", zh(28, True), (48, BAND_Y + 36), anchor="lt")
-
-    def fB(i):
-        t = (i - 45) / 45.0
-        if t <= 0:
-            return over(band(B1[i]), chB, tS)
-        if t >= 1:
-            return over(band(B2[i]), chB, tC)
-        return over(band(wipe(B1[i], B2[i], t)), chB, tC if t > 0.15 else None, tS if t < 0.85 else None)
-    tl.add("B", 150, fB)
-
-    chW = chrome("实测可走：人体尺度碰撞体通过", "1.6 m 视高 · 沿实走路线登上石阶 · 素模白盒")
-    tW = tag(bsize, "街道视角 · 素模", zh(28, True), (48, BAND_Y + 36))
-    tl.add("W", 90, lambda i: over(band(Wk[i]), chW, tW), xin=10)
-
-    chS = chrome("建筑师中间层：剖面 + 诺利图底", "地形剖面 · 实体建筑与公共空间")
-    sc = Image.new("RGB", size, BG).convert("RGBA")
-    secf = framed(fit(S["sec"], 980, 520))
-    nolf = framed(fit(S["nol"], 640, 640))
-    total = secf.height + nolf.height + 40
-    y0 = BAND_Y + (BAND_H - total) // 2
-    sc.alpha_composite(secf, ((W - secf.width) // 2, y0))
-    sc.alpha_composite(nolf, ((W - nolf.width) // 2, y0 + secf.height + 40))
-    scard = over(sc.convert("RGB"), chS)
-    tl.add("sec", 60, lambda i: scard, xin=8)
-
-    chC = chrome("局部修改：S7 巷道拓宽，约 6 秒重建", "只改 S7 及沿街一排，其余 100% 冻结")
-    tB = tag(bsize, "修改前 · 2.6 m", zh(28, True), (48, BAND_Y + 36))
-    tA = tag(bsize, "修改后 · 4.2 m", zh(28, True), (W - 48, BAND_Y + 36), fill=ACCENT, anchor="rt")
-
-    def fC(i):
-        t = (i - 40) / 36.0
-        if t <= 0:
-            return over(band(C0[i]), chC, tB)
-        if t >= 1:
-            return over(band(C1[i]), chC, tA)
-        return over(band(wipe(C0[i], C1[i], t)), chC, tB if t < 0.5 else None, tA if t >= 0.5 else None)
-    tl.add("C", 120, fC, xin=10)
-
-    chD = chrome("换一幅画也能跑：广重浮世绘", "多视角皮肤约 $0.36/城 · 标准 .glb 导出")
-
-    def inset(src, label):
-        f = framed(fit(src, 300, 220), border=6, shadow=12)
-        ov = Image.new("RGBA", bsize, (0, 0, 0, 0))
-        ov.alpha_composite(f, (W - 36 - f.width, BAND_Y + 24))
-        return Image.alpha_composite(ov, tag(bsize, label, zh(28, True), (48, BAND_Y + 36)))
-    iH = inset(S["hod"], "广重《保土谷》")
-    tl.add("D1", 90, lambda i: over(band(D1[30 + i]), chD, iH), xin=10)   # frames 30-119 of the 5 s orbit
-
+    for ci, c in enumerate(CASES):
+        city, p = c["city"], c["pre"]
+        A, B1, B2 = Seq(F / f"{p}A_v"), Seq(F / f"{p}B1_v"), Seq(F / f"{p}B2_v")
+        Wk, C0, C1 = Seq(F / f"{c['walk']}_v"), Seq(F / f"{p}C0_v"), Seq(F / f"{p}C1_v")
+        st = S[city]
+        cz = c["case_zh"]
+        ch0 = chrome(c["card_zh"], "输入：只有这一幅画", cz)
+        bandimg = Image.new("RGB", (W, BAND_H), BG)
+        pf = fit(st["paint"], W, BAND_H)
+        bandimg.paste(pf, ((W - pf.width) // 2, (BAND_H - pf.height) // 2))
+        card = over(band(bandimg), ch0)
+        tl.add(f"{city}-card", 45, lambda i, card=card: card, xin=0 if ci == 0 else 12)
+        chA = chrome("从画家视角升起，进入 45° 立体沙盘", "同一标定机位 · 烘焙油画皮肤", cz)
+        tl.add(f"{city}-A", 120, lambda i, A=A, chA=chA: over(band(A[i]), chA), xin=15)
+        chB = chrome(c["b_zh"][0], c["b_zh"][1], cz)
+        tS = tag(size, "油画皮肤", zh(28, True), (W - 48, BAND_Y + 36), anchor="rt")
+        tC = tag(size, "素模 · Blender AO", zh(28, True), (48, BAND_Y + 36), anchor="lt")
+        tl.add(f"{city}-B", N_B, wipe_fn(B1, B2, 40, 40, band, tS, tC, chB))
+        chW = chrome(c["w_zh"][0], c["w_zh"][1], cz)
+        tW = tag(size, "街道视角 · 视高 1.6 m", zh(28, True), (48, BAND_Y + 36))
+        tl.add(f"{city}-W", N_W, lambda i, Wk=Wk, chW=chW, tW=tW: over(band(Wk[i]), chW, tW), xin=10)
+        chS = chrome("建筑师中间层：剖面 + 诺利图底", "地形剖面 · 实体建筑与公共空间", cz)
+        sc = Image.new("RGB", size, BG).convert("RGBA")
+        secf, nolf = framed(fit(st["sec"], 980, 520)), framed(fit(st["nol"], 640, 640))
+        y0 = BAND_Y + (BAND_H - secf.height - nolf.height - 40) // 2
+        sc.alpha_composite(secf, ((W - secf.width) // 2, y0))
+        sc.alpha_composite(nolf, ((W - nolf.width) // 2, y0 + secf.height + 40))
+        scard = over(sc.convert("RGB"), chS)
+        tl.add(f"{city}-sec", 60, lambda i, scard=scard: scard, xin=15)
+        chC = chrome(c["c_zh"][0], c["c_zh"][1], cz)
+        tB = tag(size, c["c_tags_zh"][0], zh(28, True), (48, BAND_Y + 36))
+        tA = tag(size, c["c_tags_zh"][1], zh(28, True), (W - 48, BAND_Y + 36), fill=ACCENT, anchor="rt")
+        tl.add(f"{city}-C", 120, wipe_fn(C0, C1, 40, 36, band, tB, tA, chC), xin=10)
     ec = Image.new("RGB", size, BG).convert("RGBA")
     d = ImageDraw.Draw(ec)
-    for s, f, c, y in [("Image-to-City", en(84, True), INK, 700),
-                       ("一幅画 → 建筑师中间层 → 可行走 .glb → 绘画皮肤", zh(36), MUTED, 830),
-                       ("本视频 API 花费 $0 · Godot 渲染 · FFmpeg 剪辑", zh(30), MUTED, 900),
-                       ("Drafted by Claude (Anthropic),", en(26), MUTED, 1560),
-                       ("based on the direction of Shixuan Sun.", en(26), MUTED, 1600)]:
-        d.text(((W - text_w(d, s, f)) // 2, y), s, font=f, fill=c)
+    for s_, f, col, y in [("Image-to-City", en(84, True), INK, 700),
+                          ("一幅画 → 建筑师中间层 → 可行走 .glb → 绘画皮肤", zh(36), MUTED, 830),
+                          ("Godot 编译与实走 · Blender 渲染 · FFmpeg 剪辑", zh(30), MUTED, 900),
+                          ("Drafted by Claude (Anthropic),", en(26), MUTED, 1560),
+                          ("based on the direction of Shixuan Sun.", en(26), MUTED, 1600)]:
+        d.text(((W - text_w(d, s_, f)) // 2, y), s_, font=f, fill=col)
     d.rectangle(((W - 120) // 2, 800, (W + 120) // 2, 804), fill=ACCENT)
     endc = ec.convert("RGB")
     tl.add("end", 30, lambda i: endc, xin=12)
@@ -439,21 +399,21 @@ def build_v(F: Path, S) -> Timeline:
 
 # ---------------------------------------------------------------- cover
 def cover(F: Path, S):
-    clay = Seq(F / "P_clay_v")[0]                # painting camera, matte clay (video clay look), 1080x1350
-    skin = Seq(F / "A_v")[0]                     # painting camera, baked skin (hold frame of clip A)
-    paint = S["g"].resize(clay.size, Image.LANCZOS)
+    clay = Seq(F / "P_clay_v")[0]                # painting camera, Blender clay AO, 1080x1350
+    skin = Seq(F / "A_v")[0]                     # painting camera, Blender skinned (hold frame of clip A)
+    paint = S["gardanne"]["paint"].resize(clay.size, Image.LANCZOS)
     W, H = 3 * 560 + 4 * 40, 700 + 260
     cv = Image.new("RGB", (W, H), BG).convert("RGBA")
     d = ImageDraw.Draw(cv)
-    t = "1 Painting \u2192 Walkable, Editable 3D City"
+    t = "1 Painting → Walkable, Editable 3D City"
     d.text(((W - text_w(d, t, en(60, True))) // 2, 52), t, font=en(60, True), fill=INK)
-    for k, (im, lab) in enumerate([(paint, "Original painting"), (clay, "Matte clay 3D (.glb)"), (skin, "Baked 3D skin")]):
+    for k, (im, lab) in enumerate([(paint, "Original painting"), (clay, "Clay 3D (.glb) · AO"), (skin, "Baked 3D skin")]):
         f = framed(im.resize((560, 700), Image.LANCZOS), border=8, shadow=14)
         x = 40 + k * 600 - 14
         cv.alpha_composite(f, (x, 160 - 14))
         d.text((x + 14 + (560 - text_w(d, lab, en(32, True))) // 2, 160 + 700 + 24), lab, font=en(32, True), fill=INK)
         if k < 2:
-            d.text((40 + k * 600 + 560 + 6, 160 + 330), "\u2192", font=en(30, True), fill=ACCENT)
+            d.text((40 + k * 600 + 560 + 6, 160 + 330), "→", font=en(30, True), fill=ACCENT)
     p = OUT / "cover_triptych.png"
     cv.convert("RGB").save(p)
     print("wrote", p)

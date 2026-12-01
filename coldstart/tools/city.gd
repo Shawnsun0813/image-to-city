@@ -3721,21 +3721,34 @@ func _bundle(dir: String) -> void:
 	if wps.size() > 4:
 		var lb := _pick_lookback_cam(wps)
 		specs.append({"name": "lookback", "role": "lookback", "w": 1280, "h": 720, "eye": lb.eye, "tgt": lb.tgt})
-	# 2. clay diagnostics
-	_apply_clay()
-	get_window().size = Vector2i(pw, 960)
-	await _frames(4)
-	painting_view()
-	await _shot(dir + "/clay_painting.png")
-	get_window().size = Vector2i(1600, 800)
-	await _frames(4)
-	var sec := _section_view()
-	await _shot(dir + "/clay_section.png")
-	get_window().size = Vector2i(1024, 1024)
-	await _frames(4)
-	var nolli := _apply_nolli()
-	top_view()
-	await _shot(dir + "/clay_nolli.png")
+	# --bundle_cams=<json> {cameras: [{name, eye, tgt, w, h, street?}]}: extra street cameras ONLY (M2 close-up skin):
+	# clay / depth / id frames + cameras_extra.json / ids_extra.json in <dir>; no diagnostics, no glb, cameras.json untouched
+	var extra_only := options.has("bundle_cams")
+	var sec := {}
+	var nolli := {}
+	if extra_only:
+		specs = []
+		var ej: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(str(options.bundle_cams)))
+		for c in ej.cameras:
+			specs.append({"name": str(c.name), "role": "walk", "w": int(c.get("w", 1280)), "h": int(c.get("h", 720)),
+				"eye": Vector3(float(c.eye[0]), float(c.eye[1]), float(c.eye[2])),
+				"tgt": Vector3(float(c.tgt[0]), float(c.tgt[1]), float(c.tgt[2])), "street": str(c.get("street", ""))})
+	else:
+		# 2. clay diagnostics
+		_apply_clay()
+		get_window().size = Vector2i(pw, 960)
+		await _frames(4)
+		painting_view()
+		await _shot(dir + "/clay_painting.png")
+		get_window().size = Vector2i(1600, 800)
+		await _frames(4)
+		sec = _section_view()
+		await _shot(dir + "/clay_section.png")
+		get_window().size = Vector2i(1024, 1024)
+		await _frames(4)
+		nolli = _apply_nolli()
+		top_view()
+		await _shot(dir + "/clay_nolli.png")
 	# 3. clay frame for every camera (M2 restyle input), then depth passes + calibrated camera records
 	_apply_clay()
 	for c in specs:
@@ -3762,7 +3775,7 @@ func _bundle(dir: String) -> void:
 		await _frames(4)
 		_set_bundle_cam(c)
 		await _shot(dir + "/id_%s.png" % str(c.name))
-	var fi := FileAccess.open(dir + "/ids.json", FileAccess.WRITE)
+	var fi := FileAccess.open(dir + ("/ids_extra.json" if extra_only else "/ids.json"), FileAccess.WRITE)
 	fi.store_string(JSON.stringify({"code": "index = rq + 16 * gq + 256 * bq, q = round((LUT[byte] - 8) / 16); 0 = background",
 		"lut": Array(depth_lut), "nodes": ids}, "  "))
 	fi.close()
@@ -3772,9 +3785,13 @@ func _bundle(dir: String) -> void:
 			"png16": "R = high byte, G = low byte of round(depth / far_m * 65535)", "preview": "8-bit disparity (near = white)",
 			"readback": depth_mode},
 		"section": sec, "nolli": nolli, "cameras": cams}
-	var f := FileAccess.open(dir + "/cameras.json", FileAccess.WRITE)
+	var f := FileAccess.open(dir + ("/cameras_extra.json" if extra_only else "/cameras.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(cj, "  "))
 	f.close()
+	if extra_only:
+		print("bundle OK (extra cameras only) -> ", dir)
+		get_tree().quit(0)
+		return
 	# 4. cross-engine whitebox (skip with --no_glb and run --glb_only separately when memory is tight)
 	if options.has("no_glb"):
 		print("bundle OK (no glb) -> ", dir)

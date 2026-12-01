@@ -185,7 +185,46 @@ def walk_frames(L: dict, street: str, n: int, start_m: float, run_m: float, eye_
     return out
 
 
-def build_jobs(work: Path, s7: Path | None, probe: bool = False) -> list[Path]:
+def walk_route(L: dict, i0: int, i1: int, n: int, eye_h: float = 1.6, fov_y_deg: float = 62.0, pitch_deg: float = 4.0,
+               shift_y: float = 0.10, look_ahead_m: float = 7.0, smooth_m: float = 3.0) -> list[Pose]:
+    """'walking through the town': glide along the walk-test route from waypoint i0 to i1 (the same polyline the capsule
+    walked), eye eye_h above the path, heading = the route a few metres ahead (smoothed over smooth_m so corners turn
+    gently), near-level view with a small lens shift; constant cruise speed with eased start / stop"""
+    wps = L["walk"]["waypoints"][i0:i1 + 1]
+    P = np.array([[w["x"], w["y"], w["z"]] for w in wps], float)
+    seg = np.linalg.norm(np.diff(P[:, [0, 2]], axis=0), axis=1)
+    cum = np.concatenate([[0], np.cumsum(seg)])
+    total = float(cum[-1])
+    at = lambda d: np.array([np.interp(d, cum, P[:, k]) for k in range(3)])
+
+    def speed_profile(t):   # 15 % ease-in, constant cruise, 15 % ease-out (feels like walking, not an orbit)
+        a = 0.15
+        v = 1.0 / (1.0 - a)
+        if t < a:
+            return v * t * t / (2 * a)
+        if t > 1 - a:
+            return 1.0 - v * (1 - t) ** 2 / (2 * a)
+        return v * (t - a / 2)
+    span = total - look_ahead_m * 0.4
+    out = []
+    for i in range(n):
+        d = span * speed_profile(i / (n - 1))
+        # eye: short window only (a wide one cuts corners toward the inner walls); heading keeps the wide window
+        eye = np.mean([at(d + o) for o in np.linspace(-0.6, 0.6, 5)], axis=0) + np.array([0, eye_h, 0])
+        ahead = np.mean([at(d + look_ahead_m + o) for o in np.linspace(-smooth_m / 2, smooth_m / 2, 9)], axis=0) + np.array([0, eye_h, 0])
+        hd = (ahead - eye)[[0, 2]]
+        hd /= np.linalg.norm(hd)
+        climb = math.degrees(math.atan2(float(ahead[1] - eye[1]), float(np.linalg.norm((ahead - eye)[[0, 2]]))))
+        pr = math.radians(pitch_deg + 0.5 * climb)   # look a little up a stair, level on the flat
+        f = np.array([hd[0] * math.cos(pr), math.sin(pr), hd[1] * math.cos(pr)])
+        right = np.cross(f, [0, 1, 0])
+        right /= np.linalg.norm(right)
+        up = np.cross(right, f)
+        out.append(Pose(eye, np.stack([right, up, -f], 1), math.tan(math.radians(fov_y_deg) * 0.5), 0.0, shift_y, vw=0.5))
+    return out
+
+
+def build_jobs(work: Path, s7: Path | None, probe: bool = False, hpatch: Path | None = None) -> list[Path]:
     jobs = []
     g = cams("gardanne")
     pal = layout("gardanne")["palette"]
@@ -218,6 +257,31 @@ def build_jobs(work: Path, s7: Path | None, probe: bool = False) -> list[Path]:
         clips["D1"] = (str(glb.relative_to(ROOT)), {}, orbit_frames(Pose.from_record(cams("hodogaya")["elevated_45"]), 150, -30, 30))
     else:
         print(f"skip D1: {glb} missing")
+    # GW: Gardanne skinned walk through the town (S2 -> S4 stair), 5.5 s, passes the trained walk_0 / walk_1 views
+    clips["GW"] = ("export/gardanne/skin/whitebox_skinned.glb", {}, walk_route(Lg, 6, 12, 165))
+    # ---- case 2: Hodogaya at the same level (painting lift, skin / clay orbit, skinned walk, Patch S3 lane -> street)
+    hc = cams("hodogaya")
+    Lh = layout("hodogaya")
+    hpal = Lh["palette"]
+    hsun = {"sun_az_deg": float(hpal.get("sun_azimuth_deg", -140)), "sun_alt_deg": float(hpal.get("sun_altitude_deg", 44)),
+            **CLAY_LOOK}
+    hpaint, hel = Pose.from_record(hc["painting"]), Pose.from_record(hc["elevated_45"])
+    hel_start = hel.orbit(site_pivot(hel), math.radians(-25))
+    clips["HA"] = ("export/hodogaya/skin/whitebox_skinned.glb", {},
+                   [hpaint] * 15 + [lerp_pose(hpaint, hel_start, ease(i / 104)) for i in range(105)])
+    hb = orbit_frames(hel, 135, -25, 25)
+    clips["HB1"] = ("export/hodogaya/skin/whitebox_skinned.glb", {}, hb)
+    clips["HB2"] = ("export/hodogaya/whitebox.glb", {"clay": True, **hsun}, hb)
+    # HW: off the Shinmachi bridge into the Tokaido (bridge neck -> main street), passes walk_0 / walk_1, 5.5 s
+    clips["HW"] = ("export/hodogaya/skin/whitebox_skinned.glb", {}, walk_route(Lh, 9, 16, 165))
+    if hpatch is not None:
+        st = next(x for x in Lh["streets"] if x["id"] == "S3_west_loop")
+        pts = np.array(st["pts"], float)
+        tgt = np.array([pts[:, 0].mean(), float(np.mean(st["y"])), pts[:, 1].mean()])
+        yaw = float(Lh["camera"]["yaw"])
+        hcp = [look_pose(tgt, yaw + math.radians(-6 + 12 * ease(i / 119)), 45, 60.0, 40.0) for i in range(120)]
+        for k, v in (("HC0", "before"), ("HC1", "after")):
+            clips[k] = (str(hpatch / f"glb_{v}/whitebox.glb"), {"clay": True, **hsun, "highlight": {"S3_west_loop": S7_TINT}}, hcp)
     # cover: painting camera in the video clay look (one frame)
     clips["P_clay"] = ("export/gardanne/whitebox.glb", {"clay": True, **sun}, [paint])
     (work / ("jobs_probe" if probe else "jobs")).mkdir(parents=True, exist_ok=True)
@@ -253,12 +317,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--work", default="export/videos/_work")
     ap.add_argument("--s7", help="dir holding glb_before/whitebox.glb and glb_after/whitebox.glb (S7 patch demo)")
+    ap.add_argument("--hpatch", help="dir holding Hodogaya glb_before/ and glb_after/ (S3_west_loop patch demo)")
     ap.add_argument("--render", action="store_true")
     ap.add_argument("--probe", action="store_true", help="3 frames per clip into <work>/probe (layout check)")
     ap.add_argument("--only", help="comma list of job prefixes, e.g. A_h,B1")
     a = ap.parse_args()
     work = Path(a.work) if Path(a.work).is_absolute() else ROOT / a.work
-    jobs = build_jobs(work, Path(a.s7) if a.s7 else None, a.probe)
+    jobs = build_jobs(work, Path(a.s7) if a.s7 else None, a.probe, Path(a.hpatch) if a.hpatch else None)
     print(f"{len(jobs)} jobs -> {work / 'jobs'}")
     if a.render:
         render(jobs, a.only)

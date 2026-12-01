@@ -1,103 +1,212 @@
 {
  "views": {
   "painting": {
-   "usd": 0.0444,
-   "sec": 12.6,
+   "usd": 0.0467,
+   "sec": 10.4,
    "model_size": [
     1264,
     848
    ],
    "file": "restyle_painting.png",
-   "edge_f1": 0.864,
-   "edge_precision": 0.816,
-   "edge_recall": 0.917
+   "edge_f1": 0.928,
+   "edge_precision": 0.908,
+   "edge_recall": 0.949
   },
   "elevated_45": {
-   "usd": 0.0455,
-   "sec": 12.9,
+   "usd": 0.0492,
+   "sec": 11.0,
    "model_size": [
     1376,
     768
    ],
    "file": "restyle_elevated_45.png",
-   "edge_f1": 0.878,
-   "edge_precision": 0.808,
-   "edge_recall": 0.962
+   "edge_f1": 0.89,
+   "edge_precision": 0.822,
+   "edge_recall": 0.97
   },
   "elevated_45_back": {
-   "usd": 0.0452,
-   "sec": 13.9,
+   "usd": 0.0477,
+   "sec": 11.0,
    "model_size": [
     1376,
     768
    ],
    "file": "restyle_elevated_45_back.png",
-   "edge_f1": 0.864,
-   "edge_precision": 0.79,
-   "edge_recall": 0.954
+   "edge_f1": 0.93,
+   "edge_precision": 0.879,
+   "edge_recall": 0.986
   },
   "walk_0": {
-   "usd": 0.046,
-   "sec": 16.9,
+   "usd": 0.0487,
+   "sec": 14.2,
    "model_size": [
     1376,
     768
    ],
    "file": "restyle_walk_0.png",
-   "edge_f1": 0.901,
-   "edge_precision": 0.823,
-   "edge_recall": 0.996
+   "edge_f1": 0.884,
+   "edge_precision": 0.805,
+   "edge_recall": 0.981
   },
   "walk_1": {
-   "usd": 0.0454,
-   "sec": 13.5,
+   "usd": 0.049,
+   "sec": 13.6,
    "model_size": [
     1376,
     768
    ],
    "file": "restyle_walk_1.png",
-   "edge_f1": 0.669,
-   "edge_precision": 0.508,
-   "edge_recall": 0.977
+   "edge_f1": 0.72,
+   "edge_precision": 0.565,
+   "edge_recall": 0.992
   },
   "walk_2": {
-   "usd": 0.046,
-   "sec": 11.2,
+   "usd": 0.0493,
+   "sec": 13.2,
    "model_size": [
     1376,
     768
    ],
    "file": "restyle_walk_2.png",
-   "edge_f1": 0.87,
-   "edge_precision": 0.789,
-   "edge_recall": 0.97
+   "edge_f1": 0.893,
+   "edge_precision": 0.825,
+   "edge_recall": 0.972
   },
   "walk_3": {
-   "usd": 0.0459,
-   "sec": 10.8,
+   "usd": 0.0497,
+   "sec": 12.1,
    "model_size": [
     1376,
     768
    ],
    "file": "restyle_walk_3.png",
-   "edge_f1": 0.758,
-   "edge_precision": 0.651,
-   "edge_recall": 0.906
+   "edge_f1": 0.748,
+   "edge_precision": 0.628,
+   "edge_recall": 0.923
   },
   "lookback": {
-   "usd": 0.0449,
-   "sec": 11.9,
+   "usd": 0.0483,
+   "sec": 10.7,
    "model_size": [
     1376,
     768
    ],
    "file": "restyle_lookback.png",
-   "edge_f1": 0.829,
-   "edge_precision": 0.725,
-   "edge_recall": 0.969
+   "edge_f1": 0.722,
+   "edge_precision": 0.611,
+   "edge_recall": 0.882
+  },
+  "street_0_fwd": {
+   "usd": 0.0499,
+   "sec": 11.6,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_0_fwd.png",
+   "edge_f1": 0.924,
+   "edge_precision": 0.862,
+   "edge_recall": 0.994
+  },
+  "street_0_left": {
+   "usd": 0.0485,
+   "sec": 11.0,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_0_left.png",
+   "edge_f1": 0.869,
+   "edge_precision": 0.801,
+   "edge_recall": 0.949
+  },
+  "street_0_right": {
+   "usd": 0.051,
+   "sec": 12.3,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_0_right.png",
+   "edge_f1": 0.883,
+   "edge_precision": 0.804,
+   "edge_recall": 0.979
+  },
+  "street_1_fwd": {
+   "usd": 0.0501,
+   "sec": 10.9,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_1_fwd.png",
+   "edge_f1": 0.667,
+   "edge_precision": 0.548,
+   "edge_recall": 0.852
+  },
+  "street_1_left": {
+   "usd": 0.049,
+   "sec": 13.8,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_1_left.png",
+   "edge_f1": 0.812,
+   "edge_precision": 0.749,
+   "edge_recall": 0.887
+  },
+  "street_1_right": {
+   "usd": 0.0479,
+   "sec": 11.7,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_1_right.png",
+   "edge_f1": 0.82,
+   "edge_precision": 0.726,
+   "edge_recall": 0.941
+  },
+  "street_2_fwd": {
+   "usd": 0.0489,
+   "sec": 9.8,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_2_fwd.png",
+   "edge_f1": 0.616,
+   "edge_precision": 0.47,
+   "edge_recall": 0.892
+  },
+  "street_2_left": {
+   "usd": 0.0484,
+   "sec": 12.1,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_2_left.png",
+   "edge_f1": 0.816,
+   "edge_precision": 0.717,
+   "edge_recall": 0.946
+  },
+  "street_2_right": {
+   "usd": 0.049,
+   "sec": 11.3,
+   "model_size": [
+    1376,
+    768
+   ],
+   "file": "restyle_street_2_right.png",
+   "edge_f1": 0.268,
+   "edge_precision": 0.156,
+   "edge_recall": 0.957
   }
  },
- "usd": 0.3633,
+ "usd": 1.7333,
  "model": "google/gemini-nano-banana-2.1",
- "stopped": "budget gate before walk_2"
+ "stopped": "budget gate before street_2_right",
+ "mode": "faithful"
 }

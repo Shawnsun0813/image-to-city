@@ -15,6 +15,9 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "export/videos"
 VIDS = ["image_to_city_linkedin_16x9.mp4", "image_to_city_xiaohongshu_9x16.mp4"]
+N = 10
+# 1:1 close-ups of the street-walk shots in the 16:9 cut: (label, time s, crop box at full resolution)
+CLOSEUPS = [("Gardanne walk 1:1", 13.0, (560, 200, 1360, 650)), ("Hodogaya walk 1:1", 34.5, (560, 200, 1360, 650))]
 
 
 def probe(p: Path) -> dict:
@@ -56,15 +59,16 @@ def main():
         info.update(scans(p))
         report[v] = info
         dur = info["duration_s"]
-        ts = [(k + 0.5) * dur / 8 for k in range(8)]
+        ts = [(k + 0.5) * dur / N for k in range(N)]
         rows.append((v, info, [(t, frame_at(p, t)) for t in ts]))
     # sheet: one row per video, 8 tiles, tile height 360 (16:9) / 480 (9:16)
     tiles = []
     for v, info, fr in rows:
         th = 270 if info["width"] > info["height"] else 480
         tiles.append([(t, im.resize((round(im.width * th / im.height), th), Image.LANCZOS)) for t, im in fr])
+    crops = [(lab, frame_at(OUT / VIDS[0], t).crop(box)) for lab, t, box in CLOSEUPS]
     W = max(sum(im.width + 10 for _, im in r) + 10 for r in tiles)
-    H = sum(r[0][1].height + 70 for r in tiles) + 10
+    H = sum(r[0][1].height + 70 for r in tiles) + 10 + 450 + 50
     sheet = Image.new("RGB", (W, H), (250, 248, 244))
     d = ImageDraw.Draw(sheet)
     y = 10
@@ -78,6 +82,11 @@ def main():
             d.text((x + 6, y + 38), f"{t:.1f}s", font=font, fill=(255, 255, 255), stroke_width=2, stroke_fill=(0, 0, 0))
             x += im.width + 10
         y += r[0][1].height + 70
+    x = 10
+    for lab, im in crops:
+        d.text((x, y), lab, font=font, fill=(40, 36, 32))
+        sheet.paste(im, (x, y + 34))
+        x += im.width + 20
     sheet.save(OUT / "video_qa_sheet.png")
     (OUT / "video_qa.json").write_text(json.dumps(report, indent=1), encoding="utf-8")
     print(json.dumps(report, indent=1))
