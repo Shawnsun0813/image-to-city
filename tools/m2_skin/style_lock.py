@@ -7,7 +7,10 @@ Everything is measured from the city's own painting; no painting, artist or styl
   brushwork_crops(painting, n=2)     the n most textured windows of the painting, zoomed 2.5x (close-scale brushwork)
   soft_clay(img)                     lift dark crevices / soften shading of a clay render before it is sent to the model
   tone_lock(img, profile)            LAB luminance-percentile + chroma + tint alignment, shadows never below profile p5
+  wants_flat_clay(profile)           source has a narrow value range and no dark masses -> condition on flat clay
+  flat_clay(img, ids)                ambient-lit clay (no cast shadows) lifted to a paper value + thin contour lines
   drift(img, profile) / gate(...)    numeric style-drift report and accept / reject before UV baking
+                                     (incl. dark mass: biggest connected area below the painting's p5 + margin)
 
 CLI:
   python tools/m2_skin/style_lock.py gate coldstart/<city> <img> [<img> ...]   # print the gate verdict per image
@@ -22,6 +25,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image, ImageFilter
+from scipy import ndimage as ndi
 
 # ---------------------------------------------------------------- colour helpers
 
@@ -75,6 +79,17 @@ def _work_lab(im: Image.Image, width: int = 512) -> np.ndarray:
 INK_RATIO = 0.004   # dark-edge share above which a painting is treated as outlined (keylines / pen)
 
 
+DARK_MARGIN = 5.0   # L units above the painting's own p5 that still count as "dark mass"
+
+
+def dark_blob(L: np.ndarray, thr: float) -> float:
+    """share of the frame covered by the single biggest connected region darker than thr; thin lines / hatching are
+    removed first (2-step opening) so only solid dark planes (shadow walls, black voids) count"""
+    m = ndi.binary_opening(L < thr, iterations=2)
+    lab, n = ndi.label(m)
+    return float(np.bincount(lab.ravel())[1:].max() / m.size) if n else 0.0
+
+
 def profile(painting) -> dict:
     im = painting if isinstance(painting, Image.Image) else Image.open(painting)
     lab = _work_lab(_inner(im.convert("RGB")))
@@ -95,6 +110,7 @@ def profile(painting) -> dict:
         "paper_tint_rgb": [int(v) for v in tint_rgb], "paper_tint_lab": [round(float(v), 2) for v in tint_lab],
         "dark_edge_ratio": round(der, 5), "has_ink_outlines": bool(der >= INK_RATIO),
         "ink_threshold": INK_RATIO,
+        "dark_blob_max": round(dark_blob(L, float(np.percentile(L, 5)) + DARK_MARGIN), 4),
     }
 
 
@@ -111,6 +127,9 @@ def style_prompt(p: dict) -> str:
     else:
         t += ("Outlines: image 3 has NO dark ink or pen outlines; do not draw dark lines around building edges, roofs "
               "or windows - forms are separated by colour patches and loose strokes only. ")
+    if wants_flat_clay(p):
+        t += ("Light: image 3 is evenly lit - no cast shadows and no shadow side; every face of a building keeps its "
+              "own local colour at the same value, never a dark wall or a dark roof underside. ")
     return t
 
 
@@ -160,6 +179,40 @@ def soft_clay(img: Image.Image, floor: float = 0.45, gamma: float = 0.8, blur: f
     return out.filter(ImageFilter.GaussianBlur(blur)) if blur > 0 else out
 
 
+# Flat-light conditioning. A source with a narrow value range and almost no dark mass has no lit-vs-shadow faces; a
+# shaded clay (even a softened one) still hands the model one light and one dark face per volume, which it copies.
+# NOTE: thresholds chosen while looking at two paintings (12-02: L_std 12.1 / dark 0.8 % -> flat; 19.8 / 8.1 % -> shaded);
+# provisional until checked on other paintings.
+FLAT = {"L_std_max": 15.0, "dark_pct_max": 0.03}
+
+
+def wants_flat_clay(p: dict) -> bool:
+    """from measured numbers only: narrow value range AND almost no dark pixels"""
+    return p["L_std"] < FLAT["L_std_max"] and p["dark_pct"] < FLAT["dark_pct_max"]
+
+
+def flat_clay(img: Image.Image, ids: Image.Image | None = None, paper: float = 0.84, face_step: float = 0.012,
+              line: float = 0.62) -> Image.Image:
+    """ambient-lit clay render (no cast shadows) -> light, even value + thin grey contours where objects (id pass) or
+    faces (small value steps of the weak sun) meet; geometry stays readable, no face is darker than a contour line"""
+    a = np.asarray(img.convert("L"), np.float64) / 255.0
+    med = float(np.median(a))
+    v = 1.0 - (1.0 - a) * (1.0 - paper) / max(1.0 - med, 1e-3)           # median -> paper value, order kept
+    v = np.clip(v, paper - 0.08, 1.0)                                       # no dark faces left
+    gx = np.abs(np.diff(a, axis=1, prepend=a[:, :1]))
+    gy = np.abs(np.diff(a, axis=0, prepend=a[:1, :]))
+    edge = (gx + gy) > face_step
+    if ids is not None:
+        q = np.asarray(ids.convert("RGB").resize(img.size, Image.NEAREST), np.int32)
+        code = q[..., 0] + 256 * q[..., 1] + 65536 * q[..., 2]
+        edge |= np.diff(code, axis=1, prepend=code[:, :1]) != 0
+        edge |= np.diff(code, axis=0, prepend=code[:1, :]) != 0
+    e = Image.fromarray((edge * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.6))
+    w = np.asarray(e, np.float64) / 255.0
+    v = v * (1 - w) + np.minimum(v, line) * w
+    return Image.fromarray(np.clip(v * 255 + 0.5, 0, 255).astype(np.uint8)).convert("RGB")
+
+
 # ---------------------------------------------------------------- 4. tone lock + drift gate
 
 
@@ -188,7 +241,11 @@ def tone_lock(img: Image.Image, p: dict, strength: float = 0.8) -> Image.Image:
 # (reject only if the lock cannot bring it back); line work cannot be removed by a tone curve, so dark-outline density is
 # judged on the RAW restyle against the painting's own density. NOTE: edge_excess = 2.0 was chosen while looking at
 # one city's two street sets (12-01); treat it as provisional until checked on other paintings.
-GATE = {"dL_mean": 8.0, "L_std_ratio": 1.35, "dab": 6.0, "dark_crush": 0.04, "edge_excess": 2.0, "edge_floor": 0.006}
+# dark_mass: biggest dark blob (after the lock) may be at most dark_mass_x times the painting's own biggest one, never
+# less than dark_mass_floor of the frame. Same caveat: chosen 12-02 on two cities' street sets (shadow walls rejected,
+# dark foliage the painting itself has kept); provisional.
+GATE = {"dL_mean": 8.0, "L_std_ratio": 1.35, "dab": 6.0, "dark_crush": 0.04, "edge_excess": 2.0, "edge_floor": 0.006,
+        "dark_mass_x": 4.0, "dark_mass_floor": 0.03}
 
 
 def drift(img: Image.Image, p: dict) -> dict:
@@ -199,6 +256,7 @@ def drift(img: Image.Image, p: dict) -> dict:
             "L_std_ratio": round(float(L.std() / max(p["L_std"], 1e-6)), 3),
             "dab": round(float(np.hypot(lab[..., 1].mean() - p["a_mean"], lab[..., 2].mean() - p["b_mean"])), 2),
             "dark_crush": round(float((L < p["L_p5"] - 8).mean()), 4),
+            "dark_blob": round(dark_blob(L, p["L_p5"] + DARK_MARGIN), 4),
             "dark_edge_ratio": round(der, 5)}
 
 
@@ -221,6 +279,9 @@ def gate(raw: Image.Image, p: dict, limits: dict = GATE, locked: Image.Image | N
         why.append(f"after lock: colour cast {d['dab']:.1f}")
     if d["dark_crush"] > limits["dark_crush"]:
         why.append(f"after lock: {d['dark_crush'] * 100:.1f}% below the painting's darkest")
+    mass_cap = max(limits["dark_mass_floor"], p.get("dark_blob_max", 0.0) * limits["dark_mass_x"])
+    if d["dark_blob"] > mass_cap:
+        why.append(f"after lock: dark mass {d['dark_blob'] * 100:.1f}% of frame in one area > {mass_cap * 100:.1f}%")
     return {"ok": not why, "why": why, "raw": d_raw, "locked": d}
 
 
@@ -243,7 +304,7 @@ def main():
             r, l = g["raw"], g["locked"]
             print(f"{f.name:28s} {'PASS  ' if g['ok'] else 'REJECT'} raw: contrast x{r['L_std_ratio']:.2f} crush {r['dark_crush']:.3f} "
                   f"edges {r['dark_edge_ratio']:.4f} | locked: contrast x{l['L_std_ratio']:.2f} crush {l['dark_crush']:.3f} "
-                  f"dL {l['dL_mean']:+.1f} cast {l['dab']:.1f}  {'; '.join(g['why'])}")
+                  f"dL {l['dL_mean']:+.1f} cast {l['dab']:.1f} mass {l['dark_blob']:.3f}  {'; '.join(g['why'])}")
         elif cmd == "lock":
             raw = f.parent / "restyle_raw"
             raw.mkdir(exist_ok=True)

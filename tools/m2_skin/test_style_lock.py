@@ -156,5 +156,57 @@ class Gate(unittest.TestCase):
         self.assertTrue(g["ok"], g["why"])
 
 
+def shadow_wall_view(w=600, h=400):
+    """the soft painting's own style plus one solid near-black wall plane (a shaded face copied from clay)"""
+    im = soft_painting(w, h)
+    ImageDraw.Draw(im).polygon([(360, 40), (560, 90), (560, 360), (360, 330)], fill=(52, 50, 46))
+    return im
+
+
+class DarkMass(unittest.TestCase):
+    def test_thin_hatching_is_not_dark_mass(self):
+        L = np.full((200, 300), 70.0)
+        L[:, ::6] = 10.0                                   # 1 px dark lines every 6 px
+        self.assertLess(SL.dark_blob(L, 30.0), 0.001)
+
+    def test_solid_dark_plane_is_measured(self):
+        L = np.full((200, 300), 70.0)
+        L[50:150, 100:250] = 10.0                          # 25 % of the frame
+        self.assertAlmostEqual(SL.dark_blob(L, 30.0), 0.25, delta=0.02)
+
+    def test_gate_rejects_shadow_wall_for_soft_painting(self):
+        p = SL.profile(soft_painting())
+        g = SL.gate(shadow_wall_view(), p)
+        self.assertFalse(g["ok"])
+        self.assertTrue(any("dark mass" in w for w in g["why"]), g["why"])
+
+    def test_painting_with_dark_masses_keeps_them(self):
+        dark_src = shadow_wall_view()                      # the source itself has this dark plane
+        g = SL.gate(shadow_wall_view(), SL.profile(dark_src))
+        self.assertFalse(any("dark mass" in w for w in g["why"]), g["why"])
+
+
+class FlatClay(unittest.TestCase):
+    def test_flag_from_numbers_only(self):
+        self.assertTrue(SL.wants_flat_clay({"L_std": 12.0, "dark_pct": 0.008}))
+        self.assertFalse(SL.wants_flat_clay({"L_std": 20.0, "dark_pct": 0.008}))
+        self.assertFalse(SL.wants_flat_clay({"L_std": 12.0, "dark_pct": 0.08}))
+
+    def test_flat_clay_has_no_dark_faces_and_keeps_object_edges(self):
+        clay = Image.new("RGB", (300, 200), (150, 148, 145))
+        ImageDraw.Draw(clay).rectangle((100, 50, 200, 150), fill=(146, 144, 141))   # second object, same value
+        ids = Image.new("RGB", (300, 200), (8, 8, 8))
+        ImageDraw.Draw(ids).rectangle((100, 50, 200, 150), fill=(24, 8, 8))
+        out = np.asarray(SL.flat_clay(clay, ids).convert("L"), float) / 255
+        self.assertGreater(np.median(out), 0.8)                 # lifted to a paper value
+        self.assertGreater(out[100, 150], 0.75)                 # face interior stays light
+        self.assertLess(out[100, 100], out[100, 150] - 0.1)     # object boundary drawn as a contour
+        self.assertGreater(out.min(), 0.5)                      # nothing near black
+
+    def test_prompt_mentions_even_light_only_when_flat(self):
+        p = SL.profile(soft_painting())
+        self.assertEqual("evenly lit" in SL.style_prompt(p), SL.wants_flat_clay(p))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

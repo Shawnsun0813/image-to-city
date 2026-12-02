@@ -147,6 +147,7 @@ def main():
     a.faithful = a.faithful or a.style_lock
     if a.style_lock:
         prof, _ = SL.city_profile(city)
+        prof["flat_clay"] = SL.wants_flat_clay(prof)
         prof["prompt_conditioning"] = SL.style_prompt(prof)
         (out / "style_profile.json").write_text(json.dumps(prof, indent=1, ensure_ascii=False), encoding="utf-8")
         bw = []
@@ -179,8 +180,14 @@ def main():
         clay_in = clay
         if a.style_lock:
             prompt += " " + prof["prompt_conditioning"]
-            clay_in = bundle / f"soft_clay_view_{name}.png"
-            SL.soft_clay(Image.open(clay)).save(clay_in)
+            flat = bundle / f"clay_flat_view_{name}.png"
+            if prof["flat_clay"] and flat.exists():   # little shading in the source: ambient clay + contours
+                clay_in = bundle / f"flatc_clay_view_{name}.png"
+                ids = bundle / f"id_{name}.png"
+                SL.flat_clay(Image.open(flat), Image.open(ids) if ids.exists() else None).save(clay_in)
+            else:
+                clay_in = bundle / f"soft_clay_view_{name}.png"
+                SL.soft_clay(Image.open(clay)).save(clay_in)
         content = [{"type": "text", "text": prompt},
                    {"type": "text", "text": "Image 1 (clay render, geometry):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(clay_in), 1024)}},
                    {"type": "text", "text": "Image 2 (depth):"}, {"type": "image_url", "image_url": {"url": CI.data_url(str(depth), 1024)}},

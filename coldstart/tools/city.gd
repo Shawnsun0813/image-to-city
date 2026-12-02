@@ -4046,6 +4046,13 @@ func _bundle(dir: String) -> void:
 		await _frames(4)
 		_set_bundle_cam(c)
 		await _shot(dir + "/clay_view_%s.png" % str(c.name))
+	# 3a. flat-light clay (M2 input for sources with little shading): no cast shadows, faces differ only slightly
+	_clay_flat_light()
+	for c in specs:
+		get_window().size = Vector2i(int(c.w), int(c.h))
+		await _frames(4)
+		_set_bundle_cam(c)
+		await _shot(dir + "/clay_flat_view_%s.png" % str(c.name))
 	_apply_depth()
 	var cams := []
 	var depth_mode := ""
@@ -4404,8 +4411,15 @@ func _apply_clay() -> void:
 			(ch as DirectionalLight3D).shadow_normal_bias = 4.0
 			(ch as DirectionalLight3D).directional_shadow_max_distance = 120.0   # finer depth steps: paving 4 cm over a terrace
 			(ch as DirectionalLight3D).directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-			if options.has("clay_no_shadow"):
-				(ch as DirectionalLight3D).shadow_enabled = false
+			(ch as DirectionalLight3D).shadow_enabled = not options.has("clay_no_shadow")
+
+func _clay_flat_light() -> void:
+	# ambient-dominated clay: lit and shaded faces of one volume differ by ~10 % value, nothing casts a shadow
+	world_env.environment.ambient_light_energy = 0.9
+	for ch in get_children():
+		if ch is DirectionalLight3D:
+			(ch as DirectionalLight3D).light_energy = 0.12
+			(ch as DirectionalLight3D).shadow_enabled = false
 
 func _section_view() -> Dictionary:
 	# orthographic camera standing ON the section line, looking along its normal; the near clip plane is the cut
