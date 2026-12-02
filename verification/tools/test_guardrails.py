@@ -65,9 +65,9 @@ class G2TreeGrounding(unittest.TestCase):
         self.assertTrue(any(e["action"] == "snapped to ground" for e in log))
 
     def test_within_tolerance_untouched(self):
-        trees = [{"group": "g", "c": [0, 10], "y": 2.05, "h": 8}]
+        trees = [{"group": "g", "c": [0, 10], "y": 2.015, "h": 8}]      # within the 0.02 m snap tolerance
         kept, log = GR.tree_grounding(trees, self.streets, lambda x, z: 2.0)
-        self.assertEqual(kept[0]["y"], 2.05)
+        self.assertEqual(kept[0]["y"], 2.015)
         self.assertEqual(log, [])
 
     def test_trunk_in_street_is_nudged_out(self):
@@ -149,6 +149,64 @@ class G5ViewOcclusion(unittest.TestCase):
         occ = GR.view_occlusion(self.eye, self.rays(), self.buildings, [tree], landmark_top=[0, 2.5, -60])
         self.assertGreater(occ["blocked_share"], GR.OCCLUSION_MAX)
         self.assertTrue(occ["landmark_hidden"])
+
+
+class UniversalGrounding(unittest.TestCase):
+    tb = {"x0": -10.0, "z0": -10.0, "step": 1.0, "nx": 21, "nz": 21, "sink_m": 0.08,
+          "h": [-0.08] * (21 * 21)}
+    sq = [[-5, -5], [5, -5], [5, 5], [-5, 5]]
+
+    def test_continuity_missing_gap_and_poke(self):
+        st = [{"id": "S", "kind": "stair", "pts": [[0, 0], [2, 0]], "y": [0.0, 0.5]}]
+        ter = [{"id": "T", "y": 0.0, "poly": self.sq}]
+        self.assertEqual(GR.terrain_continuity(None, st, ter), ["terrain_base missing"])
+        self.assertEqual(GR.terrain_continuity(self.tb, st, ter), [])
+        high = dict(self.tb, h=[0.5] * (21 * 21))                   # base above the walking surface
+        self.assertTrue(GR.terrain_continuity(high, st, ter))
+        gap = [{"id": "S", "kind": "stair", "pts": [[0, 0], [2, 0]], "y": [9.0, 9.5]}]   # hollow under a flight
+        self.assertTrue(any("gap" in b for b in GR.terrain_continuity(self.tb, gap, [])))
+        off = [{"id": "S", "kind": "street", "pts": [[0, 0], [40, 0]], "y": [0.0, 0.0]}]
+        self.assertTrue(any("no terrain_base" in b for b in GR.terrain_continuity(self.tb, off, [])))
+
+    def test_embedding(self):
+        st = [{"id": "S2", "kind": "stair", "y": [4.0, 6.0]}, {"id": "B1", "kind": "bridge", "y": [3.0, 3.0]}]
+        b = [{"id": "B_1", "foot": -2.0}]
+        ok = {"S2": 1.5, "B1": -2.0, "B_1": -2.0}
+        self.assertEqual(GR.embedding_check(ok, st, b, water_level=0.0), [])
+        bad = {"S2": 3.5, "B1": 1.0, "B_1": 0.0}
+        self.assertEqual(len(GR.embedding_check(bad, st, b, water_level=0.0)), 3)
+
+    def test_coplanar(self):
+        ter = [{"id": "T", "y": 4.5, "poly": self.sq}]
+        flat = {"S": [[0, 4.5, 0], [1, 4.5, 0], [2, 4.5, 1]]}
+        lifted = {"S": [[0, 4.54, 0], [1, 4.54, 0], [2, 4.54, 1]]}
+        self.assertTrue(GR.coplanar_check(flat, ter))
+        self.assertEqual(GR.coplanar_check(lifted, ter), [])
+
+    def test_tree_ground_check(self):
+        streets = [{"id": "S", "kind": "street", "width": 4.0, "pts": [[-20, 0], [20, 0]]}]
+        ok = [{"group": "g", "c": [0, 10], "y": 1.0}]
+        hover = [{"group": "g", "c": [0, 10], "y": 1.5}]
+        inst = [{"group": "g", "c": [0, 0.5], "y": 1.0}]
+        g = lambda x, z: 1.0
+        self.assertEqual(GR.tree_ground_check(ok, streets, g), [])
+        self.assertTrue(GR.tree_ground_check(hover, streets, g))
+        self.assertTrue(GR.tree_ground_check(inst, streets, g))
+
+    def test_painting_view_and_entourage_exclusion(self):
+        ids = np.zeros((10, 10), int)
+        ids[:2, :] = 5                                               # 20 % building pixels
+        lum = np.full((10, 10), 0.5)
+        r = GR.painting_view_check(ids, {5}, lum)
+        self.assertEqual(r["warn"], [])
+        ids2 = np.zeros((10, 10), int)
+        ids2[0, :5] = 5                                              # 5 % -> loud warning
+        lum2 = lum.copy()
+        lum2[:3, :] = 0.05                                           # 30 % crushed
+        r2 = GR.painting_view_check(ids2, {5}, lum2)
+        self.assertEqual(len(r2["warn"]), 2)
+        js = gltf([("Entourage_0", {"name": "skin_e", "extensions": {"KHR_materials_unlit": {}}})])
+        self.assertEqual(len(GR.bake_exclusion_check(js)), 1)
 
 
 if __name__ == "__main__":

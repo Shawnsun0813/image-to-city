@@ -920,7 +920,8 @@
    ],
    "note_11-29 阶段1": "盲审 Top1：桥面读作平直斜板；拱高 2.2→4.2 m（约 10% 跨长，编译器上限 18%）",
    "strut_angle_deg": 35,
-   "pier_spacing_m": 7.0
+   "pier_spacing_m": 7.0,
+   "deck_profile": "flat_timber"
   },
   {
    "id": "S1_bridge_neck",

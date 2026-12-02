@@ -1,7 +1,7 @@
 {
  "summary": {
   "glb": "export/gardanne/whitebox.glb",
-  "nodes": 210,
+  "nodes": 213,
   "missing_ids": {},
   "id_counts": {
    "terraces": 7,
@@ -30,6 +30,7 @@
    "foliage_cards10",
    "foliage_cards11",
    "foliage_cards12",
+   "foliage_cards13",
    "matte_context",
    "matte_colliders"
   ],
@@ -37,19 +38,30 @@
   "meshes_without_material": [],
   "alpha_not_opaque": [],
   "uv_worst_overlap": 0.0,
-  "uv_meshes": 100,
+  "uv_meshes": 102,
   "uv_outside_unit": [],
   "guardrails": {
    "G1_creased_share": {
-    "T2_skin": 0.0204,
+    "T2_skin": 0.0201,
     "T5_skin": 0.0492,
     "Ridges": 0.0
    },
    "G2_foliage": [],
    "G4_matte": [],
+   "terrain_continuity": [],
+   "solid_embedding": [],
+   "coplanar": [],
+   "tree_grounding": [],
+   "painting_view": {
+    "primary_visible": 0.2949,
+    "clay_crushed": 0.0,
+    "fail": [],
+    "warn": []
+   },
    "G3_bake_exclusion": [],
    "G4_matte_skinned": []
   },
+  "guardrail_warn": [],
   "guardrail_fail": [],
   "pass": true
  },
@@ -70,9 +82,9 @@
   },
   {
    "node": "T1_skin",
-   "tris": 2578,
+   "tris": 490,
    "overlap": 0.0,
-   "coverage": 0.621,
+   "coverage": 0.61,
    "in_unit_square": true
   },
   {
@@ -98,9 +110,9 @@
   },
   {
    "node": "T3_skin",
-   "tris": 4878,
+   "tris": 1158,
    "overlap": 0.0,
-   "coverage": 0.558,
+   "coverage": 0.552,
    "in_unit_square": true
   },
   {
@@ -126,9 +138,9 @@
   },
   {
    "node": "T4_skin",
-   "tris": 4190,
+   "tris": 1358,
    "overlap": 0.0,
-   "coverage": 0.548,
+   "coverage": 0.487,
    "in_unit_square": true
   },
   {
@@ -147,247 +159,247 @@
   },
   {
    "node": "S1",
-   "tris": 48,
+   "tris": 144,
    "overlap": 0.0,
-   "coverage": 0.739,
+   "coverage": 0.723,
    "in_unit_square": true
   },
   {
    "node": "S2",
-   "tris": 192,
-   "overlap": 0.0,
-   "coverage": 0.676,
-   "in_unit_square": true
-  },
-  {
-   "node": "S3",
-   "tris": 206,
-   "overlap": 0.0,
-   "coverage": 0.705,
-   "in_unit_square": true
-  },
-  {
-   "node": "S4",
-   "tris": 194,
-   "overlap": 0.0,
-   "coverage": 0.7,
-   "in_unit_square": true
-  },
-  {
-   "node": "S5",
-   "tris": 162,
-   "overlap": 0.0,
-   "coverage": 0.677,
-   "in_unit_square": true
-  },
-  {
-   "node": "S5b",
-   "tris": 100,
-   "overlap": 0.0,
-   "coverage": 0.737,
-   "in_unit_square": true
-  },
-  {
-   "node": "S6",
-   "tris": 236,
-   "overlap": 0.0,
-   "coverage": 0.695,
-   "in_unit_square": true
-  },
-  {
-   "node": "S7",
-   "tris": 462,
-   "overlap": 0.0,
-   "coverage": 0.662,
-   "in_unit_square": true
-  },
-  {
-   "node": "S7b",
-   "tris": 478,
-   "overlap": 0.0,
-   "coverage": 0.673,
-   "in_unit_square": true
-  },
-  {
-   "node": "S10",
-   "tris": 240,
+   "tris": 296,
    "overlap": 0.0,
    "coverage": 0.698,
    "in_unit_square": true
   },
   {
-   "node": "S11a",
-   "tris": 228,
+   "node": "S3",
+   "tris": 618,
    "overlap": 0.0,
-   "coverage": 0.687,
+   "coverage": 0.701,
+   "in_unit_square": true
+  },
+  {
+   "node": "S4",
+   "tris": 270,
+   "overlap": 0.0,
+   "coverage": 0.686,
+   "in_unit_square": true
+  },
+  {
+   "node": "S5",
+   "tris": 486,
+   "overlap": 0.0,
+   "coverage": 0.705,
+   "in_unit_square": true
+  },
+  {
+   "node": "S5b",
+   "tris": 300,
+   "overlap": 0.0,
+   "coverage": 0.713,
+   "in_unit_square": true
+  },
+  {
+   "node": "S6",
+   "tris": 316,
+   "overlap": 0.0,
+   "coverage": 0.708,
+   "in_unit_square": true
+  },
+  {
+   "node": "S7",
+   "tris": 810,
+   "overlap": 0.0,
+   "coverage": 0.714,
+   "in_unit_square": true
+  },
+  {
+   "node": "S7b",
+   "tris": 858,
+   "overlap": 0.0,
+   "coverage": 0.733,
+   "in_unit_square": true
+  },
+  {
+   "node": "S10",
+   "tris": 316,
+   "overlap": 0.0,
+   "coverage": 0.702,
+   "in_unit_square": true
+  },
+  {
+   "node": "S11a",
+   "tris": 312,
+   "overlap": 0.0,
+   "coverage": 0.725,
    "in_unit_square": true
   },
   {
    "node": "S11b",
-   "tris": 192,
+   "tris": 216,
    "overlap": 0.0,
-   "coverage": 0.734,
+   "coverage": 0.744,
    "in_unit_square": true
   },
   {
    "node": "S8",
-   "tris": 292,
+   "tris": 304,
    "overlap": 0.0,
-   "coverage": 0.697,
+   "coverage": 0.694,
    "in_unit_square": true
   },
   {
    "node": "S9",
-   "tris": 110,
+   "tris": 330,
    "overlap": 0.0,
-   "coverage": 0.738,
+   "coverage": 0.744,
    "in_unit_square": true
   },
   {
    "node": "B_R1_00",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.814,
+   "coverage": 0.82,
    "in_unit_square": true
   },
   {
    "node": "B_R1_01",
    "tris": 230,
    "overlap": 0.0,
-   "coverage": 0.802,
+   "coverage": 0.797,
    "in_unit_square": true
   },
   {
    "node": "B_R1_02",
    "tris": 240,
    "overlap": 0.0,
-   "coverage": 0.795,
+   "coverage": 0.813,
    "in_unit_square": true
   },
   {
    "node": "B_R1_03",
    "tris": 296,
    "overlap": 0.0,
-   "coverage": 0.841,
+   "coverage": 0.837,
    "in_unit_square": true
   },
   {
    "node": "B_R1b_00",
    "tris": 158,
    "overlap": 0.0,
-   "coverage": 0.773,
+   "coverage": 0.76,
    "in_unit_square": true
   },
   {
    "node": "B_R1b_01",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.793,
+   "coverage": 0.812,
    "in_unit_square": true
   },
   {
    "node": "B_R1b_02",
    "tris": 168,
    "overlap": 0.0,
-   "coverage": 0.791,
+   "coverage": 0.759,
    "in_unit_square": true
   },
   {
    "node": "B_R1b_03",
    "tris": 154,
    "overlap": 0.0,
-   "coverage": 0.815,
+   "coverage": 0.776,
    "in_unit_square": true
   },
   {
    "node": "B_R1b_04",
    "tris": 190,
    "overlap": 0.0,
-   "coverage": 0.8,
+   "coverage": 0.79,
    "in_unit_square": true
   },
   {
    "node": "B_R1b_05",
    "tris": 230,
    "overlap": 0.0,
-   "coverage": 0.815,
+   "coverage": 0.82,
    "in_unit_square": true
   },
   {
    "node": "B_R2_00",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.812,
+   "coverage": 0.81,
    "in_unit_square": true
   },
   {
    "node": "B_R2_01",
    "tris": 168,
    "overlap": 0.0,
-   "coverage": 0.798,
+   "coverage": 0.807,
    "in_unit_square": true
   },
   {
    "node": "B_R2_02",
    "tris": 350,
    "overlap": 0.0,
-   "coverage": 0.79,
+   "coverage": 0.824,
    "in_unit_square": true
   },
   {
    "node": "B_R2_03",
    "tris": 360,
    "overlap": 0.0,
-   "coverage": 0.821,
+   "coverage": 0.818,
    "in_unit_square": true
   },
   {
    "node": "B_R2_04",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.808,
+   "coverage": 0.795,
    "in_unit_square": true
   },
   {
    "node": "B_R2_05",
    "tris": 360,
    "overlap": 0.0,
-   "coverage": 0.812,
+   "coverage": 0.826,
    "in_unit_square": true
   },
   {
    "node": "B_R2_06",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.773,
+   "coverage": 0.82,
    "in_unit_square": true
   },
   {
    "node": "B_R2_07",
    "tris": 288,
    "overlap": 0.0,
-   "coverage": 0.793,
+   "coverage": 0.815,
    "in_unit_square": true
   },
   {
    "node": "B_R2_08",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.831,
+   "coverage": 0.775,
    "in_unit_square": true
   },
   {
    "node": "B_R2b_00",
    "tris": 238,
    "overlap": 0.0,
-   "coverage": 0.767,
+   "coverage": 0.794,
    "in_unit_square": true
   },
   {
    "node": "B_R2b_01",
    "tris": 304,
    "overlap": 0.0,
-   "coverage": 0.755,
+   "coverage": 0.782,
    "in_unit_square": true
   },
   {
@@ -401,238 +413,238 @@
    "node": "B_R3_00",
    "tris": 350,
    "overlap": 0.0,
-   "coverage": 0.826,
+   "coverage": 0.82,
    "in_unit_square": true
   },
   {
    "node": "B_R3_01",
    "tris": 234,
    "overlap": 0.0,
-   "coverage": 0.779,
+   "coverage": 0.816,
    "in_unit_square": true
   },
   {
    "node": "B_R3_02",
    "tris": 278,
    "overlap": 0.0,
-   "coverage": 0.827,
+   "coverage": 0.848,
    "in_unit_square": true
   },
   {
    "node": "B_R3_03",
    "tris": 204,
    "overlap": 0.0,
-   "coverage": 0.795,
+   "coverage": 0.804,
    "in_unit_square": true
   },
   {
    "node": "B_R3_04",
    "tris": 230,
    "overlap": 0.0,
-   "coverage": 0.785,
+   "coverage": 0.779,
    "in_unit_square": true
   },
   {
    "node": "B_R3_05",
    "tris": 350,
    "overlap": 0.0,
-   "coverage": 0.812,
+   "coverage": 0.837,
    "in_unit_square": true
   },
   {
    "node": "B_R3_06",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.772,
+   "coverage": 0.804,
    "in_unit_square": true
   },
   {
    "node": "B_R4_00",
    "tris": 222,
    "overlap": 0.0,
-   "coverage": 0.715,
+   "coverage": 0.745,
    "in_unit_square": true
   },
   {
    "node": "B_R4_01",
    "tris": 348,
    "overlap": 0.0,
-   "coverage": 0.77,
+   "coverage": 0.783,
    "in_unit_square": true
   },
   {
    "node": "B_R4_02",
    "tris": 348,
    "overlap": 0.0,
-   "coverage": 0.755,
+   "coverage": 0.803,
    "in_unit_square": true
   },
   {
    "node": "B_R4_03",
    "tris": 294,
    "overlap": 0.0,
-   "coverage": 0.743,
+   "coverage": 0.762,
    "in_unit_square": true
   },
   {
    "node": "B_R4_04",
    "tris": 228,
    "overlap": 0.0,
-   "coverage": 0.757,
+   "coverage": 0.783,
    "in_unit_square": true
   },
   {
    "node": "B_R4_05",
    "tris": 348,
    "overlap": 0.0,
-   "coverage": 0.759,
+   "coverage": 0.805,
    "in_unit_square": true
   },
   {
    "node": "B_R4_06",
    "tris": 228,
    "overlap": 0.0,
-   "coverage": 0.715,
+   "coverage": 0.802,
    "in_unit_square": true
   },
   {
    "node": "B_R4_07",
    "tris": 192,
    "overlap": 0.0,
-   "coverage": 0.821,
+   "coverage": 0.833,
    "in_unit_square": true
   },
   {
    "node": "B_R4_08",
    "tris": 192,
    "overlap": 0.0,
-   "coverage": 0.732,
+   "coverage": 0.746,
    "in_unit_square": true
   },
   {
    "node": "B_R4_09",
    "tris": 192,
    "overlap": 0.0,
-   "coverage": 0.853,
+   "coverage": 0.804,
    "in_unit_square": true
   },
   {
    "node": "B_R4_10",
    "tris": 238,
    "overlap": 0.0,
-   "coverage": 0.72,
+   "coverage": 0.743,
    "in_unit_square": true
   },
   {
    "node": "B_R4_11",
    "tris": 348,
    "overlap": 0.0,
-   "coverage": 0.764,
+   "coverage": 0.801,
    "in_unit_square": true
   },
   {
    "node": "B_R5_00",
    "tris": 158,
    "overlap": 0.0,
-   "coverage": 0.761,
+   "coverage": 0.778,
    "in_unit_square": true
   },
   {
    "node": "B_R5_01",
    "tris": 194,
    "overlap": 0.0,
-   "coverage": 0.783,
+   "coverage": 0.809,
    "in_unit_square": true
   },
   {
    "node": "B_R6_00",
    "tris": 350,
    "overlap": 0.0,
-   "coverage": 0.818,
+   "coverage": 0.817,
    "in_unit_square": true
   },
   {
    "node": "B_R6_01",
    "tris": 350,
    "overlap": 0.0,
-   "coverage": 0.878,
+   "coverage": 0.866,
    "in_unit_square": true
   },
   {
    "node": "B_R6_02",
    "tris": 350,
    "overlap": 0.0,
-   "coverage": 0.798,
+   "coverage": 0.815,
    "in_unit_square": true
   },
   {
    "node": "B_R6_03",
    "tris": 360,
    "overlap": 0.0,
-   "coverage": 0.815,
+   "coverage": 0.813,
    "in_unit_square": true
   },
   {
    "node": "B_R6_04",
    "tris": 240,
    "overlap": 0.0,
-   "coverage": 0.856,
+   "coverage": 0.861,
    "in_unit_square": true
   },
   {
    "node": "B_R6_05",
    "tris": 296,
    "overlap": 0.0,
-   "coverage": 0.83,
+   "coverage": 0.82,
    "in_unit_square": true
   },
   {
    "node": "B_R6_06",
    "tris": 204,
    "overlap": 0.0,
-   "coverage": 0.782,
+   "coverage": 0.828,
    "in_unit_square": true
   },
   {
    "node": "B_R6_07",
    "tris": 224,
    "overlap": 0.0,
-   "coverage": 0.804,
+   "coverage": 0.794,
    "in_unit_square": true
   },
   {
    "node": "B_R7_00",
    "tris": 238,
    "overlap": 0.0,
-   "coverage": 0.84,
+   "coverage": 0.828,
    "in_unit_square": true
   },
   {
    "node": "B_R7_01",
    "tris": 202,
    "overlap": 0.0,
-   "coverage": 0.762,
+   "coverage": 0.79,
    "in_unit_square": true
   },
   {
    "node": "B_R7_02",
    "tris": 294,
    "overlap": 0.0,
-   "coverage": 0.815,
+   "coverage": 0.829,
    "in_unit_square": true
   },
   {
    "node": "B_R7_03",
    "tris": 192,
    "overlap": 0.0,
-   "coverage": 0.69,
+   "coverage": 0.756,
    "in_unit_square": true
   },
   {
    "node": "B_R7_04",
    "tris": 192,
    "overlap": 0.0,
-   "coverage": 0.818,
+   "coverage": 0.798,
    "in_unit_square": true
   },
   {
@@ -667,14 +679,14 @@
    "node": "veg_1",
    "tris": 160,
    "overlap": 0.0,
-   "coverage": 0.623,
+   "coverage": 0.625,
    "in_unit_square": true
   },
   {
    "node": "veg_2",
    "tris": 200,
    "overlap": 0.0,
-   "coverage": 0.582,
+   "coverage": 0.577,
    "in_unit_square": true
   },
   {
@@ -738,6 +750,20 @@
    "tris": 36,
    "overlap": 0.0,
    "coverage": 0.608,
+   "in_unit_square": true
+  },
+  {
+   "node": "TerrainBase",
+   "tris": 23920,
+   "overlap": 0.0,
+   "coverage": 0.652,
+   "in_unit_square": true
+  },
+  {
+   "node": "TerrainBase_skirt",
+   "tris": 878,
+   "overlap": 0.0,
+   "coverage": 0.947,
    "in_unit_square": true
   },
   {

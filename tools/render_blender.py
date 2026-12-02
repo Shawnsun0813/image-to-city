@@ -67,8 +67,8 @@ def import_glb(path):
             o.hide_render = True
             o.hide_viewport = True
             hidden += 1
-        elif any(n.split(".")[0] in ("context", "Sky") for n in chain):
-            o.visible_shadow = False   # distant ridges / sky dome never shade the town (model-photo convention)
+        elif any(n.split(".")[0] in ("context", "Sky") for n in chain) or o.name.split(".")[0].endswith("_leaves"):
+            o.visible_shadow = False   # distant ridges / sky never shade the town; leaf cards cast no black self-shadow
     return objs, hidden
 
 
@@ -348,19 +348,19 @@ def main():
                 img = base_texture(x.material_slots[0].material) if x.material_slots else None
                 if img is not None:
                     if img.name not in leaf_cache:
-                        leaf_cache[img.name] = leaf_material(img, "clay", clay_rgba)
+                        leaf_cache[img.name] = leaf_material(img, "clay", srgb("#cdc7bb"))   # bright neutral clay foliage
                     x.data.materials.clear()
                     x.data.materials.append(leaf_cache[img.name])
                     continue
             x.data.materials.clear()
             x.data.materials.append(clay_material("hi_" + nm, srgb(hi[nm])) if nm in hi else clay)
         bg = job.get("background", "#e9e4da")
-        setup_world(srgb(bg), 0.35)
+        setup_world(srgb(bg), 0.62)     # soft studio fill: shaded walls stay mid-grey
         az, alt = math.radians(float(job.get("sun_az_deg", -140))), math.radians(float(job.get("sun_alt_deg", 44)))
         d_gltf = (math.cos(alt) * math.sin(az), math.sin(alt), -math.cos(alt) * math.cos(az))   # city.gd sun position dir
         d = (d_gltf[0], -d_gltf[2], d_gltf[1])                                                  # -> Blender Z-up
         sun = bpy.data.lights.new("sun", "SUN")
-        sun.energy = 3.6
+        sun.energy = 2.1                # low key light: soft, readable shadows only
         sun.angle = math.radians(6.0)        # soft penumbra
         so = bpy.data.objects.new("sun", sun)
         sc.collection.objects.link(so)

@@ -1,19 +1,19 @@
 {
   "colliders": 90,
-  "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/gardanne/whitebox.glb",
-  "leaf_nodes": 12,
+  "glb": "C:/Users/archi/AppData/Local/Temp/claude/a6880a33f9a57a44/4b11b1bc-89fa-4c62-b835-46426c0fe8db/scratchpad/u/gardanne/whitebox.glb",
+  "leaf_nodes": 13,
   "nodes": {
     "buildings": 56,
-    "context": 2,
+    "context": 4,
     "landmarks": 3,
     "streets": 14,
     "terraces": 13,
-    "vegetation": 24
+    "vegetation": 25
   },
   "ok": true,
   "skipped_ink": 71,
   "uv": {
     "grid_fallback": 0,
-    "xatlas": 100
+    "xatlas": 102
   }
 }

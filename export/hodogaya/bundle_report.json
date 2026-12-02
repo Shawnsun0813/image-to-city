@@ -1,10 +1,10 @@
 {
   "colliders": 65,
-  "glb": "C:/Users/archi/AppData/Local/Temp/claude/a6880a33f9a57a44/4b11b1bc-89fa-4c62-b835-46426c0fe8db/scratchpad/m5/h_keep_test/whitebox.glb",
+  "glb": "C:/Users/archi/AppData/Local/Temp/claude/a6880a33f9a57a44/4b11b1bc-89fa-4c62-b835-46426c0fe8db/scratchpad/u/hodogaya/whitebox.glb",
   "leaf_nodes": 6,
   "nodes": {
     "buildings": 37,
-    "context": 4,
+    "context": 6,
     "landmarks": 3,
     "streets": 12,
     "terraces": 4,
@@ -14,6 +14,6 @@
   "skipped_ink": 47,
   "uv": {
     "grid_fallback": 0,
-    "xatlas": 66
+    "xatlas": 68
   }
 }

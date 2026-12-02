@@ -102,6 +102,7 @@ func _ready() -> void:
 	view_body.collision_layer = 2
 	view_body.collision_mask = 0
 	add_child(view_body)
+	_build_terrain_base()
 	_build_terraces()
 	_build_water()
 	_build_ridges()
@@ -299,6 +300,8 @@ func commit(st: SurfaceTool, collide: bool, tag := "terrain", node_name := "", a
 		mesh = st.commit()
 	if tag == "hillside":
 		mesh = _smooth_by_position(mesh, 85.0)   # organic slopes: averaged normals; right-angle steps / curbs stay crisp
+	elif tag == "streets":
+		mesh = _smooth_by_position(mesh, 30.0)   # paving following the grade: no 0.5 m shading stripes; curbs stay crisp
 	var far_bg := tag == "ridges" or tag == "hill"
 	if outline and outline_mat != null:
 		_add_outline(mesh, node_name)
@@ -307,8 +310,10 @@ func commit(st: SurfaceTool, collide: bool, tag := "terrain", node_name := "", a
 		mi.name = node_name
 	mi.mesh = mesh
 	mi.material_override = painterly_mat
-	if far_bg:
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # far terrain: no low-res self-shadow bands
+	if far_bg or tag == "streets" or tag == "terrain_base":
+		# far terrain: no low-res self-shadow bands; paving / base sit a few cm over their supports and would
+		# self-shadow into acne stripes (the surface underneath casts instead)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	geo.add_child(mi)
 	if collide and mesh.get_faces().size() > 0:
 		if node_name != "":
@@ -423,6 +428,59 @@ func jitter(c: Color, amount := 0.04) -> Color:
 		clampf(c.g + dv + randf_range(-micro, micro), 0.0, 1.0),
 		clampf(c.b + dv + randf_range(-micro, micro), 0.0, 1.0)
 	)
+
+# ---------------- continuous watertight terrain base (layout.terrain_base, compile_city.resolve_terrain_base) ----
+func _build_terrain_base() -> void:
+	# one closed solid: smooth heightfield top (sits TB_SINK under every walking surface, carved under water, tapered
+	# at the margin) + four vertical skirts + a flat bottom. Visual only (walk colliders stay the street / terrace
+	# meshes), never coplanar with any terrace, street or stair.
+	var tb = L.get("terrain_base")
+	if tb == null or has_block: return
+	var nx := int(tb.nx)
+	var nz := int(tb.nz)
+	var x0 := float(tb.x0)
+	var z0 := float(tb.z0)
+	var stp := float(tb.step)
+	var H: Array = tb.h
+	var bottom := float(tb.get("edge_y", -2.5)) - 4.0
+	var g := col("hill", "#8a8a62").lerp(col("ground", "#b9ab84"), 0.5)
+	var c := vcol(g.darkened(0.06), 0)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var P := func(i: int, j: int) -> Vector3:
+		return Vector3(x0 + i * stp, float(H[j * nx + i]), z0 + j * stp)
+	for j in nz - 1:
+		for i in nx - 1:
+			var a: Vector3 = P.call(i, j)
+			var b: Vector3 = P.call(i + 1, j)
+			var cc: Vector3 = P.call(i + 1, j + 1)
+			var d: Vector3 = P.call(i, j + 1)
+			st.set_color(c); st.add_vertex(a)
+			st.set_color(c); st.add_vertex(d)
+			st.set_color(c); st.add_vertex(cc)
+			st.set_color(c); st.add_vertex(a)
+			st.set_color(c); st.add_vertex(cc)
+			st.set_color(c); st.add_vertex(b)
+	commit(st, false, "terrain_base", "TerrainBase", true, true)
+	# closed skirts + bottom in their own mesh (hard edges at the rim, smooth top above)
+	var sk := SurfaceTool.new()
+	sk.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cs := vcol(g.darkened(0.14), 0)
+	var rim := []
+	for i in nx: rim.append(Vector2i(i, 0))
+	for j in range(1, nz): rim.append(Vector2i(nx - 1, j))
+	for i in range(nx - 2, -1, -1): rim.append(Vector2i(i, nz - 1))
+	for j in range(nz - 2, 0, -1): rim.append(Vector2i(0, j))
+	for k in rim.size():
+		var p0: Vector3 = P.call(rim[k].x, rim[k].y)
+		var p1: Vector3 = P.call(rim[(k + 1) % rim.size()].x, rim[(k + 1) % rim.size()].y)
+		quad(sk, p0, p1, Vector3(p1.x, bottom, p1.z), Vector3(p0.x, bottom, p0.z), cs)
+	var xa := x0
+	var xb := x0 + (nx - 1) * stp
+	var za := z0
+	var zb := z0 + (nz - 1) * stp
+	quad(sk, Vector3(xa, bottom, za), Vector3(xb, bottom, za), Vector3(xb, bottom, zb), Vector3(xa, bottom, zb), cs)
+	commit(sk, false, "terrain_base", "TerrainBase_skirt")
 
 # ---------------- terrain / natural hillside skirts / water / ridges ----------------
 func _dist_to_poly_2d(pt: Vector2, poly: PackedVector2Array) -> float:
@@ -796,7 +854,7 @@ func _stepped_edge(skin: SurfaceTool, a: Vector2, b: Vector2, out_e: Vector2, y:
 			var q0 := p0 + out_e * o0
 			var q1 := p1 + out_e * o1
 			var yt := y - float(k) * hs
-			var yb := y - float(k + 1) * hs - (0.3 if k == nst - 1 else 0.0)
+			var yb := y - float(k + 1) * hs - (2.0 if k == nst - 1 else 0.0)   # bottom tier embedded 2 m
 			quad(skin, Vector3(q0.x, yb, q0.y), Vector3(q1.x, yb, q1.y), Vector3(q1.x, yt, q1.y), Vector3(q0.x, yt, q0.y), vcol(stone_c.darkened(0.03 * float(k % 2)), 5))
 			if k < nst - 1:
 				var n0 := p0 + out_e * (0.04 + float(k + 1) * srun * sc0)
@@ -805,7 +863,12 @@ func _stepped_edge(skin: SurfaceTool, a: Vector2, b: Vector2, out_e: Vector2, y:
 				quad(skin, Vector3(q0.x, ty, q0.y), Vector3(q1.x, ty, q1.y), Vector3(n1.x, ty, n1.y), Vector3(n0.x, ty, n0.y), vcol(jitter(veg, 0.02), 0))
 				if (n0 - q0).length() > 0.7:
 					var mid := (q0 + q1 + n0 + n1) * 0.25
-					_facet_blob(skin, Vector3(mid.x, ty + 0.32, mid.y), minf(0.9, (q1 - q0).length() * 0.45), 0.42, minf(0.55, (n0 - q0).length() * 0.4), veg.darkened(0.12), 6, 3, 0.32, false)
+					var sgid := _leaf_gid
+					_leaf_gid = "terrace_shrubs"
+					_crown_c = Vector3(mid.x, ty + 0.1, mid.y)
+					_cards_per_blob = 3
+					_leaf_cluster(Vector3(mid.x, ty + 0.32, mid.y), minf(0.9, (q1 - q0).length() * 0.45), 0.42, minf(0.55, (n0 - q0).length() * 0.4), veg.darkened(0.12))
+					_leaf_gid = sgid
 
 func _on_block_edge(a: Vector2, b: Vector2) -> bool:
 	if not has_block: return false
@@ -1191,7 +1254,7 @@ func _build_streets() -> void:
 			var wrb := Vector3(b.x - nrm_w.x, w_yb, b.y - nrm_w.y)
 			quad(walk, wla, wlb, wrb, wra, Color.WHITE)
 
-			var lift := 0.042 if is_elevated else 0.024
+			var lift := 0.042 if is_elevated else 0.04   # never coplanar with the terrace / terrain surface below
 			var ya := float(ys[i]) + lift
 			var yb := float(ys[i + 1]) + lift
 
@@ -1209,13 +1272,22 @@ func _build_streets() -> void:
 			else:
 				quad(st, la, lb, rb, ra, c)
 
-			# Only cross-terrace climbing ramps/stairs emit stone side embankments
-			if is_elevated:
-				var ga := minf(g_a, float(ys[i])) - 0.75
-				var gb := minf(g_b, float(ys[i + 1])) - 0.75
+			# stairs and cross-terrace ramps: closed stone cheek walls embedded 2 m into the terrain base;
+			# every other paved edge: a 0.35 m curb skirt so the surface never floats or z-fights
+			if is_elevated or is_stair:
+				var ga := minf(g_a, float(ys[i])) - 2.0
+				var gb := minf(g_b, float(ys[i + 1])) - 2.0
 				var sk := vcol(rw_col.darkened(0.04), 5)
-				quad(st, la, lb, Vector3(lb.x, gb, lb.z), Vector3(la.x, ga, la.z), sk)
-				quad(st, rb, ra, Vector3(ra.x, ga, ra.z), Vector3(rb.x, gb, rb.z), sk)
+				var ta := Vector3(la.x, snappedf(ya, 0.16) if is_stair else la.y, la.z)
+				var tb2 := Vector3(lb.x, snappedf(yb, 0.16) if is_stair else lb.y, lb.z)
+				var tra := Vector3(ra.x, ta.y, ra.z)
+				var trb := Vector3(rb.x, tb2.y, rb.z)
+				quad(st, ta, tb2, Vector3(lb.x, gb, lb.z), Vector3(la.x, ga, la.z), sk)
+				quad(st, trb, tra, Vector3(ra.x, ga, ra.z), Vector3(rb.x, gb, rb.z), sk)
+			else:
+				var skc := vcol((stair if is_stair else paving).darkened(0.10), 0)
+				quad(st, la, lb, lb - Vector3(0, 0.35, 0), la - Vector3(0, 0.35, 0), skc)
+				quad(st, rb, ra, ra - Vector3(0, 0.35, 0), rb - Vector3(0, 0.35, 0), skc)
 
 	if cur_id != "":
 		_commit_street(cur_id, st, walk, rail_col_st, has_rails)
@@ -1259,7 +1331,7 @@ func _bridge_archetype(st: SurfaceTool, walk: SurfaceTool, rails: SurfaceTool, s
 	var rail_c := Color(rail_str) if rail_str != "" else (Color("#9f8058") if timber else rw_col.lightened(0.08))
 	var stone_c := rw_col.lightened(0.04)
 	var slab_t := 0.5 if style == "stone_arch" else (0.16 if style == "flat_footbridge" else 0.26)
-	var rail_h := 0.9 if style != "stone_arch" else float(s.get("parapet_h_m", 0.9))
+	var rail_h := float(s.get("rail_h_m", 0.9 if style != "stone_arch" else float(s.get("parapet_h_m", 0.9))))
 	var n := pts.size()
 	if n < 2: return
 	var P2 := []
@@ -1272,6 +1344,18 @@ func _bridge_archetype(st: SurfaceTool, walk: SurfaceTool, rails: SurfaceTool, s
 			S.append(float(S[i - 1]) + (P2[i] as Vector2).distance_to(P2[i - 1]))
 	var total: float = S[n - 1]
 	var bed := minf(WALL_BASE, water_y - 1.6)
+	# solid abutments: a masonry / timber-crib block under each bridgehead, 2.5 m into the bank, down to the bed
+	var abut_c := vcol((rw_col if style == "stone_arch" else rw_col.darkened(0.05)), 5)
+	for e in [[0, 1], [n - 1, n - 2]]:
+		var pe: Vector2 = P2[e[0]]
+		var pin: Vector2 = P2[e[1]]
+		var ax := (pe - pin).normalized()
+		var ye: float = Y[e[0]] - (0.5 if style == "stone_arch" else 0.26)
+		var yaw_e := atan2(ax.y, ax.x)
+		var be := Basis(Vector3.UP, -yaw_e)
+		var Pe := func(lx: float, ly: float, lz: float) -> Vector3:
+			return Vector3(pe.x, 0.0, pe.y) + be * Vector3(lx, 0.0, lz) + Vector3(0.0, ly, 0.0)
+		_emit_prism(st, Pe, 0.9, 0.0, 1.6, hw + 0.35, bed, ye, abut_c)
 	var dk := vcol(deck_c, 0)
 	var rc := vcol(rail_c, 1)
 	var rcd := vcol(rail_c.darkened(0.16), 1)
@@ -2226,7 +2310,6 @@ func _build_trees() -> void:
 	var bark_base := Color("#6e6355")
 	var gsts := {}
 	_leaf_mode = true
-	leaf_sts.clear()
 	for t in L.trees:
 		if not inb(t.c[0], t.c[1]): continue
 		var gid := str(t.get("group", "trees"))
@@ -2374,6 +2457,7 @@ func _build_trees() -> void:
 		lmi.name = str(lgid) + "_leaves"
 		lmi.mesh = lmesh
 		lmi.material_override = _leaf_material()
+		lmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # no black inter-card self-shadow
 		geo.add_child(lmi)
 		veg_nodes[lmi.name] = true
 
@@ -4289,13 +4373,19 @@ func _apply_clay() -> void:
 	clay_leaf.albedo_texture = _leaf_material().albedo_texture
 	clay_leaf.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
 	clay_leaf.alpha_scissor_threshold = 0.5
+	clay_leaf.albedo_color = Color("#b8b3a8")   # bright neutral clay foliage (never an ink blot)
+	var clay_pave := clay.duplicate() as StandardMaterial3D   # paving 4 cm over terraces: no shadow-acne stripes
+	clay_pave.disable_receive_shadows = true
+	var st_ids_clay := {}
+	for s2 in L.get("streets", []):
+		st_ids_clay[str(s2.id)] = true
 	for ch in geo.get_children():
 		if ch is MeshInstance3D:
 			if str(ch.name).ends_with("_Ink"):
 				ch.visible = false
 			else:
 				ch.visible = true
-				ch.material_override = clay_leaf if str(ch.name).ends_with("_leaves") else clay
+				ch.material_override = clay_leaf if str(ch.name).ends_with("_leaves") else (clay_pave if st_ids_clay.has(str(ch.name)) else clay)
 	for ch in get_children():
 		if ch is MeshInstance3D and str(ch.name) == "SkyDome":
 			ch.visible = false
@@ -4305,7 +4395,17 @@ func _apply_clay() -> void:
 	env.background_color = Color("#eceae6")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(1, 1, 1)
-	env.ambient_light_energy = 0.18
+	env.ambient_light_energy = 0.62   # soft studio fill: shaded walls stay mid-grey, never black
+	for ch in get_children():
+		if ch is DirectionalLight3D:
+			(ch as DirectionalLight3D).light_energy = 0.46
+			(ch as DirectionalLight3D).shadow_blur = 2.5
+			(ch as DirectionalLight3D).shadow_bias = 0.35          # no self-shadow acne stripes on long paved strips
+			(ch as DirectionalLight3D).shadow_normal_bias = 4.0
+			(ch as DirectionalLight3D).directional_shadow_max_distance = 120.0   # finer depth steps: paving 4 cm over a terrace
+			(ch as DirectionalLight3D).directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+			if options.has("clay_no_shadow"):
+				(ch as DirectionalLight3D).shadow_enabled = false
 
 func _section_view() -> Dictionary:
 	# orthographic camera standing ON the section line, looking along its normal; the near clip plane is the cut
@@ -4422,7 +4522,7 @@ func _set_bundle_cam(c: Dictionary) -> void:
 		painting_view()
 		return
 	cam.projection = Camera3D.PROJECTION_PERSPECTIVE
-	cam.near = 0.1
+	cam.near = 0.3     # depth precision: paving 4 cm above a terrace must not z-fight at 60 m (walk eyes keep > 0.3 m clear)
 	cam.far = 2000.0
 	if str(c.role) == "overview":
 		var k: Dictionary = L.camera

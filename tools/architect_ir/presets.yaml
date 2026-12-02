@@ -133,6 +133,10 @@ bridge_archetype:         # structural bridge geometry (spec streets[kind=bridge
   arched_timber:   {structure: arched_timber, rise_ratio: 0.10, strut_angle_deg: 35, pier_spacing_m: 7.0}
   stone_arch:      {structure: stone_arch, rise_ratio: 0.12, arch_span_m: 7.0, parapet_h_m: 0.9}
   flat_footbridge: {structure: flat_footbridge, rise_ratio: 0.01, pier_spacing_m: 3.0}
+  # general deck profiles (compiled via streets[].deck_profile -> structure + rise from the span + railing height)
+  flat_timber:          {structure: flat_footbridge, deck_profile: flat_timber, rise_ratio: 0.02, pier_spacing_m: 3.0}
+  gentle_camber_timber: {structure: arched_timber, deck_profile: gentle_camber_timber, rise_ratio: 0.06, strut_angle_deg: 30, pier_spacing_m: 6.0}
+  stone_arch_profile:   {structure: stone_arch, deck_profile: stone_arch, rise_ratio: 0.22, arch_span_m: 7.0, parapet_h_m: 0.9}
 
 street_role:              # enclosure (Sitte / Ashihara D/H) and serial vision; primary streets get the D/H check
   primary:    {dh: [0.8, 2.0]}

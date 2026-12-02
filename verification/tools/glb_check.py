@@ -169,8 +169,63 @@ def check(city, glb, compare=None):
     g2 = GR.foliage_card_check(veg)
     g4 = GR.matte_check(js, fix=False)
     g.update(G2_foliage=g2, G4_matte=g4)
+    # ---- universal watertight grounding
+    world = {}
+    for i, n in enumerate(nodes):
+        if "mesh" not in n:
+            continue
+        nm = n.get("name", "")
+        P = np.concatenate([accessor(js, binc, pr["attributes"]["POSITION"]).astype(np.float64)
+                            for pr in js["meshes"][n["mesh"]]["primitives"]])
+        t = np.array(n.get("translation", [0, 0, 0]), float)
+        world[nm] = P + t
+    tb = layout.get("terrain_base")
+    gc = GR.terrain_continuity(tb, layout["streets"], layout["terraces"])
+    if "TerrainBase" not in world:
+        gc.append("TerrainBase node missing from the .glb")
+    water = layout.get("water") or []
+    wl = min(float(w["level_m"]) for w in water) if water else None
+    ge = GR.embedding_check({k: float(v[:, 1].min()) for k, v in world.items()}, layout["streets"], layout["buildings"], wl)
+    tops = {}
+    for stt in layout["streets"]:
+        if stt["id"] in world and stt["kind"] in ("street", "lane"):
+            V = world[stt["id"]]
+            tops[stt["id"]] = V[V[:, 1] >= np.percentile(V[:, 1], 40)]
+    gz = GR.coplanar_check(tops, layout["terraces"])
+    gtf = None
+    if tb:
+        from matplotlib.path import Path as MPath
+        tpaths = [(MPath(np.asarray(t["poly"], float)), float(t["y"])) for t in layout["terraces"]]
+        samp = GR.terrain_base_sampler(tb)
+
+        def ground(x, z):     # same as compile_city.solid_ground: terrace top or hill body, whichever is higher
+            ins = [y for pth, y in tpaths if pth.contains_point((x, z))]
+            h = samp(x, z)
+            hb = (h + float(tb.get("sink_m", 0.08))) if h is not None else -1e9
+            return max(max(ins) if ins else 0.0, hb)
+        gtf = GR.tree_ground_check(layout["trees"], layout["streets"], ground)
+    g.update(terrain_continuity=gc, solid_embedding=ge, coplanar=gz, tree_grounding=gtf or [])
+    # painting-view occlusion / clay luminance (bundle passes next to the glb)
+    bdir = Path(glb).parent
+    pv = {}
+    if (bdir / "id_painting.png").exists() and (bdir / "ids.json").exists():
+        from PIL import Image
+        idj = json.loads((bdir / "ids.json").read_text(encoding="utf-8"))
+        lut = np.array(idj["lut"], float)
+        raw = np.asarray(Image.open(bdir / "id_painting.png").convert("RGB"))
+        q = np.rint((lut[raw] - 8.0) / 16.0).clip(0, 15).astype(int)
+        codes = q[..., 0] + 16 * q[..., 1] + 256 * q[..., 2]
+        bcodes = {v for k, v in idj["nodes"].items() if k.startswith("B_") or k.startswith("LM_")}
+        lum = None
+        if (bdir / "clay_view_painting.png").exists():
+            cl = np.asarray(Image.open(bdir / "clay_view_painting.png").convert("RGB"), float) / 255.0
+            lum = cl @ np.array([0.2126, 0.7152, 0.0722])
+        pv = GR.painting_view_check(codes, bcodes, lum)
+    g["painting_view"] = pv
     rep["guardrails"] = g
-    rep["guardrail_fail"] = g1 + g2 + [f"G4 {x}" for x in g4]
+    rep["guardrail_warn"] = pv.get("warn", [])
+    rep["guardrail_fail"] = (g1 + g2 + [f"G4 {x}" for x in g4] + [f"terrain {x}" for x in gc] + [f"embed {x}" for x in ge]
+                             + [f"coplanar {x}" for x in gz] + [f"trees {x}" for x in (gtf or [])] + pv.get("fail", []))
     rep["pass"] = (not missing and not ink and not no_uv and not no_mat and not alpha_bad and cols and worst <= 0.001
                    and not rep["uv_outside_unit"] and not rep["guardrail_fail"])
     if compare:

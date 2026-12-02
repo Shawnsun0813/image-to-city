@@ -27,6 +27,18 @@ JOIN_TOL_UV = 0.03     # polyline endpoints closer than this are connected
 EDGE_KEYS = ("slope_run_ratio", "slope_max_run_m", "slope_deg", "step_max_m", "step_run_m", "batter_deg")
 BRIDGE_KEYS = ("strut_angle_deg", "pier_spacing_m", "arch_span_m", "parapet_h_m")
 DH_RANGE = (0.8, 2.0)  # Sitte / Ashihara: comfortable street enclosure
+PLINTH_EMBED_M = 2.0   # every building / landmark wall runs this far below its lowest footprint corner
+# general bridge deck profiles (spec streets[kind=bridge].deck_profile): structure, rise / span, railing height
+DECK_PROFILES = {
+    "flat_timber": {"structure": "flat_footbridge", "rise_ratio": 0.02, "rail_h_m": 0.7},
+    "gentle_camber_timber": {"structure": "arched_timber", "rise_ratio": 0.06, "rail_h_m": 0.75},
+    "stone_arch": {"structure": "stone_arch", "rise_ratio": 0.22, "rail_h_m": 0.9},
+}
+TB_STEP_M = 1.5        # terrain_base grid
+TB_MARGIN_M = 14.0     # base extends past the site extent and tapers to TB_EDGE_Y
+TB_EDGE_Y = -2.5
+TB_FALL = 1.2          # m drop per m away from a terrace edge (stays under hillside skins / stairs)
+TB_SINK = 0.08         # base sits this far under every walking surface (never coplanar)
 WALL_BASE = -3.0       # terrace prisms extend down to here
 # --rules_off (ablation only, verification/tools/ablation_rules.py): disable the architectural placement rules —
 # street grade envelope + auto stair, retaining-wall edge dilation, narrow void stairs, street clearance, house overlap,
@@ -284,6 +296,7 @@ class City:
                 "ground": h,
                 "raw_ground": raw_g,
                 "arch_rise_m": float(s.get("arch_rise_m", 1.6)),
+                **({"deck_profile": s["deck_profile"]} if s.get("deck_profile") in DECK_PROFILES else {}),
                 "bridge_style": s.get("bridge_style", "stone_arch"),
                 "deck_color": s.get("deck_color", ""),
                 "railing_color": s.get("railing_color", ""),
@@ -321,7 +334,13 @@ class City:
                     total_l = max(float(st["s"][-1]), 1e-6)
                     t_arr = st["s"] / total_l
                     y0, y1 = float(floors[k][0]), float(floors[k][-1])
-                    rise = min(float(st["arch_rise_m"]), total_l * 0.18)
+                    prof = DECK_PROFILES.get(st.get("deck_profile", ""))
+                    if prof:
+                        st["bridge_style"] = prof["structure"]
+                        st["rail_h_m"] = prof["rail_h_m"]
+                        rise = prof["rise_ratio"] * total_l
+                    else:
+                        rise = min(float(st["arch_rise_m"]), total_l * 0.18)
                     st["y"] = (1.0 - t_arr) * y0 + t_arr * y1 + rise * 4.0 * t_arr * (1.0 - t_arr)
                 else:
                     g = STAIR_GRADE if st["kind"] == "stair" else RAMP_GRADE
@@ -662,7 +681,7 @@ class City:
         corners = self.box_corners(center, yaw, w, d)
         hs = [self.walk_height(*p) for p in corners] + [self.walk_height(*center)]
         base = float(np.median(hs))
-        foot = base if RULES_OFF else float(min(hs))   # plinth anchoring: walls run down to the lowest corner
+        foot = base if RULES_OFF else float(min(hs)) - PLINTH_EMBED_M   # plinth: walls run 2 m below the lowest corner
         ridge = rule.get("ridge", "parallel")
         ridge_along_w = ridge == "parallel"
         roof = rule.get("roof", "hip")
@@ -1331,6 +1350,109 @@ class City:
         if self.walk["gap_to_goal_m"] > 15:
             self.warnings.append(f"路网最近点离目标地标还有 {self.walk['gap_to_goal_m']:.0f} m")
 
+    # ---------- continuous watertight terrain_base under every city ----------
+    def base_height(self, x, z):
+        """top of terrain_base + TB_SINK (the solid hill body incl. hillsides between terraces); -inf off-grid"""
+        if not hasattr(self, "_tb_grid"):
+            return -math.inf
+        xs, zs, H = self._tb_grid
+        u, v = (x - xs[0]) / TB_STEP_M, (z - zs[0]) / TB_STEP_M
+        if u < 0 or v < 0 or u > len(xs) - 1 or v > len(zs) - 1:
+            return -math.inf
+        i, j = min(int(u), len(xs) - 2), min(int(v), len(zs) - 2)
+        a, b = u - i, v - j
+        h = H[j, i] * (1 - a) * (1 - b) + H[j, i + 1] * a * (1 - b) + H[j + 1, i] * (1 - a) * b + H[j + 1, i + 1] * a * b
+        return float(h) + TB_SINK
+
+    def solid_ground(self, x, z):
+        """walking surface or the hill body, whichever is higher: what a trunk must stand on"""
+        return max(self.walk_height(x, z), self.base_height(x, z))
+
+    def resolve_terrain_base(self):
+        """heightfield over the site + margin: inside a terrace = its top - TB_SINK; outside = highest terrace minus
+        TB_FALL per metre of distance (a solid hill body under skins / stairs / plazas); water beds carved 1.8 m below
+        the water level with 1:2 banks; every street / stair corridor clamped TB_SINK + 0.04 under its walking
+        surface; tapered to TB_EDGE_Y across the outer margin. city.gd meshes it as a closed solid (node TerrainBase)."""
+        allp = [np.asarray(t["poly"], float) for t in self.terraces if "poly" in t] + [st["pts"] for st in self.streets] +                [np.asarray(w["poly"], float) for w in self.water if w.get("poly") is not None]
+        allp = np.concatenate(allp + [np.array([[-self.W / 2, -self.D / 2], [self.W / 2, self.D / 2]])])
+        x0, x1 = float(allp[:, 0].min()) - TB_MARGIN_M, float(allp[:, 0].max()) + TB_MARGIN_M
+        z0, z1 = float(allp[:, 1].min()) - TB_MARGIN_M, float(allp[:, 1].max()) + TB_MARGIN_M
+        xs = np.arange(x0, x1 + 1e-6, TB_STEP_M)
+        zs = np.arange(z0, z1 + 1e-6, TB_STEP_M)
+        X, Z = np.meshgrid(xs, zs)
+        P = np.stack([X.ravel(), Z.ravel()], 1)
+
+        def poly_dist(poly):
+            Q = np.asarray(poly, float)
+            d = np.full(len(P), np.inf)
+            for i in range(len(Q)):
+                a, b = Q[i], Q[(i + 1) % len(Q)]
+                ab = b - a
+                t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-9), 0, 1)
+                d = np.minimum(d, np.linalg.norm(P - (a + t[:, None] * ab), axis=1))
+            inside = MPath(Q).contains_points(P)
+            return np.where(inside, 0.0, d), inside
+
+        H = np.full(len(P), 0.0)
+        inside_top = np.full(len(P), -np.inf)
+        fall = np.full(len(P), -np.inf)
+        for t in self.terraces:
+            if "poly" not in t:
+                continue
+            d, ins = poly_dist(t["poly"])
+            inside_top = np.where(ins, np.maximum(inside_top, float(t["y"])), inside_top)
+            fall = np.maximum(fall, float(t["y"]) - TB_FALL * d)
+        H = np.where(np.isfinite(inside_top), inside_top, np.maximum(fall, 0.0)) - TB_SINK
+        for w in self.water:
+            lvl = float(w.get("level_m", 0.0))
+            poly = w.get("poly")
+            if poly is None or len(poly) < 3:
+                continue
+            d, ins = poly_dist(poly)
+            bed = lvl - 1.8 + 0.5 * d
+            H = np.minimum(H, np.where(ins, lvl - 1.8, bed))
+        H = np.where(np.isfinite(inside_top), np.minimum(H, inside_top - TB_SINK), H)   # terrace tops win ...
+        # one-cell erosion: grid triangles that straddle a retaining edge drop under the upper terrace's top instead
+        # of rising as an earth wedge in front of the wall
+        from scipy.ndimage import minimum_filter
+        H = minimum_filter(H.reshape(len(zs), len(xs)), size=3, mode="nearest").ravel()
+        for st in self.streets:                                                           # ... except under a flight
+            if st["kind"] == "bridge":
+                continue
+            pts, ys = st["pts"], st["y"]
+            hw = float(st["width"]) * 0.5 + 0.3
+            for i in range(0, len(pts) - 1):
+                a, b = pts[i], pts[i + 1]
+                ab = b - a
+                t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-9), 0, 1)
+                dd = np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+                yy = ys[i] + (ys[i + 1] - ys[i]) * t
+                top = yy - TB_SINK - 0.04
+                # under the corridor the base follows the walking surface (no void under stairs / ramps); a 3 m
+                # fringe falls away at TB_FALL so every flight sits embedded in its own earth bank
+                H = np.where(dd < hw, top, np.where(dd < hw + 1.5, np.maximum(H, top - TB_FALL * (dd - hw)), H))
+        for st in self.streets:   # second pass: never above ANY walking surface (junction fringes, grid interpolation)
+            if st["kind"] == "bridge":
+                continue
+            pts, ys = st["pts"], st["y"]
+            hw = float(st["width"]) * 0.5 + 0.3 + TB_STEP_M
+            for i in range(0, len(pts) - 1):
+                a, b = pts[i], pts[i + 1]
+                ab = b - a
+                t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-9), 0, 1)
+                dd = np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+                yy = ys[i] + (ys[i + 1] - ys[i]) * t
+                H = np.where(dd < hw, np.minimum(H, yy - TB_SINK - 0.04), H)
+        ox = np.maximum(np.maximum(x0 + TB_MARGIN_M - P[:, 0], P[:, 0] - (x1 - TB_MARGIN_M)), 0)   # outer ring only
+        oz = np.maximum(np.maximum(z0 + TB_MARGIN_M - P[:, 1], P[:, 1] - (z1 - TB_MARGIN_M)), 0)
+        u = np.clip(np.maximum(ox, oz) / TB_MARGIN_M, 0, 1)
+        u = u * u * (3 - 2 * u)
+        H = H * (1 - u) + TB_EDGE_Y * u
+        self._tb_grid = (xs, zs, H.reshape(len(zs), len(xs)))
+        self.terrain_base = {"x0": float(x0), "z0": float(z0), "step": TB_STEP_M, "nx": int(len(xs)), "nz": int(len(zs)),
+                             "sink_m": TB_SINK, "edge_y": TB_EDGE_Y, "h": [round(float(v), 3) for v in H]}
+        self.passes.append(f"terrain_base {len(xs)} x {len(zs)} @ {TB_STEP_M} m, solid under every terrace / stair / plaza")
+
     # ---------- deterministic guardrails (verification/tools/guardrails.py) ----------
     def run_guardrails(self):
         self.guard = {}
@@ -1348,7 +1470,7 @@ class City:
         self.guard["G1"] = {"ridge_end_cutoffs": bad_ends, "unmotivated_walls": walls}
         # G2: trunk roots on the walking surface and outside street corridors (auto-fix, logged)
         kept, log = GR.tree_grounding(self.trees, [{"kind": st["kind"], "width": st["width"], "pts": st["pts"]} for st in self.streets],
-                                      self.walk_height)
+                                      self.solid_ground)
         for e in log:
             self.autofix.append(f"G2 tree {e['group']} at {e['c']}: {e['action']}" + (f" (dy {e['dy']:+.2f} m)" if "dy" in e else ""))
         self.trees = kept
@@ -1809,8 +1931,9 @@ class City:
                 "bridge_style": s["bridge_style"],
                 "deck_color": s["deck_color"],
                 "railing_color": s["railing_color"],
-                **{k: s[k] for k in BRIDGE_KEYS + ("vista_target", "role") if k in s},
+                **{k: s[k] for k in BRIDGE_KEYS + ("vista_target", "role", "deck_profile", "rail_h_m") if k in s},
             } for s in self.streets],
+            "terrain_base": getattr(self, "terrain_base", None),
             "hedges": self.hedges,
             "enclosure": self.enclosure,
             "buildings": [{k: b[k] for k in b_keys if k in b} for b in self.buildings],
@@ -2355,6 +2478,7 @@ def main():
     c.check_enclosure()
     c.resolve_walk()
     c.check_diagram_alignment()
+    c.resolve_terrain_base()
     c.run_guardrails()
 
     if args.raycast:

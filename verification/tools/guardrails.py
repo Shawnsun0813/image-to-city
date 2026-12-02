@@ -21,7 +21,8 @@ import numpy as np
 
 WALL_LIMIT_M = 6.0
 END_RATIO_MAX = 0.15
-HOVER_TOL_M = 0.10
+HOVER_TOL_M = 0.02          # auto-snap tolerance (glb_check fails a tree only above HOVER_FAIL_M)
+HOVER_FAIL_M = 0.10
 TRUNK_CLEAR_M = 0.35          # trunk radius + margin outside a street half-width
 OCCLUSION_MAX = 0.40
 CREASE_DEG = 20.0
@@ -205,6 +206,8 @@ def is_never_bake(name: str) -> str | None:
         return "ridge"
     if name.endswith("_leaves"):
         return "foliage"
+    if name.startswith("Entourage") or name.startswith("entourage") or name.endswith("_figures"):
+        return "entourage"
     return None
 
 
@@ -331,3 +334,129 @@ def frame_rays(fwd, right, up, f, Wp, Hp, cy_offset=0.0, nx=48, ny=60):
             d = np.asarray(fwd) + np.asarray(right) * ((u - Wp / 2.0) / f) + np.asarray(up) * ((Hp * (0.5 + cy_offset) - v) / f)
             out.append(d / np.linalg.norm(d))
     return np.array(out)
+
+
+# ---------------------------------------------------------------- watertight grounding (universal)
+
+EMBED_M = 1.9            # stairs / plinths must reach >= this far under their surface (2 m target, 0.1 m tolerance)
+COPLANAR_EPS = 0.01
+PRIMARY_VIS_MIN = 0.12   # painting view: building + landmark pixels / frame
+CRUSH_L = 0.15           # clay luminance below which a pixel counts as crushed
+CRUSH_MAX = 0.05
+
+
+def terrain_base_sampler(tb: dict):
+    """bilinear sampler over layout.terrain_base (None outside the grid)"""
+    H = np.asarray(tb["h"], float).reshape(int(tb["nz"]), int(tb["nx"]))
+    x0, z0, st = float(tb["x0"]), float(tb["z0"]), float(tb["step"])
+
+    def f(x, z):
+        u, v = (x - x0) / st, (z - z0) / st
+        if u < 0 or v < 0 or u > H.shape[1] - 1 or v > H.shape[0] - 1:
+            return None
+        i, j = min(int(u), H.shape[1] - 2), min(int(v), H.shape[0] - 2)
+        a, b = u - i, v - j
+        return float(H[j, i] * (1 - a) * (1 - b) + H[j, i + 1] * a * (1 - b) + H[j + 1, i] * (1 - a) * b + H[j + 1, i + 1] * a * b)
+    return f
+
+
+def terrain_continuity(tb, streets: list, terraces: list, max_gap: float = 6.0) -> list:
+    """terrain_base must exist and sit under (never above, never far below) every stair sample and terrace"""
+    if not tb:
+        return ["terrain_base missing"]
+    f = terrain_base_sampler(tb)
+    bad = []
+    for stt in streets:
+        if stt.get("kind") == "bridge":
+            continue
+        for p, y in zip(stt["pts"], stt["y"]):
+            h = f(p[0], p[1])
+            if h is None:
+                bad.append(f"{stt['id']}: no terrain_base under {np.round(p, 1).tolist()}"); break
+            if h > float(y) + 1e-3 or float(y) - h > max_gap:
+                bad.append(f"{stt['id']}: terrain_base {h:.2f} vs surface {float(y):.2f} (gap / poke-through)"); break
+    from matplotlib.path import Path as MPath
+    paths = [(MPath(np.asarray(t["poly"], float)), float(t["y"])) for t in terraces]
+    corr = [(np.asarray(stt["pts"], float), float(stt.get("width", 3.0)) * 0.5 + 0.3 + 1.5 + float(tb["step"]))
+            for stt in streets if stt.get("kind") != "bridge"]
+    for t in terraces:
+        P = np.asarray(t["poly"], float)
+        lo, hi = P.min(0), P.max(0)
+        path = MPath(P)
+        for gx in np.linspace(lo[0], hi[0], 7)[1:-1]:          # 5 x 5 interior samples, street corridors excluded
+            for gz in np.linspace(lo[1], hi[1], 7)[1:-1]:
+                q = np.array([gx, gz])
+                if not path.contains_point(q) or any(street_dist(q, {"pts": c})[0] < r for c, r in corr):
+                    continue
+                top = max(y for pth, y in paths if pth.contains_point(q))   # nested terraces: highest covering top
+                h = f(q[0], q[1])
+                if h is None or h > top + 1e-3 or top - h > max_gap:
+                    bad.append(f"terrace {t['id']}: terrain_base {h} vs top {top} at {np.round(q, 1).tolist()}")
+                    break
+            else:
+                continue
+            break
+    return bad
+
+
+def embedding_check(node_min_y: dict, streets: list, buildings: list, water_level=None) -> list:
+    """stairs reach EMBED_M under their lowest tread; buildings EMBED_M under their lowest footprint corner
+    (layout foot); bridges reach below the water / bank"""
+    bad = []
+    for stt in streets:
+        nm = stt["id"]
+        if nm not in node_min_y:
+            continue
+        if stt.get("kind") == "stair" and node_min_y[nm] > min(float(v) for v in stt["y"]) - EMBED_M:
+            bad.append(f"stair {nm}: bottom {node_min_y[nm]:.2f} not {EMBED_M} m under its lowest tread")
+        if stt.get("kind") == "bridge" and water_level is not None and node_min_y[nm] > float(water_level) - 0.5:
+            bad.append(f"bridge {nm}: no abutment / pier below the water line")
+    for b in buildings:
+        if b["id"] in node_min_y and "foot" in b and node_min_y[b["id"]] > float(b["foot"]) + 0.05:
+            bad.append(f"building {b['id']}: walls stop at {node_min_y[b['id']]:.2f}, above the embedded foot {b['foot']:.2f}")
+    return bad
+
+
+def coplanar_check(street_top_pts: dict, terraces: list) -> list:
+    """street surface vertices lying on a terrace top (|dy| < COPLANAR_EPS inside its polygon) = z-fighting"""
+    from matplotlib.path import Path as MPath
+    paths = [(MPath(np.asarray(t["poly"], float)), float(t["y"])) for t in terraces]
+    bad = []
+    for nm, pts in street_top_pts.items():
+        pts = np.asarray(pts, float)
+        if len(pts) == 0:
+            continue
+        hit = np.zeros(len(pts), bool)
+        for path, y in paths:
+            hit |= path.contains_points(pts[:, [0, 2]]) & (np.abs(pts[:, 1] - y) < COPLANAR_EPS)
+        share = float(hit.mean())
+        if share > 0.01:
+            bad.append(f"{nm}: {share * 100:.0f}% of the paving is coplanar with a terrace top")
+    return bad
+
+
+def tree_ground_check(trees: list, streets: list, ground_fn) -> list:
+    """report-only: trees hovering > HOVER_FAIL_M or trunks inside a walkable corridor"""
+    bad = []
+    for t in trees:
+        g = float(ground_fn(t["c"][0], t["c"][1]))
+        if abs(float(t["y"]) - g) > HOVER_FAIL_M:
+            bad.append(f"tree {t.get('group')} at {np.round(t['c'], 1).tolist()} hovers {float(t['y']) - g:+.2f} m")
+        p = np.asarray(t["c"], float)
+        for stt in streets:
+            if stt.get("kind") != "bridge" and street_dist(p, stt)[0] < float(stt["width"]) * 0.5:
+                bad.append(f"tree {t.get('group')} at {np.round(p, 1).tolist()} stands in street {stt.get('id')}")
+                break
+    return bad
+
+
+def painting_view_check(id_codes: np.ndarray, building_codes: set, clay_lum: np.ndarray | None) -> dict:
+    """primary buildings' visible share of the painting frame (id pass) and crushed clay pixels (clay pass)"""
+    vis = float(np.isin(id_codes, list(building_codes)).mean()) if building_codes else 1.0
+    crush = float((clay_lum < CRUSH_L).mean()) if clay_lum is not None else 0.0
+    return {"primary_visible": round(vis, 4), "clay_crushed": round(crush, 4),
+            "fail": [],
+            # loud warning (not a build block): a painting may legitimately frame little architecture
+            "warn": ([f"LOUD: primary buildings fill only {vis * 100:.1f}% of the painting frame (< {PRIMARY_VIS_MIN * 100:.0f}%): "
+                      "check foreground bridges / walls / crowns"] if building_codes and vis < PRIMARY_VIS_MIN else [])
+            + ([f"{crush * 100:.1f}% of the clay painting view is crushed below luminance {CRUSH_L}"] if crush > CRUSH_MAX else [])}

@@ -194,7 +194,7 @@
       },
       "name": "walk_0",
       "role": "walk",
-      "street": "B1",
+      "street": "S1_bridge_neck",
       "width": 1280,
       "world_from_camera": [
         [
@@ -249,7 +249,7 @@
       },
       "name": "walk_1",
       "role": "walk",
-      "street": "S1_bridge_neck",
+      "street": "S1_tokaido_mid",
       "width": 1280,
       "world_from_camera": [
         [
@@ -359,7 +359,7 @@
       },
       "name": "walk_3",
       "role": "walk",
-      "street": "S1_tokaido_mid",
+      "street": "S6_honjin_front",
       "width": 1280,
       "world_from_camera": [
         [
