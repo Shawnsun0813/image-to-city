@@ -10,6 +10,8 @@ vegetation groups) has its own node; every visual mesh has UV0 and the UV0 trian
 Guardrails (verification/tools/guardrails.py): G1 ridge / terrain normals not creased, G2 every vegetation group has an
 alpha-masked '<group>_leaves' card mesh and no green crown blobs in its opaque mesh, G4 matte lock on every lit
 material; with --skinned <whitebox_skinned.glb> also G3 (sky / water / ridges / foliage never baked) and G4 on the skin.
+Entourage (tools/m2_skin/entourage.py, if <bundle>/entourage/entourage.json exists): every figure anchor and walking-path
+sample within 0.05 m of a walk-collider top, and no entourage node inside the .glb (figures are never baked / collided).
 --fix rewrites only the matte factors in place (exact, safe); leaf-card meshes are exempt from the unique-UV rules
 (cards share one brush texture and are never baked).
 """
@@ -222,10 +224,17 @@ def check(city, glb, compare=None):
             lum = cl @ np.array([0.2126, 0.7152, 0.0722])
         pv = GR.painting_view_check(codes, bcodes, lum)
     g["painting_view"] = pv
+    ent = {"present": False, "fail": []}
+    if (bdir / "entourage" / "entourage.json").exists():
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "m2_skin"))
+        import entourage as ENT
+        ent = ENT.check(Path(city), bdir)
+    g["entourage"] = ent
     rep["guardrails"] = g
     rep["guardrail_warn"] = pv.get("warn", [])
     rep["guardrail_fail"] = (g1 + g2 + [f"G4 {x}" for x in g4] + [f"terrain {x}" for x in gc] + [f"embed {x}" for x in ge]
-                             + [f"coplanar {x}" for x in gz] + [f"trees {x}" for x in (gtf or [])] + pv.get("fail", []))
+                             + [f"coplanar {x}" for x in gz] + [f"trees {x}" for x in (gtf or [])] + pv.get("fail", [])
+                             + [f"entourage {x}" for x in ent["fail"]])
     rep["pass"] = (not missing and not ink and not no_uv and not no_mat and not alpha_bad and cols and worst <= 0.001
                    and not rep["uv_outside_unit"] and not rep["guardrail_fail"])
     if compare:

@@ -31,7 +31,10 @@
   "G2 tree veg_1 at [-8.7, 47.56]: snapped to ground (dy +1.09 m)",
   "G2 tree veg_1 at [-10.24, 51.04]: snapped to ground (dy +0.23 m)",
   "G2 tree veg_2 at [-8.21, 23.44]: snapped to ground (dy +3.39 m)",
-  "G2 tree right_midslope_cypress at [14.59, 3.19]: snapped to ground (dy +10.38 m)"
+  "G2 tree right_midslope_cypress at [14.59, 3.19]: snapped to ground (dy +10.38 m)",
+  "G6 ridge nw_green_hill: plan clipped to arc 0.00-0.78 (150 -> 116 m) so its painting-camera extent stays within the traced crest line (C_NW_RIDGE) +4%",
+  "G6 ridge nw_green_hill: peak_y 70.0 -> 62.1 m so its painting-camera crest stays on / below the traced crest line (C_NW_RIDGE)",
+  "G6 ridge ne_blue_ridge: plan clipped to arc 0.50-1.00 (237 -> 118 m) so its painting-camera extent stays within the traced crest line (C_NE_RIDGE) +4%"
  ],
  "counts": {
   "terraces": 7,

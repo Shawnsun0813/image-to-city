@@ -51,6 +51,92 @@
      "LOUD: primary buildings fill only 10.4% of the painting frame (< 12%): check foreground bridges / walls / crowns"
     ]
    },
+   "entourage": {
+    "present": true,
+    "figures": 10,
+    "walkers": 1,
+    "worst_snap_m": 0.0,
+    "visibility": {
+     "per_figure": {
+      "fig_00": {
+       "painting": 0.0,
+       "best_cam": "elevated_45_back",
+       "best": 1.0,
+       "near_in": [
+        "walk_2",
+        "walk_3",
+        "lookback"
+       ]
+      },
+      "fig_01": {
+       "painting": 0.0,
+       "best_cam": "elevated_45",
+       "best": 1.0,
+       "near_in": [
+        "street_0_left"
+       ]
+      },
+      "fig_02": {
+       "painting": 0.0,
+       "best_cam": "elevated_45_back",
+       "best": 1.0,
+       "near_in": [
+        "walk_2",
+        "walk_3"
+       ]
+      },
+      "fig_03": {
+       "painting": 0.0,
+       "best_cam": "elevated_45_back",
+       "best": 1.0,
+       "near_in": [
+        "walk_2",
+        "walk_3"
+       ]
+      },
+      "fig_04": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_05": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_06": {
+       "painting": 0.71,
+       "best_cam": "elevated_45_back",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_07": {
+       "painting": 0.5,
+       "best_cam": "elevated_45_back",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_08": {
+       "painting": 0.62,
+       "best_cam": "elevated_45_back",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_09": {
+       "painting": 0.88,
+       "best_cam": "elevated_45_back",
+       "best": 1.0,
+       "near_in": []
+      }
+     },
+     "painting_visible": 6,
+     "near_figures": 4,
+     "mean_best_visible": 1.0
+    },
+    "fail": []
+   },
    "G3_bake_exclusion": [],
    "G4_matte_skinned": []
   },
@@ -534,7 +620,7 @@
    "node": "Ridges",
    "tris": 41472,
    "overlap": 0.0,
-   "coverage": 0.623,
+   "coverage": 0.597,
    "in_unit_square": true
   }
  ]

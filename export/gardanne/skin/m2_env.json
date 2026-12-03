@@ -7,14 +7,14 @@
    178
   ],
   "mid": [
-   219,
-   213,
-   188
+   214,
+   208,
+   182
   ],
   "horizon": [
-   219,
-   216,
-   196
+   210,
+   207,
+   186
   ],
   "source": "zenith = mean(painting top band [218, 203, 159], restyled painting-view top sky [219, 216, 196]); horizon = restyled sky just above the painting-view skyline",
   "zenith_at_deg": 25.3

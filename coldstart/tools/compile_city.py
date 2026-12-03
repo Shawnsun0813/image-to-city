@@ -1,3 +1,4 @@
+import os
 """Cold-start compiler: relational spec.json -> absolute layout.json + diagrams + plan/section/camera/provenance drawings + checks.
 
 Painting-agnostic. Usage:
@@ -1492,8 +1493,174 @@ class City:
                 self.warnings.append("G5 painting view: a foreground crown (sphere approximation) covers the top of the primary landmark")
             msg = f"G5 painting view: foreground crowns cover {occ['blocked_share'] * 100:.0f}% of mid-ground buildings (max 40%)"
             (self.warnings if occ["blocked_share"] > GR.OCCLUSION_MAX else self.passes).append(msg)
+        self.ridge_silhouette_fit()
         if not bad_ends and not walls:
             self.passes.append(f"G1 {len(rid)} ridges taper at both ends; no unmotivated retaining wall over {GR.WALL_LIMIT_M:.0f} m")
+
+    def _painting_lab(self):
+        """the painting in CIE Lab at spec size_px (None if missing)"""
+        try:
+            from PIL import Image
+            f = self.folder / self.spec.get("painting", {}).get("file", "painting.jpg")
+            im = Image.open(f).convert("RGB").resize(tuple(int(v) for v in self.spec["painting"]["size_px"]), Image.LANCZOS)
+        except Exception:
+            return None
+        return GR.srgb_to_lab(np.asarray(im))
+
+    def ridge_silhouette_fit(self, tol_frac=0.015, margin_frac=0.04, taper=0.35, flat_frac=0.10, strip_x=1.5):
+        """G6 (auto-fix): at the fitted painting camera no ridge crest may rise above the crest line the diagram traced
+        for it in the painting (diagram.contours kind 'ridge'); past either end of the traced x-range (+4 % margin) the
+        allowed crest keeps falling from that end at 0.35 px/px (the painting ends the ridge there). A ridge whose crest runs past the traced x-range is first clipped in plan to the part that projects inside it. Over-tall ridges (e.g. a far ridge that would loom behind the primary buildings while
+        the painting shows it as a thin horizon strip) get their peak_y scaled down; colour / plan are untouched.
+        Vertical extent: when the traced line is nearly flat (relief < 10 % of its span = a distant strip), the strip's
+        drawn thickness is measured on the painting below the line (guardrails.strip_thickness) and the crest may stand at
+        most 1.5x that above its visible foot at the painting camera (its own ground line, or the crest of a nearer
+        ridge in front of it). The crest model is city.gd's (guardrails.ridge_crest_xyz)."""
+        if not (self.camera and self.camera.get("fitted")):
+            return
+        contours = {c["ridge"]: c for c in self.spec.get("diagram", {}).get("contours", []) if c.get("kind") == "ridge" and c.get("ridge")}
+        if not contours:
+            return
+        p = [*self.camera["eye"], self.camera["yaw"], self.camera["pitch"], self.camera["fov"], self.camera.get("cy_offset", 0.0)]
+        W, H = self.spec["painting"]["size_px"]
+        tol, mar = tol_frac * H, margin_frac * W
+        log = []
+
+        def crest(rg, scale, base=False):
+            X = GR.ridge_crest_xyz(rg, scale, 41)
+            if base:
+                X[:, 1] = 0.0
+            return self.project(p, X, (W, H))
+
+        if os.environ.get("G6_DEBUG"):
+            for rg in self.ridges:
+                uv, zc = crest(rg, 1.0)
+                ok = [(round(u), round(v)) for (u, v), z in zip(uv, zc) if z > 0.5]
+                vis = [q for q in ok if 0 <= q[0] <= W and q[1] <= H]
+                print("G6DBG", rg["id"], rg["peak_y"], "n_vis", len(vis), "u", (min(q[0] for q in vis), max(q[0] for q in vis)) if vis else None,
+                      "top", min(vis, key=lambda q: q[1]) if vis else None)
+        for rg in self.ridges:
+            c = contours.get(str(rg["id"]).split("__")[0])
+            if c is None:
+                continue
+            pts = sorted(c["points_px"])
+            cx = np.array([q[0] for q in pts], float)
+            cy = np.array([q[1] for q in pts], float)
+            lo_u = cx[0] - mar if cx[0] > 0.15 * W else -1e9      # a trace that reaches near the frame edge runs on past it
+            hi_u = cx[-1] + mar if cx[-1] < 0.85 * W else 1e9
+
+            # extent: clip the ridge plan where its painting-camera crest runs past the traced x-range (+margin),
+            # so it ends where the painting ends it instead of looming behind other things
+            rpts = np.asarray(rg["pts"], float)
+            cum = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(rpts, axis=0), axis=1))])
+            tot = float(cum[-1])
+            uv, zc = crest(rg, 1.0)
+            # per crest sample: 2 = in frame inside the traced range, 1 = off frame / behind (neutral), 0 = in frame outside
+            state = [1 if (zc[i] <= 0.5 or not (0 <= uv[i][0] <= W)) else (2 if lo_u <= uv[i][0] <= hi_u else 0) for i in range(41)]
+            if tot > 1e-6 and 0 in state and 2 in state:
+                best, best_n, run = (0, 0), -1, None
+                for i, st in enumerate(state + [0]):
+                    if st and run is None:
+                        run = i
+                    elif not st and run is not None:
+                        k = sum(1 for j in range(run, i) if state[j] == 2)     # the run that holds most traced samples
+                        if k > best_n:
+                            best, best_n = (run, i - 1), k
+                        run = None
+                a0, a1 = best[0] / 40.0, best[1] / 40.0
+                if a1 - a0 >= 0.3 and (a0 > 0 or a1 < 1):
+                    ts = np.linspace(a0 * tot, a1 * tot, max(3, len(rpts)))
+                    new = [[round(float(np.interp(t, cum, rpts[:, 0])), 2), round(float(np.interp(t, cum, rpts[:, 1])), 2)] for t in ts]
+                    rg["pts"] = np.array(new, float)
+                    log.append({"ridge": rg["id"], "clip_arc": [round(a0, 3), round(a1, 3)], "length_m": [round(tot, 1), round((a1 - a0) * tot, 1)]})
+                    self.autofix.append(f"G6 ridge {rg['id']}: plan clipped to arc {a0:.2f}-{a1:.2f} ({tot:.0f} -> {(a1 - a0) * tot:.0f} m) so its "
+                                        f"painting-camera extent stays within the traced crest line ({c['id']}) +{margin_frac:.0%}")
+
+            def overshoot(scale):
+                uv, zc = crest(rg, scale)
+                worst = -1e9
+                for (u, v), z in zip(uv, zc):
+                    if z <= 0.5 or not (0 <= u <= W) or v > H:
+                        continue
+                    if lo_u <= u <= hi_u or cx[0] <= u <= cx[-1]:
+                        lim = float(np.interp(u, cx, cy))
+                    else:                                       # past where the painting ends the ridge: keep falling away
+                        e = 0 if u < cx[0] else -1
+                        lim = float(cy[e]) + taper * (abs(u - cx[e]) - mar)
+                    lim = min(lim, H) if np.isfinite(lim) else H
+                    worst = max(worst, lim - v - tol)          # > 0: crest drawn above the painting's crest line
+                return worst
+
+            if overshoot(1.0) <= 0:
+                continue
+            lo, hi = 0.25, 1.0
+            for _ in range(18):
+                mid = 0.5 * (lo + hi)
+                lo, hi = (mid, hi) if overshoot(mid) <= 0 else (lo, mid)
+            old = float(rg["peak_y"])
+            rg["peak_y"] = round(old * lo, 2)
+            log.append({"ridge": rg["id"], "peak_y": [old, rg["peak_y"]], "residual_px": round(overshoot(1.0), 1)})
+            self.autofix.append(f"G6 ridge {rg['id']}: peak_y {old:.1f} -> {rg['peak_y']:.1f} m so its painting-camera crest stays "
+                                f"on / below the traced crest line ({c['id']})")
+        # vertical extent: a traced line that is nearly flat (relief < flat_frac of its span) is a distant strip; its drawn
+        # thickness is measured on the painting's own pixels below the line, and the model's crest may stand at most
+        # strip_x times that above its own foot (ground under the crest) wherever it projects inside the traced range
+        img = self._painting_lab()
+        for rg in self.ridges:
+            c = contours.get(str(rg["id"]).split("__")[0])
+            if c is None or img is None:
+                continue
+            pts = sorted(c["points_px"])
+            cx = np.array([q[0] for q in pts], float)
+            cy = np.array([q[1] for q in pts], float)
+            if cx[-1] - cx[0] < 1 or (cy.max() - cy.min()) > flat_frac * (cx[-1] - cx[0]):
+                continue
+            band = GR.strip_thickness(img, cx, cy)
+            if band is None:
+                continue
+            cap = max(strip_x * band, 0.01 * H)
+
+            # the visible foot = its own ground line, or the crest of any other ridge standing in front of it there
+            fronts = []
+            for o in self.ridges:
+                if str(o["id"]).split("__")[0] == str(rg["id"]).split("__")[0]:
+                    continue
+                ou, oz = crest(o, 1.0)
+                ok = oz > 0.5
+                if ok.sum() >= 2:
+                    order = np.argsort(ou[ok, 0])
+                    fronts.append((ou[ok, 0][order], ou[ok, 1][order], oz[ok][order]))
+
+            def extent(scale):
+                uv, zc = crest(rg, scale)
+                ub, _ = crest(rg, scale, base=True)
+                e = 0.0
+                for (u, v), (_, vb), z in zip(uv, ub, zc):
+                    if not (z > 0.5 and cx[0] <= u <= cx[-1] and 0 <= v <= H):
+                        continue
+                    foot = vb
+                    for fu, fv, fz in fronts:
+                        if fu[0] <= u <= fu[-1] and float(np.interp(u, fu, fz)) < z:
+                            foot = min(foot, float(np.interp(u, fu, fv)))
+                    e = max(e, foot - v)
+                return e
+
+            e1 = extent(1.0)
+            if e1 <= cap:
+                continue
+            lo, hi = 0.05, 1.0
+            for _ in range(18):
+                mid = 0.5 * (lo + hi)
+                lo, hi = (mid, hi) if extent(mid) <= cap else (lo, mid)
+            old = float(rg["peak_y"])
+            rg["peak_y"] = round(old * lo, 2)
+            log.append({"ridge": rg["id"], "strip_px": round(band, 1), "extent_px": [round(e1, 1), round(extent(1.0), 1)],
+                        "peak_y": [old, rg["peak_y"]]})
+            self.autofix.append(f"G6 ridge {rg['id']}: peak_y {old:.1f} -> {rg['peak_y']:.1f} m so its painting-camera height above "
+                                f"its visible foot ({e1:.0f} px) stays within {strip_x:g}x the strip the painting draws ({band:.0f} px, {c['id']})")
+        self.guard["G6"] = {"ridge_fits": log}
+        if not log:
+            self.passes.append(f"G6 painting view: {sum(1 for r in self.ridges if str(r['id']).split('__')[0] in contours)} ridge crests sit on / below their traced lines")
 
     # ---------- human-level shift-lens camera fit & diagram reprojection check ----------
     def anchor_points(self):

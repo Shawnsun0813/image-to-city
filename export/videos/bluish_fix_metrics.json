@@ -1,0 +1,120 @@
+{
+ "hodogaya": {
+  "painting_buildings": {
+   "bld_n": 114965,
+   "bld_neutral_share": 0.1,
+   "bld_warm_share": 0.8996,
+   "bld_warm_b": 13.83
+  },
+  "painting_water_lab": [
+   62.0,
+   -2.5,
+   6.2
+  ],
+  "before_painting": {
+   "neutral_share": 0.1485,
+   "warm_share": 0.8515,
+   "warm_b": 18.13,
+   "water_lab": [
+    66.7,
+    -0.7,
+    7.9
+   ],
+   "water_dE": 5.3
+  },
+  "after_painting": {
+   "neutral_share": 0.0612,
+   "warm_share": 0.9388,
+   "warm_b": 14.93,
+   "water_lab": [
+    66.7,
+    -0.7,
+    7.9
+   ],
+   "water_dE": 5.3
+  },
+  "after2_painting": {
+   "neutral_share": 0.0612,
+   "warm_share": 0.9388,
+   "warm_b": 14.93,
+   "water_lab": [
+    55.8,
+    -2.7,
+    2.7
+   ],
+   "water_dE": 7.1
+  },
+  "before_elevated_45": {
+   "neutral_share": 0.0609,
+   "warm_share": 0.9391,
+   "warm_b": 17.0,
+   "water_lab": [
+    66.7,
+    -0.7,
+    7.9
+   ],
+   "water_dE": 5.3
+  },
+  "after_elevated_45": {
+   "neutral_share": 0.0668,
+   "warm_share": 0.9332,
+   "warm_b": 14.18,
+   "water_lab": [
+    66.7,
+    -0.7,
+    7.9
+   ],
+   "water_dE": 5.3
+  },
+  "after2_elevated_45": {
+   "neutral_share": 0.0668,
+   "warm_share": 0.9332,
+   "warm_b": 14.18,
+   "water_lab": [
+    55.8,
+    -2.7,
+    2.7
+   ],
+   "water_dE": 7.1
+  }
+ },
+ "gardanne": {
+  "painting_buildings": {
+   "bld_n": 123963,
+   "bld_neutral_share": 0.0306,
+   "bld_warm_share": 0.8752,
+   "bld_warm_b": 25.86
+  },
+  "painting_water_lab": null,
+  "before_painting": {
+   "neutral_share": 0.0106,
+   "warm_share": 0.9877,
+   "warm_b": 26.82
+  },
+  "after_painting": {
+   "neutral_share": 0.0503,
+   "warm_share": 0.929,
+   "warm_b": 25.53
+  },
+  "after2_painting": {
+   "neutral_share": 0.0503,
+   "warm_share": 0.929,
+   "warm_b": 25.53
+  },
+  "before_elevated_45": {
+   "neutral_share": 0.0048,
+   "warm_share": 0.9926,
+   "warm_b": 28.24
+  },
+  "after_elevated_45": {
+   "neutral_share": 0.0103,
+   "warm_share": 0.9759,
+   "warm_b": 25.4
+  },
+  "after2_elevated_45": {
+   "neutral_share": 0.0103,
+   "warm_share": 0.9759,
+   "warm_b": 25.4
+  }
+ }
+}

@@ -460,3 +460,68 @@ def painting_view_check(id_codes: np.ndarray, building_codes: set, clay_lum: np.
             "warn": ([f"LOUD: primary buildings fill only {vis * 100:.1f}% of the painting frame (< {PRIMARY_VIS_MIN * 100:.0f}%): "
                       "check foreground bridges / walls / crowns"] if building_codes and vis < PRIMARY_VIS_MIN else [])
             + ([f"{crush * 100:.1f}% of the clay painting view is crushed below luminance {CRUSH_L}"] if crush > CRUSH_MAX else [])}
+
+
+# ---------------------------------------------------------------- G6 helpers (compile_city.ridge_silhouette_fit)
+
+
+def ridge_crest_xyz(rg: dict, scale: float = 1.0, n: int = 41) -> np.ndarray:
+    """n world points on the crest line exactly as coldstart/tools/city.gd builds it (asymmetric summit at peak_at,
+    smoothstep end taper, crest noise, -1.5 m ground offset); scale multiplies peak_y only"""
+    import math
+    pts = np.asarray(rg["pts"], float)
+    cum = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))])
+    tot = max(float(cum[-1]), 1e-6)
+    pk = scale * float(rg["peak_y"])
+    er = float(rg.get("end_ratio", 0.38))
+    pa = min(max(float(rg.get("peak_at", 0.5)), 0.1), 0.9)
+    tw = min(max(float(rg.get("end_taper", 0.32)), 0.05), 0.45)
+    nz, seed = float(rg.get("crest_noise_m", 0.0)), float(rg.get("seed", 0.0))
+
+    def ss(a, b, x):
+        q = min(max((x - a) / (b - a), 0.0), 1.0)
+        return q * q * (3 - 2 * q)
+    out = []
+    for i in range(n):
+        u = i / (n - 1)
+        usk = 0.5 * u / pa if u < pa else 0.5 + 0.5 * (u - pa) / (1 - pa)
+        env = math.sin(math.pi * usk)
+        c = (pk * (er + (1 - er) * env) + 1.2 * math.sin(u * 8.0) * env) * ss(0, tw, u) * ss(1, 1 - tw, u)
+        c += nz * (0.55 * math.sin(u * 23 + seed) + 0.3 * math.sin(u * 47 + 2.1 * seed) + 0.15 * math.sin(u * 91 + 0.7 * seed)) * math.sqrt(max(env, 0.0))
+        out.append([float(np.interp(u * tot, cum, pts[:, 0])), c - 1.5, float(np.interp(u * tot, cum, pts[:, 1]))])
+    return np.array(out)
+
+
+def srgb_to_lab(rgb: np.ndarray) -> np.ndarray:
+    c = np.asarray(rgb, np.float64) / 255.0
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    xyz = c @ np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]])
+    xyz /= np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def strip_thickness(lab: np.ndarray, cx, cy, n: int = 9, de: float = 12.0, hold: int = 6, max_frac: float = 0.25):
+    """drawn thickness (px) of a distant strip just below a traced crest line: at n columns across the traced range,
+    walk down from the line until the colour leaves the strip's own colour (Lab distance > de to the median of the
+    first rows, held for `hold` px); median over the columns. None if nothing measurable."""
+    H, W = lab.shape[:2]
+    cx, cy = np.asarray(cx, float), np.asarray(cy, float)
+    out = []
+    for u in np.linspace(cx[0] + 0.1 * (cx[-1] - cx[0]), cx[-1] - 0.1 * (cx[-1] - cx[0]), n):
+        x0, x1 = int(max(0, u - 2)), int(min(W, u + 3))
+        v0 = int(np.interp(u, cx, cy)) + 2
+        col = np.median(lab[:, x0:x1], axis=1)
+        if v0 + 8 >= H:
+            continue
+        ref = np.median(col[v0:v0 + 5], axis=0)
+        d = np.linalg.norm(col - ref, axis=1)
+        run, end = 0, None
+        for v in range(v0, min(H, v0 + int(max_frac * H))):
+            run = run + 1 if d[v] > de else 0
+            if run >= hold:
+                end = v - hold + 1
+                break
+        if end is not None:
+            out.append(end - v0 + 2)
+    return float(np.median(out)) if out else None

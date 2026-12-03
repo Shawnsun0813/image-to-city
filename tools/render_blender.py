@@ -16,6 +16,13 @@ Modes
         sky dome unshaded; water = flat palette from skin/m2_env.json if present. Lights play no part.
 Collision meshes (*_col and the 'colliders' group) never render.
 
+Entourage (tools/m2_skin/entourage.py): if <export>/entourage/entourage.json exists next to the job glb (or job key
+"entourage" names one; "entourage": false or --entourage off disables it), every figure becomes a vertical card that
+turns about the vertical axis only (never tilts in aerial views), feet on its pre-snapped anchor, plus a soft contact
+shadow disc. skin = the painted sprite (alpha clip, matte emission); clay = the same silhouette in matte neutral clay
+(competition-model scale figure) that casts a real soft sun shadow. Walkers glide along their pre-snapped path at their
+speed (t = frame / fps) with a 3 cm step bob; side-view sprites are mirrored to face their screen direction.
+
 Coordinates: Blender's glTF importer maps glTF (x, y, z) -> Blender (x, -z, y); both use camera-looks-down -Z, up +Y
 in camera space, so camera matrix_world = C @ world_from_camera with C the same axis change.
 Lens: sensor fit by the larger image side; principal-point offset -> shift_x / shift_y (fraction of the larger side).
@@ -34,7 +41,7 @@ C = Matrix(((1, 0, 0, 0), (0, 0, -1, 0), (0, 1, 0, 0), (0, 0, 0, 1)))
 
 def args():
     a = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-    o = {"mode": None, "engine": "eevee", "samples": 16, "ao": 0.2, "range": None, "out": None}
+    o = {"mode": None, "engine": "eevee", "samples": 16, "ao": 0.2, "range": None, "out": None, "entourage": "auto"}
     i = 0
     while i < len(a):
         k = a[i].lstrip("-")
@@ -238,9 +245,15 @@ def leaf_material(img, mode, clay_rgba=None, ao_strength=0.2):
     return m
 
 
-def ridge_material(sky_rgba, ao_strength=0.0, sun_dir=(0.45, -0.35, 0.82)):
+RIDGE_BRUSH_AMP = 0.35      # must match tools/m2_skin/ridge_brush.AMP
+RIDGE_BRUSH_TILE_M = 48.0   # one texture tile spans this many metres (world box projection)
+RIDGE_BRUSH_STRENGTH = 0.85
+
+
+def ridge_material(sky_rgba, ao_strength=0.0, sun_dir=(0.45, -0.35, 0.82), brush=None):
     """distant ridges / hills, not baked: painting-derived vertex colour (2-3 tonal stops written by the M1 builder),
-    matte, a subtle paper grain, and distance haze blending into the sky colour"""
+    matte, a subtle paper grain, the painting's own ridge brushwork (skin/ridge_brush.png, high-pass ratio, if present)
+    and distance haze blending into the sky colour"""
     m = bpy.data.materials.new("m2_ridge")
     m.use_nodes = True
     nt = m.node_tree
@@ -279,6 +292,32 @@ def ridge_material(sky_rgba, ao_strength=0.0, sun_dir=(0.45, -0.35, 0.82)):
     nt.links.new(gm.outputs[2], sl.inputs[6])
     nt.links.new(lit.outputs["Result"], sl.inputs[7])
     gm = sl
+    if brush is not None:   # painting brushwork: colour * (1 + (v - 0.5) * 2 * AMP * strength), world box projection
+        brush.colorspace_settings.name = "Non-Color"
+        pos = nt.nodes.new("ShaderNodeNewGeometry")
+        sc_ = nt.nodes.new("ShaderNodeVectorMath")
+        sc_.operation = "SCALE"
+        sc_.inputs["Scale"].default_value = 1.0 / RIDGE_BRUSH_TILE_M
+        nt.links.new(pos.outputs["Position"], sc_.inputs[0])
+        bt = nt.nodes.new("ShaderNodeTexImage")
+        bt.image = brush
+        bt.projection = "BOX"
+        bt.projection_blend = 0.35
+        bt.interpolation = "Linear"
+        nt.links.new(sc_.outputs["Vector"], bt.inputs["Vector"])
+        k = 2 * RIDGE_BRUSH_AMP * RIDGE_BRUSH_STRENGTH
+        m1 = nt.nodes.new("ShaderNodeVectorMath")
+        m1.operation = "MULTIPLY_ADD"                      # v * k + (1 - 0.5 k)
+        nt.links.new(bt.outputs["Color"], m1.inputs[0])
+        m1.inputs[1].default_value = (k, k, k)
+        m1.inputs[2].default_value = (1 - 0.5 * k,) * 3
+        bm = nt.nodes.new("ShaderNodeMix")
+        bm.data_type = "RGBA"
+        bm.blend_type = "MULTIPLY"
+        bm.inputs["Factor"].default_value = 1.0
+        nt.links.new(gm.outputs[2], bm.inputs[6])
+        nt.links.new(m1.outputs["Vector"], bm.inputs[7])
+        gm = bm
     camd = nt.nodes.new("ShaderNodeCameraData")
     haze = nt.nodes.new("ShaderNodeMapRange")
     haze.inputs["From Min"].default_value = 120.0
@@ -296,6 +335,167 @@ def ridge_material(sky_rgba, ao_strength=0.0, sun_dir=(0.45, -0.35, 0.82)):
     nt.links.new(hm.outputs[2], em.inputs["Color"])
     nt.links.new(em.outputs["Emission"], out.inputs["Surface"])
     return m
+
+
+def find_entourage(job, glb, flag):
+    if flag == "off" or job.get("entourage") is False:
+        return None
+    if isinstance(job.get("entourage"), str):
+        return Path(job["entourage"])
+    for d in (glb.parent, glb.parent.parent):
+        p = d / "entourage" / "entourage.json"
+        if p.exists():
+            return p
+    return None
+
+
+def walker_pos(f, t):
+    """same formula as tools/m2_skin/entourage.walker_pos (ping-pong on the 0.2 m pre-snapped path + 3 cm bob)"""
+    P = f["path"]
+    L = (len(P) - 1) * 0.2
+    d = (f.get("phase_m", 0.0) + f["speed_mps"] * t) % (2 * L)
+    fwd = d <= L
+    d = d if fwd else 2 * L - d
+    i = min(int(d / 0.2), len(P) - 2)
+    u = d / 0.2 - i
+    q = [P[i][k] + u * (P[i + 1][k] - P[i][k]) for k in range(3)]
+    q[1] += 0.03 * abs(math.sin(math.pi * 2.0 * t))
+    sgn = 1.0 if fwd else -1.0
+    return q, [sgn * (P[i + 1][0] - P[i][0]), sgn * (P[i + 1][2] - P[i][2])]
+
+
+def figure_material(img, mode):
+    m = bpy.data.materials.new(("figclay_" if mode == "clay" else "figskin_") + img.name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.interpolation = "Linear"
+    tex.extension = "CLIP"
+    alpha = _alpha_clip(nt, tex, 0.5)
+    transp = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    if mode == "clay":
+        b = nt.nodes.new("ShaderNodeBsdfPrincipled")
+        b.inputs["Base Color"].default_value = srgb("#d9d3c7")
+        b.inputs["Roughness"].default_value = 1.0
+        for k in ("Specular IOR Level", "Specular"):
+            if k in b.inputs:
+                b.inputs[k].default_value = 0.0
+        surf = b.outputs["BSDF"]
+    else:
+        em = nt.nodes.new("ShaderNodeEmission")
+        nt.links.new(tex.outputs["Color"], em.inputs["Color"])
+        surf = em.outputs["Emission"]
+    nt.links.new(alpha, mix.inputs["Fac"])
+    nt.links.new(transp.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(surf, mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    for attr, val in (("blend_method", "CLIP"), ("surface_render_method", "DITHERED"), ("alpha_threshold", 0.5),
+                      ("use_backface_culling", False)):
+        if hasattr(m, attr):
+            try:
+                setattr(m, attr, val)
+            except Exception:
+                pass
+    return m
+
+
+def contact_material(opacity):
+    """soft radial darkening under the feet: transparent -> dark warm at the centre (object coords, disc radius 1)"""
+    m = bpy.data.materials.new("fig_contact")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    ln = nt.nodes.new("ShaderNodeVectorMath")
+    ln.operation = "LENGTH"
+    nt.links.new(tc.outputs["Object"], ln.inputs[0])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = 0.0
+    mr.inputs["From Max"].default_value = 1.0
+    mr.inputs["To Min"].default_value = opacity
+    mr.inputs["To Max"].default_value = 0.0
+    mr.interpolation_type = "SMOOTHSTEP"
+    nt.links.new(ln.outputs["Value"], mr.inputs["Value"])
+    em = nt.nodes.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = srgb("#2e2a24")
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mr.outputs["Result"], mix.inputs["Fac"])
+    nt.links.new(tr.outputs["BSDF"], mix.inputs[1])
+    nt.links.new(em.outputs["Emission"], mix.inputs[2])
+    nt.links.new(mix.outputs["Shader"], out.inputs["Surface"])
+    for attr, val in (("blend_method", "BLEND"), ("surface_render_method", "BLENDED"), ("shadow_method", "NONE")):
+        if hasattr(m, attr):
+            try:
+                setattr(m, attr, val)
+            except Exception:
+                pass
+    return m
+
+
+def add_entourage(path, mode):
+    E = json.loads(Path(path).read_text(encoding="utf-8"))
+    sc = bpy.context.scene
+    mats, figs = {}, []
+    contact = contact_material(0.38 if mode == "skin" else 0.22)
+    for f in E["figures"]:
+        sp = Path(path).parent / f["sprite"]
+        if not sp.exists():
+            continue
+        img = bpy.data.images.load(str(sp), check_existing=True)
+        w_px, h_px = img.size
+        h = float(f["height_m"])
+        w = h * w_px / max(h_px, 1)
+        me = bpy.data.meshes.new("ent_" + f["id"])
+        me.from_pydata([(-w / 2, 0, 0), (w / 2, 0, 0), (w / 2, 0, h), (-w / 2, 0, h)], [], [(0, 1, 2, 3)])
+        uv = me.uv_layers.new(name="UVMap")
+        for li, (u, v) in zip(range(4), ((0, 0), (1, 0), (1, 1), (0, 1))):
+            uv.data[li].uv = (u, v)
+        if img.name not in mats:
+            mats[img.name] = figure_material(img, mode)
+        me.materials.append(mats[img.name])
+        ob = bpy.data.objects.new("ent_" + f["id"], me)
+        sc.collection.objects.link(ob)
+        ob.visible_shadow = (mode == "clay")
+        dm = bpy.data.meshes.new("entc_" + f["id"])
+        n = 20
+        dm.from_pydata([(0, 0, 0)] + [(math.cos(2 * math.pi * k / n), math.sin(2 * math.pi * k / n), 0) for k in range(n)], [],
+                       [(0, k + 1, (k + 1) % n + 1) for k in range(n)])
+        dm.materials.append(contact)
+        do = bpy.data.objects.new("entc_" + f["id"], dm)
+        do.scale = (0.42, 0.30, 1.0)
+        do.visible_shadow = False
+        sc.collection.objects.link(do)
+        figs.append((f, ob, do))
+    return figs, float(E.get("fps", 30))
+
+
+def pose_entourage(figs, fps, frame_i, cam):
+    t = frame_i / fps
+    cp = cam.matrix_world.translation
+    right = Vector((cam.matrix_world[0][0], cam.matrix_world[1][0], cam.matrix_world[2][0]))
+    for f, ob, do in figs:
+        if "path" in f:
+            q, d = walker_pos(f, t)
+        else:
+            q, d = f["pos"], f.get("facing", [1, 0])
+        loc = Vector((q[0], -q[2], q[1]))          # glTF (x, y, z) -> Blender (x, -z, y)
+        ob.location = loc
+        do.location = Vector((loc.x, loc.y, loc.z + 0.012))
+        v = cp - loc
+        ob.rotation_euler = (0.0, 0.0, math.atan2(v.x, -v.y))     # card normal (-Y) toward the camera, vertical axis only
+        hide = v.length < 2.5                                    # safety for cameras the placement did not know about
+        ob.hide_render = hide
+        do.hide_render = hide
+        if "path" in f and f.get("sprite_faces"):
+            md = Vector((d[0], -d[1], 0.0))
+            screen_right = md.dot(right) > 0
+            ob.scale.x = -1.0 if (screen_right == (f["sprite_faces"] == "left")) else 1.0
 
 
 def setup_world(rgba, strength):
@@ -369,9 +569,14 @@ def main():
     else:
         cache = {}
         wp = env.get("water", {}).get("palette") if env else None
-        water = flat_emission("water", srgb("#%02x%02x%02x" % tuple(int(v) for v in wp["shallow"])) if wp else srgb("#5a6e6e"))
+        wc = (wp.get("median") or wp["shallow"]) if wp else None      # median: the water's typical colour (shallow can be paper / foam)
+        water = flat_emission("water", srgb("#%02x%02x%02x" % tuple(int(v) for v in wc)) if wc else srgb("#5a6e6e"))
         hz0 = env.get("sky", {}).get("horizon") if env else None
-        ridge = ridge_material(srgb("#%02x%02x%02x" % tuple(int(v) for v in hz0)) if hz0 else srgb("#ece6d8"))
+        bp = glb.parent / "ridge_brush.png"
+        if not bp.exists():
+            bp = glb.parent / "skin" / "ridge_brush.png"
+        brush = bpy.data.images.load(str(bp), check_existing=True) if bp.exists() else None
+        ridge = ridge_material(srgb("#%02x%02x%02x" % tuple(int(v) for v in hz0)) if hz0 else srgb("#ece6d8"), brush=brush)
         for x in meshes:
             nm = x.name.split(".")[0]
             for i, slot in enumerate(x.material_slots):
@@ -439,6 +644,8 @@ def main():
         lo, hi_ = [int(v) for v in o["range"].split(":")]
     out = Path(o["out"] or job["out"])
     out.mkdir(parents=True, exist_ok=True)
+    ep = find_entourage(job, glb, o["entourage"])
+    figs, fps = add_entourage(ep, mode) if ep else ([], 30.0)
     t0 = time.time()
     for i in range(lo, min(hi_, len(frames))):
         if (out / ("f_%04d.png" % i)).exists():   # resume after an interrupted batch
@@ -451,12 +658,15 @@ def main():
         cam_data.angle = 2 * math.atan((W if W >= H else H) * 0.5 / (k["fx"] if W >= H else k["fy"]))
         cam_data.shift_x = (W * 0.5 - k["cx"]) / big
         cam_data.shift_y = (k["cy"] - H * 0.5) / big   # image y runs down: principal point above centre -> frame shifted down
+        if figs:
+            bpy.context.view_layer.update()
+            pose_entourage(figs, fps, f.get("index", i), cam)
         sc.render.filepath = str(out / ("f_%04d.png" % i))
         bpy.ops.render.render(write_still=True)
     dt = time.time() - t0
     n = min(hi_, len(frames)) - lo
     print(f"render_blender OK mode={mode} engine={sc.render.engine} frames={n} sec={dt:.1f} ({dt / max(n, 1):.2f} s/frame) "
-          f"hidden_col={hidden} -> {out}")
+          f"hidden_col={hidden} entourage={len(figs)} -> {out}")
 
 
 main()

@@ -1,4 +1,5 @@
-"""Unit tests for the five deterministic guardrails (verification/tools/guardrails.py); synthetic data only, $0.
+"""Unit tests for the deterministic guardrails (verification/tools/guardrails.py, G6 ridge silhouette in compile_city,
+style_lock warm / neutral gate, per-object harmonisation, entourage); synthetic data only, $0.
 
   python verification/tools/test_guardrails.py      # exit 0 = all pass
 """
@@ -207,6 +208,276 @@ class UniversalGrounding(unittest.TestCase):
         self.assertEqual(len(r2["warn"]), 2)
         js = gltf([("Entourage_0", {"name": "skin_e", "extensions": {"KHR_materials_unlit": {}}})])
         self.assertEqual(len(GR.bake_exclusion_check(js)), 1)
+
+
+
+class EntourageTests(unittest.TestCase):
+    """entourage placement primitives (tools/m2_skin/entourage.py): exact vertical snap, ping-pong walker"""
+
+    def setUp(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "m2_skin"))
+        import entourage as ENT
+        self.E = ENT
+
+    def test_snap_picks_top_below_hint(self):
+        # two stacked horizontal quads (street at y=1, roof at y=5) over the same footprint
+        def quad(y):
+            return np.array([[[0, y, 0], [4, y, 0], [4, y, 4]], [[0, y, 0], [4, y, 4], [0, y, 4]]], float)
+        s = self.E.Surface(np.concatenate([quad(1.0), quad(5.0)]))
+        self.assertAlmostEqual(s.height(2, 2, y_hint=1.0), 1.0)      # roof above reach is ignored
+        self.assertAlmostEqual(s.height(2, 2), 5.0)
+        self.assertIsNone(s.height(9, 9, 1.0))
+
+    def test_snap_interpolates_slope(self):
+        tri = np.array([[[0, 0, 0], [10, 2, 0], [0, 0, 10]], [[10, 2, 0], [10, 2, 10], [0, 0, 10]]], float)
+        self.assertAlmostEqual(self.E.Surface(tri).height(5, 5, 1.0), 1.0, places=6)
+
+    def _cam(self, depth_fill):
+        # camera at origin looking down -Z, 200 x 200 px, f = 100 px; a figure 10 m ahead fills the middle of the frame
+        M = np.eye(4)
+        return {"name": "c", "role": "walk", "M": M, "inv": np.linalg.inv(M), "W": 200, "H": 200,
+                "k": {"fx": 100.0, "fy": 100.0, "cx": 100.0, "cy": 100.0}, "depth": depth_fill}
+
+    def test_visibility_open_blocked_half(self):
+        pos = (0.0, -1.0, -10.0)                                   # feet 1 m below the eye, 10 m ahead
+        far = np.full((200, 200), 600.0)
+        self.assertAlmostEqual(self.E.visibility(pos, 1.7, self._cam(far))["vis"], 1.0)
+        wall = np.full((200, 200), 4.0)                            # occluder 4 m ahead everywhere
+        self.assertAlmostEqual(self.E.visibility(pos, 1.7, self._cam(wall))["vis"], 0.0)
+        half = far.copy()
+        half[100:, :] = 4.0                                        # a low wall hides the lower half of the frame
+        v = self.E.visibility(pos, 1.7, self._cam(half))
+        self.assertTrue(0.3 < v["vis"] < 0.8, v)
+        self.assertAlmostEqual(v["dist"], math.hypot(0.1, 10.0), places=3)
+
+    def test_visibility_report_flags_hidden(self):
+        wall = np.full((200, 200), 4.0)
+        r = self.E.visibility_report(Path("."), [{"id": "f0", "pos": [0, -1, -10], "height_m": 1.7}], cams=[self._cam(wall)])
+        self.assertTrue(any("hidden" in x for x in r["fail"]))
+        far = np.full((200, 200), 600.0)
+        r2 = self.E.visibility_report(Path("."), [{"id": "f0", "pos": [0, -1, -10], "height_m": 1.7}], cams=[self._cam(far)])
+        self.assertEqual(r2["fail"], [])
+        self.assertEqual(r2["near_figures"], 1)
+
+    def test_walker_pingpong_and_bob(self):
+        f = {"path": [[i * 0.2, 0.0, 0.0] for i in range(11)], "speed_mps": 1.0, "phase_m": 0.0}   # 2 m long
+        self.assertAlmostEqual(self.E.walker_pos(f, 1.0)[0], 1.0, places=6)
+        self.assertAlmostEqual(self.E.walker_pos(f, 3.0)[0], 1.0, places=6)       # turned back at 2 m
+        ys = [self.E.walker_pos(f, t)[1] for t in np.linspace(0, 2, 41)]
+        self.assertLessEqual(max(ys), 0.03 + 1e-9)
+        self.assertGreaterEqual(min(ys), 0.0)
+
+
+class WarmNeutralGate(unittest.TestCase):
+    """style_lock warm / neutral balance (12-02): grey-blue houses against a warm painting are rejected, only on the
+    building mask; no mask -> the check is skipped (whole-frame content varies with the view)"""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "m2_skin"))
+        import style_lock as SL
+        cls.SL = SL
+
+    def lab_img(self, L, a, b, shape=(80, 80)):
+        lab = np.zeros(shape + (3,))
+        lab[..., 0], lab[..., 1], lab[..., 2] = L, a, b
+        return lab
+
+    def test_metric(self):
+        warm = self.SL.warm_neutral(self.lab_img(70, 3, 16))
+        grey = self.SL.warm_neutral(self.lab_img(70, -2, -5))
+        self.assertEqual((warm["neutral_share"], warm["warm_share"]), (0.0, 1.0))
+        self.assertAlmostEqual(warm["warm_b"], 16.0, places=3)
+        self.assertEqual((grey["neutral_share"], grey["warm_share"]), (1.0, 0.0))
+        dark = self.SL.warm_neutral(self.lab_img(20, 3, 16))             # lines / shadow do not count
+        self.assertIsNone(dark["neutral_share"])
+
+    def test_gate_rejects_grey_buildings_only_with_mask(self):
+        from PIL import Image
+        SL = self.SL
+        lab = self.lab_img(72, 2, 15, (120, 160))
+        lab[30:90, 40:120, 1:] = (-2.0, -6.0)                              # the houses came back grey-blue
+        img = Image.fromarray(SL.lab_to_srgb(lab))
+        prof = SL.profile(img)
+        prof.update({"bld_neutral_share": 0.10, "bld_warm_share": 0.90, "bld_warm_b": 14.0})
+        mask = np.zeros((120, 160), bool)
+        mask[30:90, 40:120] = True
+        g = SL.gate(img, prof, locked=img, obj_mask=mask)
+        self.assertFalse(g["ok"])
+        self.assertTrue(any("buildings grey" in w for w in g["why"]))
+        self.assertTrue(SL.gate(img, prof, locked=img)["ok"])            # no mask -> not judged
+        lab2 = lab.copy()
+        lab2[30:90, 40:120, 1:] = (2.0, 15.0)
+        img2 = Image.fromarray(SL.lab_to_srgb(lab2))
+        self.assertEqual([w for w in SL.gate(img2, prof, locked=img2, obj_mask=mask)["why"] if "buildings" in w], [])
+
+
+class HarmonizeObjects(unittest.TestCase):
+    """tools/m2_skin/harmonize_objects.py: per-object roof / wall chroma pulled toward the painting's, L and lines kept"""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "m2_skin"))
+        import harmonize_objects as HO
+        import style_lock as SL
+        cls.HO, cls.SL = HO, SL
+
+    def test_cold_and_warm_neighbours_converge(self):
+        from PIL import Image
+        SL, HO = self.SL, self.HO
+        lab = np.zeros((60, 120, 3))
+        lab[..., 0] = 70
+        lab[:, :60, 1:] = (-2.0, -6.0)                                     # house A cold
+        lab[:, 60:, 1:] = (4.0, 24.0)                                      # house B over-warm
+        lab[28:31, :, 0] = 15                                              # an ink line across both
+        img = Image.fromarray(SL.lab_to_srgb(lab))
+        A = np.zeros((60, 120), bool)
+        A[:, 4:56] = True
+        B = np.zeros((60, 120), bool)
+        B[:, 64:116] = True
+        tg = {"wall": [1.5, 15.0], "roof": [0.5, 12.0]}
+        out, moves = HO.harmonize(img, {(1, "wall"): A, (2, "wall"): B}, tg, keep=0.35)
+        o = SL.srgb_to_lab(np.asarray(out))
+        ra, rb = o[10:20, 20:40].reshape(-1, 3).mean(0), o[10:20, 80:100].reshape(-1, 3).mean(0)
+        self.assertAlmostEqual(rb[2] - ra[2], 0.35 * 30.0, delta=1.5)       # gap shrinks to keep x the old gap
+        self.assertAlmostEqual(ra[2], 15.0 + 0.35 * (-6.0 - 15.0), delta=1.0)   # cold house now warm: target + keep x own offset
+        self.assertAlmostEqual(ra[0], 70.0, delta=1.0)                      # lightness untouched
+        self.assertAlmostEqual(o[29, 30, 0], 15.0, delta=1.5)               # line kept dark
+        self.assertLess(abs(o[29, 30, 2] - SL.srgb_to_lab(np.asarray(img))[29, 30, 2]), 1.0)   # and its colour
+        self.assertEqual(len(moves), 2)
+
+    def test_up_ness_floor_vs_wall(self):
+        HO = self.HO
+        cam = {"intrinsics": {"fx": 50.0, "fy": 50.0, "cx": 20.0, "cy": 20.0},
+               "world_from_camera": np.eye(4).tolist()}                    # camera looks down -Z, Y up
+        H = W = 40
+        v = np.arange(H, dtype=float)[:, None].repeat(W, 1)
+        # a horizontal floor 2 m below the eye: depth z = 2 * fy / (v - cy) below the horizon
+        floor = np.where(v > 22, 2.0 * 50.0 / np.maximum(v - 20.0, 1e-3), 50.0)
+        self.assertGreater(np.median(HO.up_ness(floor, cam)[30:38, 5:35]), 0.9)
+        wall = np.full((H, W), 5.0)                                         # a wall facing the camera
+        self.assertLess(np.median(HO.up_ness(wall, cam)[5:35, 5:35]), 0.1)
+
+
+class G6RidgeSilhouette(unittest.TestCase):
+    """compile_city.ridge_silhouette_fit: at the painting camera a ridge is clipped to the traced x-range and lowered
+    to the traced crest line; colour / other fields untouched"""
+
+    @classmethod
+    def setUpClass(cls):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "coldstart" / "tools"))
+        import compile_city as CC
+        cls.CC = CC
+
+    def stub(self, ridge, contour):
+        CC = self.CC
+
+        class S:
+            pass
+        st = S()
+        st.camera = {"fitted": True, "eye": [0.0, 0.0, 0.0], "yaw": 0.0, "pitch": 0.0, "fov": 60.0, "cy_offset": 0.0}
+        st.spec = {"painting": {"size_px": [1000, 600]}, "diagram": {"contours": [contour]}}
+        st.ridges = [ridge]
+        st.autofix, st.passes, st.guard = [], [], {}
+        st._painting_lab = lambda: None
+        f = 300.0 / math.tan(math.radians(30))
+
+        def project(params, X, size):                                      # looking down -Z, Y up
+            X = np.asarray(X, float)
+            zc = -X[:, 2]
+            u = 500.0 + f * X[:, 0] / np.maximum(zc, 0.1)
+            v = 300.0 - f * X[:, 1] / np.maximum(zc, 0.1)
+            return np.stack([u, v], -1), zc
+        st.project = project
+        st.ridge_silhouette_fit = lambda **kw: CC.City.ridge_silhouette_fit(st, **kw)
+        return st
+
+    def crest_v(self, st, rg, x):
+        uv, z = st.project(None, GR.ridge_crest_xyz(rg, 1.0, 81), None)   # topmost crest point (city.gd crest model)
+        return float(uv[:, 1].min())
+
+    def test_too_tall_is_lowered_and_colour_kept(self):
+        rg = {"id": "far_ridge", "pts": [[-150.0, -200.0], [150.0, -200.0]], "peak_y": 60.0, "end_ratio": 0.4, "color": "#6b8096"}
+        c = {"id": "C_FAR", "kind": "ridge", "ridge": "far_ridge", "points_px": [[0, 240], [500, 230], [1000, 240]]}
+        st = self.stub(rg, c)
+        st.ridge_silhouette_fit()
+        self.assertLess(rg["peak_y"], 60.0)
+        self.assertLessEqual(230.0 - self.crest_v(st, rg, 0.0), 0.015 * 600 + 1.0)   # top now on the traced line
+        self.assertEqual(rg["color"], "#6b8096")
+        self.assertTrue(any(a.startswith("G6") for a in st.autofix))
+
+    def test_extent_clipped_to_trace(self):
+        rg = {"id": "west_ridge", "pts": [[-200.0, -200.0], [200.0, -200.0]], "peak_y": 10.0, "end_ratio": 0.4}
+        c = {"id": "C_W", "kind": "ridge", "ridge": "west_ridge", "points_px": [[200, 280], [350, 270], [450, 275]]}
+        st = self.stub(rg, c)
+        st.ridge_silhouette_fit()
+        xs = np.asarray(rg["pts"])[:, 0]
+        f = 300.0 / math.tan(math.radians(30))
+        self.assertLessEqual(500.0 + f * xs.max() / 200.0, 450 + 0.04 * 1000 + 25)   # no longer runs to the right
+        self.assertLess(xs.max(), 200.0)
+        self.assertTrue(-150.0 < xs.min() < -110.0)                        # left end clipped to the trace start (u 200 - margin)
+
+    def test_fitting_ridge_untouched(self):
+        rg = {"id": "ok_ridge", "pts": [[-100.0, -200.0], [100.0, -200.0]], "peak_y": 20.0, "end_ratio": 0.4}
+        c = {"id": "C_OK", "kind": "ridge", "ridge": "ok_ridge", "points_px": [[0, 250], [500, 250], [1000, 250]]}
+        st = self.stub(rg, c)
+        st.ridge_silhouette_fit()
+        self.assertEqual(rg["peak_y"], 20.0)
+        self.assertEqual(st.autofix, [])
+
+
+class G6StripHeight(unittest.TestCase):
+    """G6 vertical extent: a flat traced line = a distant strip; the crest may stand at most 1.5x the strip's drawn
+    thickness (measured on the painting) above its visible foot; and the water palette picker"""
+
+    def test_strip_thickness_measured_on_pixels(self):
+        lab = np.zeros((300, 400, 3))
+        lab[..., 0], lab[..., 2] = 80, 15                  # warm paper sky / fields
+        lab[100:130, :, 0], lab[100:130, :, 2] = 55, -10   # a 30 px blue strip under the traced line at v = 100
+        band = GR.strip_thickness(lab, [20, 380], [100, 100])
+        self.assertAlmostEqual(band, 30, delta=4)
+
+    def test_tall_far_ridge_is_flattened_to_a_strip(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "coldstart" / "tools"))
+        import compile_city as CC
+
+        class St:
+            pass
+        st = St()
+        st.camera = {"fitted": True, "eye": [0.0, 0.0, 0.0], "yaw": 0.0, "pitch": 0.0, "fov": 60.0, "cy_offset": 0.0}
+        f = 300.0 / math.tan(math.radians(30))
+        rg = {"id": "far", "pts": [[-60.0, -200.0], [60.0, -200.0]], "peak_y": 40.0, "end_ratio": 0.6, "end_taper": 0.05}
+        top = 300.0 - f * (rg["peak_y"] - 1.5) / 200.0                  # traced line at the current crest: top check passes
+        st.spec = {"painting": {"size_px": [1000, 600]},
+                   "diagram": {"contours": [{"id": "C", "kind": "ridge", "ridge": "far", "points_px": [[250, top], [750, top + 4]]}]}}
+        st.ridges = [rg]
+        st.autofix, st.passes, st.guard = [], [], {}
+        lab = np.zeros((600, 1000, 3))
+        lab[..., 0], lab[..., 2] = 80, 15
+        lab[int(top):int(top) + 20, :, 0], lab[int(top):int(top) + 20, :, 2] = 55, -10    # painting draws a 20 px strip
+        st._painting_lab = lambda: lab
+
+        def project(params, X, size):
+            X = np.asarray(X, float)
+            zc = -X[:, 2]
+            return np.stack([500.0 + f * X[:, 0] / np.maximum(zc, 0.1), 300.0 - f * X[:, 1] / np.maximum(zc, 0.1)], -1), zc
+        st.project = project
+        CC.City.ridge_silhouette_fit(st)
+        h_px = f * (rg["peak_y"] - 1.5) / 200.0 + f * 1.5 / 200.0      # crest above the ground line under it
+        self.assertLess(rg["peak_y"], 40.0)
+        self.assertLessEqual(h_px, 1.5 * 22 + 2)
+        self.assertTrue(any("strip" in a for a in st.autofix))
+
+    def test_water_palette_prefers_diagram_and_drops_paper(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "m2_skin"))
+        import bake_skin as B
+        paper = np.tile([[185.0, 177.0, 159.0]], (3000, 1))
+        water = np.tile([[118.0, 132.0, 140.0]], (3000, 1))
+        pal = B.water_palette([], painting_px=paper, diagram_px=np.vstack([paper, water]), paper_lab=B._lab(np.array([185.0, 177.0, 159.0])))
+        self.assertIn("diagram", pal["source"])
+        self.assertLess(abs(pal["median"][2] - 140), 4)                   # the water, not the paper
+        pal2 = B.water_palette([], painting_px=paper)
+        self.assertIn("painting-camera water mask", pal2["source"])
 
 
 if __name__ == "__main__":

@@ -10,7 +10,11 @@ Everything is measured from the city's own painting; no painting, artist or styl
   wants_flat_clay(profile)           source has a narrow value range and no dark masses -> condition on flat clay
   flat_clay(img, ids)                ambient-lit clay (no cast shadows) lifted to a paper value + thin contour lines
   drift(img, profile) / gate(...)    numeric style-drift report and accept / reject before UV baking
-                                     (incl. dark mass: biggest connected area below the painting's p5 + margin)
+                                     (incl. dark mass: biggest connected area below the painting's p5 + margin, and
+                                     warm / neutral balance of the lit building surfaces when an id pass is available)
+  warm_neutral(lab, mask)            grey share / warm share / warm b* of lit surfaces (optionally one mask)
+  object_ids(bundle, cam, groups)    per-pixel object id + the codes of the buildings / landmarks (id pass, glb groups)
+  building_profile(painting, bundle) warm_neutral of the painting's own pixels under the painting camera's buildings
 
 CLI:
   python tools/m2_skin/style_lock.py gate coldstart/<city> <img> [<img> ...]   # print the gate verdict per image
@@ -90,6 +94,91 @@ def dark_blob(L: np.ndarray, thr: float) -> float:
     return float(np.bincount(lab.ravel())[1:].max() / m.size) if n else 0.0
 
 
+def warm_neutral(lab: np.ndarray, mask: np.ndarray | None = None, light_L: float = 45.0) -> dict:
+    """colour temperature of the lit surfaces (L > light_L, i.e. paper / walls / roofs, not lines or shadow):
+    neutral_share = share with chroma C < 10 (grey); warm_share = share with C >= 10 on the yellow-red side
+    (b* > 0 and a* > -b*/2); warm_b = mean b* of the warm ones. mask limits it to e.g. one object's pixels."""
+    L, a, b = lab[..., 0], lab[..., 1], lab[..., 2]
+    m = L > light_L
+    if mask is not None:
+        m &= mask
+    n = int(m.sum())
+    if n < 50:
+        return {"n": n, "neutral_share": None, "warm_share": None, "warm_b": None}
+    C = np.hypot(a[m], b[m])
+    warm = (C >= 10) & (b[m] > 0) & (a[m] > -0.5 * b[m])
+    return {"n": n, "neutral_share": round(float((C < 10).mean()), 4), "warm_share": round(float(warm.mean()), 4),
+            "warm_b": round(float(b[m][warm].mean()), 2) if warm.any() else None}
+
+
+OBJECT_GROUPS = ("buildings", "landmarks")
+
+
+def _glb_groups(glb: Path) -> dict:
+    """node name -> top-level group name (the bundle glb's group nodes), from the GLB JSON chunk only"""
+    import struct
+    raw = glb.read_bytes()
+    n = struct.unpack_from("<I", raw, 12)[0]
+    js = json.loads(raw[20:20 + n])
+    nodes = js.get("nodes", [])
+    parent = {c: i for i, nd in enumerate(nodes) for c in nd.get("children", [])}
+    out = {}
+    for i, nd in enumerate(nodes):
+        j, g = i, None
+        while j in parent:
+            j = parent[j]
+            if nodes[j].get("name") in ("terraces", "streets", "buildings", "landmarks", "vegetation", "context", "colliders"):
+                g = nodes[j]["name"]
+                break
+        out[nd.get("name", str(i))] = g or "context"
+    return out
+
+
+def object_ids(bundle: Path, cam: str, groups=OBJECT_GROUPS):
+    """(code map HxW, {code: node name} of the wanted groups) for a bundle camera, or (None, {}) if no id pass.
+    Looks in <bundle>/id_<cam>.png + ids.json, then <bundle>/skin/street/id_<cam>.png + ids_extra.json."""
+    bundle = Path(bundle)
+    for idp, idj in ((bundle / f"id_{cam}.png", bundle / "ids.json"),
+                     (bundle / "skin" / "street" / f"id_{cam}.png", bundle / "skin" / "street" / "ids_extra.json")):
+        if idp.exists() and idj.exists():
+            J = json.loads(idj.read_text(encoding="utf-8"))
+            lut = np.array(J["lut"], float)
+            raw = np.asarray(Image.open(idp).convert("RGB")).astype(int)
+            q = np.rint((lut[raw] - 8.0) / 16.0).clip(0, 15).astype(int)
+            codes = q[..., 0] + 16 * q[..., 1] + 256 * q[..., 2]
+            grp = _glb_groups(bundle / "whitebox.glb") if (bundle / "whitebox.glb").exists() else {}
+            want = {int(v): k for k, v in J["nodes"].items() if grp.get(k) in groups}
+            return codes, want
+    return None, {}
+
+
+def object_mask(bundle: Path, cam: str, size=None, erode: int = 2) -> np.ndarray | None:
+    """boolean mask of the building / landmark pixels of a bundle camera (eroded), resized to size=(w, h) if given"""
+    if bundle is None:
+        return None
+    codes, want = object_ids(bundle, cam)
+    if codes is None or not want:
+        return None
+    m = np.isin(codes, list(want))
+    if size is not None and (m.shape[1], m.shape[0]) != tuple(size):
+        m = np.asarray(Image.fromarray(m.astype(np.uint8) * 255).resize(tuple(size), Image.NEAREST)) > 127
+    return ndi.binary_erosion(m, iterations=erode) if erode else m
+
+
+def building_profile(painting, bundle: Path, cam: str = "painting") -> dict:
+    """warm / neutral balance of the painting's own pixels where the fitted painting camera sees buildings"""
+    im = (painting if isinstance(painting, Image.Image) else Image.open(painting)).convert("RGB")
+    codes, _ = object_ids(bundle, cam)
+    if codes is None:
+        return {}
+    im = im.resize((codes.shape[1], codes.shape[0]), Image.LANCZOS)
+    m = object_mask(bundle, cam, erode=4)
+    if m is None or m.sum() < 2000:
+        return {}
+    w = warm_neutral(srgb_to_lab(np.asarray(im)), m)
+    return {"bld_" + k: v for k, v in w.items()}
+
+
 def profile(painting) -> dict:
     im = painting if isinstance(painting, Image.Image) else Image.open(painting)
     lab = _work_lab(_inner(im.convert("RGB")))
@@ -111,6 +200,7 @@ def profile(painting) -> dict:
         "dark_edge_ratio": round(der, 5), "has_ink_outlines": bool(der >= INK_RATIO),
         "ink_threshold": INK_RATIO,
         "dark_blob_max": round(dark_blob(L, float(np.percentile(L, 5)) + DARK_MARGIN), 4),
+        **{k: v for k, v in warm_neutral(lab).items() if k != "n"},
     }
 
 
@@ -244,8 +334,11 @@ def tone_lock(img: Image.Image, p: dict, strength: float = 0.8) -> Image.Image:
 # dark_mass: biggest dark blob (after the lock) may be at most dark_mass_x times the painting's own biggest one, never
 # less than dark_mass_floor of the frame. Same caveat: chosen 12-02 on two cities' street sets (shadow walls rejected,
 # dark foliage the painting itself has kept); provisional.
+# warm / neutral balance (12-02, after Hodogaya's restyle turned its warm beige houses grey-blue while the mean cast
+# stayed inside dab): after the lock, the lit-surface grey share may exceed the painting's by at most neutral_excess,
+# the warm share may fall short by at most warm_deficit, and warm b* may differ by at most warm_db. Provisional.
 GATE = {"dL_mean": 8.0, "L_std_ratio": 1.35, "dab": 6.0, "dark_crush": 0.04, "edge_excess": 2.0, "edge_floor": 0.006,
-        "dark_mass_x": 4.0, "dark_mass_floor": 0.03}
+        "dark_mass_x": 4.0, "dark_mass_floor": 0.03, "neutral_excess": 0.12, "warm_deficit": 0.12, "warm_db": 6.0}
 
 
 def drift(img: Image.Image, p: dict) -> dict:
@@ -257,11 +350,16 @@ def drift(img: Image.Image, p: dict) -> dict:
             "dab": round(float(np.hypot(lab[..., 1].mean() - p["a_mean"], lab[..., 2].mean() - p["b_mean"])), 2),
             "dark_crush": round(float((L < p["L_p5"] - 8).mean()), 4),
             "dark_blob": round(dark_blob(L, p["L_p5"] + DARK_MARGIN), 4),
-            "dark_edge_ratio": round(der, 5)}
+            "dark_edge_ratio": round(der, 5),
+            **{k: v for k, v in warm_neutral(lab).items() if k != "n"}}
 
 
-def gate(raw: Image.Image, p: dict, limits: dict = GATE, locked: Image.Image | None = None) -> dict:
-    """raw = the restyle as received; locked = tone_lock(raw) (computed if not given). Returns ok, reasons, both drifts."""
+def gate(raw: Image.Image, p: dict, limits: dict = GATE, locked: Image.Image | None = None,
+         obj_mask: np.ndarray | None = None) -> dict:
+    """raw = the restyle as received; locked = tone_lock(raw) (computed if not given). Returns ok, reasons, both drifts.
+    obj_mask (building pixels of this view, same size as raw) + p["bld_*"] (building_profile) enable the warm / neutral
+    balance check on the lit building surfaces; without them it is skipped (whole-frame balance depends on what the
+    view happens to contain - sky, fields - so it is reported in the drift but never judged)."""
     d_raw = drift(raw, p)
     if locked is None:
         locked = tone_lock(raw, p)
@@ -282,7 +380,30 @@ def gate(raw: Image.Image, p: dict, limits: dict = GATE, locked: Image.Image | N
     mass_cap = max(limits["dark_mass_floor"], p.get("dark_blob_max", 0.0) * limits["dark_mass_x"])
     if d["dark_blob"] > mass_cap:
         why.append(f"after lock: dark mass {d['dark_blob'] * 100:.1f}% of frame in one area > {mass_cap * 100:.1f}%")
+    if obj_mask is not None and p.get("bld_neutral_share") is not None:
+        lk = locked.convert("RGB")
+        if (lk.width, lk.height) != (obj_mask.shape[1], obj_mask.shape[0]):
+            lk = lk.resize((obj_mask.shape[1], obj_mask.shape[0]), Image.LANCZOS)
+        wb = warm_neutral(srgb_to_lab(np.asarray(lk)), obj_mask)
+        d.update({"bld_" + k: v for k, v in wb.items()})
+        if wb["neutral_share"] is not None and wb["n"] >= 2000:
+            why += warm_balance_why({k: wb[k] for k in ("neutral_share", "warm_share", "warm_b")},
+                                    {k: p["bld_" + k] for k in ("neutral_share", "warm_share", "warm_b")}, limits, "buildings")
     return {"ok": not why, "why": why, "raw": d_raw, "locked": d}
+
+
+def warm_balance_why(d: dict, p: dict, limits: dict = GATE, what: str = "lit surfaces") -> list:
+    """reasons a frame's lit surfaces are cooler / greyer than the painting's (empty list = fine)"""
+    why = []
+    if p.get("neutral_share") is None or d.get("neutral_share") is None:
+        return why
+    if d["neutral_share"] > p["neutral_share"] + limits["neutral_excess"]:
+        why.append(f"after lock: {d['neutral_share'] * 100:.0f}% of {what} grey (painting {p['neutral_share'] * 100:.0f}%)")
+    if d["warm_share"] < p["warm_share"] - limits["warm_deficit"]:
+        why.append(f"after lock: only {d['warm_share'] * 100:.0f}% of {what} warm (painting {p['warm_share'] * 100:.0f}%)")
+    if p.get("warm_b") is not None and d.get("warm_b") is not None and abs(d["warm_b"] - p["warm_b"]) > limits["warm_db"]:
+        why.append(f"after lock: {what} warm b* {d['warm_b']:.1f} vs painting {p['warm_b']:.1f}")
+    return why
 
 
 # ---------------------------------------------------------------- CLI
@@ -296,15 +417,21 @@ def city_profile(city: Path) -> tuple[dict, Path]:
 
 def main():
     cmd, city, imgs = sys.argv[1], Path(sys.argv[2]), [Path(x) for x in sys.argv[3:]]
-    p, _ = city_profile(city)
+    p, painting = city_profile(city)
+    bundle = imgs[0].resolve().parent.parent if imgs else None      # <bundle>/skin/restyle_<cam>.png
+    if cmd == "gate" and bundle is not None:
+        p.update(building_profile(painting, bundle))
     for f in imgs:
         im = Image.open(f).convert("RGB")
         if cmd == "gate":
-            g = gate(im, p)
+            cam = f.stem[len("restyle_"):] if f.stem.startswith("restyle_") else f.stem
+            g = gate(im, p, obj_mask=object_mask(bundle, cam, size=im.size))
             r, l = g["raw"], g["locked"]
             print(f"{f.name:28s} {'PASS  ' if g['ok'] else 'REJECT'} raw: contrast x{r['L_std_ratio']:.2f} crush {r['dark_crush']:.3f} "
                   f"edges {r['dark_edge_ratio']:.4f} | locked: contrast x{l['L_std_ratio']:.2f} crush {l['dark_crush']:.3f} "
-                  f"dL {l['dL_mean']:+.1f} cast {l['dab']:.1f} mass {l['dark_blob']:.3f}  {'; '.join(g['why'])}")
+                  f"dL {l['dL_mean']:+.1f} cast {l['dab']:.1f} mass {l['dark_blob']:.3f} bld grey {l.get('bld_neutral_share')} "
+                  f"warm {l.get('bld_warm_share')}/b{l.get('bld_warm_b')}  "
+                  f"{'; '.join(g['why'])}")
         elif cmd == "lock":
             raw = f.parent / "restyle_raw"
             raw.mkdir(exist_ok=True)

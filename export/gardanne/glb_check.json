@@ -53,10 +53,102 @@
    "coplanar": [],
    "tree_grounding": [],
    "painting_view": {
-    "primary_visible": 0.2949,
+    "primary_visible": 0.295,
     "clay_crushed": 0.0,
     "fail": [],
     "warn": []
+   },
+   "entourage": {
+    "present": true,
+    "figures": 10,
+    "walkers": 2,
+    "worst_snap_m": 0.0004,
+    "visibility": {
+     "per_figure": {
+      "fig_00": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": [
+        "street_0_fwd",
+        "street_0_left"
+       ]
+      },
+      "fig_01": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": [
+        "street_0_fwd",
+        "street_0_left"
+       ]
+      },
+      "fig_02": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": [
+        "walk_0",
+        "street_0_right",
+        "street_1_right"
+       ]
+      },
+      "fig_03": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": [
+        "street_2_fwd",
+        "street_2_left"
+       ]
+      },
+      "fig_04": {
+       "painting": 0.0,
+       "best_cam": "walk_0",
+       "best": 1.0,
+       "near_in": [
+        "walk_0",
+        "street_1_right"
+       ]
+      },
+      "fig_05": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": [
+        "walk_1"
+       ]
+      },
+      "fig_06": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_07": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_08": {
+       "painting": 0.96,
+       "best_cam": "elevated_45",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_09": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      }
+     },
+     "painting_visible": 9,
+     "near_figures": 6,
+     "mean_best_visible": 1.0
+    },
+    "fail": []
    },
    "G3_bake_exclusion": [],
    "G4_matte_skinned": []
@@ -777,7 +869,7 @@
    "node": "Ridges",
    "tris": 62208,
    "overlap": 0.0,
-   "coverage": 0.586,
+   "coverage": 0.57,
    "in_unit_square": true
   }
  ]

@@ -2,21 +2,21 @@
  "schema": "image-to-city/m2-env-1",
  "sky": {
   "zenith": [
-   198,
+   194,
    180,
-   152
+   154
   ],
   "mid": [
-   202,
-   185,
-   157
+   194,
+   181,
+   155
   ],
   "horizon": [
-   205,
-   189,
-   161
+   194,
+   182,
+   156
   ],
-  "source": "zenith = mean(painting top band [192, 177, 153], restyled painting-view top sky [204, 184, 151]); horizon = restyled sky just above the painting-view skyline",
+  "source": "zenith = mean(painting top band [192, 177, 153], restyled painting-view top sky [195, 182, 155]); horizon = restyled sky just above the painting-view skyline",
   "zenith_at_deg": 23.8
  },
  "water": {
@@ -25,16 +25,22 @@
   ],
   "palette": {
    "deep": [
-    127,
-    124,
-    106
+    99,
+    99,
+    91
    ],
    "shallow": [
-    195,
-    176,
-    143
+    144,
+    147,
+    138
    ],
-   "samples": 654509
+   "median": [
+    131,
+    135,
+    129
+   ],
+   "samples": 300845,
+   "source": "original painting inside the diagram water regions (Lab median), paper tint excluded (51% kept)"
   }
  },
  "procedural": {

@@ -22,7 +22,9 @@
   "G1 3 ridges taper at both ends; no unmotivated retaining wall over 6 m"
  ],
  "autofix": [
-  "G2 tree veg_1 at [27.09, -1.32]: snapped to ground (dy +0.13 m)"
+  "G2 tree veg_1 at [27.09, -1.32]: snapped to ground (dy +0.13 m)",
+  "G6 ridge west_indigo_ridge: plan clipped to arc 0.00-0.50 (129 -> 64 m) so its painting-camera extent stays within the traced crest line (C_WEST_RIDGE) +4%",
+  "G6 ridge west_indigo_ridge: peak_y 38.0 -> 28.3 m so its painting-camera height above its visible foot (116 px) stays within 1.5x the strip the painting draws (31 px, C_WEST_RIDGE)"
  ],
  "counts": {
   "terraces": 4,
