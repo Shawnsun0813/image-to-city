@@ -629,6 +629,10 @@ class City:
                     corners = self.box_corners(wc, yaw, pw, pd)
                     hs = [self.walk_height(*pt) for pt in corners] + [self.walk_height(*wc)]
                     foot = min(float(min(hs)) - 2.2, part_base - 0.5)
+                    if ly0 > 0.5:
+                        # a part standing on another part (on_face top / raised offset) has no plinth: a plinth down
+                        # to the ground would run through its parent's walls (coplanar duplicate faces, UV overlap)
+                        foot = part_base
                     shape = p.get("shape", "box")
                     default_roof = p.get("roof")
                     if default_roof is None:

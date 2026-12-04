@@ -480,5 +480,60 @@ class G6StripHeight(unittest.TestCase):
         self.assertIn("painting-camera water mask", pal2["source"])
 
 
+class UntrustedPaintingCamera(unittest.TestCase):
+    """12-03 (Delft zero-touch run): an unfitted painting camera or an unaligned hero restyle must never feed painting
+    colours through id masks (they land on sky) - harmonisation is skipped, building profile is empty"""
+
+    def test_guards(self):
+        import tempfile
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "m2_skin"))
+        import harmonize_objects as HO
+        import style_lock as SL
+        self.assertFalse(SL.painting_cam_trusted(Path("export/__no_such_city__")))
+        self.assertEqual(SL.building_profile(None, Path("export/__no_such_city__")), {})
+        with tempfile.TemporaryDirectory() as td:
+            b = Path(td) / "x"
+            (b / "skin").mkdir(parents=True)
+            (b / "skin" / "restyle_log.json").write_text('{"views": {"painting": {"edge_f1": 0.6}, "walk_0": {"edge_f1": 0.9}}}')
+            f1 = HO.view_f1(b)
+            self.assertLess(f1["painting"], HO.MIN_F1)
+            self.assertGreater(f1["walk_0"], HO.MIN_F1)
+            cams = [{"name": "painting", "role": "painting", "width": 8, "height": 8}]
+            self.assertEqual(HO.painting_targets(Path("none.jpg"), b, cams, 600.0), {})
+
+
+class ColdStartReadingGate(unittest.TestCase):
+    """12-03: a cold-start blueprint has no landmark ids and no pixel anchors -> the reading pass must add both, and the
+    gate must refuse a reading with too few points; restyles that do not follow their clay render are rejected"""
+
+    def test_reading_conversion_and_gate(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "architect_ir"))
+        import reading_pass as RP
+        spec = {"painting": {"size_px": [1000, 800]}, "terraces": [{"id": "T1", "polygon_uv": [[0, 0], [1, 0], [1, 0.5], [0, 0.5]]}],
+                "building_rules": [{"id": "rows"}]}
+        data = {"tall_structures_visible": True,
+                "camera_anchors": [{"px": [0.2, 0.6], "uv": [0.2, 0.5], "on": "T1", "y_offset_m": 0, "what": "edge"},
+                                   {"px": [0.5, 0.6], "uv": [5.0, 0.5], "on": "T1", "y_offset_m": 0, "what": "off site"}],
+                "landmarks": [{"id": "Rows", "type": "tower", "zone": "T1", "at_uv": [0.5, 0.3], "footprint_m": [8, 8],
+                               "parts": [{"id": "shaft", "shape": "box", "size_m": [8, 8, 40], "attach_to": "", "on_face": "center"},
+                                         {"id": "top", "shape": "spire", "size_m": [6, 6, 20], "attach_to": "nope", "on_face": "top"}],
+                               "top_px": [0.5, 0.1], "top_part": "top", "base_px": [0.5, 1.4], "what": "t"}], "notes": ""}
+        lms, anc, rep = RP.to_spec(data, spec)
+        self.assertEqual(len(anc), 1)                                   # off-site anchor dropped
+        self.assertEqual(anc[0]["px"], [200.0, 480.0])                  # fractions -> painting pixels
+        self.assertNotEqual(lms[0]["id"], "rows")                       # no clash with an existing id
+        self.assertEqual(lms[0]["parts"][1]["attach_to"], "shaft")      # unknown parent -> root
+        self.assertEqual(lms[0]["anchors"][1]["px"], [500.0, 800.0])    # clipped into the frame
+        self.assertEqual(RP.n_points(lms, anc), 3)
+        self.assertLess(RP.n_points(lms, anc), RP.MIN_POINTS)           # this reading would be sent back
+
+    def test_restyle_geometry_gate(self):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools" / "m2_skin"))
+        import restyle_views as RV
+        self.assertFalse(RV.geom_ok(0.614, 0.535))   # Delft elevated view that copied the painting's sky
+        self.assertFalse(RV.geom_ok(0.669, 0.58))
+        self.assertTrue(RV.geom_ok(0.808, 0.713))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -1,0 +1,702 @@
+{
+ "nodes": {
+  "quay_west": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 831206,
+   "observed": 0.307,
+   "observed_head_on": 0.302,
+   "filled": 0.693
+  },
+  "quay_west_skin": {
+   "group": "terraces",
+   "res": 512,
+   "texels": 243709,
+   "observed": 0.009,
+   "observed_head_on": 0.009,
+   "filled": 0.991
+  },
+  "quay_east": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 831871,
+   "observed": 0.252,
+   "observed_head_on": 0.247,
+   "filled": 0.748
+  },
+  "quay_east_skin": {
+   "group": "terraces",
+   "res": 512,
+   "texels": 243709,
+   "observed": 0.003,
+   "observed_head_on": 0.003,
+   "filled": 0.997
+  },
+  "town_west": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 704261,
+   "observed": 0.479,
+   "observed_head_on": 0.475,
+   "filled": 0.521
+  },
+  "town_east": {
+   "group": "terraces",
+   "res": 1024,
+   "texels": 705162,
+   "observed": 0.45,
+   "observed_head_on": 0.439,
+   "filled": 0.55
+  },
+  "quay_walk": {
+   "group": "streets",
+   "res": 1024,
+   "texels": 1013157,
+   "observed": 0.295,
+   "observed_head_on": 0.295,
+   "filled": 0.705
+  },
+  "gate_street": {
+   "group": "streets",
+   "res": 1024,
+   "texels": 857857,
+   "observed": 0.422,
+   "observed_head_on": 0.421,
+   "filled": 0.578
+  },
+  "west_street": {
+   "group": "streets",
+   "res": 512,
+   "texels": 231207,
+   "observed": 0.503,
+   "observed_head_on": 0.443,
+   "filled": 0.497
+  },
+  "B_west_roofs_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 930691,
+   "observed": 0.453,
+   "observed_head_on": 0.415,
+   "filled": 0.547
+  },
+  "B_west_roofs_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 923227,
+   "observed": 0.202,
+   "observed_head_on": 0.201,
+   "filled": 0.798
+  },
+  "B_west_roofs_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 927329,
+   "observed": 0.242,
+   "observed_head_on": 0.232,
+   "filled": 0.758
+  },
+  "B_west_roofs_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 914325,
+   "observed": 0.23,
+   "observed_head_on": 0.217,
+   "filled": 0.77
+  },
+  "B_west_roofs_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 916093,
+   "observed": 0.331,
+   "observed_head_on": 0.306,
+   "filled": 0.669
+  },
+  "B_west_roofs_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 927445,
+   "observed": 0.327,
+   "observed_head_on": 0.302,
+   "filled": 0.673
+  },
+  "B_west_roofs_06": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 932569,
+   "observed": 0.451,
+   "observed_head_on": 0.436,
+   "filled": 0.549
+  },
+  "B_west_roofs_07": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 921576,
+   "observed": 0.498,
+   "observed_head_on": 0.434,
+   "filled": 0.502
+  },
+  "B_west_roofs_08": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 935649,
+   "observed": 0.518,
+   "observed_head_on": 0.489,
+   "filled": 0.482
+  },
+  "B_west_roofs_09": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 955598,
+   "observed": 0.411,
+   "observed_head_on": 0.386,
+   "filled": 0.589
+  },
+  "B_west_roofs_10": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 919232,
+   "observed": 0.464,
+   "observed_head_on": 0.42,
+   "filled": 0.536
+  },
+  "B_west_roofs_11": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 927238,
+   "observed": 0.4,
+   "observed_head_on": 0.362,
+   "filled": 0.6
+  },
+  "B_west_roofs_12": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 854328,
+   "observed": 0.394,
+   "observed_head_on": 0.373,
+   "filled": 0.606
+  },
+  "B_west_roofs_13": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 930977,
+   "observed": 0.392,
+   "observed_head_on": 0.364,
+   "filled": 0.608
+  },
+  "B_west_roofs_14": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 926047,
+   "observed": 0.378,
+   "observed_head_on": 0.378,
+   "filled": 0.622
+  },
+  "B_west_roofs_15": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 918751,
+   "observed": 0.361,
+   "observed_head_on": 0.36,
+   "filled": 0.639
+  },
+  "B_west_roofs_16": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 904076,
+   "observed": 0.289,
+   "observed_head_on": 0.248,
+   "filled": 0.711
+  },
+  "B_west_roofs_17": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 930412,
+   "observed": 0.302,
+   "observed_head_on": 0.237,
+   "filled": 0.698
+  },
+  "B_west_roofs_18": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 896119,
+   "observed": 0.415,
+   "observed_head_on": 0.401,
+   "filled": 0.585
+  },
+  "B_west_roofs_19": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 923552,
+   "observed": 0.508,
+   "observed_head_on": 0.468,
+   "filled": 0.492
+  },
+  "B_west_roofs_20": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 918286,
+   "observed": 0.548,
+   "observed_head_on": 0.54,
+   "filled": 0.452
+  },
+  "B_west_roofs_21": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 882347,
+   "observed": 0.636,
+   "observed_head_on": 0.605,
+   "filled": 0.364
+  },
+  "B_east_blocks_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 903686,
+   "observed": 0.422,
+   "observed_head_on": 0.362,
+   "filled": 0.578
+  },
+  "B_east_blocks_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 903224,
+   "observed": 0.325,
+   "observed_head_on": 0.311,
+   "filled": 0.675
+  },
+  "B_east_blocks_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 898661,
+   "observed": 0.453,
+   "observed_head_on": 0.387,
+   "filled": 0.547
+  },
+  "B_east_blocks_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 901635,
+   "observed": 0.335,
+   "observed_head_on": 0.288,
+   "filled": 0.665
+  },
+  "B_east_blocks_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 905507,
+   "observed": 0.408,
+   "observed_head_on": 0.403,
+   "filled": 0.592
+  },
+  "B_east_blocks_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 888467,
+   "observed": 0.409,
+   "observed_head_on": 0.321,
+   "filled": 0.591
+  },
+  "B_east_blocks_06": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 900522,
+   "observed": 0.423,
+   "observed_head_on": 0.32,
+   "filled": 0.577
+  },
+  "B_east_blocks_07": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 905085,
+   "observed": 0.472,
+   "observed_head_on": 0.351,
+   "filled": 0.528
+  },
+  "B_east_blocks_08": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 917473,
+   "observed": 0.441,
+   "observed_head_on": 0.323,
+   "filled": 0.559
+  },
+  "B_east_blocks_09": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 890654,
+   "observed": 0.457,
+   "observed_head_on": 0.374,
+   "filled": 0.543
+  },
+  "B_quay_row_00": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 907517,
+   "observed": 0.333,
+   "observed_head_on": 0.323,
+   "filled": 0.667
+  },
+  "B_quay_row_01": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 835306,
+   "observed": 0.446,
+   "observed_head_on": 0.433,
+   "filled": 0.554
+  },
+  "B_quay_row_02": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 839621,
+   "observed": 0.344,
+   "observed_head_on": 0.323,
+   "filled": 0.656
+  },
+  "B_quay_row_03": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 804553,
+   "observed": 0.334,
+   "observed_head_on": 0.311,
+   "filled": 0.666
+  },
+  "B_quay_row_04": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 885770,
+   "observed": 0.346,
+   "observed_head_on": 0.325,
+   "filled": 0.654
+  },
+  "B_quay_row_05": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 784825,
+   "observed": 0.393,
+   "observed_head_on": 0.371,
+   "filled": 0.607
+  },
+  "B_quay_row_06": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 920443,
+   "observed": 0.31,
+   "observed_head_on": 0.282,
+   "filled": 0.69
+  },
+  "B_quay_row_07": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 741783,
+   "observed": 0.507,
+   "observed_head_on": 0.484,
+   "filled": 0.493
+  },
+  "B_quay_row_08": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 942638,
+   "observed": 0.469,
+   "observed_head_on": 0.399,
+   "filled": 0.531
+  },
+  "B_quay_row_09": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 770664,
+   "observed": 0.307,
+   "observed_head_on": 0.287,
+   "filled": 0.693
+  },
+  "B_quay_row_10": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 731893,
+   "observed": 0.351,
+   "observed_head_on": 0.319,
+   "filled": 0.649
+  },
+  "B_quay_row_11": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 807325,
+   "observed": 0.384,
+   "observed_head_on": 0.33,
+   "filled": 0.616
+  },
+  "B_quay_row_12": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 730599,
+   "observed": 0.289,
+   "observed_head_on": 0.273,
+   "filled": 0.711
+  },
+  "B_quay_row_13": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 882323,
+   "observed": 0.373,
+   "observed_head_on": 0.295,
+   "filled": 0.627
+  },
+  "B_quay_row_14": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 925066,
+   "observed": 0.255,
+   "observed_head_on": 0.252,
+   "filled": 0.745
+  },
+  "B_quay_row_15": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 903146,
+   "observed": 0.258,
+   "observed_head_on": 0.255,
+   "filled": 0.742
+  },
+  "B_quay_row_16": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 934982,
+   "observed": 0.291,
+   "observed_head_on": 0.287,
+   "filled": 0.709
+  },
+  "B_quay_row_17": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 878783,
+   "observed": 0.377,
+   "observed_head_on": 0.305,
+   "filled": 0.623
+  },
+  "B_quay_row_18": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 820474,
+   "observed": 0.283,
+   "observed_head_on": 0.219,
+   "filled": 0.717
+  },
+  "B_quay_row_19": {
+   "group": "buildings",
+   "res": 1024,
+   "texels": 935139,
+   "observed": 0.517,
+   "observed_head_on": 0.431,
+   "filled": 0.483
+  },
+  "LM_schiedam_gate": {
+   "group": "landmarks",
+   "res": 1024,
+   "texels": 861111,
+   "observed": 0.713,
+   "observed_head_on": 0.678,
+   "filled": 0.287
+  },
+  "LM_rotterdam_gate": {
+   "group": "landmarks",
+   "res": 1024,
+   "texels": 881951,
+   "observed": 0.725,
+   "observed_head_on": 0.684,
+   "filled": 0.275
+  },
+  "LM_nieuwe_kerk": {
+   "group": "landmarks",
+   "res": 1024,
+   "texels": 857811,
+   "observed": 0.64,
+   "observed_head_on": 0.487,
+   "filled": 0.36
+  },
+  "LM_east_hall": {
+   "group": "landmarks",
+   "res": 1024,
+   "texels": 777764,
+   "observed": 0.704,
+   "observed_head_on": 0.587,
+   "filled": 0.296
+  },
+  "LM_west_tower": {
+   "group": "landmarks",
+   "res": 1024,
+   "texels": 826366,
+   "observed": 0.723,
+   "observed_head_on": 0.665,
+   "filled": 0.277
+  },
+  "gate_trees": {
+   "group": "vegetation",
+   "res": 512,
+   "texels": 155209,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0,
+   "class_fill": true
+  },
+  "gate_trees_leaves": {
+   "group": "vegetation",
+   "excluded": "foliage cards: procedural, not baked"
+  },
+  "TerrainBase": {
+   "group": "context",
+   "res": 1024,
+   "texels": 1017327,
+   "observed": 0.231,
+   "observed_head_on": 0.225,
+   "filled": 0.769
+  },
+  "TerrainBase_skirt": {
+   "group": "context",
+   "res": 1024,
+   "texels": 1040641,
+   "observed": 0.0,
+   "observed_head_on": 0.0,
+   "filled": 1.0,
+   "class_fill": true
+  },
+  "Ground": {
+   "group": "context",
+   "res": 1024,
+   "texels": 1090140,
+   "observed": 0.081,
+   "observed_head_on": 0.041,
+   "filled": 0.919
+  },
+  "Water": {
+   "group": "context",
+   "excluded": "water: real-time shader, not baked"
+  }
+ },
+ "groups": {
+  "terraces": {
+   "texels": 3559918,
+   "seen": 1122270,
+   "head_on": 1103822,
+   "observed": 0.315
+  },
+  "streets": {
+   "texels": 2102221,
+   "seen": 777193,
+   "head_on": 763079,
+   "observed": 0.37
+  },
+  "buildings": {
+   "texels": 46213631,
+   "seen": 17851696,
+   "head_on": 16117020,
+   "observed": 0.386
+  },
+  "landmarks": {
+   "texels": 4205003,
+   "seen": 2946804,
+   "head_on": 2610947,
+   "observed": 0.701
+  },
+  "vegetation": {
+   "texels": 155209,
+   "seen": 0,
+   "head_on": 0,
+   "observed": 0.0
+  },
+  "context": {
+   "texels": 3148108,
+   "seen": 323810,
+   "head_on": 274165,
+   "observed": 0.103
+  }
+ },
+ "camera_share": {
+  "painting": 0.139,
+  "elevated_45": 0.125,
+  "elevated_45_back": 0.174,
+  "walk_1": 0.039,
+  "walk_2": 0.279,
+  "walk_3": 0.21,
+  "lookback": 0.034
+ },
+ "cameras": [
+  "painting",
+  "elevated_45",
+  "elevated_45_back",
+  "walk_1",
+  "walk_2",
+  "walk_3",
+  "lookback"
+ ],
+ "sky": {
+  "zenith": [
+   130,
+   122,
+   105
+  ],
+  "mid": [
+   164,
+   160,
+   153
+  ],
+  "horizon": [
+   193,
+   192,
+   192
+  ],
+  "source": "zenith = mean(painting top band [127, 120, 102], restyled painting-view top sky [132, 124, 108]); horizon = restyled sky just above the painting-view skyline",
+  "zenith_at_deg": 10.6
+ },
+ "water": {
+  "nodes": [
+   "Water"
+  ],
+  "palette": {
+   "deep": [
+    36,
+    35,
+    33
+   ],
+   "shallow": [
+    88,
+    85,
+    79
+   ],
+   "median": [
+    61,
+    58,
+    54
+   ],
+   "samples": 54151,
+   "source": "original painting under the painting-camera water mask, paper tint excluded (99% kept)"
+  }
+ },
+ "procedural": {
+  "ridge": [],
+  "foliage": [
+   "gate_trees_leaves"
+  ]
+ },
+ "observed_uv": 0.388,
+ "observed_head_on_uv": 0.351,
+ "observed_grazing_fallback_uv": 0.037,
+ "filled_uv": 0.612,
+ "fill_method": "push-pull within object; semantic-class mean for never-observed objects",
+ "class_filled_objects": 2,
+ "params": {
+  "max_angle": 72.0,
+  "fallback_angle": 85.0,
+  "power": 6.0,
+  "erode": 3,
+  "edge_px": 3,
+  "hero_weight": 2.0,
+  "px_per_m": 32.0,
+  "res_weight": 2.0,
+  "legacy": false
+ },
+ "cross_view": {
+  "texels_seen_by_2plus": 8777213,
+  "median_rgb_spread": 9.7,
+  "p90_rgb_spread": 29.8
+ },
+ "glb": "export/delft/skin/whitebox_skinned.glb"
+}

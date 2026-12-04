@@ -1,0 +1,593 @@
+{
+ "schema": "coldstart-spec-1",
+ "painting": {
+  "file": "painting.jpg",
+  "size_px": [
+   1920,
+   1594
+  ]
+ },
+ "site": {
+  "extent_m": [
+   220.0,
+   150.0
+  ],
+  "scale_evidence": "cold start: set by the blueprint call"
+ },
+ "terraces": [
+  {
+   "id": "quay_west",
+   "label": "quay_west",
+   "polygon_uv": [
+    [
+     0.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.0,
+     0.55
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "embankment",
+   "provenance": "原画可见",
+   "ir_slope": "flat",
+   "batter_deg": 62,
+   "ir_edge": "stone_embankment"
+  },
+  {
+   "id": "quay_east",
+   "label": "quay_east",
+   "polygon_uv": [
+    [
+     0.5,
+     0.38
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "embankment",
+   "provenance": "原画可见",
+   "ir_slope": "flat",
+   "batter_deg": 62,
+   "ir_edge": "stone_embankment"
+  },
+  {
+   "id": "town_west",
+   "label": "town_west",
+   "polygon_uv": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.5,
+     0.1
+    ],
+    [
+     0.5,
+     0.38
+    ],
+    [
+     0.0,
+     0.38
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "slope",
+   "slope_run_ratio": 3.0,
+   "slope_max_run_m": 6.0,
+   "provenance": "根据原画推断",
+   "ir_slope": "flat"
+  },
+  {
+   "id": "town_east",
+   "label": "town_east",
+   "polygon_uv": [
+    [
+     0.5,
+     0.1
+    ],
+    [
+     1.0,
+     0.1
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "slope",
+   "slope_run_ratio": 3.0,
+   "slope_max_run_m": 6.0,
+   "provenance": "根据原画推断",
+   "ir_slope": "flat"
+  }
+ ],
+ "streets": [
+  {
+   "id": "quay_walk",
+   "kind": "lane",
+   "points_uv": [
+    [
+     0.05,
+     0.55
+    ],
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.75,
+     0.55
+    ],
+    [
+     0.975,
+     0.55
+    ]
+   ],
+   "width_m": 2.6,
+   "provenance": "根据原画推断",
+   "ir_width": "lane",
+   "role": "secondary"
+  },
+  {
+   "id": "gate_street",
+   "kind": "street",
+   "points_uv": [
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.75,
+     0.24
+    ],
+    [
+     0.75,
+     0.1
+    ]
+   ],
+   "width_m": 4.2,
+   "provenance": "根据原画推断",
+   "ir_width": "street",
+   "role": "primary"
+  },
+  {
+   "id": "west_street",
+   "kind": "lane",
+   "points_uv": [
+    [
+     0.25,
+     0.55
+    ],
+    [
+     0.25,
+     0.24
+    ],
+    [
+     0.2,
+     0.1
+    ]
+   ],
+   "width_m": 2.6,
+   "provenance": "根据原画推断",
+   "ir_width": "lane",
+   "role": "secondary"
+  }
+ ],
+ "building_rules": [
+  {
+   "id": "west_roofs",
+   "rule": "cluster",
+   "gap_m": [
+    0.0,
+    0.05
+   ],
+   "bay_m": [
+    6.0,
+    9.0
+   ],
+   "depth_m": [
+    7.0,
+    10.0
+   ],
+   "storeys": [
+    2,
+    2
+   ],
+   "storey_h_m": 3.0,
+   "roof": "gable",
+   "roof_pitch_deg": 50.0,
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "tissue_pattern": "perimeter_block",
+    "building_kit": "masonry",
+    "height_class": "mid_2f",
+    "roof_form": "gable",
+    "roof_pitch": "steep",
+    "plot_width": "medium"
+   },
+   "tissue": "perimeter_block",
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.1,
+   "yaw_jitter_deg": 1.5,
+   "height_jitter_m": 0.4,
+   "courtyard_ratio": 0.35,
+   "plinth": "auto",
+   "plinth_h_m": 0.6,
+   "eave_m": 0.35,
+   "opening_depth_m": 0.25,
+   "opening_frame": "frame",
+   "on_terrace": "town_west",
+   "zone_uv": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.5,
+     0.1
+    ],
+    [
+     0.5,
+     0.38
+    ],
+    [
+     0.0,
+     0.38
+    ]
+   ],
+   "count": 22,
+   "ridge_dir_deg": 0,
+   "ridge_jitter_deg": 0
+  },
+  {
+   "id": "east_blocks",
+   "rule": "cluster",
+   "gap_m": [
+    1.2,
+    4.0
+   ],
+   "bay_m": [
+    6.0,
+    9.0
+   ],
+   "depth_m": [
+    7.0,
+    10.0
+   ],
+   "storeys": [
+    3,
+    3
+   ],
+   "storey_h_m": 3.0,
+   "roof": "hip",
+   "roof_pitch_deg": 50.0,
+   "hip_ratio": 1.0,
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "tissue_pattern": "scattered_cluster",
+    "building_kit": "masonry",
+    "height_class": "tall_3f",
+    "roof_form": "hip",
+    "roof_pitch": "steep",
+    "plot_width": "medium"
+   },
+   "tissue": "scattered_cluster",
+   "yaw_jitter_deg": 28,
+   "height_jitter_m": 0.8,
+   "plinth": "auto",
+   "plinth_h_m": 0.6,
+   "eave_m": 0.35,
+   "opening_depth_m": 0.25,
+   "opening_frame": "frame",
+   "on_terrace": "town_east",
+   "zone_uv": [
+    [
+     0.5,
+     0.1
+    ],
+    [
+     1.0,
+     0.1
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ]
+   ],
+   "count": 14,
+   "ridge_dir_deg": 0,
+   "ridge_jitter_deg": 0,
+   "node_uv": [
+    0.75,
+    0.24
+   ],
+   "radius_m": 21.0
+  },
+  {
+   "id": "quay_row",
+   "rule": "row",
+   "gap_m": [
+    0.0,
+    0.06
+   ],
+   "bay_m": [
+    3.6,
+    5.4
+   ],
+   "depth_m": [
+    8.0,
+    12.0
+   ],
+   "storeys": [
+    1,
+    1
+   ],
+   "storey_h_m": 3.0,
+   "roof": "gable",
+   "roof_pitch_deg": 30.0,
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "tissue_pattern": "row_shopfront",
+    "building_kit": "masonry",
+    "height_class": "low_1f",
+    "roof_form": "gable",
+    "roof_pitch": "medium",
+    "plot_width": "wide"
+   },
+   "tissue": "row_shopfront",
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.25,
+   "yaw_jitter_deg": 2.0,
+   "height_jitter_m": 0.3,
+   "ground_interface": "eave",
+   "plinth": "auto",
+   "plinth_h_m": 0.6,
+   "eave_m": 0.35,
+   "opening_depth_m": 0.25,
+   "opening_frame": "frame",
+   "along": "quay_walk",
+   "side": "right",
+   "setback_m": 0.0,
+   "gap_prob": 0.0
+  }
+ ],
+ "landmarks": [],
+ "vegetation": [
+  {
+   "id": "gate_trees",
+   "type": "broadleaf",
+   "height_m": [
+    7.0,
+    12.0
+   ],
+   "crown": {
+    "form": "cloud",
+    "aspect_wh": 1.2,
+    "trunk_exposure": 0.3,
+    "clump_count": 7
+   },
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "foliage": "painterly_cloud",
+    "tree_height": "medium",
+    "canopy_density": "sparse"
+   },
+   "polygon_uv": [
+    [
+     0.5,
+     0.1
+    ],
+    [
+     1.0,
+     0.1
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ]
+   ],
+   "target_screen_coverage": 0.25
+  }
+ ],
+ "water": [
+  {
+   "id": "harbor",
+   "polygon_uv": [
+    [
+     0.0,
+     0.55
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     1.0,
+     0.82
+    ],
+    [
+     0.0,
+     0.82
+    ]
+   ],
+   "level_m": -1.0,
+   "provenance": "原画可见",
+   "ir_edge": "wide_harbor",
+   "ir_width_check": "ok"
+  }
+ ],
+ "no_build_zones": [
+  {
+   "id": "foreground_void",
+   "kind": "foreground_void",
+   "polygon_uv": [
+    [
+     0.0,
+     0.82
+    ],
+    [
+     1.0,
+     0.82
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "note": "foreground_void"
+  }
+ ],
+ "ridges": [],
+ "camera": {
+  "guess": {
+   "from_uv": [
+    0.5,
+    1.15
+   ],
+   "eye_rise_m": 3.0,
+   "fov_deg": 50.0,
+   "max_eye_above_ground_m": 60.0
+  }
+ },
+ "walk": {
+  "start_uv": [
+   0.5,
+   0.91
+  ]
+ },
+ "palette": {},
+ "provenance_note": "cold-start base written by llm_once --init",
+ "architect_ir": {
+  "schema": "architect-ir/1",
+  "source": "coldstart/delft/architect/B_once_sonnet_20261203-151114.yaml",
+  "warnings": [
+   "gate_street: primary street has no row houses along it (no street wall, D/H undefined)"
+  ],
+  "zones": {
+   "site": {
+    "rect": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "kind": "open"
+   },
+   "foreground_beach": {
+    "rect": [
+     0.0,
+     0.82,
+     1.0,
+     1.0
+    ],
+    "kind": "open"
+   },
+   "harbor": {
+    "rect": [
+     0.0,
+     0.55,
+     1.0,
+     0.82
+    ],
+    "kind": "water"
+   },
+   "quay_west": {
+    "rect": [
+     0.0,
+     0.38,
+     0.5,
+     0.55
+    ],
+    "kind": "terrace"
+   },
+   "quay_east": {
+    "rect": [
+     0.5,
+     0.38,
+     1.0,
+     0.55
+    ],
+    "kind": "terrace"
+   },
+   "town_west": {
+    "rect": [
+     0.0,
+     0.1,
+     0.5,
+     0.38
+    ],
+    "kind": "terrace"
+   },
+   "town_east": {
+    "rect": [
+     0.5,
+     0.1,
+     1.0,
+     0.38
+    ],
+    "kind": "terrace"
+   },
+   "foreground_void": {
+    "rect": [
+     0.0,
+     0.82,
+     1.0,
+     1.0
+    ],
+    "kind": "no_build"
+   }
+  },
+  "links": []
+ }
+}

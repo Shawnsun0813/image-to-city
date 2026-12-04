@@ -1,0 +1,206 @@
+{
+  "schema": "coldstart-scene-info-1",
+  "camera": {
+    "fitted": true,
+    "eye": [
+      2.69,
+      63.0,
+      279.55
+    ],
+    "eye_above_guess_ground_m": 63.0,
+    "rms_px": 42.56,
+    "rms_pct_width": 2.22,
+    "fov_deg": 35.68,
+    "cy_offset": 0.36
+  },
+  "diagram_alignment": {
+    "contours": [],
+    "landmarks": [],
+    "max_pct_height": 0.0,
+    "ok": true
+  },
+  "terraces": [
+    {
+      "id": "quay_west",
+      "label": "quay_west",
+      "y_m": 0.0,
+      "area_m2": 2805.0,
+      "edge": "embankment"
+    },
+    {
+      "id": "quay_east",
+      "label": "quay_east",
+      "y_m": 0.0,
+      "area_m2": 2805.0,
+      "edge": "embankment"
+    },
+    {
+      "id": "town_west",
+      "label": "town_west",
+      "y_m": 0.0,
+      "area_m2": 4620.0,
+      "edge": "slope"
+    },
+    {
+      "id": "town_east",
+      "label": "town_east",
+      "y_m": 0.0,
+      "area_m2": 4620.0,
+      "edge": "slope"
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "schiedam_gate",
+      "type": "gate",
+      "part_count": 4,
+      "world_aabb_min": [
+        -21.2,
+        0.0,
+        -13.5
+      ],
+      "world_aabb_max": [
+        -5.2,
+        29.0,
+        -1.5
+      ],
+      "projected_px_bbox": [
+        762.1,
+        856.8,
+        909.2,
+        1123.3
+      ],
+      "provenance": "原画可见"
+    },
+    {
+      "id": "rotterdam_gate",
+      "type": "gate",
+      "part_count": 5,
+      "world_aabb_min": [
+        64.4,
+        0.0,
+        -12.0
+      ],
+      "world_aabb_max": [
+        98.4,
+        28.77,
+        0.0
+      ],
+      "projected_px_bbox": [
+        1490.6,
+        860.9,
+        1835.2,
+        1127.3
+      ],
+      "provenance": "原画可见"
+    },
+    {
+      "id": "nieuwe_kerk",
+      "type": "church",
+      "part_count": 3,
+      "world_aabb_min": [
+        23.6,
+        0.0,
+        -35.0
+      ],
+      "world_aabb_max": [
+        33.6,
+        32.03,
+        -25.0
+      ],
+      "projected_px_bbox": [
+        1137.5,
+        812.1,
+        1231.6,
+        1082.3
+      ],
+      "provenance": "原画可见"
+    },
+    {
+      "id": "east_hall",
+      "type": "hall",
+      "part_count": 2,
+      "world_aabb_min": [
+        36.4,
+        0.0,
+        -14.5
+      ],
+      "world_aabb_max": [
+        60.4,
+        22.71,
+        -0.5
+      ],
+      "projected_px_bbox": [
+        1254.2,
+        910.4,
+        1488.8,
+        1125.9
+      ],
+      "provenance": "原画可见"
+    },
+    {
+      "id": "west_tower",
+      "type": "tower",
+      "part_count": 2,
+      "world_aabb_min": [
+        -66.8,
+        0.0,
+        -33.0
+      ],
+      "world_aabb_max": [
+        -60.8,
+        25.21,
+        -27.0
+      ],
+      "projected_px_bbox": [
+        407.8,
+        869.0,
+        478.7,
+        1078.1
+      ],
+      "provenance": "原画可见"
+    }
+  ],
+  "building_rules": [
+    {
+      "rule": "west_roofs",
+      "kind": "cluster",
+      "count": 22,
+      "rej_no_build": 0,
+      "rej_street": 4,
+      "rej_overlap": 3
+    },
+    {
+      "rule": "east_blocks",
+      "kind": "cluster",
+      "count": 10,
+      "rej_no_build": 0,
+      "rej_street": 819,
+      "rej_overlap": 291
+    },
+    {
+      "rule": "quay_row",
+      "kind": "row",
+      "count": 20,
+      "rej_no_build": 0,
+      "rej_street": 6,
+      "rej_overlap": 19
+    }
+  ],
+  "counts": {
+    "terraces": 4,
+    "ridges": 0,
+    "water": 1,
+    "streets": 3,
+    "buildings": 52,
+    "landmarks": 5,
+    "trees": 7
+  },
+  "walk": {
+    "ok": true,
+    "length_m": 123.74764193470028,
+    "climb_m": 0.0,
+    "goal": null,
+    "gap_to_goal_m": 0.0
+  }
+}

@@ -165,8 +165,22 @@ def object_mask(bundle: Path, cam: str, size=None, erode: int = 2) -> np.ndarray
     return ndi.binary_erosion(m, iterations=erode) if erode else m
 
 
+def painting_cam_trusted(bundle: Path) -> bool:
+    """True when the bundle's painting camera was actually fitted to the painting (coldstart/<city>/build/layout.json
+    camera.fitted). An unfitted camera (too few anchors -> initial guess) does not line up with the painting, so the
+    painting's pixels must never be read through its masks (they land on sky, water or paper instead)."""
+    lay = Path(__file__).resolve().parents[2] / "coldstart" / Path(bundle).name / "build" / "layout.json"
+    try:
+        return bool(json.loads(lay.read_text(encoding="utf-8")).get("camera", {}).get("fitted"))
+    except Exception:
+        return False
+
+
 def building_profile(painting, bundle: Path, cam: str = "painting") -> dict:
-    """warm / neutral balance of the painting's own pixels where the fitted painting camera sees buildings"""
+    """warm / neutral balance of the painting's own pixels where the fitted painting camera sees buildings
+    (empty when the painting camera is not fitted - see painting_cam_trusted)"""
+    if not painting_cam_trusted(bundle):
+        return {}
     im = (painting if isinstance(painting, Image.Image) else Image.open(painting)).convert("RGB")
     codes, _ = object_ids(bundle, cam)
     if codes is None:

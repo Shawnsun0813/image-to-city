@@ -1,0 +1,134 @@
+{
+ "targets_ab": {
+  "roof": [
+   2.37,
+   12.26
+  ],
+  "wall": [
+   2.56,
+   14.72
+  ]
+ },
+ "keep": 0.35,
+ "views": {
+  "painting": {
+   "parts": 75,
+   "mean_shift_ab": 2.51,
+   "before": {
+    "n": 43325,
+    "neutral_share": 0.055,
+    "warm_share": 0.945,
+    "warm_b": 12.95
+   },
+   "after": {
+    "n": 43286,
+    "neutral_share": 0.0358,
+    "warm_share": 0.9642,
+    "warm_b": 13.66
+   }
+  },
+  "elevated_45": {
+   "parts": 84,
+   "mean_shift_ab": 5.17,
+   "before": {
+    "n": 61249,
+    "neutral_share": 0.3613,
+    "warm_share": 0.6387,
+    "warm_b": 12.26
+   },
+   "after": {
+    "n": 61290,
+    "neutral_share": 0.1625,
+    "warm_share": 0.8375,
+    "warm_b": 12.74
+   }
+  },
+  "elevated_45_back": {
+   "parts": 100,
+   "mean_shift_ab": 4.72,
+   "before": {
+    "n": 96695,
+    "neutral_share": 0.6696,
+    "warm_share": 0.3304,
+    "warm_b": 11.14
+   },
+   "after": {
+    "n": 96698,
+    "neutral_share": 0.3456,
+    "warm_share": 0.6544,
+    "warm_b": 12.17
+   }
+  },
+  "walk_1": {
+   "parts": 23,
+   "mean_shift_ab": 6.61,
+   "before": {
+    "n": 203466,
+    "neutral_share": 0.9043,
+    "warm_share": 0.0957,
+    "warm_b": 10.42
+   },
+   "after": {
+    "n": 204374,
+    "neutral_share": 0.2211,
+    "warm_share": 0.7789,
+    "warm_b": 12.06
+   }
+  },
+  "walk_2": {
+   "parts": 14,
+   "mean_shift_ab": 6.77,
+   "before": {
+    "n": 280107,
+    "neutral_share": 0.9455,
+    "warm_share": 0.0545,
+    "warm_b": 9.55
+   },
+   "after": {
+    "n": 280873,
+    "neutral_share": 0.0834,
+    "warm_share": 0.9166,
+    "warm_b": 12.3
+   }
+  },
+  "walk_3": {
+   "parts": 28,
+   "mean_shift_ab": 4.96,
+   "before": {
+    "n": 133944,
+    "neutral_share": 0.3191,
+    "warm_share": 0.6809,
+    "warm_b": 11.74
+   },
+   "after": {
+    "n": 133903,
+    "neutral_share": 0.1502,
+    "warm_share": 0.8498,
+    "warm_b": 13.16
+   }
+  },
+  "lookback": {
+   "parts": 8,
+   "mean_shift_ab": 5.58,
+   "before": {
+    "n": 43664,
+    "neutral_share": 0.9395,
+    "warm_share": 0.0605,
+    "warm_b": 10.78
+   },
+   "after": {
+    "n": 43476,
+    "neutral_share": 0.2375,
+    "warm_share": 0.7625,
+    "warm_b": 11.62
+   }
+  }
+ },
+ "target_source": "painting",
+ "painting_buildings": {
+  "bld_n": 31150,
+  "bld_neutral_share": 0.3652,
+  "bld_warm_share": 0.6169,
+  "bld_warm_b": 20.01
+ }
+}

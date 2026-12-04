@@ -723,6 +723,8 @@ def main(argv=None):
     ap.add_argument("--write", action="store_true", help="blueprint: write the compiled spec when the static check passes")
     ap.add_argument("--init", action="store_true", help="blueprint: cold start - create a minimal base spec from the painting")
     ap.add_argument("--recompile", default="", help="blueprint: no model call - repair + compile a saved blueprint (raw .json or IR .yaml)")
+    ap.add_argument("--no-reading", action="store_true",
+                    help="blueprint --init: skip the reading pass (landmarks + camera anchors + gate); not for zero-touch runs")
     ap.add_argument("--self-test", action="store_true")
     a = ap.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -736,6 +738,12 @@ def main(argv=None):
     else:
         out = recompile(a.city, a.recompile, write=a.write) if a.recompile else \
             run_blueprint(a.city, a.model, write=a.write, backend=a.backend, init=a.init)
+        # cold start: the flat blueprint has no landmark ids and no pixel anchors, so the painting camera cannot be
+        # fitted. The reading pass adds both and gates the run (anchor count + camera-fit RMS); GATE FAIL = exit 7.
+        if a.init and a.write and out.get("written") and not a.no_reading:
+            import reading_pass as rp
+            out["reading"] = {k: v for k, v in rp.run(a.city, a.model, a.backend).items() if k != "calls"}
+            out["ok"] = bool(out["ok"] and out["reading"]["ok"])
     print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0 if out["ok"] else 7
 

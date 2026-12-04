@@ -1,0 +1,431 @@
+{
+ "tall_structures_visible": true,
+ "camera_anchors": [
+  {
+   "px": [
+    0,
+    0.73
+   ],
+   "uv": [
+    0,
+    0.55
+   ],
+   "on": "quay_west",
+   "y_offset_m": 0,
+   "what": "west quay edge at water, left frame"
+  },
+  {
+   "px": [
+    0.2,
+    0.72
+   ],
+   "uv": [
+    0.2,
+    0.55
+   ],
+   "on": "quay_west",
+   "y_offset_m": 0,
+   "what": "quay edge below west boat"
+  },
+  {
+   "px": [
+    0.44,
+    0.71
+   ],
+   "uv": [
+    0.43,
+    0.55
+   ],
+   "on": "quay_west",
+   "y_offset_m": 0,
+   "what": "quay edge left of Schiedam gate"
+  },
+  {
+   "px": [
+    0.45,
+    0.7
+   ],
+   "uv": [
+    0.45,
+    0.5
+   ],
+   "on": "quay_west",
+   "y_offset_m": 0,
+   "what": "foot of Schiedam gate at quay"
+  },
+  {
+   "px": [
+    0.56,
+    0.69
+   ],
+   "uv": [
+    0.6,
+    0.5
+   ],
+   "on": "quay_east",
+   "y_offset_m": 0,
+   "what": "bridge arch at canal"
+  },
+  {
+   "px": [
+    0.72,
+    0.73
+   ],
+   "uv": [
+    0.72,
+    0.55
+   ],
+   "on": "quay_east",
+   "y_offset_m": 0,
+   "what": "foot of Rotterdam gate at waterline"
+  },
+  {
+   "px": [
+    0.95,
+    0.74
+   ],
+   "uv": [
+    0.95,
+    0.55
+   ],
+   "on": "quay_east",
+   "y_offset_m": 0,
+   "what": "east quay edge at right"
+  },
+  {
+   "px": [
+    0.4,
+    0.6
+   ],
+   "uv": [
+    0.4,
+    0.4
+   ],
+   "on": "quay_west",
+   "y_offset_m": 9,
+   "what": "Schiedam gate eave line"
+  },
+  {
+   "px": [
+    0.1,
+    0.6
+   ],
+   "uv": [
+    0.1,
+    0.3
+   ],
+   "on": "town_west",
+   "y_offset_m": 7,
+   "what": "west red roof ridge"
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "schiedam_gate",
+   "type": "gate",
+   "zone": "quay_west",
+   "at_uv": [
+    0.44,
+    0.45
+   ],
+   "footprint_m": [
+    16,
+    12,
+    14
+   ],
+   "parts": [
+    {
+     "id": "body",
+     "shape": "box",
+     "size_m": [
+      16,
+      12,
+      14
+     ],
+     "attach_to": "",
+     "on_face": "center"
+    },
+    {
+     "id": "roof",
+     "shape": "hip",
+     "size_m": [
+      16,
+      12,
+      4
+     ],
+     "attach_to": "body",
+     "on_face": "top",
+     "roof": "hip",
+     "roof_pitch_deg": 45
+    },
+    {
+     "id": "lantern",
+     "shape": "open_belfry",
+     "size_m": [
+      5,
+      5,
+      6
+     ],
+     "attach_to": "roof",
+     "on_face": "top"
+    },
+    {
+     "id": "spire",
+     "shape": "spire",
+     "size_m": [
+      3,
+      3,
+      5
+     ],
+     "attach_to": "lantern",
+     "on_face": "top"
+    }
+   ],
+   "top_px": [
+    0.44,
+    0.43
+   ],
+   "top_part": "spire",
+   "base_px": [
+    0.45,
+    0.7
+   ],
+   "what": "Schiedam gate with lantern and small spire"
+  },
+  {
+   "id": "rotterdam_gate",
+   "type": "gate",
+   "zone": "quay_east",
+   "at_uv": [
+    0.87,
+    0.46
+   ],
+   "footprint_m": [
+    22,
+    12,
+    12
+   ],
+   "parts": [
+    {
+     "id": "body",
+     "shape": "box",
+     "size_m": [
+      22,
+      12,
+      12
+     ],
+     "attach_to": "",
+     "on_face": "center"
+    },
+    {
+     "id": "tower_w",
+     "shape": "cylinder",
+     "size_m": [
+      6,
+      6,
+      14
+     ],
+     "attach_to": "body",
+     "on_face": "west"
+    },
+    {
+     "id": "spire_w",
+     "shape": "spire",
+     "size_m": [
+      6,
+      6,
+      9
+     ],
+     "attach_to": "tower_w",
+     "on_face": "top"
+    },
+    {
+     "id": "tower_e",
+     "shape": "cylinder",
+     "size_m": [
+      6,
+      6,
+      14
+     ],
+     "attach_to": "body",
+     "on_face": "east"
+    },
+    {
+     "id": "spire_e",
+     "shape": "spire",
+     "size_m": [
+      6,
+      6,
+      9
+     ],
+     "attach_to": "tower_e",
+     "on_face": "top"
+    }
+   ],
+   "top_px": [
+    0.81,
+    0.55
+   ],
+   "top_part": "spire_w",
+   "base_px": [
+    0.84,
+    0.72
+   ],
+   "what": "Rotterdam gate with two conical-spired towers"
+  },
+  {
+   "id": "nieuwe_kerk",
+   "type": "church",
+   "zone": "town_east",
+   "at_uv": [
+    0.63,
+    0.3
+   ],
+   "footprint_m": [
+    10,
+    10,
+    40
+   ],
+   "parts": [
+    {
+     "id": "shaft",
+     "shape": "box",
+     "size_m": [
+      10,
+      10,
+      40
+     ],
+     "attach_to": "",
+     "on_face": "center"
+    },
+    {
+     "id": "belfry",
+     "shape": "open_belfry",
+     "size_m": [
+      8,
+      8,
+      10
+     ],
+     "attach_to": "shaft",
+     "on_face": "top"
+    },
+    {
+     "id": "spire",
+     "shape": "spire",
+     "size_m": [
+      4,
+      4,
+      10
+     ],
+     "attach_to": "belfry",
+     "on_face": "top"
+    }
+   ],
+   "top_px": [
+    0.64,
+    0.52
+   ],
+   "top_part": "spire",
+   "base_px": [],
+   "what": "distant church tower behind trees"
+  },
+  {
+   "id": "east_hall",
+   "type": "hall",
+   "zone": "quay_east",
+   "at_uv": [
+    0.72,
+    0.45
+   ],
+   "footprint_m": [
+    24,
+    14,
+    12
+   ],
+   "parts": [
+    {
+     "id": "body",
+     "shape": "box",
+     "size_m": [
+      24,
+      14,
+      12
+     ],
+     "attach_to": "",
+     "on_face": "center"
+    },
+    {
+     "id": "roof",
+     "shape": "hip",
+     "size_m": [
+      24,
+      14,
+      5
+     ],
+     "attach_to": "body",
+     "on_face": "top",
+     "roof": "hip",
+     "roof_pitch_deg": 35
+    }
+   ],
+   "top_px": [
+    0.72,
+    0.58
+   ],
+   "top_part": "roof",
+   "base_px": [
+    0.72,
+    0.71
+   ],
+   "what": "blue-slate roofed brick building"
+  },
+  {
+   "id": "west_tower",
+   "type": "tower",
+   "zone": "town_west",
+   "at_uv": [
+    0.21,
+    0.3
+   ],
+   "footprint_m": [
+    6,
+    6,
+    22
+   ],
+   "parts": [
+    {
+     "id": "shaft",
+     "shape": "box",
+     "size_m": [
+      6,
+      6,
+      22
+     ],
+     "attach_to": "",
+     "on_face": "center"
+    },
+    {
+     "id": "roof",
+     "shape": "hip",
+     "size_m": [
+      6,
+      6,
+      6
+     ],
+     "attach_to": "shaft",
+     "on_face": "top",
+     "roof": "pyramid",
+     "roof_pitch_deg": 55
+    }
+   ],
+   "top_px": [
+    0.215,
+    0.55
+   ],
+   "top_part": "roof",
+   "base_px": [],
+   "what": "small west tower"
+  }
+ ],
+ "notes": "Painting reads as View of Delft: low horizon at y~0.6, wide water. Positions are estimated from the grid."
+}

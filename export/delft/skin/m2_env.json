@@ -1,0 +1,76 @@
+{
+ "schema": "image-to-city/m2-env-1",
+ "sky": {
+  "zenith": [
+   130,
+   122,
+   105
+  ],
+  "mid": [
+   164,
+   160,
+   153
+  ],
+  "horizon": [
+   193,
+   192,
+   192
+  ],
+  "source": "zenith = mean(painting top band [127, 120, 102], restyled painting-view top sky [132, 124, 108]); horizon = restyled sky just above the painting-view skyline",
+  "zenith_at_deg": 10.6
+ },
+ "water": {
+  "nodes": [
+   "Water"
+  ],
+  "palette": {
+   "deep": [
+    36,
+    35,
+    33
+   ],
+   "shallow": [
+    88,
+    85,
+    79
+   ],
+   "median": [
+    61,
+    58,
+    54
+   ],
+   "samples": 54151,
+   "source": "original painting under the painting-camera water mask, paper tint excluded (99% kept)"
+  }
+ },
+ "procedural": {
+  "ridges": [],
+  "foliage": [
+   "gate_trees_leaves"
+  ],
+  "rule": "never UV-baked: ridges = vertex colour + haze to sky.horizon by distance; foliage = alpha-clipped brush cards, vertex-colour tonal stops"
+ },
+ "detail": {
+  "dir": "tools/m2_skin/detail",
+  "textures": {
+   "wall": "plaster.png",
+   "masonry": "stone.png",
+   "roof": "roof.png",
+   "ground": "ground.png",
+   "foliage": "foliage.png"
+  },
+  "metres_per_tile": {
+   "wall": 2.0,
+   "masonry": 1.6,
+   "roof": 1.2,
+   "ground": 2.5,
+   "foliage": 1.5
+  },
+  "strength_observed": 0.15,
+  "strength_unobserved": 0.9,
+  "near_m": 8.0,
+  "far_m": 45.0,
+  "rule": "albedo = baked * (1 + (detail - 0.5) * 2 * strength); strength from the occlusionTexture observation mask and camera distance; class from node group + world normal"
+ },
+ "mask_slot": "occlusionTexture (R = 1 where the bake had a direct view)"
+}

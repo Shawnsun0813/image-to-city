@@ -1,0 +1,51 @@
+{
+ "total_usd": 0.113759,
+ "calls": [
+  {
+   "t": "2026-12-03T15:11:14",
+   "job": "blueprint",
+   "model": "claude-sonnet-5-5",
+   "backend": "cli",
+   "usage": {
+    "input_tokens": 2,
+    "output_tokens": 1393,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 13500
+   },
+   "usd": 0.047684,
+   "sec": 11.9,
+   "stop": "end_turn",
+   "cli_reported_usd": 0.067934,
+   "model_seen": "claude-sonnet-5-5",
+   "result": "OK"
+  },
+  {
+   "t": "2026-12-03T18:50:22",
+   "job": "reading",
+   "model": "claude-sonnet-5-5",
+   "backend": "cli",
+   "attempt": 1,
+   "usage": {
+    "input_tokens": 4,
+    "output_tokens": 4304,
+    "cache_read_input_tokens": 6600,
+    "cache_creation_input_tokens": 8947
+   },
+   "usd": 0.066075,
+   "sec": 27.5,
+   "stop": "end_turn",
+   "cli_reported_usd": 0.079496,
+   "result": "OK",
+   "gate": {
+    "landmarks": 5,
+    "camera_anchors": 9,
+    "points": 17,
+    "repairs": [],
+    "fitted": true,
+    "rms_px": 82.3,
+    "rms_frac": 0.0429,
+    "compile_exit": 0
+   }
+  }
+ ]
+}

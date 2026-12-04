@@ -110,6 +110,20 @@ def ratio_name(w, h):
     return "16:9" if r > 1 else "9:16"
 
 
+# geometry gate (12-03, Delft zero-touch run): a restyle whose edges do not follow its clay render has redrawn the
+# picture (e.g. copied the reference painting's composition into a bird's-eye view, sky included). Baked through the
+# id / depth passes it lands on the wrong surfaces, so it is rejected and asked again once with a stricter line.
+GEOM_MIN_F1 = 0.68
+GEOM_MIN_PREC = 0.60
+GEOM_RETRY_LINE = (" STRICT: the previous attempt did not follow image 1. Every edge, roofline, wall and the horizon must stay "
+                   "exactly where image 1 has them; do not copy image 3's composition, sky or objects into this view - image 3 "
+                   "only lends colour and brushwork.")
+
+
+def geom_ok(f1, prec):
+    return f1 >= GEOM_MIN_F1 and prec >= GEOM_MIN_PREC
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("city")
@@ -117,6 +131,7 @@ def main():
     ap.add_argument("--max-usd", type=float, default=1.0)
     ap.add_argument("--per-call-max", type=float, default=0.30)
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--geom-retries", type=int, default=1, help="re-asks for a view that fails the geometry gate")
     ap.add_argument("--only", default="", help="comma list of camera names (the painting camera is regenerated only if named)")
     ap.add_argument("--faithful", action="store_true", help="M2 v3: original painting is the style authority (swatch + surface crop)")
     ap.add_argument("--style_lock", action="store_true",
@@ -161,12 +176,15 @@ def main():
         swatch = palette_swatch(painting, out / "palette_swatch.png")
         crop = surface_crop(painting, out / "painting_surface.png")
         log["mode"] = log.get("mode") if a.style_lock else "faithful"
-    for c in cams:
+    (out / "rejected_geometry").mkdir(exist_ok=True)
+    queue = [(c, 0) for c in cams]
+    while queue:
+        c, attempt = queue.pop(0)
         name = c["name"]
         dst = out / f"restyle_{name}.png"
         if keep is not None and name not in keep and dst.exists():
             continue
-        if dst.exists() and not a.force:
+        if dst.exists() and not a.force and attempt == 0:
             print(f"{name}: kept existing")
             continue
         if spent + a.per_call_max > a.max_usd + 1e-9:
@@ -177,6 +195,8 @@ def main():
         depth = bundle / f"depth_{name}.png"
         is_hero = c["role"] == "painting"
         prompt = (FAITHFUL_HERO if is_hero else FAITHFUL_VIEW) if a.faithful else (HERO_PROMPT if is_hero else VIEW_PROMPT)
+        if attempt:
+            prompt += GEOM_RETRY_LINE
         clay_in = clay
         if a.style_lock:
             prompt += " " + prof["prompt_conditioning"]
@@ -201,11 +221,12 @@ def main():
                 content += [{"type": "text", "text": "Image 5b (a second close-up of image 3's brushwork, same scale):"},
                             {"type": "image_url", "image_url": {"url": CI.data_url(str(bw[1]), 1024)}}]
         if not is_hero:
-            if not hero.exists():
+            hero_ref = hero if hero.exists() else out / "rejected_geometry" / hero.name   # colour reference only
+            if not hero_ref.exists():
                 raise SystemExit("hero (painting camera) restyle missing")
             label = "Image 6 (same city, other viewpoint - colour per object only):" if a.faithful else                 "Image 4 (same city, already painted in the target style):"
             content += [{"type": "text", "text": label},
-                        {"type": "image_url", "image_url": {"url": CI.data_url(str(hero), 1024)}}]
+                        {"type": "image_url", "image_url": {"url": CI.data_url(str(hero_ref), 1024)}}]
         body = {"model": model, "messages": [{"role": "user", "content": content}], "modalities": ["image", "text"],
                 "image_config": {"aspect_ratio": ratio_name(c["width"], c["height"])}}
         t0 = time.time()
@@ -237,7 +258,19 @@ def main():
             else:
                 im.save(dst)
             f1, prec, rcl = edge_f1(Image.open(clay).convert("RGB"), im)
-            rec.update(file=dst.name, edge_f1=f1, edge_precision=prec, edge_recall=rcl)
+            rec.update(file=dst.name, edge_f1=f1, edge_precision=prec, edge_recall=rcl, attempt=attempt + 1)
+            if not geom_ok(f1, prec) and dst.exists():
+                dst.replace(out / "rejected_geometry" / dst.name)              # never bake a view that does not line up
+                rec["geometry_gate"] = f"REJECTED: edge F1 {f1} (min {GEOM_MIN_F1}) / precision {prec} (min {GEOM_MIN_PREC})"
+                if attempt < a.geom_retries:
+                    queue.insert(0, (c, attempt + 1))
+            elif not geom_ok(f1, prec):
+                rec["geometry_gate"] = f"REJECTED: edge F1 {f1} / precision {prec}"
+            else:
+                rec["geometry_gate"] = "PASS"
+                stale = out / "rejected_geometry" / dst.name
+                if stale.exists():
+                    stale.replace(out / "rejected_geometry" / ("previous_" + dst.name))
         else:
             rec["error"] = (msg.get("content") or "")[:200]
         log["views"][name] = rec

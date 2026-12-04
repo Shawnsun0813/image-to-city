@@ -34,6 +34,16 @@ import style_lock as SL  # noqa: E402
 ROOF_UP = 0.5        # |n . up| above this = roof-like (slope < 60 deg)
 LIGHT_L = 45.0       # lit pixels define an object's colour (lines / shadow do not)
 MIN_PX = 150         # object parts smaller than this in a view are left alone
+MIN_F1 = 0.70        # restyle edge F1 vs its clay render (restyle_log.json); below this the id masks do not line up with
+                     # the drawn objects, so the view is left alone (and an unaligned hero view gives no target)
+
+
+def view_f1(bundle: Path) -> dict:
+    try:
+        log = json.loads((bundle / "skin" / "restyle_log.json").read_text(encoding="utf-8"))
+        return {k: v.get("edge_f1") for k, v in log.get("views", {}).items() if isinstance(v, dict)}
+    except Exception:
+        return {}
 
 
 def up_ness(depth: np.ndarray, cam: dict) -> np.ndarray:
@@ -87,11 +97,24 @@ def ab_of(lab: np.ndarray, m: np.ndarray):
 
 
 def painting_targets(painting: Path, bundle: Path, cams: list, far: float) -> dict:
+    """roof / wall a*, b* targets. Fitted painting camera: the painting's own pixels under its building masks.
+    Unfitted camera (masks do not line up with the painting): the restyled painting view (pre-harmonisation copy)
+    under the same masks - the views then agree with each other and with the hero restyle, never with sky pixels."""
     hero = next((c for c in cams if c.get("role") == "painting"), None)
     if hero is None:
         return {}
     P, _ = parts(bundle, hero, far)
-    im = Image.open(painting).convert("RGB").resize((hero["width"], hero["height"]), Image.LANCZOS)
+    src = painting
+    if not SL.painting_cam_trusted(bundle):
+        f1 = view_f1(bundle).get(hero["name"])
+        if f1 is not None and f1 < MIN_F1:
+            return {}
+        skin = bundle / "skin"
+        f = skin / "restyle_preharm" / f"restyle_{hero['name']}.png"
+        src = f if f.exists() else skin / f"restyle_{hero['name']}.png"
+        if not src.exists():
+            return {}
+    im = Image.open(src).convert("RGB").resize((hero["width"], hero["height"]), Image.LANCZOS)
     lab = SL.srgb_to_lab(np.asarray(im))
     tg = {}
     for kind in ("roof", "wall"):
@@ -152,18 +175,34 @@ def main():
     cams = cj["cameras"]
     prof, painting = SL.city_profile(city)
     tg = painting_targets(painting, bundle, cams, far)
-    rep = {"targets_ab": tg, "keep": a.keep, "views": {}}
+    rep = {"targets_ab": tg, "keep": a.keep, "views": {},
+           "target_source": "painting" if SL.painting_cam_trusted(bundle) else "restyled painting view (painting camera not fitted)"}
+    print("target source:", rep["target_source"])
     if not tg:
-        print("no building pixels under the painting camera: nothing to harmonise against")
+        print("no trustworthy target (no building pixels, or painting camera unfitted and hero restyle unaligned): "
+              "views left as drawn")
+        pre = skin / "restyle_preharm"
+        if pre.exists() and not a.dry:
+            for f in pre.glob("restyle_*.png"):
+                shutil.copy2(f, skin / f.name)          # undo an earlier harmonisation
+        if not a.dry:
+            (skin / "harmonize_report.json").write_text(json.dumps({**rep, "skipped": "no target"}, indent=1), encoding="utf-8")
         return
     print(f"painting targets (a*, b*): {tg}")
     pre = skin / "restyle_preharm"
     if not a.dry:
         pre.mkdir(exist_ok=True)
     bp = SL.building_profile(painting, bundle)
+    f1s = view_f1(bundle)
     for c in cams:
         f = skin / f"restyle_{c['name']}.png"
         if not f.exists():
+            continue
+        if f1s.get(c["name"]) is not None and f1s[c["name"]] < MIN_F1:
+            if (pre / f.name).exists() and not a.dry:
+                shutil.copy2(pre / f.name, f)          # an earlier run may have harmonised it: restore the drawn view
+            rep["views"][c["name"]] = {"skipped": f"edge F1 {f1s[c['name']]} < {MIN_F1}: masks do not line up"}
+            print(f"{c['name']:18s} skipped (edge F1 {f1s[c['name']]} < {MIN_F1})")
             continue
         P, _ = parts(bundle, c, far)
         if not P:

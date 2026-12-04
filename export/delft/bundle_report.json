@@ -1,0 +1,19 @@
+{
+  "colliders": 77,
+  "glb": "C:/Users/archi/OneDrive/Desktop/AI PM/12_Image_to_City/export/delft/whitebox.glb",
+  "leaf_nodes": 1,
+  "nodes": {
+    "buildings": 52,
+    "context": 4,
+    "landmarks": 5,
+    "streets": 3,
+    "terraces": 6,
+    "vegetation": 2
+  },
+  "ok": true,
+  "skipped_ink": 0,
+  "uv": {
+    "grid_fallback": 0,
+    "xatlas": 71
+  }
+}

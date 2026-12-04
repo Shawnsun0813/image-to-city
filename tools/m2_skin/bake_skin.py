@@ -660,7 +660,9 @@ def main():
         ppx = None
         hero_c = next((c for c in cams if c.get("hero") and c["id"] is not None), None)
         pth = find_painting(bundle)
-        if water_prims and hero_c is not None and pth is not None:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import style_lock as _SLt
+        if water_prims and hero_c is not None and pth is not None and _SLt.painting_cam_trusted(bundle):
             wids = [node_id[nm] for nm, _ in water_prims if nm in node_id]
             hh, ww = hero_c["id"].shape[:2]
             pim = np.asarray(Image.open(pth).convert("RGB").resize((ww, hh), Image.LANCZOS)).astype(np.float64)

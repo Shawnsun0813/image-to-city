@@ -1,0 +1,15 @@
+{
+ "query": "Vermeer View of Delft Mauritshuis",
+ "title": "File:View of Delft, by Johannes Vermeer.jpg",
+ "page": "https://commons.wikimedia.org/wiki/File:View_of_Delft,_by_Johannes_Vermeer.jpg",
+ "license": "Public domain",
+ "artist": "Johannes Vermeer",
+ "date": "from 1660 until 1661date QS:P5",
+ "size": [
+  6000,
+  4982
+ ],
+ "file": "W1.jpg",
+ "why": "zero-touch cold start test (user 12-03), holdout pool W1",
+ "copied": "2026-12-03"
+}

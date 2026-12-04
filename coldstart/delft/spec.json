@@ -1,0 +1,1089 @@
+{
+ "schema": "coldstart-spec-1",
+ "painting": {
+  "file": "painting.jpg",
+  "size_px": [
+   1920,
+   1594
+  ]
+ },
+ "site": {
+  "extent_m": [
+   220.0,
+   150.0
+  ],
+  "scale_evidence": "cold start: set by the blueprint call"
+ },
+ "terraces": [
+  {
+   "id": "quay_west",
+   "label": "quay_west",
+   "polygon_uv": [
+    [
+     0.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ],
+    [
+     0.5,
+     0.55
+    ],
+    [
+     0.0,
+     0.55
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "embankment",
+   "provenance": "原画可见",
+   "ir_slope": "flat",
+   "batter_deg": 62,
+   "ir_edge": "stone_embankment"
+  },
+  {
+   "id": "quay_east",
+   "label": "quay_east",
+   "polygon_uv": [
+    [
+     0.5,
+     0.38
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     0.5,
+     0.55
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "embankment",
+   "provenance": "原画可见",
+   "ir_slope": "flat",
+   "batter_deg": 62,
+   "ir_edge": "stone_embankment"
+  },
+  {
+   "id": "town_west",
+   "label": "town_west",
+   "polygon_uv": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.5,
+     0.1
+    ],
+    [
+     0.5,
+     0.38
+    ],
+    [
+     0.0,
+     0.38
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "slope",
+   "slope_run_ratio": 3.0,
+   "slope_max_run_m": 6.0,
+   "provenance": "根据原画推断",
+   "ir_slope": "flat"
+  },
+  {
+   "id": "town_east",
+   "label": "town_east",
+   "polygon_uv": [
+    [
+     0.5,
+     0.1
+    ],
+    [
+     1.0,
+     0.1
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ]
+   ],
+   "level": {
+    "of": "ground",
+    "rise_m": 0.0
+   },
+   "edge": "slope",
+   "slope_run_ratio": 3.0,
+   "slope_max_run_m": 6.0,
+   "provenance": "根据原画推断",
+   "ir_slope": "flat"
+  }
+ ],
+ "streets": [
+  {
+   "id": "quay_walk",
+   "kind": "lane",
+   "points_uv": [
+    [
+     0.05,
+     0.55
+    ],
+    [
+     0.45,
+     0.55
+    ],
+    [
+     0.75,
+     0.55
+    ],
+    [
+     0.975,
+     0.55
+    ]
+   ],
+   "width_m": 2.6,
+   "provenance": "根据原画推断",
+   "ir_width": "lane",
+   "role": "secondary"
+  },
+  {
+   "id": "gate_street",
+   "kind": "street",
+   "points_uv": [
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.75,
+     0.24
+    ],
+    [
+     0.75,
+     0.1
+    ]
+   ],
+   "width_m": 4.2,
+   "provenance": "根据原画推断",
+   "ir_width": "street",
+   "role": "primary"
+  },
+  {
+   "id": "west_street",
+   "kind": "lane",
+   "points_uv": [
+    [
+     0.25,
+     0.55
+    ],
+    [
+     0.25,
+     0.24
+    ],
+    [
+     0.2,
+     0.1
+    ]
+   ],
+   "width_m": 2.6,
+   "provenance": "根据原画推断",
+   "ir_width": "lane",
+   "role": "secondary"
+  }
+ ],
+ "building_rules": [
+  {
+   "id": "west_roofs",
+   "rule": "cluster",
+   "gap_m": [
+    0.0,
+    0.05
+   ],
+   "bay_m": [
+    6.0,
+    9.0
+   ],
+   "depth_m": [
+    7.0,
+    10.0
+   ],
+   "storeys": [
+    2,
+    2
+   ],
+   "storey_h_m": 3.0,
+   "roof": "gable",
+   "roof_pitch_deg": 50.0,
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "tissue_pattern": "perimeter_block",
+    "building_kit": "masonry",
+    "height_class": "mid_2f",
+    "roof_form": "gable",
+    "roof_pitch": "steep",
+    "plot_width": "medium"
+   },
+   "tissue": "perimeter_block",
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.1,
+   "yaw_jitter_deg": 1.5,
+   "height_jitter_m": 0.4,
+   "courtyard_ratio": 0.35,
+   "plinth": "auto",
+   "plinth_h_m": 0.6,
+   "eave_m": 0.35,
+   "opening_depth_m": 0.25,
+   "opening_frame": "frame",
+   "on_terrace": "town_west",
+   "zone_uv": [
+    [
+     0.0,
+     0.1
+    ],
+    [
+     0.5,
+     0.1
+    ],
+    [
+     0.5,
+     0.38
+    ],
+    [
+     0.0,
+     0.38
+    ]
+   ],
+   "count": 22,
+   "ridge_dir_deg": 0,
+   "ridge_jitter_deg": 0
+  },
+  {
+   "id": "east_blocks",
+   "rule": "cluster",
+   "gap_m": [
+    1.2,
+    4.0
+   ],
+   "bay_m": [
+    6.0,
+    9.0
+   ],
+   "depth_m": [
+    7.0,
+    10.0
+   ],
+   "storeys": [
+    3,
+    3
+   ],
+   "storey_h_m": 3.0,
+   "roof": "hip",
+   "roof_pitch_deg": 50.0,
+   "hip_ratio": 1.0,
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "tissue_pattern": "scattered_cluster",
+    "building_kit": "masonry",
+    "height_class": "tall_3f",
+    "roof_form": "hip",
+    "roof_pitch": "steep",
+    "plot_width": "medium"
+   },
+   "tissue": "scattered_cluster",
+   "yaw_jitter_deg": 28,
+   "height_jitter_m": 0.8,
+   "plinth": "auto",
+   "plinth_h_m": 0.6,
+   "eave_m": 0.35,
+   "opening_depth_m": 0.25,
+   "opening_frame": "frame",
+   "on_terrace": "town_east",
+   "zone_uv": [
+    [
+     0.5,
+     0.1
+    ],
+    [
+     1.0,
+     0.1
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ]
+   ],
+   "count": 14,
+   "ridge_dir_deg": 0,
+   "ridge_jitter_deg": 0,
+   "node_uv": [
+    0.75,
+    0.24
+   ],
+   "radius_m": 21.0
+  },
+  {
+   "id": "quay_row",
+   "rule": "row",
+   "gap_m": [
+    0.0,
+    0.06
+   ],
+   "bay_m": [
+    3.6,
+    5.4
+   ],
+   "depth_m": [
+    8.0,
+    12.0
+   ],
+   "storeys": [
+    1,
+    1
+   ],
+   "storey_h_m": 3.0,
+   "roof": "gable",
+   "roof_pitch_deg": 30.0,
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "tissue_pattern": "row_shopfront",
+    "building_kit": "masonry",
+    "height_class": "low_1f",
+    "roof_form": "gable",
+    "roof_pitch": "medium",
+    "plot_width": "wide"
+   },
+   "tissue": "row_shopfront",
+   "stagger_m": 0.0,
+   "setback_jitter_m": 0.25,
+   "yaw_jitter_deg": 2.0,
+   "height_jitter_m": 0.3,
+   "ground_interface": "eave",
+   "plinth": "auto",
+   "plinth_h_m": 0.6,
+   "eave_m": 0.35,
+   "opening_depth_m": 0.25,
+   "opening_frame": "frame",
+   "along": "quay_walk",
+   "side": "right",
+   "setback_m": 0.0,
+   "gap_prob": 0.0
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "schiedam_gate",
+   "type": "gate",
+   "at_uv": [
+    0.44,
+    0.45
+   ],
+   "footprint_m": [
+    16.0,
+    12.0
+   ],
+   "height_m": 14.0,
+   "rotation_deg": 0.0,
+   "parts": [
+    {
+     "id": "body",
+     "shape": "box",
+     "size_m": [
+      16.0,
+      12.0,
+      14.0
+     ],
+     "attach_to": null,
+     "on_face": "center",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "roof",
+     "shape": "hip",
+     "size_m": [
+      16.0,
+      12.0,
+      4.0
+     ],
+     "attach_to": "body",
+     "on_face": "top",
+     "align": "flush_bottom",
+     "roof": "hip",
+     "roof_pitch_deg": 45.0
+    },
+    {
+     "id": "lantern",
+     "shape": "open_belfry",
+     "size_m": [
+      5.0,
+      5.0,
+      6.0
+     ],
+     "attach_to": "roof",
+     "on_face": "top",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "spire",
+     "shape": "spire",
+     "size_m": [
+      3.0,
+      3.0,
+      5.0
+     ],
+     "attach_to": "lantern",
+     "on_face": "top",
+     "align": "flush_bottom"
+    }
+   ],
+   "anchors": [
+    {
+     "part": "body.base",
+     "px": [
+      864.0,
+      1115.8
+     ]
+    }
+   ],
+   "provenance": "原画可见",
+   "note": "Schiedam gate with lantern and small spire",
+   "source": "reading_pass",
+   "on": "quay_west",
+   "anchors_doubtful": [
+    {
+     "part": "spire.top",
+     "px": [
+      844.8,
+      685.4
+     ],
+     "why": "needs height x1.77"
+    }
+   ]
+  },
+  {
+   "id": "rotterdam_gate",
+   "type": "gate",
+   "at_uv": [
+    0.87,
+    0.46
+   ],
+   "footprint_m": [
+    22.0,
+    12.0
+   ],
+   "height_m": 15.01,
+   "rotation_deg": 0.0,
+   "parts": [
+    {
+     "id": "body",
+     "shape": "box",
+     "size_m": [
+      22.0,
+      12.0,
+      15.01
+     ],
+     "attach_to": null,
+     "on_face": "center",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "tower_w",
+     "shape": "cylinder",
+     "size_m": [
+      6.0,
+      6.0,
+      17.51
+     ],
+     "attach_to": "body",
+     "on_face": "west",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "spire_w",
+     "shape": "spire",
+     "size_m": [
+      6.0,
+      6.0,
+      11.26
+     ],
+     "attach_to": "tower_w",
+     "on_face": "top",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "tower_e",
+     "shape": "cylinder",
+     "size_m": [
+      6.0,
+      6.0,
+      17.51
+     ],
+     "attach_to": "body",
+     "on_face": "east",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "spire_e",
+     "shape": "spire",
+     "size_m": [
+      6.0,
+      6.0,
+      11.26
+     ],
+     "attach_to": "tower_e",
+     "on_face": "top",
+     "align": "flush_bottom"
+    }
+   ],
+   "anchors": [
+    {
+     "part": "spire_w.top",
+     "px": [
+      1555.2,
+      876.7
+     ]
+    },
+    {
+     "part": "body.base",
+     "px": [
+      1612.8,
+      1147.7
+     ]
+    }
+   ],
+   "provenance": "原画可见",
+   "note": "Rotterdam gate with two conical-spired towers",
+   "source": "reading_pass",
+   "on": "quay_east"
+  },
+  {
+   "id": "nieuwe_kerk",
+   "type": "church",
+   "at_uv": [
+    0.63,
+    0.3
+   ],
+   "footprint_m": [
+    10.0,
+    10.0
+   ],
+   "height_m": 21.35,
+   "rotation_deg": 0.0,
+   "parts": [
+    {
+     "id": "shaft",
+     "shape": "box",
+     "size_m": [
+      10.0,
+      10.0,
+      21.35
+     ],
+     "attach_to": null,
+     "on_face": "center",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "belfry",
+     "shape": "open_belfry",
+     "size_m": [
+      8.0,
+      8.0,
+      5.34
+     ],
+     "attach_to": "shaft",
+     "on_face": "top",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "spire",
+     "shape": "spire",
+     "size_m": [
+      4.0,
+      4.0,
+      5.34
+     ],
+     "attach_to": "belfry",
+     "on_face": "top",
+     "align": "flush_bottom"
+    }
+   ],
+   "anchors": [
+    {
+     "part": "spire.top",
+     "px": [
+      1228.8,
+      828.9
+     ]
+    }
+   ],
+   "provenance": "原画可见",
+   "note": "distant church tower behind trees",
+   "source": "reading_pass",
+   "on": "town_east"
+  },
+  {
+   "id": "east_hall",
+   "type": "hall",
+   "at_uv": [
+    0.72,
+    0.45
+   ],
+   "footprint_m": [
+    24.0,
+    14.0
+   ],
+   "height_m": 12.57,
+   "rotation_deg": 0.0,
+   "parts": [
+    {
+     "id": "body",
+     "shape": "box",
+     "size_m": [
+      24.0,
+      14.0,
+      12.57
+     ],
+     "attach_to": null,
+     "on_face": "center",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "roof",
+     "shape": "hip",
+     "size_m": [
+      24.0,
+      14.0,
+      5.24
+     ],
+     "attach_to": "body",
+     "on_face": "top",
+     "align": "flush_bottom",
+     "roof": "hip",
+     "roof_pitch_deg": 35.0
+    }
+   ],
+   "anchors": [
+    {
+     "part": "roof.top",
+     "px": [
+      1382.4,
+      924.5
+     ]
+    },
+    {
+     "part": "body.base",
+     "px": [
+      1382.4,
+      1131.7
+     ]
+    }
+   ],
+   "provenance": "原画可见",
+   "note": "blue-slate roofed brick building",
+   "source": "reading_pass",
+   "on": "quay_east"
+  },
+  {
+   "id": "west_tower",
+   "type": "tower",
+   "at_uv": [
+    0.21,
+    0.3
+   ],
+   "footprint_m": [
+    6.0,
+    6.0
+   ],
+   "height_m": 16.44,
+   "rotation_deg": 0.0,
+   "parts": [
+    {
+     "id": "shaft",
+     "shape": "box",
+     "size_m": [
+      6.0,
+      6.0,
+      16.44
+     ],
+     "attach_to": null,
+     "on_face": "center",
+     "align": "flush_bottom"
+    },
+    {
+     "id": "roof",
+     "shape": "hip",
+     "size_m": [
+      6.0,
+      6.0,
+      4.49
+     ],
+     "attach_to": "shaft",
+     "on_face": "top",
+     "align": "flush_bottom",
+     "roof": "pyramid",
+     "roof_pitch_deg": 55.0
+    }
+   ],
+   "anchors": [
+    {
+     "part": "roof.top",
+     "px": [
+      412.8,
+      876.7
+     ]
+    }
+   ],
+   "provenance": "原画可见",
+   "note": "small west tower",
+   "source": "reading_pass",
+   "on": "town_west"
+  }
+ ],
+ "vegetation": [
+  {
+   "id": "gate_trees",
+   "type": "broadleaf",
+   "height_m": [
+    7.0,
+    12.0
+   ],
+   "crown": {
+    "form": "cloud",
+    "aspect_wh": 1.2,
+    "trunk_exposure": 0.3,
+    "clump_count": 7
+   },
+   "provenance": "根据原画推断",
+   "ir_levels": {
+    "foliage": "painterly_cloud",
+    "tree_height": "medium",
+    "canopy_density": "sparse"
+   },
+   "polygon_uv": [
+    [
+     0.5,
+     0.1
+    ],
+    [
+     1.0,
+     0.1
+    ],
+    [
+     1.0,
+     0.38
+    ],
+    [
+     0.5,
+     0.38
+    ]
+   ],
+   "target_screen_coverage": 0.25
+  }
+ ],
+ "water": [
+  {
+   "id": "harbor",
+   "polygon_uv": [
+    [
+     0.0,
+     0.55
+    ],
+    [
+     1.0,
+     0.55
+    ],
+    [
+     1.0,
+     0.82
+    ],
+    [
+     0.0,
+     0.82
+    ]
+   ],
+   "level_m": -1.0,
+   "provenance": "原画可见",
+   "ir_edge": "wide_harbor",
+   "ir_width_check": "ok"
+  }
+ ],
+ "no_build_zones": [
+  {
+   "id": "foreground_void",
+   "kind": "foreground_void",
+   "polygon_uv": [
+    [
+     0.0,
+     0.82
+    ],
+    [
+     1.0,
+     0.82
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     0.0,
+     1.0
+    ]
+   ],
+   "note": "foreground_void"
+  }
+ ],
+ "ridges": [],
+ "camera": {
+  "guess": {
+   "from_uv": [
+    0.5,
+    1.15
+   ],
+   "eye_rise_m": 3.0,
+   "fov_deg": 50.0,
+   "max_eye_above_ground_m": 60.0
+  },
+  "anchors": [
+   {
+    "uv": [
+     0.0,
+     0.55
+    ],
+    "px": [
+     0.0,
+     1163.6
+    ],
+    "y_offset_m": 0.0,
+    "note": "west quay edge at water, left frame",
+    "source": "reading_pass",
+    "on": "quay_west"
+   },
+   {
+    "uv": [
+     0.2,
+     0.55
+    ],
+    "px": [
+     384.0,
+     1147.7
+    ],
+    "y_offset_m": 0.0,
+    "note": "quay edge below west boat",
+    "source": "reading_pass",
+    "on": "quay_west"
+   },
+   {
+    "uv": [
+     0.43,
+     0.55
+    ],
+    "px": [
+     844.8,
+     1131.7
+    ],
+    "y_offset_m": 0.0,
+    "note": "quay edge left of Schiedam gate",
+    "source": "reading_pass",
+    "on": "quay_west"
+   },
+   {
+    "uv": [
+     0.45,
+     0.5
+    ],
+    "px": [
+     864.0,
+     1115.8
+    ],
+    "y_offset_m": 0.0,
+    "note": "foot of Schiedam gate at quay",
+    "source": "reading_pass",
+    "on": "quay_west"
+   },
+   {
+    "uv": [
+     0.6,
+     0.5
+    ],
+    "px": [
+     1075.2,
+     1099.9
+    ],
+    "y_offset_m": 0.0,
+    "note": "bridge arch at canal",
+    "source": "reading_pass",
+    "on": "quay_east"
+   },
+   {
+    "uv": [
+     0.72,
+     0.55
+    ],
+    "px": [
+     1382.4,
+     1163.6
+    ],
+    "y_offset_m": 0.0,
+    "note": "foot of Rotterdam gate at waterline",
+    "source": "reading_pass",
+    "on": "quay_east"
+   },
+   {
+    "uv": [
+     0.95,
+     0.55
+    ],
+    "px": [
+     1824.0,
+     1179.6
+    ],
+    "y_offset_m": 0.0,
+    "note": "east quay edge at right",
+    "source": "reading_pass",
+    "on": "quay_east"
+   },
+   {
+    "uv": [
+     0.4,
+     0.4
+    ],
+    "px": [
+     768.0,
+     956.4
+    ],
+    "y_offset_m": 9.0,
+    "note": "Schiedam gate eave line",
+    "source": "reading_pass",
+    "on": "quay_west"
+   },
+   {
+    "uv": [
+     0.1,
+     0.3
+    ],
+    "px": [
+     192.0,
+     956.4
+    ],
+    "y_offset_m": 7.0,
+    "note": "west red roof ridge",
+    "source": "reading_pass",
+    "on": "town_west"
+   }
+  ]
+ },
+ "walk": {
+  "start_uv": [
+   0.5,
+   0.91
+  ]
+ },
+ "palette": {},
+ "provenance_note": "cold-start base written by llm_once --init",
+ "architect_ir": {
+  "schema": "architect-ir/1",
+  "source": "coldstart/delft/architect/B_once_sonnet_20261203-151114.yaml",
+  "warnings": [
+   "gate_street: primary street has no row houses along it (no street wall, D/H undefined)"
+  ],
+  "zones": {
+   "site": {
+    "rect": [
+     0.0,
+     0.0,
+     1.0,
+     1.0
+    ],
+    "kind": "open"
+   },
+   "foreground_beach": {
+    "rect": [
+     0.0,
+     0.82,
+     1.0,
+     1.0
+    ],
+    "kind": "open"
+   },
+   "harbor": {
+    "rect": [
+     0.0,
+     0.55,
+     1.0,
+     0.82
+    ],
+    "kind": "water"
+   },
+   "quay_west": {
+    "rect": [
+     0.0,
+     0.38,
+     0.5,
+     0.55
+    ],
+    "kind": "terrace"
+   },
+   "quay_east": {
+    "rect": [
+     0.5,
+     0.38,
+     1.0,
+     0.55
+    ],
+    "kind": "terrace"
+   },
+   "town_west": {
+    "rect": [
+     0.0,
+     0.1,
+     0.5,
+     0.38
+    ],
+    "kind": "terrace"
+   },
+   "town_east": {
+    "rect": [
+     0.5,
+     0.1,
+     1.0,
+     0.38
+    ],
+    "kind": "terrace"
+   },
+   "foreground_void": {
+    "rect": [
+     0.0,
+     0.82,
+     1.0,
+     1.0
+    ],
+    "kind": "no_build"
+   }
+  },
+  "links": []
+ }
+}
