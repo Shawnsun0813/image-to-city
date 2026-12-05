@@ -563,6 +563,7 @@ class HinterlandCompletion(unittest.TestCase):
         self.assertEqual(h["skyline_violations"], 0)
         self.assertEqual(h["overlaps"], 0)
         self.assertGreater(h["after"]["coverage_behind"], h["before"]["coverage_behind"] + 0.05)
+        self.assertTrue(h["regularised"])                               # scattered cluster behind the frontage re-laid
         for b in c.buildings[n0:]:
             self.assertFalse(c.in_no_build(b["c"], b["yaw"], b["w"], b["d"]))
             self.assertTrue(c.clears_streets(b["c"], b["yaw"], b["w"], b["d"]))

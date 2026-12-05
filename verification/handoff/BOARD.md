@@ -57,6 +57,7 @@
 | **新画零人工冷启动：维米尔《代尔夫特一景》（用户 12-03，池内 W1，非 T1–T4）**：单次蓝图 → 编译 → 实走 → 交接包 → M2 重绘烘焙 → 配景人物 → 对比图；API ≤ $0.60；不改工具代码（零人工），不推送、不合并、不动 T1–T4 | Claude（本会话 ae） | 新增 `coldstart/delft/**`、`export/delft/**`、`verification/harness/holdout.json`（W1 记 runs 并转入 dev set）、`WORKFLOW.md`（进度） | 完成，已释放 | 2026-12-04 |
 | **冷启动读画关（用户 12-03“继续 api上限3刀”）**：蓝图后加一次读画调用（地标 + 机位锚点像素），锚点 <5 / 机位拟合差 → 重读或停；重绘对不齐的视图拒收；重跑代尔夫特（API 本轮 ≤ $3） | Claude（本会话 ae） | `tools/architect_ir/llm_once.py`、新增 `tools/architect_ir/reading_pass.py`、`tools/m2_skin/restyle_views.py`、`coldstart/tools/compile_city.py`（叠放部件无地基）、`verification/tools/test_guardrails.py`、`coldstart/delft/**`、`export/delft/**` | 完成，已释放（API $0.57）| 2026-12-04 |
 | **城市腹地自动补全（用户 12-04 粘贴任务）**：compile_city 通用“浅进深→补 2–3 层后街街区”规则 + 原画视线限高 + 测试；德尔夫特验证；Phase 3 M2 重烘 ≤ $0.45（仅 Phase 2 通过后）；不推送不合并，不动 T1–T4 | Claude（本会话 ae） | `coldstart/tools/compile_city.py`、`verification/tools/glb_check.py`、`verification/tools/test_guardrails.py`、`coldstart/delft/**`、`export/delft/**`（只读核对 gardanne / hodogaya） | 已停（Phase 2 部分通过，Phase 3 未花钱，待用户定）已释放 | 2026-12-04 |
+| **腹地补全续（用户 12-04“both都做”）**：① 散点组团在腹地触发时规整为周边式街区（通用规则）② 代尔夫特 M2 重绘重烘 ≤ $0.45 + `hinterland_skin_qa.png`；不推送不合并 | Claude（本会话 ae） | `coldstart/tools/compile_city.py`、`verification/tools/test_guardrails.py`、`coldstart/delft/**`、`export/delft/**` | 完成，已释放（API $0.31）| 2026-12-04 |
 
 ## 请求区
 （格式：日期 · 发起方 → 接收方 · 请求 · 回复）

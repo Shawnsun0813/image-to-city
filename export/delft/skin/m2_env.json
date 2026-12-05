@@ -46,7 +46,8 @@
  "procedural": {
   "ridges": [],
   "foliage": [
-   "gate_trees_leaves"
+   "gate_trees_leaves",
+   "hinterland_courts_leaves"
   ],
   "rule": "never UV-baked: ridges = vertex colour + haze to sky.horizon by distance; foliage = alpha-clipped brush cards, vertex-colour tonal stops"
  },

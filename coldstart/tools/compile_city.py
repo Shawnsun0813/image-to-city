@@ -1213,12 +1213,49 @@ class City:
                 "id": "hinterland", "rule": "hinterland", "roof": "gable", "ridge": "parallel",
                 "roof_pitch_deg": float(dom.get("roof_pitch_deg", 30)), "provenance": "新增设计", "tissue": "perimeter_block"}
         sh = float(rule.get("storey_h_m", 3.0))
-        self.rng = random.Random("rule:hinterland")
         scale = 0.25
         sky = self._skyline(self.buildings + [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])], scale)
         cyaw = float(self.camera["yaw"])
         ex, _, ez = self.camera["eye"]
         f = np.array([math.sin(cyaw), -math.cos(cyaw)])
+        # scattered clusters standing behind the frontage are re-laid as perimeter blocks (continuous street walls
+        # round the zone edge, courtyard inside) so the hinterland layers can form a connected fabric; every re-laid
+        # house is capped under the ORIGINAL painting skyline, so the painting silhouette can only lose, never gain
+        regular = []
+        for rl in self.spec.get("building_rules", []):
+            if rl.get("rule") != "cluster" or rl.get("tissue") != "scattered_cluster":
+                continue
+            own = [b for b in self.buildings if b["rule"] == rl["id"]]
+            if not own or np.mean([(np.array(b["c"]) - [ex, ez]) @ f for b in own]) <= st0["front_t_m"] + d_med:
+                continue
+            if rl.get("zone_uv"):
+                zpoly = np.array([self.xz(p) for p in rl["zone_uv"]], dtype=float)
+                ter = next((t for t in self.terraces if t["id"] == rl.get("on_terrace")), None)
+            else:
+                ter = next((t for t in self.terraces if t["id"] == rl.get("on_terrace")), None)
+                if ter is None:
+                    continue
+                zpoly = ter["poly"]
+            self.buildings = [b for b in self.buildings if b["rule"] != rl["id"]]
+            r2 = {**rl, "tissue": "perimeter_block", "yaw_jitter_deg": min(3.0, float(rl.get("yaw_jitter_deg", 3.0))),
+                  "gap_m": [0.0, 0.3], "setback_jitter_m": 0.1}
+            self.rng = random.Random(f"rule:{rl['id']}")
+            n_before = len(self.buildings)
+            self._place_tissue(r2, "perimeter_block", zpoly, MPath(zpoly), ter, int(rl.get("count", len(own))), 0)
+            kept = self.buildings[:n_before]
+            for b in self.buildings[n_before:]:
+                while b is not None and not self._below_skyline(b, self._obj_apex(b), sky, scale):
+                    if b["h"] <= float(r2.get("storey_h_m", 3.0)) + 1e-6:
+                        b = None
+                    else:
+                        b["h"] -= float(r2.get("storey_h_m", 3.0))
+                if b is not None:
+                    kept.append(b)
+            self.buildings = kept
+            rl.update(tissue="perimeter_block", yaw_jitter_deg=r2["yaw_jitter_deg"], gap_m=r2["gap_m"],
+                      setback_jitter_m=0.1, regularised_from="scattered_cluster")
+            regular.append({"rule": rl["id"], "houses": [len(own), len(kept) - n_before]})
+        self.rng = random.Random("rule:hinterland")
         r = np.array([math.cos(cyaw), math.sin(cyaw)])
         eye = np.array([ex, ez])
         t_row = st0["front_t_m"] + d_med + self.HL_ALLEY_M
@@ -1293,6 +1330,7 @@ class City:
                     ov += 1
         st1 = self._frontage_stats()
         self.hinterland.update(triggered=True, placed=len(placed), storeys_trimmed=capped, courtyard_trees=len(pts),
+                               regularised=regular,
                                skyline_violations=viol, overlaps=ov, after=st1,
                                rule={k: rule[k] for k in ("roof", "roof_pitch_deg", "storeys") if k in rule},
                                footprint_m=[round(w_med, 2), round(d_med, 2)])
