@@ -230,11 +230,24 @@ def check(city, glb, compare=None):
         import entourage as ENT
         ent = ENT.check(Path(city), bdir)
     g["entourage"] = ent
+    # G7 hinterland (compile_city.complete_hinterland): every generated house must be in the glb, under the painting
+    # skyline and overlap-free
+    hl = layout.get("hinterland") or {}
+    ghl = []
+    if hl.get("triggered"):
+        hl_ids = {b["id"] for b in layout["buildings"] if b.get("hinterland")}
+        if hl_ids - nameset:
+            ghl.append(f"{len(hl_ids - nameset)} hinterland houses missing from the glb")
+        if hl.get("skyline_violations"):
+            ghl.append(f"{hl['skyline_violations']} hinterland houses above the painting skyline")
+        if hl.get("overlaps"):
+            ghl.append(f"{hl['overlaps']} hinterland overlaps")
+    g["hinterland"] = {"triggered": bool(hl.get("triggered")), "placed": hl.get("placed", 0), "fail": ghl}
     rep["guardrails"] = g
     rep["guardrail_warn"] = pv.get("warn", [])
     rep["guardrail_fail"] = (g1 + g2 + [f"G4 {x}" for x in g4] + [f"terrain {x}" for x in gc] + [f"embed {x}" for x in ge]
                              + [f"coplanar {x}" for x in gz] + [f"trees {x}" for x in (gtf or [])] + pv.get("fail", [])
-                             + [f"entourage {x}" for x in ent["fail"]])
+                             + [f"entourage {x}" for x in ent["fail"]] + [f"G7 {x}" for x in ghl])
     rep["pass"] = (not missing and not ink and not no_uv and not no_mat and not alpha_bad and cols and worst <= 0.001
                    and not rep["uv_outside_unit"] and not rep["guardrail_fail"])
     if compare:

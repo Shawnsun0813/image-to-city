@@ -1,16 +1,16 @@
 {
  "summary": {
   "glb": "export/delft/whitebox.glb",
-  "nodes": 157,
+  "nodes": 201,
   "missing_ids": {},
   "id_counts": {
    "terraces": 4,
    "streets": 3,
-   "buildings": 52,
+   "buildings": 73,
    "landmarks": 5,
-   "vegetation": 1
+   "vegetation": 2
   },
-  "colliders": 77,
+  "colliders": 98,
   "ink_shells": 0,
   "materials": [
    "matte_terraces",
@@ -19,6 +19,7 @@
    "matte_landmarks",
    "matte_vegetation",
    "foliage_cards",
+   "foliage_cards2",
    "matte_context",
    "matte_colliders"
   ],
@@ -26,7 +27,7 @@
   "meshes_without_material": [],
   "alpha_not_opaque": [],
   "uv_worst_overlap": 0.0,
-  "uv_meshes": 71,
+  "uv_meshes": 93,
   "uv_outside_unit": [],
   "guardrails": {
    "G1_creased_share": {},
@@ -37,11 +38,11 @@
    "coplanar": [],
    "tree_grounding": [],
    "painting_view": {
-    "primary_visible": 0.0897,
+    "primary_visible": 0.0924,
     "clay_crushed": 0.0,
     "fail": [],
     "warn": [
-     "LOUD: primary buildings fill only 9.0% of the painting frame (< 12%): check foreground bridges / walls / crowns"
+     "LOUD: primary buildings fill only 9.2% of the painting frame (< 12%): check foreground bridges / walls / crowns"
     ]
    },
    "entourage": {
@@ -120,11 +121,14 @@
     },
     "fail": []
    },
-   "G3_bake_exclusion": [],
-   "G4_matte_skinned": []
+   "hinterland": {
+    "triggered": true,
+    "placed": 21,
+    "fail": []
+   }
   },
   "guardrail_warn": [
-   "LOUD: primary buildings fill only 9.0% of the painting frame (< 12%): check foreground bridges / walls / crowns"
+   "LOUD: primary buildings fill only 9.2% of the painting frame (< 12%): check foreground bridges / walls / crowns"
   ],
   "guardrail_fail": [],
   "pass": true
@@ -558,6 +562,153 @@
    "in_unit_square": true
   },
   {
+   "node": "B_hinterland_00",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.825,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_01",
+   "tris": 584,
+   "overlap": 0.0,
+   "coverage": 0.811,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_02",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.819,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_03",
+   "tris": 584,
+   "overlap": 0.0,
+   "coverage": 0.803,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_04",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.801,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_05",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.799,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_06",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.816,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_07",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.815,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_08",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.8,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_09",
+   "tris": 298,
+   "overlap": 0.0,
+   "coverage": 0.758,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_10",
+   "tris": 298,
+   "overlap": 0.0,
+   "coverage": 0.777,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_11",
+   "tris": 308,
+   "overlap": 0.0,
+   "coverage": 0.828,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_12",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.811,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_13",
+   "tris": 298,
+   "overlap": 0.0,
+   "coverage": 0.747,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_14",
+   "tris": 308,
+   "overlap": 0.0,
+   "coverage": 0.805,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_15",
+   "tris": 246,
+   "overlap": 0.0,
+   "coverage": 0.75,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_16",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.81,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_17",
+   "tris": 308,
+   "overlap": 0.0,
+   "coverage": 0.77,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_18",
+   "tris": 256,
+   "overlap": 0.0,
+   "coverage": 0.763,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_19",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.81,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_20",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.793,
+   "in_unit_square": true
+  },
+  {
    "node": "LM_schiedam_gate",
    "tris": 134,
    "overlap": 0.0,
@@ -597,6 +748,13 @@
    "tris": 280,
    "overlap": 0.0,
    "coverage": 0.537,
+   "in_unit_square": true
+  },
+  {
+   "node": "hinterland_courts",
+   "tris": 192,
+   "overlap": 0.0,
+   "coverage": 0.509,
    "in_unit_square": true
   },
   {

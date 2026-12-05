@@ -535,5 +535,38 @@ class ColdStartReadingGate(unittest.TestCase):
         self.assertTrue(RV.geom_ok(0.808, 0.713))
 
 
+class HinterlandCompletion(unittest.TestCase):
+    """12-04: hollow frontage (lots of unbuilt buildable land behind the front row) grows secondary blocks; dense towns
+    are left alone; no hinterland house rises above the painting-view skyline or overlaps anything"""
+
+    @staticmethod
+    def _city(name):
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "coldstart" / "tools"))
+        import compile_city as CC
+        c = CC.City(Path(__file__).resolve().parents[2] / "coldstart" / name)
+        c.resolve_terraces(); c.resolve_streets(); c.cap_void_stairs(); c.resolve_landmarks(); c.fit_camera(); c.resolve_buildings()
+        n0 = len(c.buildings)
+        c.complete_hinterland()
+        return c, n0
+
+    def test_dense_towns_untouched(self):
+        for name in ("gardanne", "hodogaya"):
+            c, n0 = self._city(name)
+            self.assertFalse(c.hinterland["triggered"], name)
+            self.assertEqual(len(c.buildings), n0, name)
+
+    def test_hollow_frontage_filled_under_skyline(self):
+        c, n0 = self._city("delft")
+        h = c.hinterland
+        self.assertTrue(h["triggered"])
+        self.assertGreater(h["placed"], 10)
+        self.assertEqual(h["skyline_violations"], 0)
+        self.assertEqual(h["overlaps"], 0)
+        self.assertGreater(h["after"]["coverage_behind"], h["before"]["coverage_behind"] + 0.05)
+        for b in c.buildings[n0:]:
+            self.assertFalse(c.in_no_build(b["c"], b["yaw"], b["w"], b["d"]))
+            self.assertTrue(c.clears_streets(b["c"], b["yaw"], b["w"], b["d"]))
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

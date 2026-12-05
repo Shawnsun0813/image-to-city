@@ -192,9 +192,9 @@
     "ridges": 0,
     "water": 1,
     "streets": 3,
-    "buildings": 52,
+    "buildings": 73,
     "landmarks": 5,
-    "trees": 7
+    "trees": 11
   },
   "walk": {
     "ok": true,

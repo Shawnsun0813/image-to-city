@@ -12,21 +12,24 @@
   "east_blocks（cluster）生成 10 栋",
   "quay_row（row）生成 20 栋",
   "共 52 栋普通建筑",
-  "vegetation gate_trees: target_screen_coverage 0.25 -> 7 trees (free ground 71%)",
+  "G7 hinterland skyline / overlap check: 0 above the painting skyline, 0 overlaps",
+  "vegetation gate_trees: target_screen_coverage 0.25 -> 7 trees (free ground 64%)",
   "路网连通：起点 → None 124 m，爬升 0.0 m",
   "terrain_base 166 x 119 @ 1.5 m, solid under every terrace / stair / plaza",
-  "G5 painting view: foreground crowns cover 2% of mid-ground buildings (max 40%)",
+  "G5 painting view: foreground crowns cover 3% of mid-ground buildings (max 40%)",
   "G1 0 ridges taper at both ends; no unmotivated retaining wall over 6 m"
  ],
- "autofix": [],
+ "autofix": [
+  "G7 hinterland: frontage coverage 0.22 (< 0.24) with 7024 m2 empty buildable land -> 21 townhouses in up to 3 block layers + 4 courtyard tree spots; coverage -> 0.35; 26 storeys trimmed under the painting skyline"
+ ],
  "counts": {
   "terraces": 4,
   "ridges": 0,
   "water": 1,
   "streets": 3,
-  "buildings": 52,
+  "buildings": 73,
   "landmarks": 5,
-  "trees": 7
+  "trees": 11
  },
  "diagram_alignment": {
   "contours": [],

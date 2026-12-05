@@ -74,6 +74,7 @@ class City:
         self.diagram_alignment = {"contours": [], "landmarks": [], "max_pct_height": 0.0, "ok": True}
         self.hedges = []
         self.enclosure = []
+        self.hinterland = {"triggered": False}
 
     # ---------- coordinates ----------
     def xz(self, uv):
@@ -1074,6 +1075,235 @@ class City:
                 f"{st['id']}: vista toward {tgt} {'framed' if ang <= 30 else 'NOT framed'} (street end heads {ang:.0f} deg off the landmark)")
 
     # ---------- vegetation ----------
+    # ---------- hinterland completion (painting-agnostic) ----------
+    HL_GRID_M = 2.0           # occupancy raster for the coverage measure
+    HL_FRONT_PAD_M = 8.0      # land closer than front-row depth + this counts as the frontage itself
+    HL_MIN_EMPTY_M2 = 6000.0  # trigger: at least this much unbuilt buildable land behind the frontage ...
+    HL_MAX_COVER = 0.24       # ... and built coverage of that land below this (dense towns measure 0.26-0.58)
+    HL_LAYERS = 3             # secondary block layers grown behind the front row
+    HL_ALLEY_M = 3.2          # back-alley width between block layers / cross alleys
+    HL_SKY_MARGIN = 0.006     # hinterland tops stay this fraction of the frame height below the existing skyline
+
+    def _cam_params(self):
+        c = self.camera
+        return np.array([*c["eye"], c["yaw"], c["pitch"], c["fov"], c.get("cy_offset", 0.0)], float)
+
+    def _obj_apex(self, b):
+        if "apex_y" in b:
+            return float(b["apex_y"])
+        return float(b["base"]) + float(b["h"]) + self.roof_rise_m(float(b["w"]), float(b["d"]), b.get("roof", "flat"),
+                                                                     float(b.get("pitch", 22)), bool(b.get("ridge_along_w", True)))
+
+    def _proj_hull(self, b, top, scale):
+        """projected outline (convex hull, painting px * scale) of a box from its foot to `top`; None if behind the eye"""
+        from scipy.spatial import ConvexHull
+        cs = self.box_corners(np.array(b["c"], float), float(b["yaw"]), float(b["w"]), float(b["d"]))
+        X = np.array([[p[0], y, p[1]] for p in cs for y in (float(b.get("foot", b["base"])), top)])
+        uv, zc = self.project(self._cam_params(), X, self.camera["size_px"])
+        if (zc < 0.5).any():
+            return None
+        uv = uv * scale
+        try:
+            return uv[ConvexHull(uv).vertices]
+        except Exception:
+            return None
+
+    def _hull_top_rows(self, hull, Wp, Hp):
+        """{column: topmost row inside the hull} over the frame"""
+        out = {}
+        x0, x1 = max(0, int(np.floor(hull[:, 0].min()))), min(Wp - 1, int(np.ceil(hull[:, 0].max())))
+        y0, y1 = max(0, int(hull[:, 1].min())), min(Hp - 1, int(hull[:, 1].max()) + 1)
+        if x1 < x0 or y1 < y0:
+            return out
+        ys = np.arange(y0, y1 + 1)
+        path = MPath(hull)
+        for x in range(x0, x1 + 1):
+            inside = path.contains_points(np.c_[np.full(len(ys), x + 0.5), ys + 0.5])
+            if inside.any():
+                out[x] = int(ys[inside.argmax()])
+        return out
+
+    def _skyline(self, objs, scale):
+        """topmost occupied image row per column (painting px * scale) of the given objects; +inf = empty column"""
+        Wp, Hp = [int(v * scale) for v in self.camera["size_px"]]
+        sky = np.full(Wp, np.inf)
+        for b in objs:
+            hull = self._proj_hull(b, self._obj_apex(b), scale)
+            if hull is None:
+                continue
+            for x, y in self._hull_top_rows(hull, Wp, Hp).items():
+                sky[x] = min(sky[x], y)
+        return sky
+
+    def _below_skyline(self, b, top, sky, scale):
+        """True when the box (foot..top) stays under the existing painting-view skyline, or is wholly out of frame"""
+        hull = self._proj_hull(b, top, scale)
+        if hull is None:
+            return True                                   # behind the painter: not in the painting
+        Wp, Hp = len(sky), int(self.camera["size_px"][1] * scale)
+        m = self.HL_SKY_MARGIN * Hp
+        for x, y in self._hull_top_rows(hull, Wp, Hp).items():
+            if y < sky[x] + m:
+                return False
+        return True
+
+    def _frontage_stats(self):
+        """coverage of buildable land behind the painting-facing frontage (camera forward axis)"""
+        c = self.camera
+        if not c.get("eye") or not self.buildings:
+            return None
+        ex, _, ez = c["eye"]
+        f = np.array([math.sin(c["yaw"]), -math.cos(c["yaw"])])
+        g = self.HL_GRID_M
+        xs = np.arange(-self.W / 2, self.W / 2, g) + g / 2
+        zs = np.arange(-self.D / 2, self.D / 2, g) + g / 2
+        X, Z = np.meshgrid(xs, zs)
+        P = np.c_[X.ravel(), Z.ravel()]
+        land = np.zeros(len(P), bool)
+        for t in self.terraces:
+            land |= t["path"].contains_points(P)
+        for w in self.water:
+            land &= ~w["path"].contains_points(P)
+        for nb in self.no_build_zones:
+            if nb["kind"] != "sightline_cone":
+                land &= ~nb["path"].contains_points(P)
+        for st in self.streets:
+            dd = np.min(np.linalg.norm(P[:, None, :] - np.asarray(st["pts"], float)[None, :, :], axis=2), axis=1)
+            land &= dd > st["width"] * 0.5
+        occ = np.zeros(len(P), bool)
+        for b in self.buildings + [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])]:
+            occ |= MPath(np.array(self.box_corners(np.array(b["c"], float), float(b["yaw"]), float(b["w"]), float(b["d"])))).contains_points(P)
+        front = [b for b in self.buildings if not b.get("hinterland")]
+        tb = np.array([(np.array(b["c"]) - [ex, ez]) @ f for b in front])
+        tall = np.array([(np.array(b["c"]) - [ex, ez]) @ f for b in self.buildings])
+        t0 = float(np.percentile(tb, 10))
+        d_med = float(np.median([b["d"] for b in front]))
+        beh = land & (((P - [ex, ez]) @ f) > t0 + d_med + self.HL_FRONT_PAD_M)
+        n_beh = int(beh.sum())
+        return {"front_t_m": round(t0, 1), "built_depth_m": round(float(np.percentile(tall, 90) - t0), 1),
+                "buildable_behind_m2": round(n_beh * g * g), "empty_behind_m2": round(int((beh & ~occ).sum()) * g * g),
+                "coverage_behind": round(float((beh & occ).sum()) / max(n_beh, 1), 3), "buildings": len(self.buildings)}
+
+    def complete_hinterland(self):
+        """Shallow / hollow frontage -> grow up to HL_LAYERS secondary perimeter blocks behind the front row.
+        Trigger (automatic): >= HL_MIN_EMPTY_M2 of unbuilt buildable land behind the frontage AND built coverage of it
+        < HL_MAX_COVER. Blocks run across the camera's forward axis, separated by back alleys (open walkable ground
+        that meets the existing streets); townhouses take the dominant rule's storeys / pitch / colours and the median
+        footprint, gabled. Every house is capped under the painting-view skyline of the existing city (projected with
+        the fitted camera, safety margin HL_SKY_MARGIN of the frame height) and stays off water, no-build zones,
+        street corridors and every placed object. Courtyards get a few low trees (same skyline cap)."""
+        self.hinterland = {"triggered": False}
+        if RULES_OFF or not self.camera.get("fitted") or len(self.buildings) < 4:
+            self.hinterland["why"] = "rules off / camera not fitted / too few buildings"
+            return
+        st0 = self._frontage_stats()
+        self.hinterland["before"] = st0
+        if st0 is None or st0["empty_behind_m2"] < self.HL_MIN_EMPTY_M2 or st0["coverage_behind"] >= self.HL_MAX_COVER:
+            self.hinterland["why"] = "frontage already deep / dense"
+            return
+        rules = {r["id"]: r for r in self.spec.get("building_rules", [])}
+        counts = {}
+        for b in self.buildings:
+            counts[b["rule"]] = counts.get(b["rule"], 0) + 1
+        dom = dict(rules.get(max(counts, key=counts.get), {}))
+        w_med = float(np.median([b["w"] for b in self.buildings]))
+        d_med = float(np.median([b["d"] for b in self.buildings]))
+        rule = {**{k: dom[k] for k in ("storeys", "storey_h_m", "wall_colors", "roof_colors", "plinth", "plinth_h_m", "plinth_color",
+                                       "eave_m", "opening_depth_m", "opening_frame", "ground_interface", "shell_thickness_m") if k in dom},
+                "id": "hinterland", "rule": "hinterland", "roof": "gable", "ridge": "parallel",
+                "roof_pitch_deg": float(dom.get("roof_pitch_deg", 30)), "provenance": "新增设计", "tissue": "perimeter_block"}
+        sh = float(rule.get("storey_h_m", 3.0))
+        self.rng = random.Random("rule:hinterland")
+        scale = 0.25
+        sky = self._skyline(self.buildings + [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])], scale)
+        cyaw = float(self.camera["yaw"])
+        ex, _, ez = self.camera["eye"]
+        f = np.array([math.sin(cyaw), -math.cos(cyaw)])
+        r = np.array([math.cos(cyaw), math.sin(cyaw)])
+        eye = np.array([ex, ez])
+        t_row = st0["front_t_m"] + d_med + self.HL_ALLEY_M
+        court = 0.6 * d_med
+        M = 2 * d_med + court + self.HL_ALLEY_M
+        corners = np.array([[-self.W / 2, -self.D / 2], [self.W / 2, -self.D / 2], [self.W / 2, self.D / 2], [-self.W / 2, self.D / 2]])
+        lat = (corners - eye) @ r
+        block_len = 6 * w_med
+        placed, capped, courts, idx = [], 0, [], 0
+        for k in range(self.HL_LAYERS):
+            b0 = t_row + k * M
+            for edge, t_c, face in (("front", b0 + d_med / 2, 2), ("back", b0 + 2 * d_med + court - d_med / 2, 0)):
+                s_ = lat.min()
+                while s_ < lat.max():
+                    s_end = s_ + block_len
+                    x = s_
+                    while True:
+                        w = w_med * self.rng.uniform(0.85, 1.15)
+                        if x + w > s_end:
+                            break
+                        dpt = d_med * self.rng.uniform(0.9, 1.05)
+                        cxz = eye + f * t_c + r * (x + w / 2)
+                        if not all(self.terrace_at(*p) is not None for p in self.box_corners(cxz, cyaw, w, dpt)) \
+                                or self.in_no_build(cxz, cyaw, w, dpt) or not self.clears_streets(cxz, cyaw, w, dpt) \
+                                or not self.free(cxz, cyaw, w, dpt, self.buildings):
+                            x += 1.5                       # slide along the block edge and try again
+                            continue
+                        x += w + self.rng.uniform(0.0, 0.25)
+                        b = self.make_building(rule, idx, cxz, cyaw, w, dpt, front_face=face)
+                        if b is None:
+                            continue
+                        while not self._below_skyline(b, self._obj_apex(b), sky, scale):
+                            if b["h"] <= sh + 1e-6:
+                                b = None
+                                break
+                            b["h"] -= sh
+                            capped += 1
+                        if b is None:
+                            continue
+                        b["hinterland"] = True
+                        self.buildings.append(b)
+                        placed.append(b)
+                        idx += 1
+                    if edge == "front" and court > 2.0:
+                        courts.append(eye + f * (b0 + d_med + court / 2) + r * (s_ + block_len / 2))
+                    s_ = s_end + self.HL_ALLEY_M
+        pts = []
+        for cxz in courts:
+            if self.terrace_at(*cxz) is None or self.in_no_build(cxz, 0.0, 2.0, 2.0) or not self.clears_streets(cxz, 0.0, 2.0, 2.0):
+                continue
+            if sum(1 for b in placed if np.linalg.norm(np.array(b["c"]) - cxz) < block_len * 0.6) < 3:
+                continue
+            yg = self.walk_height(*cxz)
+            probe = {"c": [float(cxz[0]), float(cxz[1])], "yaw": 0.0, "w": 4.0, "d": 4.0, "base": yg, "foot": yg}
+            if self._below_skyline(probe, yg + 7.0, sky, scale):
+                pts.append(self.uv_of(cxz))
+        if pts:
+            self.spec.setdefault("vegetation", []).append({"id": "hinterland_courts", "type": "broadleaf", "height_m": [5.0, 7.0],
+                                                           "points_uv": [[round(u, 4), round(v, 4)] for u, v in pts],
+                                                           "provenance": "新增设计"})
+        if placed:
+            self.spec.setdefault("building_rules", []).append({**rule, "count": len(placed)})
+        viol = sum(1 for b in placed if not self._below_skyline(b, self._obj_apex(b), sky, scale))
+        ov = 0
+        objs = self.buildings + [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])]
+        for a in placed:
+            pa = self.box_corners(np.array(a["c"]), a["yaw"], a["w"], a["d"])
+            for b in objs:
+                if b is a or abs(a["c"][0] - b["c"][0]) > 40 or abs(a["c"][1] - b["c"][1]) > 40:
+                    continue
+                if self.sat_overlap(pa, self.box_corners(np.array(b["c"]), b["yaw"], b["w"], b["d"]), margin=-0.05):
+                    ov += 1
+        st1 = self._frontage_stats()
+        self.hinterland.update(triggered=True, placed=len(placed), storeys_trimmed=capped, courtyard_trees=len(pts),
+                               skyline_violations=viol, overlaps=ov, after=st1,
+                               rule={k: rule[k] for k in ("roof", "roof_pitch_deg", "storeys") if k in rule},
+                               footprint_m=[round(w_med, 2), round(d_med, 2)])
+        self.autofix.append(f"G7 hinterland: frontage coverage {st0['coverage_behind']:.2f} (< {self.HL_MAX_COVER}) with "
+                            f"{st0['empty_behind_m2']} m2 empty buildable land -> {len(placed)} townhouses in up to {self.HL_LAYERS} "
+                            f"block layers + {len(pts)} courtyard tree spots; coverage -> {st1['coverage_behind']:.2f}; "
+                            f"{capped} storeys trimmed under the painting skyline")
+        (self.errors if (viol or ov) else self.passes).append(
+            f"G7 hinterland skyline / overlap check: {viol} above the painting skyline, {ov} overlaps")
+
+
     def _tree_ok(self, x, z, allow_view_corridor=False, crown_pad_m=1.5):
         pt = np.array([x, z])
         for st in self.streets:
@@ -2072,7 +2302,7 @@ class City:
             "id", "rule", "c", "yaw", "w", "d", "base", "foot", "h", "roof", "pitch",
             "ridge_along_w", "front_face", "eave_m", "ground_interface", "chimney",
             "wall", "roof_color", "plinth_color", "shell_thickness_m", "hip_ratio", "camber", "roof_jitter",
-            "plinth", "plinth_h_m", "opening_depth_m", "opening_frame", "tissue",
+            "plinth", "plinth_h_m", "opening_depth_m", "opening_frame", "tissue", "hinterland",
         )
         layout = {
             "schema": "coldstart-layout-1",
@@ -2117,6 +2347,7 @@ class City:
             "textures": json.loads((self.folder / "textures" / "textures.json").read_text(encoding="utf-8")) if (self.folder / "textures" / "textures.json").exists() else {},
             "camera": self.camera,
             "walk": self.walk,
+            "hinterland": getattr(self, "hinterland", {"triggered": False}),
         }
         (out / "layout.json").write_text(json.dumps(layout, ensure_ascii=False, indent=1), encoding="utf-8")
         scene_info = self.build_scene_info()
@@ -2645,6 +2876,7 @@ def main():
     c.resolve_landmarks()
     c.fit_camera()
     c.resolve_buildings()
+    c.complete_hinterland()
     c.resolve_vegetation()
     c.check_enclosure()
     c.resolve_walk()
