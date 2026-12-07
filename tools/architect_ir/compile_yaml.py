@@ -450,7 +450,7 @@ def deflect_polyline(pts_uv, at, angle_deg, side, W, D):
 
 # ---------------------------------------------------------------- colour inheritance (rendering-layer fields, base spec only)
 WATER_COLOUR_KEYS = ("color", "shallow_color")
-BRIDGE_KEEP_KEYS = ("deck_color", "railing_color", "bridge_style")
+BRIDGE_KEEP_KEYS = ("deck_color", "railing_color", "bridge_style", "deck_profile")
 RULE_COLOUR_KEYS = ("wall_colors", "roof_colors", "plinth_color")
 
 
@@ -795,6 +795,8 @@ def compile_ir(ir: dict, base: dict, presets: dict | None = None, source: str = 
         if arch:
             item.update({k: v for k, v in arch.items() if k not in ("rise_ratio", "structure")})
             item["bridge_style"] = arch["structure"]      # existing spec field name
+            if arch.get("deck_profile"):
+                item["deck_profile"] = arch["deck_profile"]   # compile_city: rise / span + railing from the profile
             item["ir_archetype"] = b["archetype"]
         streets.append(item)
         street_ids.add(bid)

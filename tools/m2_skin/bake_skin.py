@@ -77,6 +77,27 @@ def is_water(name):
     return name == "Water" or name.startswith("Water_") or name.startswith("water")
 
 
+def is_far_terrain(name):
+    """distant ridges / hill backdrop: shaded procedurally from their painting-derived vertex colours, never baked
+    (low-pixel projection seams would corrupt the mountains)"""
+    return name in ("Ridges", "Hill") or name.startswith("Ridge")
+
+
+def is_foliage_card(js, name, mesh):
+    """leaf-card foliage (alpha-clipped brush cards): never baked; keeps its own matte card material"""
+    if name.endswith("_leaves"):
+        return True
+    for pr in mesh.get("primitives", []):
+        mi = pr.get("material")
+        if mi is not None and js["materials"][mi].get("alphaMode") == "MASK":
+            return True
+    return False
+
+
+# nodes that must never be routed into the UV projection bake (glb_check.py enforces the same list)
+NEVER_BAKE = ("sky", "water", "ridge", "foliage")
+
+
 def group_of(js, parent, i):
     while i in parent:
         i = parent[i]
@@ -252,18 +273,82 @@ def sky_palette(city_painting, restyle_path, id_path, lut, H_axis_row=None):
             "horizon": [round(float(v)) for v in hor], "source": src}
 
 
-def water_palette(cams_imgs):
-    """Deep / shallow water colours from restyled pixels that the id pass marks as water."""
-    px = [img[m] for img, m in cams_imgs if m.any()]
-    if not px:
+def _lab(rgb):
+    c = np.asarray(rgb, np.float64) / 255.0
+    c = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    xyz = (c @ np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]])) / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+
+
+def _lab_to_rgb(lab):
+    lab = np.asarray(lab, np.float64)
+    fy = (lab[..., 0] + 16) / 116
+    f = np.stack([fy + lab[..., 1] / 500, fy, fy - lab[..., 2] / 200], -1)
+    xyz = np.where(f ** 3 > 0.008856, f ** 3, (f - 16 / 116) / 7.787) * np.array([0.95047, 1.0, 1.08883])
+    c = xyz @ np.linalg.inv(np.array([[0.4124, 0.2126, 0.0193], [0.3576, 0.7152, 0.1192], [0.1805, 0.0722, 0.9505]]))
+    c = np.where(c <= 0.0031308, 12.92 * c, 1.055 * np.clip(c, 0, None) ** (1 / 2.4) - 0.055)
+    return np.clip(c * 255, 0, 255)
+
+
+def diagram_water_px(bundle):
+    """the ORIGINAL painting's pixels inside the diagram's water regions (spec diagram.fabric_zones kind 'water',
+    painting px polygons), eroded by 1.5 % of the painting height so banks / piers / outlines stay out; None if none"""
+    city = ROOT / "coldstart" / Path(bundle).name
+    sp = city / "spec.json"
+    pth = find_painting(bundle)
+    if not sp.exists() or pth is None:
         return None
-    a = np.concatenate(px)
-    lum = a @ np.array([0.2126, 0.7152, 0.0722])
-    lo, hi = np.percentile(lum, [25, 75])
-    deep = np.median(a[lum <= lo], 0)
-    shallow = np.median(a[lum >= hi], 0)
+    spec = json.loads(sp.read_text(encoding="utf-8"))
+    zones = [z for z in spec.get("diagram", {}).get("fabric_zones", []) if z.get("kind") == "water" and z.get("polygon_px")]
+    if not zones:
+        return None
+    from PIL import ImageDraw
+    im = Image.open(pth).convert("RGB")
+    W, H = [int(v) for v in spec["painting"].get("size_px", im.size)]
+    im = im.resize((W, H), Image.LANCZOS)
+    m = Image.new("L", (W, H), 0)
+    d = ImageDraw.Draw(m)
+    for z in zones:
+        d.polygon([tuple(map(float, q)) for q in z["polygon_px"]], fill=255)
+    mk = ndimage.binary_erosion(np.asarray(m) > 127, iterations=max(2, int(0.015 * H)))
+    px = np.asarray(im)[mk].astype(np.float64)
+    return px if len(px) >= 2000 else None
+
+
+PAPER_DE = 12.0     # water pixels closer than this (Lab) to the painting's paper tint are paper / pale wash, not water colour
+
+
+def water_palette(cams_imgs, painting_px=None, diagram_px=None, paper_lab=None):
+    """Deep / shallow / median water colours, robust in CIE Lab (per-channel medians after dropping the lightest and
+    darkest 10 % = foam, outlines; with paper_lab, pixels within PAPER_DE of the paper tint are dropped first when at
+    least 30 % remain - bare paper / white wash is not the water's colour). Source, in order: the ORIGINAL painting inside the diagram's water regions
+    (where the painter actually drew water); the original painting under the fitted painting camera's water id mask
+    (>= 2000 px; can land on banks / bridges when the fit is off); restyled pixels of every view."""
+    src = "restyled views (id pass water)"
+    if diagram_px is not None and len(diagram_px) >= 2000:
+        a, src = np.asarray(diagram_px, float), "original painting inside the diagram water regions (Lab median)"
+    elif painting_px is not None and len(painting_px) >= 2000:
+        a, src = np.asarray(painting_px, float), "original painting under the painting-camera water mask"
+    else:
+        px = [img[m] for img, m in cams_imgs if m.any()]
+        if not px:
+            return None
+        a = np.concatenate(px)
+    lab = _lab(a)
+    if paper_lab is not None:
+        keep = np.linalg.norm(lab - np.asarray(paper_lab, float), axis=1) > PAPER_DE
+        if keep.mean() >= 0.3:
+            lab = lab[keep]
+            src += f", paper tint excluded ({keep.mean() * 100:.0f}% kept)"
+    L = lab[:, 0]
+    p10, p25, p75, p90 = np.percentile(L, [10, 25, 75, 90])
+    core = lab[(L >= p10) & (L <= p90)]
+    med = _lab_to_rgb(np.median(core, 0))
+    deep = _lab_to_rgb(np.median(lab[(L >= p10) & (L <= p25)], 0))
+    shallow = _lab_to_rgb(np.median(lab[(L >= p75) & (L <= p90)], 0))
     return {"deep": [round(float(v)) for v in deep], "shallow": [round(float(v)) for v in shallow],
-            "samples": int(len(a))}
+            "median": [round(float(v)) for v in med], "samples": int(len(a)), "source": src}
 
 
 def add_sky_dome(js, bin_out, samp, pal, radius, e_top=30.0):
@@ -391,6 +476,7 @@ def main():
     report = {"nodes": {}, "groups": {}, "camera_share": {c["name"]: 0.0 for c in cams}, "cameras": [c["name"] for c in cams]}
     spread_all, n_multi, pending, done_mesh = [], 0, [], set()
     water_prims = []
+    procedural = {"ridge": [], "foliage": []}
     for ni, n in enumerate(js["nodes"]):
         name = n.get("name", str(ni))
         if "mesh" not in n or name.endswith("_col") or n["mesh"] in done_mesh:
@@ -402,6 +488,23 @@ def main():
         if not a.legacy and is_water(name):
             water_prims.append((name, js["meshes"][n["mesh"]]["primitives"]))
             report["nodes"][name] = {"group": grp, "excluded": "water: real-time shader, not baked"}
+            continue
+        if not a.legacy and is_far_terrain(name):
+            procedural["ridge"].append(name)
+            js["materials"].append({"name": "m2_ridge", "pbrMetallicRoughness": {"baseColorFactor": [1, 1, 1, 1],
+                                    "metallicFactor": 0.0, "roughnessFactor": 1.0},
+                                    "extras": {"m2_role": "ridge", "shading": "vertex colour (painting palette stops) + distance haze to sky"}})
+            for pr in js["meshes"][n["mesh"]]["primitives"]:
+                pr["material"] = len(js["materials"]) - 1        # COLOR_0 kept
+            report["nodes"][name] = {"group": grp, "excluded": "ridge: procedural, not baked"}
+            continue
+        if not a.legacy and is_foliage_card(js, name, js["meshes"][n["mesh"]]):
+            procedural["foliage"].append(name)
+            for pr in js["meshes"][n["mesh"]]["primitives"]:
+                mi = pr.get("material")
+                if mi is not None:
+                    js["materials"][mi].setdefault("extras", {})["m2_role"] = "foliage"
+            report["nodes"][name] = {"group": grp, "excluded": "foliage cards: procedural, not baked"}
             continue
         M = G[ni]
         oid = node_id.get(name)
@@ -554,7 +657,25 @@ def main():
             wids = [node_id[nm] for nm, _ in water_prims if nm in node_id]
             if wids:
                 wimgs.append((c["img"], np.isin(c["id"], wids)))
-        wpal = water_palette(wimgs) if water_prims else None
+        ppx = None
+        hero_c = next((c for c in cams if c.get("hero") and c["id"] is not None), None)
+        pth = find_painting(bundle)
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import style_lock as _SLt
+        if water_prims and hero_c is not None and pth is not None and _SLt.painting_cam_trusted(bundle):
+            wids = [node_id[nm] for nm, _ in water_prims if nm in node_id]
+            hh, ww = hero_c["id"].shape[:2]
+            pim = np.asarray(Image.open(pth).convert("RGB").resize((ww, hh), Image.LANCZOS)).astype(np.float64)
+            wm = np.isin(hero_c["id"], wids)
+            from scipy import ndimage as _ndi
+            wm = _ndi.binary_erosion(wm, iterations=4)          # keep clear of banks / bridge piers
+            ppx = pim[wm]
+        paper = None
+        if water_prims and pth is not None:
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import style_lock as _SL
+            paper = _SL.profile(pth).get("paper_tint_lab")
+        wpal = water_palette(wimgs, ppx, diagram_water_px(bundle), paper) if water_prims else None
         for nm, prims in water_prims:
             col = srgb_to_lin(wpal["deep"]) if wpal else np.array([0.12, 0.2, 0.25])
             js["materials"].append({"name": "m2_water", "pbrMetallicRoughness": {"baseColorFactor": [float(col[0]), float(col[1]), float(col[2]), 1.0],
@@ -577,6 +698,9 @@ def main():
         spal["zenith_at_deg"] = round(e_top, 1)
         add_sky_dome(js, bin_out, samp, spal, a.sky_radius, e_top)
         env = {"schema": "image-to-city/m2-env-1", "sky": spal, "water": {"nodes": [nm for nm, _ in water_prims], "palette": wpal},
+               "procedural": {"ridges": procedural["ridge"], "foliage": procedural["foliage"],
+                              "rule": "never UV-baked: ridges = vertex colour + haze to sky.horizon by distance; "
+                                      "foliage = alpha-clipped brush cards, vertex-colour tonal stops"},
                "detail": {"dir": "tools/m2_skin/detail", "textures": {"wall": "plaster.png", "masonry": "stone.png", "roof": "roof.png",
                                                                       "ground": "ground.png", "foliage": "foliage.png"},
                           "metres_per_tile": {"wall": 2.0, "masonry": 1.6, "roof": 1.2, "ground": 2.5, "foliage": 1.5},
@@ -587,6 +711,13 @@ def main():
         (skin / "m2_env.json").write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
         report["sky"] = spal
         report["water"] = {"nodes": [nm for nm, _ in water_prims], "palette": wpal}
+    for m in js.get("materials", []):     # matte lock: no metal, no gloss anywhere in the skinned bundle
+        pbr = m.setdefault("pbrMetallicRoughness", {})
+        pbr["metallicFactor"] = 0.0
+        pbr["roughnessFactor"] = 1.0
+        if "KHR_materials_specular" in m.get("extensions", {}):
+            m["extensions"]["KHR_materials_specular"]["specularFactor"] = 0.0
+    report["procedural"] = procedural
     js.setdefault("extensionsUsed", [])
     if "KHR_materials_unlit" not in js["extensionsUsed"]:
         js["extensionsUsed"].append("KHR_materials_unlit")

@@ -1,0 +1,95 @@
+{
+  "schema": "coldstart-scene-info-1",
+  "camera": {
+    "fitted": false,
+    "eye": [
+      0.0,
+      3.0,
+      97.5
+    ],
+    "eye_above_guess_ground_m": 0.0,
+    "rms_px": 0.0,
+    "rms_pct_width": 0.0,
+    "fov_deg": 50.0,
+    "cy_offset": 0.0
+  },
+  "diagram_alignment": {
+    "contours": [],
+    "landmarks": [],
+    "max_pct_height": 0.0,
+    "ok": true
+  },
+  "terraces": [
+    {
+      "id": "quay_west",
+      "label": "quay_west",
+      "y_m": 0.0,
+      "area_m2": 2805.0,
+      "edge": "embankment"
+    },
+    {
+      "id": "quay_east",
+      "label": "quay_east",
+      "y_m": 0.0,
+      "area_m2": 2805.0,
+      "edge": "embankment"
+    },
+    {
+      "id": "town_west",
+      "label": "town_west",
+      "y_m": 0.0,
+      "area_m2": 4620.0,
+      "edge": "slope"
+    },
+    {
+      "id": "town_east",
+      "label": "town_east",
+      "y_m": 0.0,
+      "area_m2": 4620.0,
+      "edge": "slope"
+    }
+  ],
+  "landmarks": [],
+  "building_rules": [
+    {
+      "rule": "west_roofs",
+      "kind": "cluster",
+      "count": 22,
+      "rej_no_build": 0,
+      "rej_street": 4,
+      "rej_overlap": 2
+    },
+    {
+      "rule": "east_blocks",
+      "kind": "cluster",
+      "count": 10,
+      "rej_no_build": 0,
+      "rej_street": 818,
+      "rej_overlap": 292
+    },
+    {
+      "rule": "quay_row",
+      "kind": "row",
+      "count": 39,
+      "rej_no_build": 0,
+      "rej_street": 6,
+      "rej_overlap": 0
+    }
+  ],
+  "counts": {
+    "terraces": 4,
+    "ridges": 0,
+    "water": 1,
+    "streets": 3,
+    "buildings": 71,
+    "landmarks": 0,
+    "trees": 1
+  },
+  "walk": {
+    "ok": true,
+    "length_m": 123.74764193470028,
+    "climb_m": 0.0,
+    "goal": null,
+    "gap_to_goal_m": 0.0
+  }
+}

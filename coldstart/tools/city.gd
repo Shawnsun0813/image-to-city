@@ -33,6 +33,14 @@ var tree_trunks: Array = []      # [Vector3 base] for near-field walk-camera gua
 var walk_cam_spots: Array = []   # cached clear walk viewpoints for bench
 var export_cols: Array = []      # [{name, mesh} | {name, box: [c, basis, w, h, d, y_base]}] collision geometry for the .glb bundle
 var veg_nodes := {}              # vegetation group id -> true (node names of tree / hedge meshes)
+# painterly leaf-card foliage: tree / hedge crowns are clusters of alpha-clipped brush cards (own mesh "<group>_leaves")
+var _leaf_mode := false          # true while trees / hedges are emitted: _facet_blob / _add_sph_clump emit cards
+var _leaf_gid := ""
+var _crown_c := Vector3.ZERO     # current crown centre: card normals are radial from it (soft volume, no creases)
+var _cards_per_blob := 3
+var leaf_sts := {}
+var leaf_mat: StandardMaterial3D = null
+const LEAF_TEX := "res://coldstart/tools/leaf_card.png"   # tools/m2_skin/leaf_card.py
 var depth_lut := PackedFloat32Array()   # measured output byte -> written code value (depth decoding)
 
 func inb(x: float, z: float) -> bool:
@@ -48,6 +56,11 @@ func _ready() -> void:
 	if options.has("glbview"):
 		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 		_glb_view.call_deferred(str(options.glbview), str(options.get("cams", "")), str(options.get("out", "")))
+		return
+	if options.has("video_frames"):
+		# smooth camera-path PNG sequence of a .glb (job json written by tools/video/make_paths.py)
+		get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
+		_video_frames.call_deferred(str(options.video_frames))
 		return
 	if options.has("showcase"):
 		# curated tour of an M2 bundle: <bundle>/skin/showcase_cams.json (written by tools/m2_skin/showcase.py)
@@ -89,6 +102,7 @@ func _ready() -> void:
 	view_body.collision_layer = 2
 	view_body.collision_mask = 0
 	add_child(view_body)
+	_build_terrain_base()
 	_build_terraces()
 	_build_water()
 	_build_ridges()
@@ -284,6 +298,10 @@ func commit(st: SurfaceTool, collide: bool, tag := "terrain", node_name := "", a
 		mesh = _flat_normal_mesh(st)
 	else:
 		mesh = st.commit()
+	if tag == "hillside":
+		mesh = _smooth_by_position(mesh, 85.0)   # organic slopes: averaged normals; right-angle steps / curbs stay crisp
+	elif tag == "streets":
+		mesh = _smooth_by_position(mesh, 30.0)   # paving following the grade: no 0.5 m shading stripes; curbs stay crisp
 	var far_bg := tag == "ridges" or tag == "hill"
 	if outline and outline_mat != null:
 		_add_outline(mesh, node_name)
@@ -292,8 +310,10 @@ func commit(st: SurfaceTool, collide: bool, tag := "terrain", node_name := "", a
 		mi.name = node_name
 	mi.mesh = mesh
 	mi.material_override = painterly_mat
-	if far_bg:
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # far terrain: no low-res self-shadow bands
+	if far_bg or tag == "streets" or tag == "terrain_base":
+		# far terrain: no low-res self-shadow bands; paving / base sit a few cm over their supports and would
+		# self-shadow into acne stripes (the surface underneath casts instead)
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	geo.add_child(mi)
 	if collide and mesh.get_faces().size() > 0:
 		if node_name != "":
@@ -312,6 +332,40 @@ func commit(st: SurfaceTool, collide: bool, tag := "terrain", node_name := "", a
 		vcs.set_meta("tag", tag)
 		view_body.add_child(vcs)
 	return mi
+
+func _smooth_by_position(src: ArrayMesh, max_deg: float) -> ArrayMesh:
+	# vertices sharing a position average the face normals within max_deg of their own (vertex colours differ per quad,
+	# so SurfaceTool.index() cannot weld them): smooth hillsides without rounding sharp step edges
+	if src.get_surface_count() == 0:
+		return src
+	var arr := src.surface_get_arrays(0)
+	var P: PackedVector3Array = arr[Mesh.ARRAY_VERTEX]
+	var N: PackedVector3Array = arr[Mesh.ARRAY_NORMAL]
+	if N.size() != P.size():
+		return src
+	var groups := {}
+	for i in P.size():
+		var k := Vector3i(roundi(P[i].x * 200.0), roundi(P[i].y * 200.0), roundi(P[i].z * 200.0))
+		if not groups.has(k):
+			groups[k] = []
+		groups[k].append(i)
+	var cos_t := cos(deg_to_rad(max_deg))
+	var out := N.duplicate()
+	for k in groups:
+		var ids: Array = groups[k]
+		if ids.size() < 2:
+			continue
+		for i in ids:
+			var acc := Vector3.ZERO
+			for j in ids:
+				if N[i].dot(N[j]) >= cos_t:
+					acc += N[j]
+			if acc.length() > 1e-6:
+				out[i] = acc.normalized()
+	arr[Mesh.ARRAY_NORMAL] = out
+	var m := ArrayMesh.new()
+	m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arr)
+	return m
 
 func _flat_normal_mesh(st: SurfaceTool) -> ArrayMesh:
 	# crisp architectural volumes: one normal per triangle (sign taken from the smoothed normal)
@@ -374,6 +428,59 @@ func jitter(c: Color, amount := 0.04) -> Color:
 		clampf(c.g + dv + randf_range(-micro, micro), 0.0, 1.0),
 		clampf(c.b + dv + randf_range(-micro, micro), 0.0, 1.0)
 	)
+
+# ---------------- continuous watertight terrain base (layout.terrain_base, compile_city.resolve_terrain_base) ----
+func _build_terrain_base() -> void:
+	# one closed solid: smooth heightfield top (sits TB_SINK under every walking surface, carved under water, tapered
+	# at the margin) + four vertical skirts + a flat bottom. Visual only (walk colliders stay the street / terrace
+	# meshes), never coplanar with any terrace, street or stair.
+	var tb = L.get("terrain_base")
+	if tb == null or has_block: return
+	var nx := int(tb.nx)
+	var nz := int(tb.nz)
+	var x0 := float(tb.x0)
+	var z0 := float(tb.z0)
+	var stp := float(tb.step)
+	var H: Array = tb.h
+	var bottom := float(tb.get("edge_y", -2.5)) - 4.0
+	var g := col("hill", "#8a8a62").lerp(col("ground", "#b9ab84"), 0.5)
+	var c := vcol(g.darkened(0.06), 0)
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var P := func(i: int, j: int) -> Vector3:
+		return Vector3(x0 + i * stp, float(H[j * nx + i]), z0 + j * stp)
+	for j in nz - 1:
+		for i in nx - 1:
+			var a: Vector3 = P.call(i, j)
+			var b: Vector3 = P.call(i + 1, j)
+			var cc: Vector3 = P.call(i + 1, j + 1)
+			var d: Vector3 = P.call(i, j + 1)
+			st.set_color(c); st.add_vertex(a)
+			st.set_color(c); st.add_vertex(d)
+			st.set_color(c); st.add_vertex(cc)
+			st.set_color(c); st.add_vertex(a)
+			st.set_color(c); st.add_vertex(cc)
+			st.set_color(c); st.add_vertex(b)
+	commit(st, false, "terrain_base", "TerrainBase", true, true)
+	# closed skirts + bottom in their own mesh (hard edges at the rim, smooth top above)
+	var sk := SurfaceTool.new()
+	sk.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var cs := vcol(g.darkened(0.14), 0)
+	var rim := []
+	for i in nx: rim.append(Vector2i(i, 0))
+	for j in range(1, nz): rim.append(Vector2i(nx - 1, j))
+	for i in range(nx - 2, -1, -1): rim.append(Vector2i(i, nz - 1))
+	for j in range(nz - 2, 0, -1): rim.append(Vector2i(0, j))
+	for k in rim.size():
+		var p0: Vector3 = P.call(rim[k].x, rim[k].y)
+		var p1: Vector3 = P.call(rim[(k + 1) % rim.size()].x, rim[(k + 1) % rim.size()].y)
+		quad(sk, p0, p1, Vector3(p1.x, bottom, p1.z), Vector3(p0.x, bottom, p0.z), cs)
+	var xa := x0
+	var xb := x0 + (nx - 1) * stp
+	var za := z0
+	var zb := z0 + (nz - 1) * stp
+	quad(sk, Vector3(xa, bottom, za), Vector3(xb, bottom, za), Vector3(xb, bottom, zb), Vector3(xa, bottom, zb), cs)
+	commit(sk, false, "terrain_base", "TerrainBase_skirt")
 
 # ---------------- terrain / natural hillside skirts / water / ridges ----------------
 func _dist_to_poly_2d(pt: Vector2, poly: PackedVector2Array) -> float:
@@ -747,7 +854,7 @@ func _stepped_edge(skin: SurfaceTool, a: Vector2, b: Vector2, out_e: Vector2, y:
 			var q0 := p0 + out_e * o0
 			var q1 := p1 + out_e * o1
 			var yt := y - float(k) * hs
-			var yb := y - float(k + 1) * hs - (0.3 if k == nst - 1 else 0.0)
+			var yb := y - float(k + 1) * hs - (2.0 if k == nst - 1 else 0.0)   # bottom tier embedded 2 m
 			quad(skin, Vector3(q0.x, yb, q0.y), Vector3(q1.x, yb, q1.y), Vector3(q1.x, yt, q1.y), Vector3(q0.x, yt, q0.y), vcol(stone_c.darkened(0.03 * float(k % 2)), 5))
 			if k < nst - 1:
 				var n0 := p0 + out_e * (0.04 + float(k + 1) * srun * sc0)
@@ -756,7 +863,12 @@ func _stepped_edge(skin: SurfaceTool, a: Vector2, b: Vector2, out_e: Vector2, y:
 				quad(skin, Vector3(q0.x, ty, q0.y), Vector3(q1.x, ty, q1.y), Vector3(n1.x, ty, n1.y), Vector3(n0.x, ty, n0.y), vcol(jitter(veg, 0.02), 0))
 				if (n0 - q0).length() > 0.7:
 					var mid := (q0 + q1 + n0 + n1) * 0.25
-					_facet_blob(skin, Vector3(mid.x, ty + 0.32, mid.y), minf(0.9, (q1 - q0).length() * 0.45), 0.42, minf(0.55, (n0 - q0).length() * 0.4), veg.darkened(0.12), 6, 3, 0.32, false)
+					var sgid := _leaf_gid
+					_leaf_gid = "terrace_shrubs"
+					_crown_c = Vector3(mid.x, ty + 0.1, mid.y)
+					_cards_per_blob = 3
+					_leaf_cluster(Vector3(mid.x, ty + 0.32, mid.y), minf(0.9, (q1 - q0).length() * 0.45), 0.42, minf(0.55, (n0 - q0).length() * 0.4), veg.darkened(0.12))
+					_leaf_gid = sgid
 
 func _on_block_edge(a: Vector2, b: Vector2) -> bool:
 	if not has_block: return false
@@ -882,8 +994,8 @@ func _build_ridges() -> void:
 		var nseed := float(rg.get("seed", 0.0))
 		var spur := float(rg.get("spur_m", 0.0))
 		var peak_at := clampf(float(rg.get("peak_at", 0.5)), 0.1, 0.9)
-		var segs := 32
-		var rows := 14
+		var segs := 96    # 3x along the crest and 2.6x across the flanks: no visible triangle facets on hillsides
+		var rows := 36
 		var spine: Array = []
 		var norms: Array = []
 		var total_len := 0.0
@@ -1142,7 +1254,7 @@ func _build_streets() -> void:
 			var wrb := Vector3(b.x - nrm_w.x, w_yb, b.y - nrm_w.y)
 			quad(walk, wla, wlb, wrb, wra, Color.WHITE)
 
-			var lift := 0.042 if is_elevated else 0.024
+			var lift := 0.042 if is_elevated else 0.04   # never coplanar with the terrace / terrain surface below
 			var ya := float(ys[i]) + lift
 			var yb := float(ys[i + 1]) + lift
 
@@ -1160,13 +1272,22 @@ func _build_streets() -> void:
 			else:
 				quad(st, la, lb, rb, ra, c)
 
-			# Only cross-terrace climbing ramps/stairs emit stone side embankments
-			if is_elevated:
-				var ga := minf(g_a, float(ys[i])) - 0.75
-				var gb := minf(g_b, float(ys[i + 1])) - 0.75
+			# stairs and cross-terrace ramps: closed stone cheek walls embedded 2 m into the terrain base;
+			# every other paved edge: a 0.35 m curb skirt so the surface never floats or z-fights
+			if is_elevated or is_stair:
+				var ga := minf(g_a, float(ys[i])) - 2.0
+				var gb := minf(g_b, float(ys[i + 1])) - 2.0
 				var sk := vcol(rw_col.darkened(0.04), 5)
-				quad(st, la, lb, Vector3(lb.x, gb, lb.z), Vector3(la.x, ga, la.z), sk)
-				quad(st, rb, ra, Vector3(ra.x, ga, ra.z), Vector3(rb.x, gb, rb.z), sk)
+				var ta := Vector3(la.x, snappedf(ya, 0.16) if is_stair else la.y, la.z)
+				var tb2 := Vector3(lb.x, snappedf(yb, 0.16) if is_stair else lb.y, lb.z)
+				var tra := Vector3(ra.x, ta.y, ra.z)
+				var trb := Vector3(rb.x, tb2.y, rb.z)
+				quad(st, ta, tb2, Vector3(lb.x, gb, lb.z), Vector3(la.x, ga, la.z), sk)
+				quad(st, trb, tra, Vector3(ra.x, ga, ra.z), Vector3(rb.x, gb, rb.z), sk)
+			else:
+				var skc := vcol((stair if is_stair else paving).darkened(0.10), 0)
+				quad(st, la, lb, lb - Vector3(0, 0.35, 0), la - Vector3(0, 0.35, 0), skc)
+				quad(st, rb, ra, ra - Vector3(0, 0.35, 0), rb - Vector3(0, 0.35, 0), skc)
 
 	if cur_id != "":
 		_commit_street(cur_id, st, walk, rail_col_st, has_rails)
@@ -1210,7 +1331,7 @@ func _bridge_archetype(st: SurfaceTool, walk: SurfaceTool, rails: SurfaceTool, s
 	var rail_c := Color(rail_str) if rail_str != "" else (Color("#9f8058") if timber else rw_col.lightened(0.08))
 	var stone_c := rw_col.lightened(0.04)
 	var slab_t := 0.5 if style == "stone_arch" else (0.16 if style == "flat_footbridge" else 0.26)
-	var rail_h := 0.9 if style != "stone_arch" else float(s.get("parapet_h_m", 0.9))
+	var rail_h := float(s.get("rail_h_m", 0.9 if style != "stone_arch" else float(s.get("parapet_h_m", 0.9))))
 	var n := pts.size()
 	if n < 2: return
 	var P2 := []
@@ -1223,6 +1344,18 @@ func _bridge_archetype(st: SurfaceTool, walk: SurfaceTool, rails: SurfaceTool, s
 			S.append(float(S[i - 1]) + (P2[i] as Vector2).distance_to(P2[i - 1]))
 	var total: float = S[n - 1]
 	var bed := minf(WALL_BASE, water_y - 1.6)
+	# solid abutments: a masonry / timber-crib block under each bridgehead, 2.5 m into the bank, down to the bed
+	var abut_c := vcol((rw_col if style == "stone_arch" else rw_col.darkened(0.05)), 5)
+	for e in [[0, 1], [n - 1, n - 2]]:
+		var pe: Vector2 = P2[e[0]]
+		var pin: Vector2 = P2[e[1]]
+		var ax := (pe - pin).normalized()
+		var ye: float = Y[e[0]] - (0.5 if style == "stone_arch" else 0.26)
+		var yaw_e := atan2(ax.y, ax.x)
+		var be := Basis(Vector3.UP, -yaw_e)
+		var Pe := func(lx: float, ly: float, lz: float) -> Vector3:
+			return Vector3(pe.x, 0.0, pe.y) + be * Vector3(lx, 0.0, lz) + Vector3(0.0, ly, 0.0)
+		_emit_prism(st, Pe, 0.9, 0.0, 1.6, hw + 0.35, bed, ye, abut_c)
 	var dk := vcol(deck_c, 0)
 	var rc := vcol(rail_c, 1)
 	var rcd := vcol(rail_c.darkened(0.16), 1)
@@ -2098,6 +2231,9 @@ func _clustered_crown(st: SurfaceTool, base: Vector3, h: float, c: Color, bark: 
 
 # ---------------- painterly spherical-normal trees ----------------
 func _add_sph_clump(st: SurfaceTool, center: Vector3, rx: float, ry: float, rz: float, base_col: Color) -> void:
+	if _leaf_mode:
+		_leaf_cluster(center, rx, ry, rz, base_col)
+		return
 	# Painterly foliage mass: low-poly irregular blob (radial noise, flattened underside), faceted normals so it
 	# shades in broad brush planes instead of a glossy sphere gradient; each facet gets its own small tone shift.
 	var segs := 7
@@ -2173,6 +2309,7 @@ func _build_trees() -> void:
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var bark_base := Color("#6e6355")
 	var gsts := {}
+	_leaf_mode = true
 	for t in L.trees:
 		if not inb(t.c[0], t.c[1]): continue
 		var gid := str(t.get("group", "trees"))
@@ -2188,15 +2325,23 @@ func _build_trees() -> void:
 		var ttype := str(t.type)
 		tree_trunks.append(base)
 		var form := str(t.crown.get("form", "")) if t.has("crown") else ""
+		_leaf_gid = gid
+		_crown_c = base + Vector3(0, h * 0.62, 0)
 		if form == "cloud":
+			_cards_per_blob = 4
 			_cloud_crown(st, base, h, c, bark, t.crown)
 			continue
-		elif form == "spire":
-			_spire_crown(st, base, h, c, bark, t.crown)
+		elif form == "spire" or (ttype == "cypress" and form == ""):
+			_cards_per_blob = 5
+			_crown_c = base + Vector3(0, h * 0.55, 0)
+			_spire_crown(st, base, h, c, bark, t.get("crown", {}))
 			continue
 		elif form == "tiers":
+			_cards_per_blob = 2
+			_crown_c = base + Vector3(0, h * 0.78, 0)
 			_pine_tiers(st, base, h, c, bark, t.crown)
 			continue
+		_cards_per_blob = 6
 		if t.has("crown") and ttype != "cypress":
 			_clustered_crown(st, base, h, c, bark, t.crown)
 		elif ttype == "cypress":
@@ -2280,6 +2425,7 @@ func _build_trees() -> void:
 			tree_spheres.append({"c": base + Vector3(lean.x, h * 0.77, lean.y), "r": spread + rx_c * 0.65})
 		else:
 			# Olive / broadleaf: warm grey-brown forked trunk + 4 eccentric oblate leaf clusters (±5% sage micro-shift)
+			_cards_per_blob = 7
 			var cr := h * 0.24
 			var fork_h := h * 0.40
 			var lean_b := Vector2(randf_range(-0.05, 0.05), randf_range(-0.05, 0.05)) * h
@@ -2300,12 +2446,142 @@ func _build_trees() -> void:
 				_add_sph_clump(st, tip_c, float(sc.rx), float(sc.ry), float(sc.rz), leaf_c)
 			tree_spheres.append({"c": base + Vector3(lean_b.x, h * 0.65, lean_b.y), "r": cr * 1.25})
 	_build_hedges(gsts)
+	_leaf_mode = false
 	for gid in gsts:
 		commit(gsts[gid], false, "trees", str(gid), false, false, true)
 		veg_nodes[str(gid)] = true
+	for lgid in leaf_sts:   # leaf cards: own mesh + alpha-clipped matte brush material, smooth radial normals kept
+		var lmesh: ArrayMesh = leaf_sts[lgid].commit()
+		if lmesh.get_surface_count() == 0: continue
+		var lmi := MeshInstance3D.new()
+		lmi.name = str(lgid) + "_leaves"
+		lmi.mesh = lmesh
+		lmi.material_override = _leaf_material()
+		lmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF   # no black inter-card self-shadow
+		geo.add_child(lmi)
+		veg_nodes[lmi.name] = true
+
+# ---------------- painterly leaf-card clusters ----------------
+func _leaf_st() -> SurfaceTool:
+	if not leaf_sts.has(_leaf_gid):
+		var nst := SurfaceTool.new()
+		nst.begin(Mesh.PRIMITIVE_TRIANGLES)
+		leaf_sts[_leaf_gid] = nst
+	return leaf_sts[_leaf_gid]
+
+func _sun_dir() -> Vector3:
+	var pal: Dictionary = L.get("palette", {})
+	var az := deg_to_rad(float(pal.get("sun_azimuth_deg", -140.0)))
+	var alt := deg_to_rad(float(pal.get("sun_altitude_deg", 44.0)))
+	return Vector3(cos(alt) * sin(az), sin(alt), -cos(alt) * cos(az)).normalized()
+
+func _leaf_tones(c: Color) -> Array:
+	# three tonal stops from the tree's own palette colour: warm highlight, midtone, cool shadow
+	var hi := c.lightened(0.13)
+	hi = Color(clampf(hi.r + 0.025, 0, 1), clampf(hi.g + 0.01, 0, 1), clampf(hi.b - 0.02, 0, 1))
+	var sh := c.darkened(0.20)
+	sh = Color(clampf(sh.r - 0.02, 0, 1), sh.g, clampf(sh.b + 0.035, 0, 1))
+	return [hi, c, sh]
+
+func _leaf_cluster(center: Vector3, rx: float, ry: float, rz: float, base_col: Color) -> void:
+	# _cards_per_blob alpha-clipped brush cards inside the ellipsoid (rx, ry, rz); card plane by blob shape:
+	# tall blobs -> upright cards, flat blobs -> near-horizontal cards, round blobs -> cards facing outward.
+	var st := _leaf_st()
+	var tones := _leaf_tones(base_col)
+	var sun := _sun_dir()
+	var rmax := maxf(rx, rz)
+	var n := maxi(1, _cards_per_blob)
+	for i in n:
+		var u := Vector3(randf_range(-1, 1), randf_range(-1, 1), randf_range(-1, 1))
+		if u.length() > 1.0: u = u.normalized() * randf()
+		var p := center + Vector3(u.x * rx, u.y * ry, u.z * rz) * 0.55
+		var nrm: Vector3
+		var a_ax: Vector3
+		var b_ax: Vector3
+		var wa: float
+		var wb: float
+		var upright := ry > 1.4 * rmax
+		if upright:
+			var yaw := randf() * TAU
+			nrm = Vector3(cos(yaw), 0.15, sin(yaw)).normalized()
+			a_ax = Vector3(-sin(yaw), 0, cos(yaw))
+			b_ax = Vector3.UP
+			wa = rmax * 2.2
+			wb = ry * 1.5
+		elif ry < 0.5 * rmax:
+			var tilt := Vector3(randf_range(-0.35, 0.35), 1.0, randf_range(-0.35, 0.35)).normalized()
+			nrm = tilt
+			a_ax = tilt.cross(Vector3.FORWARD).normalized()
+			b_ax = tilt.cross(a_ax).normalized()
+			wa = rx * 1.9
+			wb = rz * 1.9
+		else:
+			var outv := (p - _crown_c)
+			if outv.length() < 0.05: outv = Vector3(randf_range(-1, 1), 0.4, randf_range(-1, 1))
+			nrm = (outv.normalized() + Vector3(randf_range(-0.6, 0.6), randf_range(-0.3, 0.6), randf_range(-0.6, 0.6))).normalized()
+			var refv := Vector3.UP if absf(nrm.y) < 0.9 else Vector3.RIGHT
+			a_ax = nrm.cross(refv).normalized()
+			b_ax = nrm.cross(a_ax).normalized()
+			var sz := (rx + ry + rz) / 3.0 * 2.1
+			wa = sz
+			wb = sz
+		var ra := a_ax
+		var rb := b_ax
+		if not upright:
+			var rot := randf() * TAU   # in-plane rotation so cards never line up
+			ra = a_ax * cos(rot) + b_ax * sin(rot)
+			rb = -a_ax * sin(rot) + b_ax * cos(rot)
+		var corners := [p - ra * wa * 0.5 - rb * wb * 0.5, p + ra * wa * 0.5 - rb * wb * 0.5,
+			p + ra * wa * 0.5 + rb * wb * 0.5, p - ra * wa * 0.5 + rb * wb * 0.5]
+		var uvs := [Vector2(0, 1), Vector2(1, 1), Vector2(1, 0), Vector2(0, 0)]
+		var ns := []
+		var cs := []
+		var shift := randf_range(-0.03, 0.03)
+		for q in corners:
+			var vn: Vector3 = ((q - _crown_c).normalized() * 0.8 + (q - center).normalized() * 0.2 + Vector3(0, 0.12, 0)).normalized()
+			ns.append(vn)
+			var lit := clampf(vn.dot(sun) * 0.5 + 0.5, 0.0, 1.0)
+			var cc: Color = tones[2].lerp(tones[1], smoothstep(0.0, 0.55, lit)).lerp(tones[0], smoothstep(0.55, 1.0, lit))
+			cc = cc.lightened(shift) if shift >= 0.0 else cc.darkened(-shift)
+			cc.a = 1.0
+			cs.append(cc)
+		for tri in [[0, 1, 2], [0, 2, 3]]:
+			for k in tri:
+				st.set_normal(ns[k]); st.set_color(cs[k]); st.set_uv(uvs[k]); st.add_vertex(corners[k])
+
+func _curved_trunk(st: SurfaceTool, p0: Vector3, p1: Vector3, r0: float, r1: float, bark: Color) -> void:
+	# tapered 3-segment trunk with a gentle bow (never a rigid straight cylinder)
+	var bow := Vector3(randf_range(-1, 1), 0, randf_range(-1, 1)).normalized() * p0.distance_to(p1) * 0.06
+	var q1 := p0.lerp(p1, 0.34) + bow
+	var q2 := p0.lerp(p1, 0.68) + bow * 0.7
+	_emit_limb(st, p0, q1, r0, lerpf(r0, r1, 0.34), bark)
+	_emit_limb(st, q1, q2, lerpf(r0, r1, 0.34), lerpf(r0, r1, 0.68), bark)
+	_emit_limb(st, q2, p1, lerpf(r0, r1, 0.68), r1, bark)
+
+func _leaf_material() -> StandardMaterial3D:
+	if leaf_mat != null:
+		return leaf_mat
+	leaf_mat = StandardMaterial3D.new()
+	leaf_mat.resource_name = "foliage_cards"
+	var img := Image.new()
+	if img.load(ProjectSettings.globalize_path(LEAF_TEX)) == OK:
+		img.generate_mipmaps()
+		leaf_mat.albedo_texture = ImageTexture.create_from_image(img)
+	leaf_mat.vertex_color_use_as_albedo = true
+	leaf_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	leaf_mat.alpha_scissor_threshold = 0.5
+	leaf_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	leaf_mat.roughness = 1.0
+	leaf_mat.metallic = 0.0
+	leaf_mat.metallic_specular = 0.0
+	leaf_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	return leaf_mat
 
 # ---------------- foliage archetypes (faceted, non-spherical masses) ----------------
 func _facet_blob(st: SurfaceTool, center: Vector3, rx: float, ry: float, rz: float, base_col: Color, segs := 6, rings := 3, noise := 0.3, set_n := true) -> void:
+	if _leaf_mode:
+		_leaf_cluster(center, rx, ry, rz, base_col)
+		return
 	# irregular low-poly mass: radial noise, flattened underside, one normal per facet (broad matte brush planes)
 	var sd := center.x * 1.37 + center.z * 2.11 + center.y * 0.73
 	var grid := []
@@ -2373,7 +2649,7 @@ func _cloud_crown(st: SurfaceTool, base: Vector3, h: float, c: Color, bark: Colo
 	var lean := Vector2(randf_range(-0.05, 0.05), randf_range(-0.05, 0.05)) * h
 	var fork := base + Vector3(lean.x * 0.7, trunk_h, lean.y * 0.7)
 	var r_tr := clampf(h * 0.02, 0.10, 0.34)
-	_emit_limb(st, base, fork, r_tr, r_tr * 0.65, bark)
+	_curved_trunk(st, base, fork, r_tr, r_tr * 0.65, bark)
 	_ground_tuft(st, base, h, c)
 	var phase := randf() * TAU
 	for k in n:
@@ -2393,7 +2669,7 @@ func _cloud_crown(st: SurfaceTool, base: Vector3, h: float, c: Color, bark: Colo
 func _spire_crown(st: SurfaceTool, base: Vector3, h: float, c: Color, bark: Color, cr: Dictionary) -> void:
 	# tall slender column of 5 stacked faceted masses tapering to a soft point (cypress / poplar silhouettes)
 	var r := h * clampf(float(cr.get("aspect_wh", 0.2)), 0.1, 0.5) * 0.5
-	_emit_limb(st, base, base + Vector3(0, h * 0.12, 0), clampf(h * 0.014, 0.08, 0.2), 0.08, bark)
+	_curved_trunk(st, base, base + Vector3(0, h * 0.22, 0), clampf(h * 0.016, 0.08, 0.22), 0.07, bark)
 	_ground_tuft(st, base, h * 0.6, c)
 	var wob := Vector2(randf_range(-0.05, 0.05), randf_range(-0.05, 0.05)) * h
 	var k_n := 5
@@ -2461,6 +2737,8 @@ func _build_hedges(gsts: Dictionary) -> void:
 			nst.begin(Mesh.PRIMITIVE_TRIANGLES)
 			gsts[hid] = nst
 		var st: SurfaceTool = gsts[hid]
+		_leaf_gid = hid
+		_cards_per_blob = 4
 		var pts: Array = hd.pts
 		var hh := float(hd.h)
 		var bw := float(hd.width)
@@ -2475,6 +2753,7 @@ func _build_hedges(gsts: Dictionary) -> void:
 			acc = 0.0
 			if not inb(pt.x, pt.z): continue
 			var sz := randf_range(0.85, 1.15)
+			_crown_c = pt + Vector3(0, hh * 0.25, 0)
 			_facet_blob(st, pt + Vector3(0, hh * 0.42, 0), bw * 0.62 * sz, hh * 0.55 * sz, bw * 0.55 * sz, jitter(hc, 0.03), 6, 3, 0.3)
 
 # ---------------- cameras ----------------
@@ -3677,8 +3956,11 @@ render_mode unshaded, cull_disabled, fog_disabled, depth_draw_always;
 uniform float far_m = 600.0;
 uniform bool compensate = true;
 uniform bool calib = false;
+uniform sampler2D alpha_tex : filter_linear_mipmap;
+uniform bool use_alpha = false;
 float s2l(float c) { return c <= 0.04045 ? c / 12.92 : pow((c + 0.055) / 1.055, 2.4); }
 void fragment() {
+	if (use_alpha && texture(alpha_tex, UV).a < 0.5) { discard; }
 	float d = clamp(-VERTEX.z / far_m, 0.0, 1.0);
 	float v = floor(d * 65535.0 + 0.5);
 	float hi = floor(v / 256.0);
@@ -3716,21 +3998,47 @@ func _bundle(dir: String) -> void:
 	if wps.size() > 4:
 		var lb := _pick_lookback_cam(wps)
 		specs.append({"name": "lookback", "role": "lookback", "w": 1280, "h": 720, "eye": lb.eye, "tgt": lb.tgt})
-	# 2. clay diagnostics
-	_apply_clay()
-	get_window().size = Vector2i(pw, 960)
-	await _frames(4)
-	painting_view()
-	await _shot(dir + "/clay_painting.png")
-	get_window().size = Vector2i(1600, 800)
-	await _frames(4)
-	var sec := _section_view()
-	await _shot(dir + "/clay_section.png")
-	get_window().size = Vector2i(1024, 1024)
-	await _frames(4)
-	var nolli := _apply_nolli()
-	top_view()
-	await _shot(dir + "/clay_nolli.png")
+	# --keep_cams=<cameras.json>: reuse the walk / lookback poses of an earlier bundle (geometry edits such as new
+	# foliage must not move the cameras the M2 restyles were painted for)
+	if options.has("keep_cams"):
+		var kj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(str(options.keep_cams)))
+		var prev := {}
+		for pc in kj.cameras:
+			prev[str(pc.name)] = pc
+		for c in specs:
+			if str(c.role) in ["walk", "lookback"] and prev.has(str(c.name)):
+				var pc: Dictionary = prev[str(c.name)]
+				var e := Vector3(float(pc.eye[0]), float(pc.eye[1]), float(pc.eye[2]))
+				c["eye"] = e
+				c["tgt"] = e + Vector3(float(pc.forward[0]), float(pc.forward[1]), float(pc.forward[2])) * 10.0
+	# --bundle_cams=<json> {cameras: [{name, eye, tgt, w, h, street?}]}: extra street cameras ONLY (M2 close-up skin):
+	# clay / depth / id frames + cameras_extra.json / ids_extra.json in <dir>; no diagnostics, no glb, cameras.json untouched
+	var extra_only := options.has("bundle_cams")
+	var sec := {}
+	var nolli := {}
+	if extra_only:
+		specs = []
+		var ej: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(str(options.bundle_cams)))
+		for c in ej.cameras:
+			specs.append({"name": str(c.name), "role": "walk", "w": int(c.get("w", 1280)), "h": int(c.get("h", 720)),
+				"eye": Vector3(float(c.eye[0]), float(c.eye[1]), float(c.eye[2])),
+				"tgt": Vector3(float(c.tgt[0]), float(c.tgt[1]), float(c.tgt[2])), "street": str(c.get("street", ""))})
+	else:
+		# 2. clay diagnostics
+		_apply_clay()
+		get_window().size = Vector2i(pw, 960)
+		await _frames(4)
+		painting_view()
+		await _shot(dir + "/clay_painting.png")
+		get_window().size = Vector2i(1600, 800)
+		await _frames(4)
+		sec = _section_view()
+		await _shot(dir + "/clay_section.png")
+		get_window().size = Vector2i(1024, 1024)
+		await _frames(4)
+		nolli = _apply_nolli()
+		top_view()
+		await _shot(dir + "/clay_nolli.png")
 	# 3. clay frame for every camera (M2 restyle input), then depth passes + calibrated camera records
 	_apply_clay()
 	for c in specs:
@@ -3738,6 +4046,13 @@ func _bundle(dir: String) -> void:
 		await _frames(4)
 		_set_bundle_cam(c)
 		await _shot(dir + "/clay_view_%s.png" % str(c.name))
+	# 3a. flat-light clay (M2 input for sources with little shading): no cast shadows, faces differ only slightly
+	_clay_flat_light()
+	for c in specs:
+		get_window().size = Vector2i(int(c.w), int(c.h))
+		await _frames(4)
+		_set_bundle_cam(c)
+		await _shot(dir + "/clay_flat_view_%s.png" % str(c.name))
 	_apply_depth()
 	var cams := []
 	var depth_mode := ""
@@ -3757,7 +4072,7 @@ func _bundle(dir: String) -> void:
 		await _frames(4)
 		_set_bundle_cam(c)
 		await _shot(dir + "/id_%s.png" % str(c.name))
-	var fi := FileAccess.open(dir + "/ids.json", FileAccess.WRITE)
+	var fi := FileAccess.open(dir + ("/ids_extra.json" if extra_only else "/ids.json"), FileAccess.WRITE)
 	fi.store_string(JSON.stringify({"code": "index = rq + 16 * gq + 256 * bq, q = round((LUT[byte] - 8) / 16); 0 = background",
 		"lut": Array(depth_lut), "nodes": ids}, "  "))
 	fi.close()
@@ -3767,9 +4082,13 @@ func _bundle(dir: String) -> void:
 			"png16": "R = high byte, G = low byte of round(depth / far_m * 65535)", "preview": "8-bit disparity (near = white)",
 			"readback": depth_mode},
 		"section": sec, "nolli": nolli, "cameras": cams}
-	var f := FileAccess.open(dir + "/cameras.json", FileAccess.WRITE)
+	var f := FileAccess.open(dir + ("/cameras_extra.json" if extra_only else "/cameras.json"), FileAccess.WRITE)
 	f.store_string(JSON.stringify(cj, "  "))
 	f.close()
+	if extra_only:
+		print("bundle OK (extra cameras only) -> ", dir)
+		get_tree().quit(0)
+		return
 	# 4. cross-engine whitebox (skip with --no_glb and run --glb_only separately when memory is tight)
 	if options.has("no_glb"):
 		print("bundle OK (no glb) -> ", dir)
@@ -3858,18 +4177,80 @@ func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 	# Render any whitebox / skinned .glb from the calibrated cameras of a cameras.json (consumer-side check of the
 	# M1 handoff bundle): textures shown unshaded (the painting already carries its light), collision group hidden.
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	if not _glb_load(glb, {}):
+		get_tree().quit(1)
+		return
+	var cj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(cams_path))
+	for c in cj.cameras:
+		var w := int(c.width)
+		var h := int(c.height)
+		get_window().size = Vector2i(w, h)
+		await _frames(4)
+		_glb_cam(c, w, h)
+		await _shot(out_dir + "/%s.png" % str(c.name))
+	print("glbview OK -> ", out_dir)
+	get_tree().quit(0)
+
+func _glb_cam(c: Dictionary, w: int, h: int) -> void:
+	# calibrated pinhole from a cameras.json record (row-major world_from_camera + pixel intrinsics, any principal point)
+	var m: Array = c.world_from_camera
+	var basis := Basis(Vector3(m[0][0], m[1][0], m[2][0]), Vector3(m[0][1], m[1][1], m[2][1]), Vector3(m[0][2], m[1][2], m[2][2]))
+	cam.global_transform = Transform3D(basis, Vector3(m[0][3], m[1][3], m[2][3]))
+	var k: Dictionary = c.intrinsics
+	var near := 0.1
+	cam.keep_aspect = Camera3D.KEEP_HEIGHT
+	cam.set_frustum(float(h) / float(k.fy) * near, Vector2((w * 0.5 - float(k.cx)) / float(k.fx) * near, (float(k.cy) - h * 0.5) / float(k.fy) * near), near, 2000.0)
+	cam.make_current()
+
+func _video_frames(job_path: String) -> void:
+	# --video_frames=<job.json>: {glb, out, width, height, clay?, sun_az_deg?, sun_alt_deg?, frames: [cameras.json records]}
+	# One window size for the whole sequence, 4x MSAA, two settle frames per shot -> clean 30 fps PNG sequences.
+	var job: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(job_path))
+	var out_dir := str(job.out)
+	DirAccess.make_dir_recursive_absolute(out_dir)
+	if not _glb_load(str(job.glb), job):
+		get_tree().quit(1)
+		return
+	var w := int(job.width)
+	var h := int(job.height)
+	get_window().size = Vector2i(w, h)
+	get_viewport().msaa_3d = Viewport.MSAA_4X
+	await _frames(8)
+	var fr: Array = job.frames
+	for i in fr.size():
+		_glb_cam(fr[i], w, h)
+		await _frames(2)
+		await RenderingServer.frame_post_draw
+		var img := get_viewport().get_texture().get_image()
+		if img.get_width() != w or img.get_height() != h:
+			print("video_frames FAILED size ", img.get_size(), " != ", Vector2i(w, h))
+			get_tree().quit(2)
+			return
+		img.save_png(out_dir + "/f_%04d.png" % i)
+	print("video_frames OK ", fr.size(), " -> ", out_dir)
+	get_tree().quit(0)
+
+func _glb_load(glb: String, job: Dictionary) -> bool:
+	# shared by --glbview / --video_frames: load the .glb, apply M2 skin / water shaders (or lit matte clay when
+	# job.clay is true), hide colliders, set the background, add the camera
 	var doc := GLTFDocument.new()
 	var state := GLTFState.new()
 	if doc.append_from_file(glb, state) != OK:
 		print("glbview FAILED load ", glb)
-		get_tree().quit(1)
-		return
+		return false
 	var scene := doc.generate_scene(state)
 	add_child(scene)
+	var clay := bool(job.get("clay", false))
+	var clay_mat := StandardMaterial3D.new()
+	clay_mat.albedo_color = Color(str(job.get("clay_color", "#9c9890")))
+	clay_mat.roughness = 1.0
+	clay_mat.metallic_specular = 0.0
+	clay_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var hi: Dictionary = job.get("highlight", {})
 	# M2 v2 environment (sky / water palettes, detail layer) written by tools/m2_skin/bake_skin.py next to the glb
 	var envp := glb.get_base_dir() + "/m2_env.json"
 	var m2env: Dictionary = {}
-	if FileAccess.file_exists(envp):
+	if FileAccess.file_exists(envp) and not clay:
 		m2env = JSON.parse_string(FileAccess.get_file_as_string(envp))
 	var skin_sh: Shader = null
 	var water_sh: Shader = null
@@ -3899,9 +4280,15 @@ func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 			cls = int(cls_of[nm])
 		if cur is MeshInstance3D:
 			var mi := cur as MeshInstance3D
+			if clay:
+				mi.material_override = clay_mat   # every surface, including ones without a material
+				if hi.has(nm):   # job.highlight {node name: colour}: tint one object (e.g. the street a patch edited)
+					var hm := clay_mat.duplicate() as StandardMaterial3D
+					hm.albedo_color = Color(str(hi[nm]))
+					mi.material_override = hm
 			if nm == "Sky" or options.has("debug_nodes"):
 				print("glbview node ", nm, " visible=", mi.is_visible_in_tree(), " aabb=", mi.get_aabb(), " surfaces=", mi.mesh.get_surface_count(), " mat=", mi.mesh.surface_get_material(0))
-			for si in mi.mesh.get_surface_count():
+			for si in (0 if clay else mi.mesh.get_surface_count()):
 				var m := mi.mesh.surface_get_material(si)
 				if not (m is BaseMaterial3D):
 					continue
@@ -3958,24 +4345,28 @@ func _glb_view(glb: String, cams_path: String, out_dir: String) -> void:
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
+	if clay:
+		# lit matte clay (same recipe as _apply_clay / _environment): white ambient 0.18, linear tonemap, one sun
+		env.background_color = Color(str(job.get("background", "#eceae6")))
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.ambient_light_color = Color(1, 1, 1)
+		env.ambient_light_energy = float(job.get("ambient_energy", 0.18))
+		env.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+		env.tonemap_white = 2.4
+		var az := deg_to_rad(float(job.get("sun_az_deg", -140.0)))
+		var alt := deg_to_rad(float(job.get("sun_alt_deg", 44.0)))
+		var sun := DirectionalLight3D.new()
+		sun.light_color = Color(1.0, 0.985, 0.955)
+		sun.light_energy = float(job.get("sun_energy", 1.0))
+		sun.shadow_enabled = true
+		sun.shadow_bias = 0.12
+		sun.shadow_normal_bias = 2.0
+		sun.shadow_blur = 1.6
+		sun.directional_shadow_max_distance = 280.0
+		add_child(sun)
+		sun.look_at_from_position(Vector3(cos(alt) * sin(az), sin(alt), -cos(alt) * cos(az)) * 100.0, Vector3.ZERO, Vector3.UP)
 	add_child(cam)
-	var cj: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(cams_path))
-	for c in cj.cameras:
-		var w := int(c.width)
-		var h := int(c.height)
-		get_window().size = Vector2i(w, h)
-		await _frames(4)
-		var m: Array = c.world_from_camera
-		var basis := Basis(Vector3(m[0][0], m[1][0], m[2][0]), Vector3(m[0][1], m[1][1], m[2][1]), Vector3(m[0][2], m[1][2], m[2][2]))
-		cam.global_transform = Transform3D(basis, Vector3(m[0][3], m[1][3], m[2][3]))
-		var k: Dictionary = c.intrinsics
-		var near := 0.1
-		cam.keep_aspect = Camera3D.KEEP_HEIGHT
-		cam.set_frustum(float(h) / float(k.fy) * near, Vector2((w * 0.5 - float(k.cx)) / float(k.fx) * near, (float(k.cy) - h * 0.5) / float(k.fy) * near), near, 2000.0)
-		cam.make_current()
-		await _shot(out_dir + "/%s.png" % str(c.name))
-	print("glbview OK -> ", out_dir)
-	get_tree().quit(0)
+	return true
 
 func _apply_clay() -> void:
 	# uniform matte neutral clay: no textures, no specular, no ink, no sky, no fog
@@ -3985,13 +4376,23 @@ func _apply_clay() -> void:
 	clay.metallic = 0.0
 	clay.metallic_specular = 0.0
 	clay.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var clay_leaf := clay.duplicate() as StandardMaterial3D   # leaf cards keep their brush silhouette in clay
+	clay_leaf.albedo_texture = _leaf_material().albedo_texture
+	clay_leaf.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	clay_leaf.alpha_scissor_threshold = 0.5
+	clay_leaf.albedo_color = Color("#b8b3a8")   # bright neutral clay foliage (never an ink blot)
+	var clay_pave := clay.duplicate() as StandardMaterial3D   # paving 4 cm over terraces: no shadow-acne stripes
+	clay_pave.disable_receive_shadows = true
+	var st_ids_clay := {}
+	for s2 in L.get("streets", []):
+		st_ids_clay[str(s2.id)] = true
 	for ch in geo.get_children():
 		if ch is MeshInstance3D:
 			if str(ch.name).ends_with("_Ink"):
 				ch.visible = false
 			else:
 				ch.visible = true
-				ch.material_override = clay
+				ch.material_override = clay_leaf if str(ch.name).ends_with("_leaves") else (clay_pave if st_ids_clay.has(str(ch.name)) else clay)
 	for ch in get_children():
 		if ch is MeshInstance3D and str(ch.name) == "SkyDome":
 			ch.visible = false
@@ -4001,7 +4402,24 @@ func _apply_clay() -> void:
 	env.background_color = Color("#eceae6")
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 	env.ambient_light_color = Color(1, 1, 1)
-	env.ambient_light_energy = 0.18
+	env.ambient_light_energy = 0.62   # soft studio fill: shaded walls stay mid-grey, never black
+	for ch in get_children():
+		if ch is DirectionalLight3D:
+			(ch as DirectionalLight3D).light_energy = 0.46
+			(ch as DirectionalLight3D).shadow_blur = 2.5
+			(ch as DirectionalLight3D).shadow_bias = 0.35          # no self-shadow acne stripes on long paved strips
+			(ch as DirectionalLight3D).shadow_normal_bias = 4.0
+			(ch as DirectionalLight3D).directional_shadow_max_distance = 120.0   # finer depth steps: paving 4 cm over a terrace
+			(ch as DirectionalLight3D).directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
+			(ch as DirectionalLight3D).shadow_enabled = not options.has("clay_no_shadow")
+
+func _clay_flat_light() -> void:
+	# ambient-dominated clay: lit and shaded faces of one volume differ by ~10 % value, nothing casts a shadow
+	world_env.environment.ambient_light_energy = 0.9
+	for ch in get_children():
+		if ch is DirectionalLight3D:
+			(ch as DirectionalLight3D).light_energy = 0.12
+			(ch as DirectionalLight3D).shadow_enabled = false
 
 func _section_view() -> Dictionary:
 	# orthographic camera standing ON the section line, looking along its normal; the near clip plane is the cut
@@ -4069,7 +4487,9 @@ func _apply_ids() -> Dictionary:
 	sh.code = "shader_type spatial;
 render_mode unshaded, cull_disabled, fog_disabled;
 uniform vec3 code;
-void fragment() { ALBEDO = code; }
+uniform sampler2D alpha_tex : filter_linear_mipmap;
+uniform bool use_alpha = false;
+void fragment() { if (use_alpha && texture(alpha_tex, UV).a < 0.5) { discard; } ALBEDO = code; }
 "
 	var ids := {}
 	var i := 0
@@ -4084,6 +4504,9 @@ void fragment() { ALBEDO = code; }
 		var m := ShaderMaterial.new()
 		m.shader = sh
 		m.set_shader_parameter("code", Vector3(float((i % 16) * 16 + 8), float(((i / 16) % 16) * 16 + 8), float((i / 256) * 16 + 8)) / 255.0)
+		if nm.ends_with("_leaves"):
+			m.set_shader_parameter("use_alpha", true)
+			m.set_shader_parameter("alpha_tex", _leaf_material().albedo_texture)
 		ch.material_override = m
 		ch.visible = true
 	world_env.environment.background_color = Color.BLACK
@@ -4095,11 +4518,14 @@ func _apply_depth() -> void:
 	var dm := ShaderMaterial.new()
 	dm.shader = sh
 	dm.set_shader_parameter("far_m", BUNDLE_FAR_M)
+	var dm_leaf := dm.duplicate() as ShaderMaterial
+	dm_leaf.set_shader_parameter("use_alpha", true)
+	dm_leaf.set_shader_parameter("alpha_tex", _leaf_material().albedo_texture)
 	for ch in geo.get_children():
 		if ch is MeshInstance3D:
 			var nm := str(ch.name)
 			ch.visible = not nm.ends_with("_Ink")
-			ch.material_override = dm
+			ch.material_override = dm_leaf if nm.ends_with("_leaves") else dm
 	world_env.environment.background_color = Color8(255, 255, 128)
 	world_env.environment.ambient_light_energy = 0.0
 
@@ -4110,7 +4536,7 @@ func _set_bundle_cam(c: Dictionary) -> void:
 		painting_view()
 		return
 	cam.projection = Camera3D.PROJECTION_PERSPECTIVE
-	cam.near = 0.1
+	cam.near = 0.3     # depth precision: paving 4 cm above a terrace must not z-fight at 60 m (walk eyes keep > 0.3 m clear)
 	cam.far = 2000.0
 	if str(c.role) == "overview":
 		var k: Dictionary = L.camera
@@ -4281,9 +4707,18 @@ func _export_whitebox(path: String) -> Dictionary:
 			grp = "landmarks"
 		elif veg_nodes.has(nm):
 			grp = "vegetation"
-		var em := _export_mesh(ch.mesh, rep)
-		if em == null: continue
-		em.surface_set_material(0, mats[grp])
+		var em: ArrayMesh
+		if nm.ends_with("_leaves"):
+			em = ch.mesh.duplicate() as ArrayMesh
+			if em == null or em.get_surface_count() == 0: continue
+			var fm := _leaf_material().duplicate() as StandardMaterial3D
+			fm.resource_name = "foliage_cards"     # glTF: alphaMode MASK, cutoff 0.5, matte, M2 bake never touches it
+			em.surface_set_material(0, fm)
+			rep["leaf_nodes"] = int(rep.get("leaf_nodes", 0)) + 1
+		else:
+			em = _export_mesh(ch.mesh, rep)
+			if em == null: continue
+			em.surface_set_material(0, mats[grp])
 		var mi := MeshInstance3D.new()
 		mi.name = nm
 		mi.mesh = em

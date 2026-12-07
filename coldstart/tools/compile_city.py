@@ -1,3 +1,4 @@
+import os
 """Cold-start compiler: relational spec.json -> absolute layout.json + diagrams + plan/section/camera/provenance drawings + checks.
 
 Painting-agnostic. Usage:
@@ -18,13 +19,32 @@ import numpy as np
 from matplotlib.path import Path as MPath
 from scipy.optimize import least_squares
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "verification" / "tools"))
+import guardrails as GR  # noqa: E402  (deterministic terrain / foliage / view guardrails)
+
 RAMP_GRADE = 0.15      # max grade for street / ramp / lane
 STAIR_GRADE = 0.56     # stair collision slope (~29 deg, safely below 45 deg floor_max_angle)
 JOIN_TOL_UV = 0.03     # polyline endpoints closer than this are connected
 EDGE_KEYS = ("slope_run_ratio", "slope_max_run_m", "slope_deg", "step_max_m", "step_run_m", "batter_deg")
 BRIDGE_KEYS = ("strut_angle_deg", "pier_spacing_m", "arch_span_m", "parapet_h_m")
 DH_RANGE = (0.8, 2.0)  # Sitte / Ashihara: comfortable street enclosure
+PLINTH_EMBED_M = 2.0   # every building / landmark wall runs this far below its lowest footprint corner
+# general bridge deck profiles (spec streets[kind=bridge].deck_profile): structure, rise / span, railing height
+DECK_PROFILES = {
+    "flat_timber": {"structure": "flat_footbridge", "rise_ratio": 0.02, "rail_h_m": 0.7},
+    "gentle_camber_timber": {"structure": "arched_timber", "rise_ratio": 0.06, "rail_h_m": 0.75},
+    "stone_arch": {"structure": "stone_arch", "rise_ratio": 0.22, "rail_h_m": 0.9},
+}
+TB_STEP_M = 1.5        # terrain_base grid
+TB_MARGIN_M = 14.0     # base extends past the site extent and tapers to TB_EDGE_Y
+TB_EDGE_Y = -2.5
+TB_FALL = 1.2          # m drop per m away from a terrace edge (stays under hillside skins / stairs)
+TB_SINK = 0.08         # base sits this far under every walking surface (never coplanar)
 WALL_BASE = -3.0       # terrace prisms extend down to here
+# --rules_off (ablation only, verification/tools/ablation_rules.py): disable the architectural placement rules —
+# street grade envelope + auto stair, retaining-wall edge dilation, narrow void stairs, street clearance, house overlap,
+# no-build zones, plinth anchoring to the lowest corner. Default (False) = normal compiler.
+RULES_OFF = False
 
 PROV_COLORS = {
     "原画可见": "#d9480f",
@@ -54,6 +74,7 @@ class City:
         self.diagram_alignment = {"contours": [], "landmarks": [], "max_pct_height": 0.0, "ok": True}
         self.hedges = []
         self.enclosure = []
+        self.hinterland = {"triggered": False}
 
     # ---------- coordinates ----------
     def xz(self, uv):
@@ -265,7 +286,7 @@ class City:
                 h = (1.0 - t_lin) * y0_g + t_lin * y1_g
             else:
                 h = np.array([max(self.ground_or0(*p), self.ground_or0(*(p + q)), self.ground_or0(*(p - q))) for p, q in zip(samp, nrm)])
-                k = 3 if kind == "stair" else 2   # dilate ~1 m (stairs ~1.5 m) so ramps top out before a retaining-wall edge
+                k = 0 if RULES_OFF else (3 if kind == "stair" else 2)   # dilate ~1 m (stairs ~1.5 m) so ramps top out before a retaining-wall edge
                 h = np.array([h[max(0, i - k):i + k + 1].max() for i in range(len(h))])
             self.streets.append({
                 "id": s["id"],
@@ -277,6 +298,7 @@ class City:
                 "ground": h,
                 "raw_ground": raw_g,
                 "arch_rise_m": float(s.get("arch_rise_m", 1.6)),
+                **({"deck_profile": s["deck_profile"]} if s.get("deck_profile") in DECK_PROFILES else {}),
                 "bridge_style": s.get("bridge_style", "stone_arch"),
                 "deck_color": s.get("deck_color", ""),
                 "railing_color": s.get("railing_color", ""),
@@ -314,17 +336,23 @@ class City:
                     total_l = max(float(st["s"][-1]), 1e-6)
                     t_arr = st["s"] / total_l
                     y0, y1 = float(floors[k][0]), float(floors[k][-1])
-                    rise = min(float(st["arch_rise_m"]), total_l * 0.18)
+                    prof = DECK_PROFILES.get(st.get("deck_profile", ""))
+                    if prof:
+                        st["bridge_style"] = prof["structure"]
+                        st["rail_h_m"] = prof["rail_h_m"]
+                        rise = prof["rise_ratio"] * total_l
+                    else:
+                        rise = min(float(st["arch_rise_m"]), total_l * 0.18)
                     st["y"] = (1.0 - t_arr) * y0 + t_arr * y1 + rise * 4.0 * t_arr * (1.0 - t_arr)
                 else:
                     g = STAIR_GRADE if st["kind"] == "stair" else RAMP_GRADE
-                    st["y"] = self.envelope(st["s"], floors[k], g)
+                    st["y"] = floors[k].copy() if RULES_OFF else self.envelope(st["s"], floors[k], g)
         for k, st in enumerate(self.streets):
             if st["kind"] == "bridge":
                 continue
             ends = [i for i in (0, len(st["pts"]) - 1) if (k, i) not in linked_end]
             entry = max([st["y"][i] - st["ground"][i] for i in ends] or [0.0])
-            if entry > 0.35 and st["kind"] != "stair":
+            if entry > 0.35 and st["kind"] != "stair" and not RULES_OFF:
                 self.autofix.append(f"{st['id']}：{st['kind']} 坡度不够爬升（入口悬空 {entry:.1f} m），自动改为台阶")
                 st["kind"] = "stair"
                 st["y"] = self.envelope(st["s"], st["ground"], STAIR_GRADE)
@@ -340,6 +368,8 @@ class City:
     def cap_void_stairs(self):
         """A stair whose midpoints fall inside an unbuilt zone (foreground_void / garden / orchard) is a narrow path:
         width is capped at 2.0 m so wide, straight stair blocks never show in the painting's unbuilt foreground."""
+        if RULES_OFF:
+            return
         voids = [nb for nb in self.no_build_zones if nb["kind"] in ("foreground_void", "garden", "orchard")]
         for st in self.streets:
             if st["kind"] != "stair" or st["width"] <= 2.0 or not voids:
@@ -396,6 +426,8 @@ class City:
 
     def in_no_build(self, center, yaw, w, d):
         """2D ground exclusion check (sightline_cone does NOT clear ground footprints)."""
+        if RULES_OFF:
+            return False
         pts = self.box_corners(center, yaw, w, d) + [np.array(center)]
         for nb in self.no_build_zones:
             if nb["kind"] == "sightline_cone":
@@ -461,6 +493,8 @@ class City:
         return cap
 
     def clears_streets(self, center, yaw, w, d, own=None):
+        if RULES_OFF:
+            return True
         c, s = math.cos(yaw), math.sin(yaw)
         probe = []
         for a in (-0.5, 0, 0.5):
@@ -489,6 +523,8 @@ class City:
         return True
 
     def free(self, center, yaw, w, d, placed, own_row_rule=None, same_row_tol=-0.36):
+        if RULES_OFF:
+            return True
         p = self.box_corners(center, yaw, w, d)
         for b in placed:
             if abs(center[0] - b["c"][0]) > (w + b["w"] + d + b["d"]) * 0.65:
@@ -594,6 +630,10 @@ class City:
                     corners = self.box_corners(wc, yaw, pw, pd)
                     hs = [self.walk_height(*pt) for pt in corners] + [self.walk_height(*wc)]
                     foot = min(float(min(hs)) - 2.2, part_base - 0.5)
+                    if ly0 > 0.5:
+                        # a part standing on another part (on_face top / raised offset) has no plinth: a plinth down
+                        # to the ground would run through its parent's walls (coplanar duplicate faces, UV overlap)
+                        foot = part_base
                     shape = p.get("shape", "box")
                     default_roof = p.get("roof")
                     if default_roof is None:
@@ -647,7 +687,7 @@ class City:
         corners = self.box_corners(center, yaw, w, d)
         hs = [self.walk_height(*p) for p in corners] + [self.walk_height(*center)]
         base = float(np.median(hs))
-        foot = float(min(hs))
+        foot = base if RULES_OFF else float(min(hs)) - PLINTH_EMBED_M   # plinth: walls run 2 m below the lowest corner
         ridge = rule.get("ridge", "parallel")
         ridge_along_w = ridge == "parallel"
         roof = rule.get("roof", "hip")
@@ -1035,6 +1075,273 @@ class City:
                 f"{st['id']}: vista toward {tgt} {'framed' if ang <= 30 else 'NOT framed'} (street end heads {ang:.0f} deg off the landmark)")
 
     # ---------- vegetation ----------
+    # ---------- hinterland completion (painting-agnostic) ----------
+    HL_GRID_M = 2.0           # occupancy raster for the coverage measure
+    HL_FRONT_PAD_M = 8.0      # land closer than front-row depth + this counts as the frontage itself
+    HL_MIN_EMPTY_M2 = 6000.0  # trigger: at least this much unbuilt buildable land behind the frontage ...
+    HL_MAX_COVER = 0.24       # ... and built coverage of that land below this (dense towns measure 0.26-0.58)
+    HL_LAYERS = 3             # secondary block layers grown behind the front row
+    HL_ALLEY_M = 3.2          # back-alley width between block layers / cross alleys
+    HL_SKY_MARGIN = 0.006     # hinterland tops stay this fraction of the frame height below the existing skyline
+
+    def _cam_params(self):
+        c = self.camera
+        return np.array([*c["eye"], c["yaw"], c["pitch"], c["fov"], c.get("cy_offset", 0.0)], float)
+
+    def _obj_apex(self, b):
+        if "apex_y" in b:
+            return float(b["apex_y"])
+        return float(b["base"]) + float(b["h"]) + self.roof_rise_m(float(b["w"]), float(b["d"]), b.get("roof", "flat"),
+                                                                     float(b.get("pitch", 22)), bool(b.get("ridge_along_w", True)))
+
+    def _proj_hull(self, b, top, scale):
+        """projected outline (convex hull, painting px * scale) of a box from its foot to `top`; None if behind the eye"""
+        from scipy.spatial import ConvexHull
+        cs = self.box_corners(np.array(b["c"], float), float(b["yaw"]), float(b["w"]), float(b["d"]))
+        X = np.array([[p[0], y, p[1]] for p in cs for y in (float(b.get("foot", b["base"])), top)])
+        uv, zc = self.project(self._cam_params(), X, self.camera["size_px"])
+        if (zc < 0.5).any():
+            return None
+        uv = uv * scale
+        try:
+            return uv[ConvexHull(uv).vertices]
+        except Exception:
+            return None
+
+    def _hull_top_rows(self, hull, Wp, Hp):
+        """{column: topmost row inside the hull} over the frame"""
+        out = {}
+        x0, x1 = max(0, int(np.floor(hull[:, 0].min()))), min(Wp - 1, int(np.ceil(hull[:, 0].max())))
+        y0, y1 = max(0, int(hull[:, 1].min())), min(Hp - 1, int(hull[:, 1].max()) + 1)
+        if x1 < x0 or y1 < y0:
+            return out
+        ys = np.arange(y0, y1 + 1)
+        path = MPath(hull)
+        for x in range(x0, x1 + 1):
+            inside = path.contains_points(np.c_[np.full(len(ys), x + 0.5), ys + 0.5])
+            if inside.any():
+                out[x] = int(ys[inside.argmax()])
+        return out
+
+    def _skyline(self, objs, scale):
+        """topmost occupied image row per column (painting px * scale) of the given objects; +inf = empty column"""
+        Wp, Hp = [int(v * scale) for v in self.camera["size_px"]]
+        sky = np.full(Wp, np.inf)
+        for b in objs:
+            hull = self._proj_hull(b, self._obj_apex(b), scale)
+            if hull is None:
+                continue
+            for x, y in self._hull_top_rows(hull, Wp, Hp).items():
+                sky[x] = min(sky[x], y)
+        return sky
+
+    def _below_skyline(self, b, top, sky, scale):
+        """True when the box (foot..top) stays under the existing painting-view skyline, or is wholly out of frame"""
+        hull = self._proj_hull(b, top, scale)
+        if hull is None:
+            return True                                   # behind the painter: not in the painting
+        Wp, Hp = len(sky), int(self.camera["size_px"][1] * scale)
+        m = self.HL_SKY_MARGIN * Hp
+        for x, y in self._hull_top_rows(hull, Wp, Hp).items():
+            if y < sky[x] + m:
+                return False
+        return True
+
+    def _frontage_stats(self):
+        """coverage of buildable land behind the painting-facing frontage (camera forward axis)"""
+        c = self.camera
+        if not c.get("eye") or not self.buildings:
+            return None
+        ex, _, ez = c["eye"]
+        f = np.array([math.sin(c["yaw"]), -math.cos(c["yaw"])])
+        g = self.HL_GRID_M
+        xs = np.arange(-self.W / 2, self.W / 2, g) + g / 2
+        zs = np.arange(-self.D / 2, self.D / 2, g) + g / 2
+        X, Z = np.meshgrid(xs, zs)
+        P = np.c_[X.ravel(), Z.ravel()]
+        land = np.zeros(len(P), bool)
+        for t in self.terraces:
+            land |= t["path"].contains_points(P)
+        for w in self.water:
+            land &= ~w["path"].contains_points(P)
+        for nb in self.no_build_zones:
+            if nb["kind"] != "sightline_cone":
+                land &= ~nb["path"].contains_points(P)
+        for st in self.streets:
+            dd = np.min(np.linalg.norm(P[:, None, :] - np.asarray(st["pts"], float)[None, :, :], axis=2), axis=1)
+            land &= dd > st["width"] * 0.5
+        occ = np.zeros(len(P), bool)
+        for b in self.buildings + [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])]:
+            occ |= MPath(np.array(self.box_corners(np.array(b["c"], float), float(b["yaw"]), float(b["w"]), float(b["d"])))).contains_points(P)
+        front = [b for b in self.buildings if not b.get("hinterland")]
+        tb = np.array([(np.array(b["c"]) - [ex, ez]) @ f for b in front])
+        tall = np.array([(np.array(b["c"]) - [ex, ez]) @ f for b in self.buildings])
+        t0 = float(np.percentile(tb, 10))
+        d_med = float(np.median([b["d"] for b in front]))
+        beh = land & (((P - [ex, ez]) @ f) > t0 + d_med + self.HL_FRONT_PAD_M)
+        n_beh = int(beh.sum())
+        return {"front_t_m": round(t0, 1), "built_depth_m": round(float(np.percentile(tall, 90) - t0), 1),
+                "buildable_behind_m2": round(n_beh * g * g), "empty_behind_m2": round(int((beh & ~occ).sum()) * g * g),
+                "coverage_behind": round(float((beh & occ).sum()) / max(n_beh, 1), 3), "buildings": len(self.buildings)}
+
+    def complete_hinterland(self):
+        """Shallow / hollow frontage -> grow up to HL_LAYERS secondary perimeter blocks behind the front row.
+        Trigger (automatic): >= HL_MIN_EMPTY_M2 of unbuilt buildable land behind the frontage AND built coverage of it
+        < HL_MAX_COVER. Blocks run across the camera's forward axis, separated by back alleys (open walkable ground
+        that meets the existing streets); townhouses take the dominant rule's storeys / pitch / colours and the median
+        footprint, gabled. Every house is capped under the painting-view skyline of the existing city (projected with
+        the fitted camera, safety margin HL_SKY_MARGIN of the frame height) and stays off water, no-build zones,
+        street corridors and every placed object. Courtyards get a few low trees (same skyline cap)."""
+        self.hinterland = {"triggered": False}
+        if RULES_OFF or not self.camera.get("fitted") or len(self.buildings) < 4:
+            self.hinterland["why"] = "rules off / camera not fitted / too few buildings"
+            return
+        st0 = self._frontage_stats()
+        self.hinterland["before"] = st0
+        if st0 is None or st0["empty_behind_m2"] < self.HL_MIN_EMPTY_M2 or st0["coverage_behind"] >= self.HL_MAX_COVER:
+            self.hinterland["why"] = "frontage already deep / dense"
+            return
+        rules = {r["id"]: r for r in self.spec.get("building_rules", [])}
+        counts = {}
+        for b in self.buildings:
+            counts[b["rule"]] = counts.get(b["rule"], 0) + 1
+        dom = dict(rules.get(max(counts, key=counts.get), {}))
+        w_med = float(np.median([b["w"] for b in self.buildings]))
+        d_med = float(np.median([b["d"] for b in self.buildings]))
+        rule = {**{k: dom[k] for k in ("storeys", "storey_h_m", "wall_colors", "roof_colors", "plinth", "plinth_h_m", "plinth_color",
+                                       "eave_m", "opening_depth_m", "opening_frame", "ground_interface", "shell_thickness_m") if k in dom},
+                "id": "hinterland", "rule": "hinterland", "roof": "gable", "ridge": "parallel",
+                "roof_pitch_deg": float(dom.get("roof_pitch_deg", 30)), "provenance": "新增设计", "tissue": "perimeter_block"}
+        sh = float(rule.get("storey_h_m", 3.0))
+        scale = 0.25
+        sky = self._skyline(self.buildings + [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])], scale)
+        cyaw = float(self.camera["yaw"])
+        ex, _, ez = self.camera["eye"]
+        f = np.array([math.sin(cyaw), -math.cos(cyaw)])
+        # scattered clusters standing behind the frontage are re-laid as perimeter blocks (continuous street walls
+        # round the zone edge, courtyard inside) so the hinterland layers can form a connected fabric; every re-laid
+        # house is capped under the ORIGINAL painting skyline, so the painting silhouette can only lose, never gain
+        regular = []
+        for rl in self.spec.get("building_rules", []):
+            if rl.get("rule") != "cluster" or rl.get("tissue") != "scattered_cluster":
+                continue
+            own = [b for b in self.buildings if b["rule"] == rl["id"]]
+            if not own or np.mean([(np.array(b["c"]) - [ex, ez]) @ f for b in own]) <= st0["front_t_m"] + d_med:
+                continue
+            if rl.get("zone_uv"):
+                zpoly = np.array([self.xz(p) for p in rl["zone_uv"]], dtype=float)
+                ter = next((t for t in self.terraces if t["id"] == rl.get("on_terrace")), None)
+            else:
+                ter = next((t for t in self.terraces if t["id"] == rl.get("on_terrace")), None)
+                if ter is None:
+                    continue
+                zpoly = ter["poly"]
+            self.buildings = [b for b in self.buildings if b["rule"] != rl["id"]]
+            r2 = {**rl, "tissue": "perimeter_block", "yaw_jitter_deg": min(3.0, float(rl.get("yaw_jitter_deg", 3.0))),
+                  "gap_m": [0.0, 0.3], "setback_jitter_m": 0.1}
+            self.rng = random.Random(f"rule:{rl['id']}")
+            n_before = len(self.buildings)
+            self._place_tissue(r2, "perimeter_block", zpoly, MPath(zpoly), ter, int(rl.get("count", len(own))), 0)
+            kept = self.buildings[:n_before]
+            for b in self.buildings[n_before:]:
+                while b is not None and not self._below_skyline(b, self._obj_apex(b), sky, scale):
+                    if b["h"] <= float(r2.get("storey_h_m", 3.0)) + 1e-6:
+                        b = None
+                    else:
+                        b["h"] -= float(r2.get("storey_h_m", 3.0))
+                if b is not None:
+                    kept.append(b)
+            self.buildings = kept
+            rl.update(tissue="perimeter_block", yaw_jitter_deg=r2["yaw_jitter_deg"], gap_m=r2["gap_m"],
+                      setback_jitter_m=0.1, regularised_from="scattered_cluster")
+            regular.append({"rule": rl["id"], "houses": [len(own), len(kept) - n_before]})
+        self.rng = random.Random("rule:hinterland")
+        r = np.array([math.cos(cyaw), math.sin(cyaw)])
+        eye = np.array([ex, ez])
+        t_row = st0["front_t_m"] + d_med + self.HL_ALLEY_M
+        court = 0.6 * d_med
+        M = 2 * d_med + court + self.HL_ALLEY_M
+        corners = np.array([[-self.W / 2, -self.D / 2], [self.W / 2, -self.D / 2], [self.W / 2, self.D / 2], [-self.W / 2, self.D / 2]])
+        lat = (corners - eye) @ r
+        block_len = 6 * w_med
+        placed, capped, courts, idx = [], 0, [], 0
+        for k in range(self.HL_LAYERS):
+            b0 = t_row + k * M
+            for edge, t_c, face in (("front", b0 + d_med / 2, 2), ("back", b0 + 2 * d_med + court - d_med / 2, 0)):
+                s_ = lat.min()
+                while s_ < lat.max():
+                    s_end = s_ + block_len
+                    x = s_
+                    while True:
+                        w = w_med * self.rng.uniform(0.85, 1.15)
+                        if x + w > s_end:
+                            break
+                        dpt = d_med * self.rng.uniform(0.9, 1.05)
+                        cxz = eye + f * t_c + r * (x + w / 2)
+                        if not all(self.terrace_at(*p) is not None for p in self.box_corners(cxz, cyaw, w, dpt)) \
+                                or self.in_no_build(cxz, cyaw, w, dpt) or not self.clears_streets(cxz, cyaw, w, dpt) \
+                                or not self.free(cxz, cyaw, w, dpt, self.buildings):
+                            x += 1.5                       # slide along the block edge and try again
+                            continue
+                        x += w + self.rng.uniform(0.0, 0.25)
+                        b = self.make_building(rule, idx, cxz, cyaw, w, dpt, front_face=face)
+                        if b is None:
+                            continue
+                        while not self._below_skyline(b, self._obj_apex(b), sky, scale):
+                            if b["h"] <= sh + 1e-6:
+                                b = None
+                                break
+                            b["h"] -= sh
+                            capped += 1
+                        if b is None:
+                            continue
+                        b["hinterland"] = True
+                        self.buildings.append(b)
+                        placed.append(b)
+                        idx += 1
+                    if edge == "front" and court > 2.0:
+                        courts.append(eye + f * (b0 + d_med + court / 2) + r * (s_ + block_len / 2))
+                    s_ = s_end + self.HL_ALLEY_M
+        pts = []
+        for cxz in courts:
+            if self.terrace_at(*cxz) is None or self.in_no_build(cxz, 0.0, 2.0, 2.0) or not self.clears_streets(cxz, 0.0, 2.0, 2.0):
+                continue
+            if sum(1 for b in placed if np.linalg.norm(np.array(b["c"]) - cxz) < block_len * 0.6) < 3:
+                continue
+            yg = self.walk_height(*cxz)
+            probe = {"c": [float(cxz[0]), float(cxz[1])], "yaw": 0.0, "w": 4.0, "d": 4.0, "base": yg, "foot": yg}
+            if self._below_skyline(probe, yg + 7.0, sky, scale):
+                pts.append(self.uv_of(cxz))
+        if pts:
+            self.spec.setdefault("vegetation", []).append({"id": "hinterland_courts", "type": "broadleaf", "height_m": [5.0, 7.0],
+                                                           "points_uv": [[round(u, 4), round(v, 4)] for u, v in pts],
+                                                           "provenance": "新增设计"})
+        if placed:
+            self.spec.setdefault("building_rules", []).append({**rule, "count": len(placed)})
+        viol = sum(1 for b in placed if not self._below_skyline(b, self._obj_apex(b), sky, scale))
+        ov = 0
+        objs = self.buildings + [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])]
+        for a in placed:
+            pa = self.box_corners(np.array(a["c"]), a["yaw"], a["w"], a["d"])
+            for b in objs:
+                if b is a or abs(a["c"][0] - b["c"][0]) > 40 or abs(a["c"][1] - b["c"][1]) > 40:
+                    continue
+                if self.sat_overlap(pa, self.box_corners(np.array(b["c"]), b["yaw"], b["w"], b["d"]), margin=-0.05):
+                    ov += 1
+        st1 = self._frontage_stats()
+        self.hinterland.update(triggered=True, placed=len(placed), storeys_trimmed=capped, courtyard_trees=len(pts),
+                               regularised=regular,
+                               skyline_violations=viol, overlaps=ov, after=st1,
+                               rule={k: rule[k] for k in ("roof", "roof_pitch_deg", "storeys") if k in rule},
+                               footprint_m=[round(w_med, 2), round(d_med, 2)])
+        self.autofix.append(f"G7 hinterland: frontage coverage {st0['coverage_behind']:.2f} (< {self.HL_MAX_COVER}) with "
+                            f"{st0['empty_behind_m2']} m2 empty buildable land -> {len(placed)} townhouses in up to {self.HL_LAYERS} "
+                            f"block layers + {len(pts)} courtyard tree spots; coverage -> {st1['coverage_behind']:.2f}; "
+                            f"{capped} storeys trimmed under the painting skyline")
+        (self.errors if (viol or ov) else self.passes).append(
+            f"G7 hinterland skyline / overlap check: {viol} above the painting skyline, {ov} overlaps")
+
+
     def _tree_ok(self, x, z, allow_view_corridor=False, crown_pad_m=1.5):
         pt = np.array([x, z])
         for st in self.streets:
@@ -1315,6 +1622,317 @@ class City:
         self.passes.append(f"路网连通：起点 → {walk.get('goal')} {dist[g0]:.0f} m，爬升 {self.walk['climb_m']:.1f} m")
         if self.walk["gap_to_goal_m"] > 15:
             self.warnings.append(f"路网最近点离目标地标还有 {self.walk['gap_to_goal_m']:.0f} m")
+
+    # ---------- continuous watertight terrain_base under every city ----------
+    def base_height(self, x, z):
+        """top of terrain_base + TB_SINK (the solid hill body incl. hillsides between terraces); -inf off-grid"""
+        if not hasattr(self, "_tb_grid"):
+            return -math.inf
+        xs, zs, H = self._tb_grid
+        u, v = (x - xs[0]) / TB_STEP_M, (z - zs[0]) / TB_STEP_M
+        if u < 0 or v < 0 or u > len(xs) - 1 or v > len(zs) - 1:
+            return -math.inf
+        i, j = min(int(u), len(xs) - 2), min(int(v), len(zs) - 2)
+        a, b = u - i, v - j
+        h = H[j, i] * (1 - a) * (1 - b) + H[j, i + 1] * a * (1 - b) + H[j + 1, i] * (1 - a) * b + H[j + 1, i + 1] * a * b
+        return float(h) + TB_SINK
+
+    def solid_ground(self, x, z):
+        """walking surface or the hill body, whichever is higher: what a trunk must stand on"""
+        return max(self.walk_height(x, z), self.base_height(x, z))
+
+    def resolve_terrain_base(self):
+        """heightfield over the site + margin: inside a terrace = its top - TB_SINK; outside = highest terrace minus
+        TB_FALL per metre of distance (a solid hill body under skins / stairs / plazas); water beds carved 1.8 m below
+        the water level with 1:2 banks; every street / stair corridor clamped TB_SINK + 0.04 under its walking
+        surface; tapered to TB_EDGE_Y across the outer margin. city.gd meshes it as a closed solid (node TerrainBase)."""
+        allp = [np.asarray(t["poly"], float) for t in self.terraces if "poly" in t] + [st["pts"] for st in self.streets] +                [np.asarray(w["poly"], float) for w in self.water if w.get("poly") is not None]
+        allp = np.concatenate(allp + [np.array([[-self.W / 2, -self.D / 2], [self.W / 2, self.D / 2]])])
+        x0, x1 = float(allp[:, 0].min()) - TB_MARGIN_M, float(allp[:, 0].max()) + TB_MARGIN_M
+        z0, z1 = float(allp[:, 1].min()) - TB_MARGIN_M, float(allp[:, 1].max()) + TB_MARGIN_M
+        xs = np.arange(x0, x1 + 1e-6, TB_STEP_M)
+        zs = np.arange(z0, z1 + 1e-6, TB_STEP_M)
+        X, Z = np.meshgrid(xs, zs)
+        P = np.stack([X.ravel(), Z.ravel()], 1)
+
+        def poly_dist(poly):
+            Q = np.asarray(poly, float)
+            d = np.full(len(P), np.inf)
+            for i in range(len(Q)):
+                a, b = Q[i], Q[(i + 1) % len(Q)]
+                ab = b - a
+                t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-9), 0, 1)
+                d = np.minimum(d, np.linalg.norm(P - (a + t[:, None] * ab), axis=1))
+            inside = MPath(Q).contains_points(P)
+            return np.where(inside, 0.0, d), inside
+
+        H = np.full(len(P), 0.0)
+        inside_top = np.full(len(P), -np.inf)
+        fall = np.full(len(P), -np.inf)
+        for t in self.terraces:
+            if "poly" not in t:
+                continue
+            d, ins = poly_dist(t["poly"])
+            inside_top = np.where(ins, np.maximum(inside_top, float(t["y"])), inside_top)
+            fall = np.maximum(fall, float(t["y"]) - TB_FALL * d)
+        H = np.where(np.isfinite(inside_top), inside_top, np.maximum(fall, 0.0)) - TB_SINK
+        for w in self.water:
+            lvl = float(w.get("level_m", 0.0))
+            poly = w.get("poly")
+            if poly is None or len(poly) < 3:
+                continue
+            d, ins = poly_dist(poly)
+            bed = lvl - 1.8 + 0.5 * d
+            H = np.minimum(H, np.where(ins, lvl - 1.8, bed))
+        H = np.where(np.isfinite(inside_top), np.minimum(H, inside_top - TB_SINK), H)   # terrace tops win ...
+        # one-cell erosion: grid triangles that straddle a retaining edge drop under the upper terrace's top instead
+        # of rising as an earth wedge in front of the wall
+        from scipy.ndimage import minimum_filter
+        H = minimum_filter(H.reshape(len(zs), len(xs)), size=3, mode="nearest").ravel()
+        for st in self.streets:                                                           # ... except under a flight
+            if st["kind"] == "bridge":
+                continue
+            pts, ys = st["pts"], st["y"]
+            hw = float(st["width"]) * 0.5 + 0.3
+            for i in range(0, len(pts) - 1):
+                a, b = pts[i], pts[i + 1]
+                ab = b - a
+                t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-9), 0, 1)
+                dd = np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+                yy = ys[i] + (ys[i + 1] - ys[i]) * t
+                top = yy - TB_SINK - 0.04
+                # under the corridor the base follows the walking surface (no void under stairs / ramps); a 3 m
+                # fringe falls away at TB_FALL so every flight sits embedded in its own earth bank
+                H = np.where(dd < hw, top, np.where(dd < hw + 1.5, np.maximum(H, top - TB_FALL * (dd - hw)), H))
+        for st in self.streets:   # second pass: never above ANY walking surface (junction fringes, grid interpolation)
+            if st["kind"] == "bridge":
+                continue
+            pts, ys = st["pts"], st["y"]
+            hw = float(st["width"]) * 0.5 + 0.3 + TB_STEP_M
+            for i in range(0, len(pts) - 1):
+                a, b = pts[i], pts[i + 1]
+                ab = b - a
+                t = np.clip(((P - a) @ ab) / max(ab @ ab, 1e-9), 0, 1)
+                dd = np.linalg.norm(P - (a + t[:, None] * ab), axis=1)
+                yy = ys[i] + (ys[i + 1] - ys[i]) * t
+                H = np.where(dd < hw, np.minimum(H, yy - TB_SINK - 0.04), H)
+        ox = np.maximum(np.maximum(x0 + TB_MARGIN_M - P[:, 0], P[:, 0] - (x1 - TB_MARGIN_M)), 0)   # outer ring only
+        oz = np.maximum(np.maximum(z0 + TB_MARGIN_M - P[:, 1], P[:, 1] - (z1 - TB_MARGIN_M)), 0)
+        u = np.clip(np.maximum(ox, oz) / TB_MARGIN_M, 0, 1)
+        u = u * u * (3 - 2 * u)
+        H = H * (1 - u) + TB_EDGE_Y * u
+        self._tb_grid = (xs, zs, H.reshape(len(zs), len(xs)))
+        self.terrain_base = {"x0": float(x0), "z0": float(z0), "step": TB_STEP_M, "nx": int(len(xs)), "nz": int(len(zs)),
+                             "sink_m": TB_SINK, "edge_y": TB_EDGE_Y, "h": [round(float(v), 3) for v in H]}
+        self.passes.append(f"terrain_base {len(xs)} x {len(zs)} @ {TB_STEP_M} m, solid under every terrace / stair / plaza")
+
+    # ---------- deterministic guardrails (verification/tools/guardrails.py) ----------
+    def run_guardrails(self):
+        self.guard = {}
+        # G1: ridge ends taper; no unmotivated retaining walls
+        rid = [r for r in (self.ridges or []) if isinstance(r, dict)]
+        bad_ends = GR.ridge_end_check(rid)
+        for b in bad_ends:
+            self.errors.append(f"G1 ridge {b['ridge']} {b['end']} cut off: end height {b['ratio'] * 100:.0f}% of peak (max 15%)")
+
+        walls = GR.wall_check([{"id": t["id"], "y": t["y"], "edge": t.get("edge", "wall"), "poly": t["poly"]}
+                               for t in self.terraces if "poly" in t], self.ground_or0)
+        for w in walls:
+            self.errors.append(f"G1 terrace {w['terrace']}: {w['wall_m']:.1f} m retaining wall ({w['edge']}) over "
+                               f"{GR.WALL_LIMIT_M:.0f} m without cliff_outcrop")
+        self.guard["G1"] = {"ridge_end_cutoffs": bad_ends, "unmotivated_walls": walls}
+        # G2: trunk roots on the walking surface and outside street corridors (auto-fix, logged)
+        kept, log = GR.tree_grounding(self.trees, [{"kind": st["kind"], "width": st["width"], "pts": st["pts"]} for st in self.streets],
+                                      self.solid_ground)
+        for e in log:
+            self.autofix.append(f"G2 tree {e['group']} at {e['c']}: {e['action']}" + (f" (dy {e['dy']:+.2f} m)" if "dy" in e else ""))
+        self.trees = kept
+        self.guard["G2"] = {"trees": len(kept), "fixes": log}
+        # G5: painting-view foreground foliage vs mid-ground buildings and the primary landmark
+        if self.camera and self.camera.get("eye") is not None:
+            Wp, Hp = self.spec["painting"]["size_px"]
+            fwd, right, up = self._cam_basis(self.camera["yaw"], self.camera["pitch"])
+            f = (Hp / 2.0) / math.tan(math.radians(self.camera["fov"]) / 2.0)
+            rays = GR.frame_rays(fwd, right, up, f, Wp, Hp, float(self.camera.get("cy_offset", 0.0)), 32, 40)
+            top = None
+            parts = [pr for lm in self.landmarks for pr in (lm.get("parts") or [lm])]
+            if parts:
+                pr = max(parts, key=lambda q: float(q["base"]) + float(q["h"]))
+                top = [pr["c"][0], float(pr["base"]) + float(pr["h"]) * 0.9, pr["c"][1]]
+            occ = GR.view_occlusion(self.camera["eye"], rays, self.buildings, self.trees, top)
+            self.guard["G5"] = occ
+            if occ["landmark_hidden"]:   # warning, not error: crowns are approximated by spheres
+                self.warnings.append("G5 painting view: a foreground crown (sphere approximation) covers the top of the primary landmark")
+            msg = f"G5 painting view: foreground crowns cover {occ['blocked_share'] * 100:.0f}% of mid-ground buildings (max 40%)"
+            (self.warnings if occ["blocked_share"] > GR.OCCLUSION_MAX else self.passes).append(msg)
+        self.ridge_silhouette_fit()
+        if not bad_ends and not walls:
+            self.passes.append(f"G1 {len(rid)} ridges taper at both ends; no unmotivated retaining wall over {GR.WALL_LIMIT_M:.0f} m")
+
+    def _painting_lab(self):
+        """the painting in CIE Lab at spec size_px (None if missing)"""
+        try:
+            from PIL import Image
+            f = self.folder / self.spec.get("painting", {}).get("file", "painting.jpg")
+            im = Image.open(f).convert("RGB").resize(tuple(int(v) for v in self.spec["painting"]["size_px"]), Image.LANCZOS)
+        except Exception:
+            return None
+        return GR.srgb_to_lab(np.asarray(im))
+
+    def ridge_silhouette_fit(self, tol_frac=0.015, margin_frac=0.04, taper=0.35, flat_frac=0.10, strip_x=1.5):
+        """G6 (auto-fix): at the fitted painting camera no ridge crest may rise above the crest line the diagram traced
+        for it in the painting (diagram.contours kind 'ridge'); past either end of the traced x-range (+4 % margin) the
+        allowed crest keeps falling from that end at 0.35 px/px (the painting ends the ridge there). A ridge whose crest runs past the traced x-range is first clipped in plan to the part that projects inside it. Over-tall ridges (e.g. a far ridge that would loom behind the primary buildings while
+        the painting shows it as a thin horizon strip) get their peak_y scaled down; colour / plan are untouched.
+        Vertical extent: when the traced line is nearly flat (relief < 10 % of its span = a distant strip), the strip's
+        drawn thickness is measured on the painting below the line (guardrails.strip_thickness) and the crest may stand at
+        most 1.5x that above its visible foot at the painting camera (its own ground line, or the crest of a nearer
+        ridge in front of it). The crest model is city.gd's (guardrails.ridge_crest_xyz)."""
+        if not (self.camera and self.camera.get("fitted")):
+            return
+        contours = {c["ridge"]: c for c in self.spec.get("diagram", {}).get("contours", []) if c.get("kind") == "ridge" and c.get("ridge")}
+        if not contours:
+            return
+        p = [*self.camera["eye"], self.camera["yaw"], self.camera["pitch"], self.camera["fov"], self.camera.get("cy_offset", 0.0)]
+        W, H = self.spec["painting"]["size_px"]
+        tol, mar = tol_frac * H, margin_frac * W
+        log = []
+
+        def crest(rg, scale, base=False):
+            X = GR.ridge_crest_xyz(rg, scale, 41)
+            if base:
+                X[:, 1] = 0.0
+            return self.project(p, X, (W, H))
+
+        if os.environ.get("G6_DEBUG"):
+            for rg in self.ridges:
+                uv, zc = crest(rg, 1.0)
+                ok = [(round(u), round(v)) for (u, v), z in zip(uv, zc) if z > 0.5]
+                vis = [q for q in ok if 0 <= q[0] <= W and q[1] <= H]
+                print("G6DBG", rg["id"], rg["peak_y"], "n_vis", len(vis), "u", (min(q[0] for q in vis), max(q[0] for q in vis)) if vis else None,
+                      "top", min(vis, key=lambda q: q[1]) if vis else None)
+        for rg in self.ridges:
+            c = contours.get(str(rg["id"]).split("__")[0])
+            if c is None:
+                continue
+            pts = sorted(c["points_px"])
+            cx = np.array([q[0] for q in pts], float)
+            cy = np.array([q[1] for q in pts], float)
+            lo_u = cx[0] - mar if cx[0] > 0.15 * W else -1e9      # a trace that reaches near the frame edge runs on past it
+            hi_u = cx[-1] + mar if cx[-1] < 0.85 * W else 1e9
+
+            # extent: clip the ridge plan where its painting-camera crest runs past the traced x-range (+margin),
+            # so it ends where the painting ends it instead of looming behind other things
+            rpts = np.asarray(rg["pts"], float)
+            cum = np.concatenate([[0.0], np.cumsum(np.linalg.norm(np.diff(rpts, axis=0), axis=1))])
+            tot = float(cum[-1])
+            uv, zc = crest(rg, 1.0)
+            # per crest sample: 2 = in frame inside the traced range, 1 = off frame / behind (neutral), 0 = in frame outside
+            state = [1 if (zc[i] <= 0.5 or not (0 <= uv[i][0] <= W)) else (2 if lo_u <= uv[i][0] <= hi_u else 0) for i in range(41)]
+            if tot > 1e-6 and 0 in state and 2 in state:
+                best, best_n, run = (0, 0), -1, None
+                for i, st in enumerate(state + [0]):
+                    if st and run is None:
+                        run = i
+                    elif not st and run is not None:
+                        k = sum(1 for j in range(run, i) if state[j] == 2)     # the run that holds most traced samples
+                        if k > best_n:
+                            best, best_n = (run, i - 1), k
+                        run = None
+                a0, a1 = best[0] / 40.0, best[1] / 40.0
+                if a1 - a0 >= 0.3 and (a0 > 0 or a1 < 1):
+                    ts = np.linspace(a0 * tot, a1 * tot, max(3, len(rpts)))
+                    new = [[round(float(np.interp(t, cum, rpts[:, 0])), 2), round(float(np.interp(t, cum, rpts[:, 1])), 2)] for t in ts]
+                    rg["pts"] = np.array(new, float)
+                    log.append({"ridge": rg["id"], "clip_arc": [round(a0, 3), round(a1, 3)], "length_m": [round(tot, 1), round((a1 - a0) * tot, 1)]})
+                    self.autofix.append(f"G6 ridge {rg['id']}: plan clipped to arc {a0:.2f}-{a1:.2f} ({tot:.0f} -> {(a1 - a0) * tot:.0f} m) so its "
+                                        f"painting-camera extent stays within the traced crest line ({c['id']}) +{margin_frac:.0%}")
+
+            def overshoot(scale):
+                uv, zc = crest(rg, scale)
+                worst = -1e9
+                for (u, v), z in zip(uv, zc):
+                    if z <= 0.5 or not (0 <= u <= W) or v > H:
+                        continue
+                    if lo_u <= u <= hi_u or cx[0] <= u <= cx[-1]:
+                        lim = float(np.interp(u, cx, cy))
+                    else:                                       # past where the painting ends the ridge: keep falling away
+                        e = 0 if u < cx[0] else -1
+                        lim = float(cy[e]) + taper * (abs(u - cx[e]) - mar)
+                    lim = min(lim, H) if np.isfinite(lim) else H
+                    worst = max(worst, lim - v - tol)          # > 0: crest drawn above the painting's crest line
+                return worst
+
+            if overshoot(1.0) <= 0:
+                continue
+            lo, hi = 0.25, 1.0
+            for _ in range(18):
+                mid = 0.5 * (lo + hi)
+                lo, hi = (mid, hi) if overshoot(mid) <= 0 else (lo, mid)
+            old = float(rg["peak_y"])
+            rg["peak_y"] = round(old * lo, 2)
+            log.append({"ridge": rg["id"], "peak_y": [old, rg["peak_y"]], "residual_px": round(overshoot(1.0), 1)})
+            self.autofix.append(f"G6 ridge {rg['id']}: peak_y {old:.1f} -> {rg['peak_y']:.1f} m so its painting-camera crest stays "
+                                f"on / below the traced crest line ({c['id']})")
+        # vertical extent: a traced line that is nearly flat (relief < flat_frac of its span) is a distant strip; its drawn
+        # thickness is measured on the painting's own pixels below the line, and the model's crest may stand at most
+        # strip_x times that above its own foot (ground under the crest) wherever it projects inside the traced range
+        img = self._painting_lab()
+        for rg in self.ridges:
+            c = contours.get(str(rg["id"]).split("__")[0])
+            if c is None or img is None:
+                continue
+            pts = sorted(c["points_px"])
+            cx = np.array([q[0] for q in pts], float)
+            cy = np.array([q[1] for q in pts], float)
+            if cx[-1] - cx[0] < 1 or (cy.max() - cy.min()) > flat_frac * (cx[-1] - cx[0]):
+                continue
+            band = GR.strip_thickness(img, cx, cy)
+            if band is None:
+                continue
+            cap = max(strip_x * band, 0.01 * H)
+
+            # the visible foot = its own ground line, or the crest of any other ridge standing in front of it there
+            fronts = []
+            for o in self.ridges:
+                if str(o["id"]).split("__")[0] == str(rg["id"]).split("__")[0]:
+                    continue
+                ou, oz = crest(o, 1.0)
+                ok = oz > 0.5
+                if ok.sum() >= 2:
+                    order = np.argsort(ou[ok, 0])
+                    fronts.append((ou[ok, 0][order], ou[ok, 1][order], oz[ok][order]))
+
+            def extent(scale):
+                uv, zc = crest(rg, scale)
+                ub, _ = crest(rg, scale, base=True)
+                e = 0.0
+                for (u, v), (_, vb), z in zip(uv, ub, zc):
+                    if not (z > 0.5 and cx[0] <= u <= cx[-1] and 0 <= v <= H):
+                        continue
+                    foot = vb
+                    for fu, fv, fz in fronts:
+                        if fu[0] <= u <= fu[-1] and float(np.interp(u, fu, fz)) < z:
+                            foot = min(foot, float(np.interp(u, fu, fv)))
+                    e = max(e, foot - v)
+                return e
+
+            e1 = extent(1.0)
+            if e1 <= cap:
+                continue
+            lo, hi = 0.05, 1.0
+            for _ in range(18):
+                mid = 0.5 * (lo + hi)
+                lo, hi = (mid, hi) if extent(mid) <= cap else (lo, mid)
+            old = float(rg["peak_y"])
+            rg["peak_y"] = round(old * lo, 2)
+            log.append({"ridge": rg["id"], "strip_px": round(band, 1), "extent_px": [round(e1, 1), round(extent(1.0), 1)],
+                        "peak_y": [old, rg["peak_y"]]})
+            self.autofix.append(f"G6 ridge {rg['id']}: peak_y {old:.1f} -> {rg['peak_y']:.1f} m so its painting-camera height above "
+                                f"its visible foot ({e1:.0f} px) stays within {strip_x:g}x the strip the painting draws ({band:.0f} px, {c['id']})")
+        self.guard["G6"] = {"ridge_fits": log}
+        if not log:
+            self.passes.append(f"G6 painting view: {sum(1 for r in self.ridges if str(r['id']).split('__')[0] in contours)} ridge crests sit on / below their traced lines")
 
     # ---------- human-level shift-lens camera fit & diagram reprojection check ----------
     def anchor_points(self):
@@ -1722,7 +2340,7 @@ class City:
             "id", "rule", "c", "yaw", "w", "d", "base", "foot", "h", "roof", "pitch",
             "ridge_along_w", "front_face", "eave_m", "ground_interface", "chimney",
             "wall", "roof_color", "plinth_color", "shell_thickness_m", "hip_ratio", "camber", "roof_jitter",
-            "plinth", "plinth_h_m", "opening_depth_m", "opening_frame", "tissue",
+            "plinth", "plinth_h_m", "opening_depth_m", "opening_frame", "tissue", "hinterland",
         )
         layout = {
             "schema": "coldstart-layout-1",
@@ -1752,8 +2370,9 @@ class City:
                 "bridge_style": s["bridge_style"],
                 "deck_color": s["deck_color"],
                 "railing_color": s["railing_color"],
-                **{k: s[k] for k in BRIDGE_KEYS + ("vista_target", "role") if k in s},
+                **{k: s[k] for k in BRIDGE_KEYS + ("vista_target", "role", "deck_profile", "rail_h_m") if k in s},
             } for s in self.streets],
+            "terrain_base": getattr(self, "terrain_base", None),
             "hedges": self.hedges,
             "enclosure": self.enclosure,
             "buildings": [{k: b[k] for k in b_keys if k in b} for b in self.buildings],
@@ -1766,6 +2385,7 @@ class City:
             "textures": json.loads((self.folder / "textures" / "textures.json").read_text(encoding="utf-8")) if (self.folder / "textures" / "textures.json").exists() else {},
             "camera": self.camera,
             "walk": self.walk,
+            "hinterland": getattr(self, "hinterland", {"triggered": False}),
         }
         (out / "layout.json").write_text(json.dumps(layout, ensure_ascii=False, indent=1), encoding="utf-8")
         scene_info = self.build_scene_info()
@@ -2281,7 +2901,10 @@ def main():
     ap.add_argument("--uv-grid", action="store_true")
     ap.add_argument("--raycast", help="X,Y[,TERRACE_ID]")
     ap.add_argument("--side-by-side", action="store_true")
+    ap.add_argument("--rules_off", action="store_true", help="ablation only: disable architectural placement rules")
     args = ap.parse_args()
+    global RULES_OFF
+    RULES_OFF = bool(args.rules_off)
 
     folder = Path(args.folder)
     c = City(folder)
@@ -2291,10 +2914,13 @@ def main():
     c.resolve_landmarks()
     c.fit_camera()
     c.resolve_buildings()
+    c.complete_hinterland()
     c.resolve_vegetation()
     c.check_enclosure()
     c.resolve_walk()
     c.check_diagram_alignment()
+    c.resolve_terrain_base()
+    c.run_guardrails()
 
     if args.raycast:
         parts = [s.strip() for s in args.raycast.split(",")]

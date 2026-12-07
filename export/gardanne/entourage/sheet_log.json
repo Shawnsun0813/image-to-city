@@ -1,0 +1,15 @@
+{
+ "calls": [
+  {
+   "model": "google/gemini-nano-banana-2.1",
+   "usd": 0.0504,
+   "sec": 19.1,
+   "file": "sheet_raw_0.png",
+   "size": [
+    1264,
+    848
+   ]
+  }
+ ],
+ "usd": 0.0504
+}

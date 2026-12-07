@@ -1,7 +1,8 @@
 {
  "errors": [],
  "warnings": [
-  "图解重投影偏差超限：C_WEST_RIDGE → west_indigo_ridge 中位偏差 90.2 px（画高 7.2% > 7%，图解 y≈434 vs 模型 y≈523）"
+  "图解重投影偏差超限：C_WEST_RIDGE → west_indigo_ridge 中位偏差 90.2 px（画高 7.2% > 7%，图解 y≈434 vs 模型 y≈523）",
+  "G5 painting view: a foreground crown (sphere approximation) covers the top of the primary landmark"
  ],
  "passes": [
   "4 块台地，标高 T0 0.0、T_field 0.5、T1 1.8、T2 3.0",
@@ -15,9 +16,16 @@
   "共 37 栋普通建筑",
   "vegetation veg_4: target_screen_coverage 0.55 -> 1 trees (free ground 14%)",
   "S1_tokaido_mid: primary street enclosure D/H 1.44 (band 0.8-2.0, 5 sections)",
-  "路网连通：起点 → hodogaya_honjin 92 m，爬升 -0.1 m"
+  "路网连通：起点 → hodogaya_honjin 92 m，爬升 2.1 m",
+  "terrain_base 127 x 104 @ 1.5 m, solid under every terrace / stair / plaza",
+  "G5 painting view: foreground crowns cover 26% of mid-ground buildings (max 40%)",
+  "G1 3 ridges taper at both ends; no unmotivated retaining wall over 6 m"
  ],
- "autofix": [],
+ "autofix": [
+  "G2 tree veg_1 at [27.09, -1.32]: snapped to ground (dy +0.13 m)",
+  "G6 ridge west_indigo_ridge: plan clipped to arc 0.00-0.50 (129 -> 64 m) so its painting-camera extent stays within the traced crest line (C_WEST_RIDGE) +4%",
+  "G6 ridge west_indigo_ridge: peak_y 38.0 -> 28.3 m so its painting-camera height above its visible foot (116 px) stays within 1.5x the strip the painting draws (31 px, C_WEST_RIDGE)"
+ ],
  "counts": {
   "terraces": 4,
   "ridges": 3,

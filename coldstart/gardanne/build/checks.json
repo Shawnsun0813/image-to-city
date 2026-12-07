@@ -20,10 +20,21 @@
   "vegetation se_slope_grove: target_screen_coverage 0.4 -> 5 trees (free ground 92%)",
   "S7b: primary street enclosure D/H 0.99 (band 0.8-2.0, 16 sections)",
   "路网连通：起点 → church 133 m，爬升 29.0 m",
-  "二维图解重投影对齐：8 条边线/山脊最大偏差 5.3% 画高（≤ 7%）"
+  "二维图解重投影对齐：8 条边线/山脊最大偏差 5.3% 画高（≤ 7%）",
+  "terrain_base 105 x 116 @ 1.5 m, solid under every terrace / stair / plaza",
+  "G5 painting view: foreground crowns cover 29% of mid-ground buildings (max 40%)",
+  "G1 5 ridges taper at both ends; no unmotivated retaining wall over 6 m"
  ],
  "autofix": [
-  "S11b: stair inside an unbuilt zone, width 2.1 -> 2.0 m (narrow path rule)"
+  "S11b: stair inside an unbuilt zone, width 2.1 -> 2.0 m (narrow path rule)",
+  "G2 tree veg_1 at [-15.01, 47.35]: snapped to ground (dy +0.17 m)",
+  "G2 tree veg_1 at [-8.7, 47.56]: snapped to ground (dy +1.09 m)",
+  "G2 tree veg_1 at [-10.24, 51.04]: snapped to ground (dy +0.23 m)",
+  "G2 tree veg_2 at [-8.21, 23.44]: snapped to ground (dy +3.39 m)",
+  "G2 tree right_midslope_cypress at [14.59, 3.19]: snapped to ground (dy +10.38 m)",
+  "G6 ridge nw_green_hill: plan clipped to arc 0.00-0.78 (150 -> 116 m) so its painting-camera extent stays within the traced crest line (C_NW_RIDGE) +4%",
+  "G6 ridge nw_green_hill: peak_y 70.0 -> 62.1 m so its painting-camera crest stays on / below the traced crest line (C_NW_RIDGE)",
+  "G6 ridge ne_blue_ridge: plan clipped to arc 0.50-1.00 (237 -> 118 m) so its painting-camera extent stays within the traced crest line (C_NE_RIDGE) +4%"
  ],
  "counts": {
   "terraces": 7,

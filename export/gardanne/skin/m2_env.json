@@ -2,26 +2,47 @@
  "schema": "image-to-city/m2-env-1",
  "sky": {
   "zenith": [
-   227,
    218,
-   194
+   210,
+   178
   ],
   "mid": [
-   232,
-   226,
-   212
+   214,
+   208,
+   182
   ],
   "horizon": [
-   236,
-   233,
-   228
+   210,
+   207,
+   186
   ],
-  "source": "zenith = mean(painting top band [218, 203, 159], restyled painting-view top sky [236, 234, 228]); horizon = restyled sky just above the painting-view skyline",
+  "source": "zenith = mean(painting top band [218, 203, 159], restyled painting-view top sky [219, 216, 196]); horizon = restyled sky just above the painting-view skyline",
   "zenith_at_deg": 25.3
  },
  "water": {
   "nodes": [],
   "palette": null
+ },
+ "procedural": {
+  "ridges": [
+   "Ridges"
+  ],
+  "foliage": [
+   "terrace_shrubs_leaves",
+   "veg_0_leaves",
+   "veg_1_leaves",
+   "veg_2_leaves",
+   "veg_3_leaves",
+   "veg_4_leaves",
+   "se_slope_grove_leaves",
+   "se_cypress_column_leaves",
+   "veg_7_leaves",
+   "veg_9_leaves",
+   "right_midslope_cypress_leaves",
+   "right_slope_spires_leaves",
+   "t2_east_spires_leaves"
+  ],
+  "rule": "never UV-baked: ridges = vertex colour + haze to sky.horizon by distance; foliage = alpha-clipped brush cards, vertex-colour tonal stops"
  },
  "detail": {
   "dir": "tools/m2_skin/detail",

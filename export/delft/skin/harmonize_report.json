@@ -1,0 +1,118 @@
+{
+ "targets_ab": {
+  "roof": [
+   2.77,
+   12.22
+  ],
+  "wall": [
+   2.33,
+   14.83
+  ]
+ },
+ "keep": 0.35,
+ "views": {
+  "painting": {
+   "parts": 81,
+   "mean_shift_ab": 2.57,
+   "before": {
+    "n": 46951,
+    "neutral_share": 0.053,
+    "warm_share": 0.947,
+    "warm_b": 13.1
+   },
+   "after": {
+    "n": 46890,
+    "neutral_share": 0.0357,
+    "warm_share": 0.9643,
+    "warm_b": 13.66
+   }
+  },
+  "elevated_45": {
+   "parts": 97,
+   "mean_shift_ab": 4.58,
+   "before": {
+    "n": 41777,
+    "neutral_share": 0.6775,
+    "warm_share": 0.3202,
+    "warm_b": 10.09
+   },
+   "after": {
+    "n": 41673,
+    "neutral_share": 0.3079,
+    "warm_share": 0.6921,
+    "warm_b": 11.61
+   }
+  },
+  "elevated_45_back": {
+   "parts": 93,
+   "mean_shift_ab": 6.35,
+   "before": {
+    "n": 62896,
+    "neutral_share": 0.7939,
+    "warm_share": 0.2061,
+    "warm_b": 9.12
+   },
+   "after": {
+    "n": 62972,
+    "neutral_share": 0.5494,
+    "warm_share": 0.4506,
+    "warm_b": 11.49
+   }
+  },
+  "walk_1": {
+   "parts": 12,
+   "mean_shift_ab": 6.17,
+   "before": {
+    "n": 195176,
+    "neutral_share": 0.8306,
+    "warm_share": 0.1694,
+    "warm_b": 10.21
+   },
+   "after": {
+    "n": 195377,
+    "neutral_share": 0.2359,
+    "warm_share": 0.7641,
+    "warm_b": 12.72
+   }
+  },
+  "walk_2": {
+   "parts": 12,
+   "mean_shift_ab": 4.59,
+   "before": {
+    "n": 217843,
+    "neutral_share": 0.6339,
+    "warm_share": 0.3661,
+    "warm_b": 10.49
+   },
+   "after": {
+    "n": 218209,
+    "neutral_share": 0.1615,
+    "warm_share": 0.8385,
+    "warm_b": 12.97
+   }
+  },
+  "lookback": {
+   "parts": 10,
+   "mean_shift_ab": 5.52,
+   "before": {
+    "n": 42830,
+    "neutral_share": 0.9385,
+    "warm_share": 0.0615,
+    "warm_b": 10.79
+   },
+   "after": {
+    "n": 42550,
+    "neutral_share": 0.2102,
+    "warm_share": 0.7898,
+    "warm_b": 11.63
+   }
+  }
+ },
+ "target_source": "painting",
+ "painting_buildings": {
+  "bld_n": 32154,
+  "bld_neutral_share": 0.3701,
+  "bld_warm_share": 0.6123,
+  "bld_warm_b": 19.97
+ }
+}

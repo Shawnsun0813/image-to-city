@@ -1,0 +1,170 @@
+{
+ "gardanne/on": {
+  "compile": {
+   "exit": 0,
+   "errors": 0,
+   "warnings": 0,
+   "autofix": 1,
+   "error_msgs": []
+  },
+  "metrics": {
+   "houses": 56,
+   "dh_in": 47,
+   "dh_out": 3,
+   "dh_in_pct": 94.0,
+   "floating_entrances": 0,
+   "step_jumps": 0,
+   "junction_mismatch": 0,
+   "overlaps_house": 0,
+   "overlaps_landmark": 0,
+   "street_intrusions": 0,
+   "hovering_houses": 0
+  },
+  "walk": {
+   "ok": true,
+   "reached": 34,
+   "total": 34,
+   "walked_m": 131.8,
+   "problems": 0
+  }
+ },
+ "gardanne/off": {
+  "compile": {
+   "exit": 0,
+   "errors": 0,
+   "warnings": 1,
+   "autofix": 0,
+   "error_msgs": []
+  },
+  "metrics": {
+   "houses": 87,
+   "dh_in": 63,
+   "dh_out": 34,
+   "dh_in_pct": 64.9,
+   "floating_entrances": 0,
+   "step_jumps": 7,
+   "junction_mismatch": 0,
+   "overlaps_house": 17,
+   "overlaps_landmark": 4,
+   "street_intrusions": 14,
+   "hovering_houses": 17
+  },
+  "walk": {
+   "ok": false,
+   "reached": 22,
+   "total": 33,
+   "walked_m": 99.4,
+   "problems": 11
+  },
+  "walk_problems": [
+   {
+    "street": "S2",
+    "why": "卡住（3 秒没有前进），离目标 0.8 m，当前高 0.03；碰到 streets @ (-11.3, 0.3, 43.9) 法线 (0.31, 0.11, 0.94)；碰到 streets @ (-11.2, 0.0, 44.1) 法线 (-0.00, 1.00, -0.00)"
+   },
+   {
+    "street": "S2",
+    "why": "卡住（3 秒没有前进），离目标 3.2 m，当前高 4.53；碰到 B_R1_01 @ (-11.8, 6.0, 42.3) 法线 (-0.06, 0.00, 1.00)"
+   },
+   {
+    "street": "S2",
+    "why": "卡住（3 秒没有前进），离目标 2.0 m，当前高 4.53；碰到 B_R1_02 @ (-12.5, 6.0, 36.8) 法线 (0.99, -0.00, 0.16)；碰到 streets @ (-12.2, 4.5, 36.9) 法线 (-0.00, 1.00, -0.00)"
+   },
+   {
+    "street": "S4",
+    "why": "卡住（3 秒没有前进），离目标 0.8 m，当前高 4.53；碰到 B_R1b_02 @ (-13.0, 6.0, 30.4) 法线 (0.04, 0.00, 1.00)"
+   },
+   {
+    "street": "S4",
+    "why": "卡住（3 秒没有前进），离目标 4.8 m，当前高 4.53；碰到 B_R1b_02 @ (-12.8, 6.0, 30.4) 法线 (0.04, 0.00, 1.00)；碰到 streets @ (-12.7, 4.5, 30.7) 法线 (-0.00, 1.00, -0.00)"
+   },
+   {
+    "street": "S4",
+    "why": "卡住（3 秒没有前进），离目标 8.3 m，当前高 4.49；碰到 B_R1b_02 @ (-11.0, 5.9, 30.3) 法线 (0.42, -0.00, 0.91)；碰到 B_R1b_01 @ (-10.6, 5.9, 30.5) 法线 (-0.98, 0.00, 0.17)"
+   },
+   {
+    "street": "S6",
+    "why": "卡住（3 秒没有前进），离目标 2.3 m，当前高 9.53；碰到 B_R2_00 @ (-13.6, 11.0, 13.4) 法线 (-0.24, 0.00, 0.97)；碰到 streets @ (-13.7, 9.5, 13.7) 法线 (-0.00, 1.00, -0.00)"
+   },
+   {
+    "street": "S6",
+    "why": "卡住（3 秒没有前进），离目标 5.2 m，当前高 9.49；碰到 B_R2b_05 @ (-12.3, 10.9, 11.5) 法线 (0.29, 0.00, 0.96)；碰到 B_R2_00 @ (-12.5, 10.9, 11.7) 法线 (0.97, -0.00, 0.24)"
+   },
+   {
+    "street": "S6",
+    "why": "卡住（3 秒没有前进），离目标 2.8 m，当前高 9.53；碰到 streets @ (-16.4, 9.8, 2.0) 法线 (0.24, 0.08, 0.97)"
+   },
+   {
+    "street": "S8",
+    "why": "到达平面位置但高度 18.13 ≠ 16.00"
+   },
+   {
+    "street": "S8",
+    "why": "卡住（3 秒没有前进），离目标 3.4 m，当前高 16.03；碰到 streets @ (1.5, 16.3, -21.6) 法线 (0.69, 0.04, 0.72)"
+   }
+  ]
+ },
+ "hodogaya/on": {
+  "compile": {
+   "exit": 0,
+   "errors": 0,
+   "warnings": 1,
+   "autofix": 0,
+   "error_msgs": []
+  },
+  "metrics": {
+   "houses": 37,
+   "dh_in": 25,
+   "dh_out": 4,
+   "dh_in_pct": 86.2,
+   "floating_entrances": 0,
+   "step_jumps": 0,
+   "junction_mismatch": 0,
+   "overlaps_house": 0,
+   "overlaps_landmark": 0,
+   "street_intrusions": 0,
+   "hovering_houses": 0
+  },
+  "walk": {
+   "ok": true,
+   "reached": 25,
+   "total": 25,
+   "walked_m": 90.6,
+   "problems": 0
+  }
+ },
+ "hodogaya/off": {
+  "compile": {
+   "exit": 0,
+   "errors": 0,
+   "warnings": 1,
+   "autofix": 0,
+   "error_msgs": []
+  },
+  "metrics": {
+   "houses": 77,
+   "dh_in": 70,
+   "dh_out": 22,
+   "dh_in_pct": 76.1,
+   "floating_entrances": 0,
+   "step_jumps": 4,
+   "junction_mismatch": 0,
+   "overlaps_house": 24,
+   "overlaps_landmark": 4,
+   "street_intrusions": 15,
+   "hovering_houses": 3
+  },
+  "walk": {
+   "ok": false,
+   "reached": 24,
+   "total": 25,
+   "walked_m": 88.7,
+   "problems": 1
+  },
+  "walk_problems": [
+   {
+    "street": "S5_ramp_parvis",
+    "why": "卡住（3 秒没有前进），离目标 1.8 m，当前高 1.83；碰到 streets @ (30.9, 2.0, -1.1) 法线 (0.35, 0.40, 0.85)；碰到 streets @ (31.0, 1.8, -0.9) 法线 (-0.00, 1.00, -0.00)"
+   }
+  ]
+ }
+}

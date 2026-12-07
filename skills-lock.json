@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "ffmpeg-skill": {
+      "source": "kajisho5/ffmpeg-skill",
+      "commit": "3d17e37df66c6d4ecc12ec03a93d56b55c83d828",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "5d5cac1fb01a728b45634323a14b478c13c6a1747e6534c832a919ff8b363a6e"
+    }
+  }
+}

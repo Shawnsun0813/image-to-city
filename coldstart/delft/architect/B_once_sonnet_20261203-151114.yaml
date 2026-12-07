@@ -1,0 +1,149 @@
+schema: architect-ir/1
+urban_layout:
+  root:
+    zone:
+      id: site
+  overlays:
+  - id: foreground_beach
+    within: site
+    rect:
+    - 0.0
+    - 0.82
+    - 1.0
+    - 1.0
+    provenance: 原画可见
+  - id: harbor
+    within: site
+    rect:
+    - 0.0
+    - 0.55
+    - 1.0
+    - 0.82
+    provenance: 原画可见
+    water:
+      edge: wide_harbor
+  - id: quay_west
+    within: site
+    rect:
+    - 0.0
+    - 0.38
+    - 0.5
+    - 0.55
+    provenance: 原画可见
+    terrace:
+      slope: flat
+      above: ground
+    edge: stone_embankment
+  - id: quay_east
+    within: site
+    rect:
+    - 0.5
+    - 0.38
+    - 1.0
+    - 0.55
+    provenance: 原画可见
+    terrace:
+      slope: flat
+      above: ground
+    edge: stone_embankment
+  - id: town_west
+    within: site
+    rect:
+    - 0.0
+    - 0.1
+    - 0.5
+    - 0.38
+    provenance: 根据原画推断
+    terrace:
+      slope: flat
+      above: ground
+  - id: town_east
+    within: site
+    rect:
+    - 0.5
+    - 0.1
+    - 1.0
+    - 0.38
+    provenance: 根据原画推断
+    terrace:
+      slope: flat
+      above: ground
+  - id: foreground_void
+    within: site
+    rect:
+    - 0.0
+    - 0.82
+    - 1.0
+    - 1.0
+    provenance: 原画可见
+    no_build:
+      kind: foreground_void
+  network:
+  - id: quay_walk
+    width: lane
+    through:
+    - quay_west.front@0.1
+    - quay_west.front@0.9
+    - quay_east.front@0.5
+    - quay_east.front@0.95
+    kind: lane
+    role: secondary
+  - id: gate_street
+    width: street
+    through:
+    - quay_east.front@0.1
+    - town_east.center
+    - town_east.back@0.5
+    kind: street
+    role: primary
+  - id: west_street
+    width: lane
+    through:
+    - quay_west.front@0.5
+    - town_west.center
+    - town_west.back@0.4
+    kind: lane
+    role: secondary
+  walk:
+    start: foreground_beach.center
+components:
+  buildings:
+  - id: west_roofs
+    tissue_pattern: perimeter_block
+    building_kit: masonry
+    height_class: mid_2f
+    roof_form: gable
+    roof_pitch: steep
+    plot_width: medium
+    count: 22
+    ridge_dir_deg: 0
+    zone: town_west
+  - id: east_blocks
+    tissue_pattern: scattered_cluster
+    building_kit: masonry
+    height_class: tall_3f
+    roof_form: hip
+    roof_pitch: steep
+    plot_width: medium
+    count: 14
+    zone: town_east
+  - id: quay_row
+    tissue_pattern: row_shopfront
+    building_kit: masonry
+    height_class: low_1f
+    roof_form: gable
+    roof_pitch: medium
+    plot_width: wide
+    side: right
+    along: quay_walk
+  vegetation:
+  - id: gate_trees
+    foliage: painterly_cloud
+    tree_height: medium
+    zone: town_east
+    canopy_density: sparse
+  landmarks: []
+notes: Wide harbor in the foreground with a sand bank at the front. A low quay and
+  town wall run along the far bank. A gatehouse sits at the centre, with a round-tower
+  gate complex on the right. Red-roofed steep-gabled houses on the left. A church
+  tower rises at the back. The sky takes up the upper half and is not modelled.

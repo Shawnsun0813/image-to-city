@@ -1,0 +1,193 @@
+{
+ "zones": [
+  {
+   "id": "foreground_beach",
+   "rect": [
+    0,
+    0.82,
+    1,
+    1
+   ],
+   "kind": "open",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "harbor",
+   "rect": [
+    0,
+    0.55,
+    1,
+    0.82
+   ],
+   "kind": "water",
+   "water_edge": "wide_harbor",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "quay_west",
+   "rect": [
+    0,
+    0.38,
+    0.5,
+    0.55
+   ],
+   "kind": "terrace",
+   "slope": "flat",
+   "edge": "stone_embankment",
+   "above": "ground",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "quay_east",
+   "rect": [
+    0.5,
+    0.38,
+    1,
+    0.55
+   ],
+   "kind": "terrace",
+   "slope": "flat",
+   "edge": "stone_embankment",
+   "above": "ground",
+   "provenance": "原画可见"
+  },
+  {
+   "id": "town_west",
+   "rect": [
+    0,
+    0.1,
+    0.5,
+    0.38
+   ],
+   "kind": "terrace",
+   "slope": "flat",
+   "above": "ground",
+   "provenance": "根据原画推断"
+  },
+  {
+   "id": "town_east",
+   "rect": [
+    0.5,
+    0.1,
+    1,
+    0.38
+   ],
+   "kind": "terrace",
+   "slope": "flat",
+   "above": "ground",
+   "provenance": "根据原画推断"
+  },
+  {
+   "id": "foreground_void",
+   "rect": [
+    0,
+    0.82,
+    1,
+    1
+   ],
+   "kind": "no_build",
+   "no_build": "foreground_void",
+   "provenance": "原画可见"
+  }
+ ],
+ "network": [
+  {
+   "id": "quay_walk",
+   "width": "lane",
+   "through": [
+    "quay_west.front@0.1",
+    "quay_west.front@0.9",
+    "quay_east.front@0.5",
+    "quay_east.front@0.95"
+   ],
+   "kind": "lane",
+   "role": "secondary"
+  },
+  {
+   "id": "gate_street",
+   "width": "street",
+   "through": [
+    "quay_east.front@0.1",
+    "town_east.center",
+    "town_east.back@0.5"
+   ],
+   "kind": "street",
+   "role": "primary"
+  },
+  {
+   "id": "west_street",
+   "width": "lane",
+   "through": [
+    "quay_west.front@0.5",
+    "town_west.center",
+    "town_west.back@0.4"
+   ],
+   "kind": "lane",
+   "role": "secondary"
+  }
+ ],
+ "buildings": [
+  {
+   "id": "west_roofs",
+   "zone": "town_west",
+   "tissue_pattern": "perimeter_block",
+   "height_class": "mid_2f",
+   "roof_form": "gable",
+   "roof_pitch": "steep",
+   "plot_width": "medium",
+   "building_kit": "masonry",
+   "count": 22,
+   "ridge_dir_deg": 0
+  },
+  {
+   "id": "east_blocks",
+   "zone": "town_east",
+   "tissue_pattern": "scattered_cluster",
+   "height_class": "tall_3f",
+   "roof_form": "hip",
+   "roof_pitch": "steep",
+   "plot_width": "medium",
+   "building_kit": "masonry",
+   "count": 14
+  },
+  {
+   "id": "quay_row",
+   "along": "quay_walk",
+   "side": "right",
+   "tissue_pattern": "row_shopfront",
+   "height_class": "low_1f",
+   "roof_form": "gable",
+   "roof_pitch": "medium",
+   "plot_width": "wide",
+   "building_kit": "masonry"
+  }
+ ],
+ "vegetation": [
+  {
+   "id": "gate_trees",
+   "foliage": "painterly_cloud",
+   "tree_height": "medium",
+   "canopy_density": "sparse",
+   "zone": "town_east"
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "none"
+  }
+ ],
+ "notes": "Wide harbor in the foreground with a sand bank at the front. A low quay and town wall run along the far bank. A gatehouse sits at the centre, with a round-tower gate complex on the right. Red-roofed steep-gabled houses on the left. A church tower rises at the back. The sky takes up the upper half and is not modelled.",
+ "site_extent_m": [
+  220,
+  150
+ ],
+ "camera": {
+  "from_uv": [
+   0.5,
+   1.15
+  ],
+  "eye_rise_m": 3,
+  "fov_deg": 50
+ },
+ "walk_start": "foreground_beach.center"
+}

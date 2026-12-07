@@ -1,0 +1,835 @@
+{
+ "summary": {
+  "glb": "export/delft/whitebox.glb",
+  "nodes": 213,
+  "missing_ids": {},
+  "id_counts": {
+   "terraces": 4,
+   "streets": 3,
+   "buildings": 79,
+   "landmarks": 5,
+   "vegetation": 2
+  },
+  "colliders": 104,
+  "ink_shells": 0,
+  "materials": [
+   "matte_terraces",
+   "matte_streets",
+   "matte_buildings",
+   "matte_landmarks",
+   "matte_vegetation",
+   "foliage_cards",
+   "foliage_cards2",
+   "matte_context",
+   "matte_colliders"
+  ],
+  "meshes_without_uv": [],
+  "meshes_without_material": [],
+  "alpha_not_opaque": [],
+  "uv_worst_overlap": 0.0,
+  "uv_meshes": 99,
+  "uv_outside_unit": [],
+  "guardrails": {
+   "G1_creased_share": {},
+   "G2_foliage": [],
+   "G4_matte": [],
+   "terrain_continuity": [],
+   "solid_embedding": [],
+   "coplanar": [],
+   "tree_grounding": [],
+   "painting_view": {
+    "primary_visible": 0.0927,
+    "clay_crushed": 0.0,
+    "fail": [],
+    "warn": [
+     "LOUD: primary buildings fill only 9.3% of the painting frame (< 12%): check foreground bridges / walls / crowns"
+    ]
+   },
+   "entourage": {
+    "present": true,
+    "figures": 10,
+    "walkers": 3,
+    "worst_snap_m": 0.0,
+    "visibility": {
+     "per_figure": {
+      "fig_00": {
+       "painting": 0.54,
+       "best_cam": "elevated_45",
+       "best": 1.0,
+       "near_in": [
+        "lookback"
+       ]
+      },
+      "fig_01": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": [
+        "walk_0"
+       ]
+      },
+      "fig_02": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_03": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_04": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_05": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_06": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_07": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_08": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      },
+      "fig_09": {
+       "painting": 1.0,
+       "best_cam": "painting",
+       "best": 1.0,
+       "near_in": []
+      }
+     },
+     "painting_visible": 10,
+     "near_figures": 2,
+     "mean_best_visible": 1.0
+    },
+    "fail": []
+   },
+   "hinterland": {
+    "triggered": true,
+    "placed": 29,
+    "fail": []
+   },
+   "G3_bake_exclusion": [],
+   "G4_matte_skinned": []
+  },
+  "guardrail_warn": [
+   "LOUD: primary buildings fill only 9.3% of the painting frame (< 12%): check foreground bridges / walls / crowns"
+  ],
+  "guardrail_fail": [],
+  "pass": true
+ },
+ "uv": [
+  {
+   "node": "quay_west",
+   "tris": 34,
+   "overlap": 0.0,
+   "coverage": 0.741,
+   "in_unit_square": true
+  },
+  {
+   "node": "quay_west_skin",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.882,
+   "in_unit_square": true
+  },
+  {
+   "node": "quay_east",
+   "tris": 34,
+   "overlap": 0.0,
+   "coverage": 0.741,
+   "in_unit_square": true
+  },
+  {
+   "node": "quay_east_skin",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.882,
+   "in_unit_square": true
+  },
+  {
+   "node": "town_west",
+   "tris": 172,
+   "overlap": 0.0,
+   "coverage": 0.62,
+   "in_unit_square": true
+  },
+  {
+   "node": "town_east",
+   "tris": 172,
+   "overlap": 0.0,
+   "coverage": 0.62,
+   "in_unit_square": true
+  },
+  {
+   "node": "quay_walk",
+   "tris": 2442,
+   "overlap": 0.0,
+   "coverage": 0.871,
+   "in_unit_square": true
+  },
+  {
+   "node": "gate_street",
+   "tris": 1020,
+   "overlap": 0.0,
+   "coverage": 0.74,
+   "in_unit_square": true
+  },
+  {
+   "node": "west_street",
+   "tris": 840,
+   "overlap": 0.0,
+   "coverage": 0.799,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_00",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.822,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_01",
+   "tris": 548,
+   "overlap": 0.0,
+   "coverage": 0.817,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_02",
+   "tris": 480,
+   "overlap": 0.0,
+   "coverage": 0.817,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_03",
+   "tris": 354,
+   "overlap": 0.0,
+   "coverage": 0.81,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_04",
+   "tris": 354,
+   "overlap": 0.0,
+   "coverage": 0.811,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_05",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_06",
+   "tris": 548,
+   "overlap": 0.0,
+   "coverage": 0.823,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_07",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_08",
+   "tris": 312,
+   "overlap": 0.0,
+   "coverage": 0.828,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_09",
+   "tris": 312,
+   "overlap": 0.0,
+   "coverage": 0.847,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_10",
+   "tris": 480,
+   "overlap": 0.0,
+   "coverage": 0.811,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_11",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.817,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_12",
+   "tris": 354,
+   "overlap": 0.0,
+   "coverage": 0.757,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_13",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.822,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_14",
+   "tris": 548,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_15",
+   "tris": 652,
+   "overlap": 0.0,
+   "coverage": 0.809,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_16",
+   "tris": 312,
+   "overlap": 0.0,
+   "coverage": 0.801,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_17",
+   "tris": 548,
+   "overlap": 0.0,
+   "coverage": 0.822,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_18",
+   "tris": 302,
+   "overlap": 0.0,
+   "coverage": 0.795,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_19",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.814,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_20",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.811,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_west_roofs_21",
+   "tris": 302,
+   "overlap": 0.0,
+   "coverage": 0.782,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_00",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.801,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_01",
+   "tris": 386,
+   "overlap": 0.0,
+   "coverage": 0.736,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_02",
+   "tris": 150,
+   "overlap": 0.0,
+   "coverage": 0.745,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_03",
+   "tris": 140,
+   "overlap": 0.0,
+   "coverage": 0.714,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_04",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.782,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_05",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.693,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_06",
+   "tris": 344,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_07",
+   "tris": 150,
+   "overlap": 0.0,
+   "coverage": 0.657,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_08",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.833,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_09",
+   "tris": 150,
+   "overlap": 0.0,
+   "coverage": 0.682,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_10",
+   "tris": 140,
+   "overlap": 0.0,
+   "coverage": 0.649,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_11",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.714,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_12",
+   "tris": 140,
+   "overlap": 0.0,
+   "coverage": 0.648,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_13",
+   "tris": 140,
+   "overlap": 0.0,
+   "coverage": 0.784,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_14",
+   "tris": 386,
+   "overlap": 0.0,
+   "coverage": 0.816,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_15",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.796,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_16",
+   "tris": 282,
+   "overlap": 0.0,
+   "coverage": 0.826,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_17",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.774,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_18",
+   "tris": 334,
+   "overlap": 0.0,
+   "coverage": 0.724,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_quay_row_19",
+   "tris": 344,
+   "overlap": 0.0,
+   "coverage": 0.824,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_06",
+   "tris": 628,
+   "overlap": 0.0,
+   "coverage": 0.784,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_07",
+   "tris": 556,
+   "overlap": 0.0,
+   "coverage": 0.783,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_08",
+   "tris": 524,
+   "overlap": 0.0,
+   "coverage": 0.8,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_09",
+   "tris": 534,
+   "overlap": 0.0,
+   "coverage": 0.793,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_10",
+   "tris": 296,
+   "overlap": 0.0,
+   "coverage": 0.728,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_11",
+   "tris": 582,
+   "overlap": 0.0,
+   "coverage": 0.769,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_12",
+   "tris": 44,
+   "overlap": 0.0,
+   "coverage": 0.552,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_east_blocks_13",
+   "tris": 44,
+   "overlap": 0.0,
+   "coverage": 0.557,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_00",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.825,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_01",
+   "tris": 584,
+   "overlap": 0.0,
+   "coverage": 0.811,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_02",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.819,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_03",
+   "tris": 584,
+   "overlap": 0.0,
+   "coverage": 0.803,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_04",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.805,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_05",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.799,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_06",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.816,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_07",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.815,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_08",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.8,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_09",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.809,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_10",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.814,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_11",
+   "tris": 246,
+   "overlap": 0.0,
+   "coverage": 0.719,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_12",
+   "tris": 308,
+   "overlap": 0.0,
+   "coverage": 0.803,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_13",
+   "tris": 298,
+   "overlap": 0.0,
+   "coverage": 0.767,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_14",
+   "tris": 506,
+   "overlap": 0.0,
+   "coverage": 0.799,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_15",
+   "tris": 246,
+   "overlap": 0.0,
+   "coverage": 0.747,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_16",
+   "tris": 272,
+   "overlap": 0.0,
+   "coverage": 0.742,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_17",
+   "tris": 298,
+   "overlap": 0.0,
+   "coverage": 0.814,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_18",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.81,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_19",
+   "tris": 246,
+   "overlap": 0.0,
+   "coverage": 0.793,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_20",
+   "tris": 246,
+   "overlap": 0.0,
+   "coverage": 0.781,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_21",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.806,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_22",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.807,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_23",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_24",
+   "tris": 470,
+   "overlap": 0.0,
+   "coverage": 0.809,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_25",
+   "tris": 584,
+   "overlap": 0.0,
+   "coverage": 0.812,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_26",
+   "tris": 480,
+   "overlap": 0.0,
+   "coverage": 0.818,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_27",
+   "tris": 574,
+   "overlap": 0.0,
+   "coverage": 0.797,
+   "in_unit_square": true
+  },
+  {
+   "node": "B_hinterland_28",
+   "tris": 496,
+   "overlap": 0.0,
+   "coverage": 0.771,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_schiedam_gate",
+   "tris": 134,
+   "overlap": 0.0,
+   "coverage": 0.759,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_rotterdam_gate",
+   "tris": 226,
+   "overlap": 0.0,
+   "coverage": 0.783,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_nieuwe_kerk",
+   "tris": 106,
+   "overlap": 0.0,
+   "coverage": 0.763,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_east_hall",
+   "tris": 46,
+   "overlap": 0.0,
+   "coverage": 0.69,
+   "in_unit_square": true
+  },
+  {
+   "node": "LM_west_tower",
+   "tris": 40,
+   "overlap": 0.0,
+   "coverage": 0.74,
+   "in_unit_square": true
+  },
+  {
+   "node": "gate_trees",
+   "tris": 280,
+   "overlap": 0.0,
+   "coverage": 0.54,
+   "in_unit_square": true
+  },
+  {
+   "node": "hinterland_courts",
+   "tris": 288,
+   "overlap": 0.0,
+   "coverage": 0.521,
+   "in_unit_square": true
+  },
+  {
+   "node": "TerrainBase",
+   "tris": 38940,
+   "overlap": 0.0,
+   "coverage": 0.862,
+   "in_unit_square": true
+  },
+  {
+   "node": "TerrainBase_skirt",
+   "tris": 1134,
+   "overlap": 0.0,
+   "coverage": 0.944,
+   "in_unit_square": true
+  },
+  {
+   "node": "Ground",
+   "tris": 2,
+   "overlap": 0.0,
+   "coverage": 0.993,
+   "in_unit_square": true
+  },
+  {
+   "node": "Water",
+   "tris": 6,
+   "overlap": 0.0,
+   "coverage": 0.945,
+   "in_unit_square": true
+  }
+ ]
+}
